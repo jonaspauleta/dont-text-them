@@ -53,7 +53,7 @@
             "name": "PROOF OF LIFE",
             "type": "hot",
             "power": 20,
-            "urge": 4,
+            "urge": 1,
             "log": "You used PROOF OF LIFE. You posted a sunset. The sunset did the damage, not you."
         },
         {
@@ -61,7 +61,7 @@
             "name": "SOCIAL MEDIA STALK",
             "type": "hot",
             "power": 6,
-            "urge": 14,
+            "urge": 6,
             "log": "You used SOCIAL MEDIA STALK. You learned things. None of them helped."
         },
         {
@@ -77,7 +77,7 @@
             "name": "DRUNK DRAFT",
             "type": "hot",
             "power": 10,
-            "urge": 12,
+            "urge": 4,
             "selfDamage": 15,
             "log": "You used DRUNK DRAFT. Your aim was poor. You hit yourself."
         },
