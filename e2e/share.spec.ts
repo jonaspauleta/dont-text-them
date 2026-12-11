@@ -316,7 +316,7 @@ test.describe('the name on the story', () => {
             async (image: HTMLImageElement) => (await (await fetch(image.src)).blob()).size,
         );
 
-        await page.getByLabel('Put the name on it').check();
+        await page.getByLabel('Put the name on it').click();
 
         await expect(page.getByLabel('Put the name on it')).not.toBeChecked();
         await expect(story(page)).toHaveAttribute('src', plain);
