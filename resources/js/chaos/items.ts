@@ -12,6 +12,8 @@ export type Item =
           readonly text: string;
           /** Where across the stage, in percent. */
           readonly x: number;
+          /** Where down the stage, in percent. */
+          readonly y: number;
       }
     | { readonly kind: 'banner'; readonly tone: 'achievement' | 'level'; readonly text: string }
     | { readonly kind: 'slot'; readonly reels: readonly string[]; readonly text: string }

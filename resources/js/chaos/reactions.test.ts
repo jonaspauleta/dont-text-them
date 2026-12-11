@@ -336,3 +336,43 @@ describe('levelUp', () => {
         expect(shown).toEqual([]);
     });
 });
+
+describe('the numbers of one move', () => {
+    /** The widest a character of a popup is drawn, as a share of its font size. */
+    const CHAR_EM = 0.75;
+    const FONT_PX = { damage: 22, urge: 16, relief: 16 } as const;
+    const move = [hit(212), { kind: 'urge', amount: 12 }, { kind: 'relief', amount: 12 }] as const;
+
+    /** Where each number of a move lands on a stage `width` pixels wide, with the randomness at `random`. */
+    function placed(width: number, random: number) {
+        const { hands, shown } = stageAt(5, { width, random: () => random });
+        for (const event of move) react(event, emptyTally, emptyTally, hands);
+
+        return shown.flatMap((item) => (item.kind === 'number' ? [item] : []));
+    }
+
+    it.each([160, 250, 390])('each stays inside a stage %i pixels wide', (width) => {
+        for (const random of [0, 0.999]) {
+            const numbers = placed(width, random);
+            expect(numbers).toHaveLength(3);
+            for (const number of numbers) {
+                const font = FONT_PX[number.tone as keyof typeof FONT_PX];
+                const half = (number.text.length * CHAR_EM * font) / 2;
+                const centre = (number.x / 100) * width;
+
+                expect(centre - half, number.text).toBeGreaterThanOrEqual(0);
+                expect(centre + half, number.text).toBeLessThanOrEqual(width);
+            }
+        }
+    });
+
+    it.each([160, 250, 390])('none lands on another on a stage %i pixels wide', (width) => {
+        const [damage, urge, relief] = placed(width, 0.5);
+        const apart = (a: typeof damage, b: typeof damage) =>
+            Math.abs(a!.x - b!.x) >= 20 || Math.abs(a!.y - b!.y) >= 10;
+
+        expect(apart(damage, urge)).toBe(true);
+        expect(apart(damage, relief)).toBe(true);
+        expect(apart(urge, relief)).toBe(true);
+    });
+});

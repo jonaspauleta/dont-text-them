@@ -15,7 +15,7 @@ export function Popup({ item }: { item: Shown }) {
                     data-tone={item.tone}
                     data-leaving={leaving}
                     className="fx-number"
-                    style={{ left: `${item.x}%` }}
+                    style={{ left: `${item.x}%`, top: `${item.y}%` }}
                 >
                     {item.text}
                 </span>

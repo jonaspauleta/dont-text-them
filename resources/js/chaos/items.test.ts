@@ -4,7 +4,7 @@ import { type Item, layerOf } from './items.ts';
 import { layersFor } from './levels.ts';
 
 const items: readonly Item[] = [
-    { kind: 'number', tone: 'damage', text: '-1', x: 50 },
+    { kind: 'number', tone: 'damage', text: '-1', x: 50, y: 42 },
     { kind: 'banner', tone: 'achievement', text: 'x' },
     { kind: 'slot', reels: ['7', '7', '7'], text: 'x' },
     { kind: 'flash' },

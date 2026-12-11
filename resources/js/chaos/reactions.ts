@@ -32,14 +32,20 @@ export interface Stagehands {
 }
 
 /**
- * Where a number may appear, from `from` to `to` of the way across the stage. One move's damage, urge and relief each
- * have a lane of their own, a fifth of the stage apart, so none of them lands on another.
+ * Where a number may appear: `across`, from one share of the stage's width to another, and `down`, the share of its
+ * height where a narrow stage puts it. One move's damage, urge and relief each have a lane of their own, a fifth of the
+ * stage apart, so none of them lands on another. Below `NARROW_BELOW` pixels the side lanes would push "-12 urge" past
+ * the edge, so all three are centred and stacked instead.
  */
 const LANE = {
-    damage: [0.45, 0.55],
-    urge: [0.16, 0.2],
-    relief: [0.8, 0.84],
+    damage: { across: [0.45, 0.55], down: 0.42 },
+    urge: { across: [0.16, 0.2], down: 0.28 },
+    relief: { across: [0.8, 0.84], down: 0.56 },
 } as const;
+
+type Lane = (typeof LANE)[keyof typeof LANE];
+
+const NARROW_BELOW = 320;
 
 /** What the reels of the slot show. */
 export const SLOT_SYMBOLS = ['7', '$', '?', '#', '*'];
@@ -156,10 +162,12 @@ function rejected(hands: Stagehands): void {
 function number(
     text: string,
     tone: Extract<Item, { kind: 'number' }>['tone'],
-    { layers, governor, show, random }: Stagehands,
-    [from, to]: readonly [number, number],
+    { layers, governor, show, random, width }: Stagehands,
+    lane: Lane,
 ): void {
-    if (layers.numbers && governor.allow('number')) {
-        show({ kind: 'number', tone, text, x: (from + random() * (to - from)) * 100 }, NUMBER_MS);
-    }
+    if (!layers.numbers || !governor.allow('number')) return;
+    const narrow = width < NARROW_BELOW;
+    const [from, to] = narrow ? LANE.damage.across : lane.across;
+    const y = (narrow ? lane.down : LANE.damage.down) * 100;
+    show({ kind: 'number', tone, text, x: (from + random() * (to - from)) * 100, y }, NUMBER_MS);
 }
