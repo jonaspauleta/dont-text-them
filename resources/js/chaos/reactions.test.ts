@@ -132,11 +132,11 @@ describe('a hit', () => {
         expect(shown.filter((item) => item.kind === 'flash')).toHaveLength(0);
     });
 
-    it('shakes and stops only when the governor lets motion through, and shows its number all the same', () => {
+    it('moves, shakes and stops only when the governor lets motion through, and shows its number all the same', () => {
         const { hands, punches, shown } = stageAt(1, { governor: refusing('shake') });
         play([hit(40)], hands);
 
-        expect(punches).toEqual([{ knock: true, shake: false, stop: false, flash: 'sprite' }]);
+        expect(punches).toEqual([{ knock: false, shake: false, stop: false, flash: 'sprite' }]);
         expect(shown).toMatchObject([{ kind: 'number', text: '-40' }]);
     });
 

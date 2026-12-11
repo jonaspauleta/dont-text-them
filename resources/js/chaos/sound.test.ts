@@ -139,6 +139,56 @@ describe('sound', () => {
         expect(context.resumed()).toBe(3);
     });
 
+    it('plays the sound of the tap that starts the audio once the audio runs', async () => {
+        const { context, page, sound } = soundOn();
+        page.dispatchEvent(new Event('pointerup'));
+        sound.play('hit');
+        expect(context.oscillators).toHaveLength(0);
+
+        await settled();
+
+        expect(context.oscillators).toHaveLength(TONES.hit.length);
+    });
+
+    it('drops the sounds it waited for when the browser refuses to start the audio', async () => {
+        const refusing = fakeContext(async (attempt) => {
+            if (attempt === 1) throw new Error('not allowed to start');
+
+            return 'running';
+        });
+        const { context, page, sound } = soundOn(false, refusing);
+        page.dispatchEvent(new Event('pointerup'));
+        sound.play('hit');
+        await settled();
+        page.dispatchEvent(new Event('pointerup'));
+        await settled();
+
+        expect(context.oscillators).toHaveLength(0);
+    });
+
+    it('does not play what was waiting if it was muted meanwhile', async () => {
+        let muted = false;
+        const context = fakeContext();
+        const page = new EventTarget();
+        const sound = createSound(context.make, () => muted, page);
+        sound.listen();
+        page.dispatchEvent(new Event('pointerup'));
+        sound.play('hit');
+        muted = true;
+        await settled();
+        expect(context.oscillators).toHaveLength(0);
+    });
+
+    it('does not play what was waiting if the sound was cut meanwhile', async () => {
+        const { context, page, sound } = soundOn();
+        page.dispatchEvent(new Event('pointerup'));
+        sound.play('hit');
+        sound.cut();
+        await settled();
+
+        expect(context.oscillators).toHaveLength(0);
+    });
+
     it('plays nothing while muted', async () => {
         const { context, page, sound } = soundOn(true);
         page.dispatchEvent(new Event('pointerup'));

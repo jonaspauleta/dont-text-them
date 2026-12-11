@@ -91,26 +91,62 @@ export interface Sound {
     cut: () => void;
 }
 
+/** The most sounds kept for a context that is still starting: a tap's own answer, not a backlog. */
+const MAX_WAITING = 8;
+
 /**
  * `makeContext` is only called at the first tap. A touch allows sound to start when it lifts, not when it lands, and a
- * browser may refuse the first try, so every tap asks again until the context really runs.
+ * browser may refuse the first try, so every tap asks again until the context really runs. Sounds asked for while a try
+ * is still pending (the tap's own answer, usually) wait for it, and are dropped if it fails.
  */
 export function createSound(makeContext: () => AudioContextLike, isMuted: () => boolean, page?: EventTarget): Sound {
     let context: AudioContextLike | null = null;
     let listening = false;
     const playing = new Set<Voice>();
+    let resuming = 0;
+    let waiting: Sfx[] = [];
 
+    const settle = (asked: AudioContextLike) => {
+        resuming--;
+        const queued = waiting;
+        if (asked.state === 'running') {
+            TAPS.forEach((tap) => (page ?? window).removeEventListener(tap, start));
+            waiting = [];
+            queued.forEach(sing);
+        } else if (resuming === 0) {
+            waiting = [];
+        }
+    };
     const start = () => {
         context ??= makeContext();
         const asked = context;
+        resuming++;
         asked.resume().then(
-            () => {
-                if (asked.state === 'running') TAPS.forEach((tap) => (page ?? window).removeEventListener(tap, start));
-            },
-            () => {
-                // Not allowed yet: the listeners stay, and the next tap tries again.
-            },
+            () => settle(asked),
+            // Not allowed yet: the listeners stay, and the next tap tries again.
+            () => settle(asked),
         );
+    };
+    const sing = (sfx: Sfx) => {
+        if (context === null || context.state !== 'running' || isMuted()) return;
+        const { destination, currentTime } = context;
+        for (const note of TONES[sfx] as readonly Note[]) {
+            const begin = currentTime + note.at / 1000;
+            const end = begin + note.ms / 1000;
+            const voice = context.createOscillator();
+            const level = context.createGain();
+            voice.type = note.wave;
+            voice.frequency.setValueAtTime(note.from, begin);
+            voice.frequency.exponentialRampToValueAtTime(note.to, end);
+            level.gain.setValueAtTime(note.gain, begin);
+            level.gain.exponentialRampToValueAtTime(0.0001, end);
+            voice.connect(level);
+            level.connect(destination);
+            voice.onended = () => playing.delete(voice);
+            voice.start(begin);
+            voice.stop(end + 0.02);
+            playing.add(voice);
+        }
     };
 
     return {
@@ -120,27 +156,15 @@ export function createSound(makeContext: () => AudioContextLike, isMuted: () => 
             TAPS.forEach((tap) => (page ?? window).addEventListener(tap, start));
         },
         play(sfx) {
-            if (context === null || context.state !== 'running' || isMuted()) return;
-            const { destination, currentTime } = context;
-            for (const note of TONES[sfx] as readonly Note[]) {
-                const begin = currentTime + note.at / 1000;
-                const end = begin + note.ms / 1000;
-                const voice = context.createOscillator();
-                const level = context.createGain();
-                voice.type = note.wave;
-                voice.frequency.setValueAtTime(note.from, begin);
-                voice.frequency.exponentialRampToValueAtTime(note.to, end);
-                level.gain.setValueAtTime(note.gain, begin);
-                level.gain.exponentialRampToValueAtTime(0.0001, end);
-                voice.connect(level);
-                level.connect(destination);
-                voice.onended = () => playing.delete(voice);
-                voice.start(begin);
-                voice.stop(end + 0.02);
-                playing.add(voice);
+            if (context !== null && context.state !== 'running' && resuming > 0 && !isMuted()) {
+                waiting = [...waiting, sfx].slice(-MAX_WAITING);
+
+                return;
             }
+            sing(sfx);
         },
         cut() {
+            waiting = [];
             playing.forEach((voice) => voice.stop(0));
             playing.clear();
         },

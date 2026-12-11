@@ -35,7 +35,9 @@ export function Feed({ layers, clock, governor, play, calm, seedKey }: Props) {
                 {(leaving) => <Ad clock={clock} governor={governor} seedKey={seedKey} leaving={leaving} />}
             </Layer>
             <Layer active={layers.ticker} clock={clock}>
-                {(leaving) => <Ticker clock={clock} calm={calm} seedKey={seedKey} leaving={leaving} />}
+                {(leaving) => (
+                    <Ticker clock={clock} governor={governor} calm={calm} seedKey={seedKey} leaving={leaving} />
+                )}
             </Layer>
         </>
     );
@@ -74,9 +76,13 @@ function Ad({ clock, governor, seedKey, leaving }: PartProps & Pick<Props, 'gove
     );
 }
 
-/** The ticker crawls across the stage's foot. In calm mode it shows one line at a time instead. */
-function Ticker({ clock, calm, seedKey, leaving }: PartProps & { calm: boolean }) {
-    const count = useCycle(calm && !leaving, clock, TICKER_EVERY_MS, () => true);
+/**
+ * The ticker crawls across the stage's foot, if the governor lets it start. In calm mode it shows one line at a time
+ * instead, each line asking again.
+ */
+function Ticker({ clock, governor, calm, seedKey, leaving }: PartProps & Pick<Props, 'governor' | 'calm'>) {
+    const count = useCycle(calm && !leaving, clock, TICKER_EVERY_MS, () => governor.allow('ticker'));
+    if (count < 0) return null;
 
     return (
         <div data-effect="ticker" data-leaving={leaving || undefined} className="fx-ticker">

@@ -3,17 +3,22 @@ export const MAX_FLASHES_PER_SECOND = 3;
 /** A frame longer than this is a slow one, and particles are the first thing to go. */
 export const SLOW_FRAME_MS = 20;
 export const MAX_PARTICLES = 80;
-/** Slow frames in a row, with no particles left to drop, before the decorative effects go too. */
+/** A frame this long is not just slow but stalled: below 25 frames a second, which a steady 30 is not. */
+export const STALLED_FRAME_MS = 40;
+/** Stalled frames in a row, with no particles left to drop, before the ambient effects go too. */
 export const SLOW_STREAK = 6;
 
 const SECOND_MS = 1000;
 const FPS_WINDOW = 30;
 
 /** Every kind of effect that asks the governor before it starts. */
-export type Effect = 'flash' | 'shake' | 'number' | 'banner' | 'slot' | 'notification' | 'ad' | 'sound';
+export type Effect = 'flash' | 'shake' | 'number' | 'banner' | 'slot' | 'notification' | 'ad' | 'ticker' | 'sound';
 
-/** Motion that only decorates. It goes when frames stay slow, after the particles. Numbers, banners and sound stay. */
-const DECORATIVE: ReadonlySet<Effect> = new Set(['shake', 'slot', 'notification', 'ad']);
+/**
+ * What the game puts up by itself. It goes when frames stay stalled, after the particles. What answers a tap (the
+ * shake and hit stop, the slot, numbers, banners and sound) stays, because a tap's answer is not optional.
+ */
+const AMBIENT: ReadonlySet<Effect> = new Set(['notification', 'ad', 'ticker']);
 
 export interface GovernorStats {
     /** Flashes let through in the last second. */
@@ -47,7 +52,7 @@ export function createGovernor(now: () => number): Governor {
     let flashes: number[] = [];
     let particles = 0;
     let slow = false;
-    let slowStreak = 0;
+    let stalledStreak = 0;
     let lastFrame: number | null = null;
     const gaps: number[] = [];
 
@@ -68,13 +73,13 @@ export function createGovernor(now: () => number): Governor {
                 return true;
             }
 
-            return !(DECORATIVE.has(effect) && slowStreak >= SLOW_STREAK && particles === 0);
+            return !(AMBIENT.has(effect) && stalledStreak >= SLOW_STREAK && particles === 0);
         },
         frame(timestamp) {
             if (lastFrame !== null) {
                 const gap = timestamp - lastFrame;
                 slow = gap > SLOW_FRAME_MS;
-                slowStreak = slow ? slowStreak + 1 : 0;
+                stalledStreak = gap > STALLED_FRAME_MS ? stalledStreak + 1 : 0;
                 gaps.push(gap);
                 if (gaps.length > FPS_WINDOW) gaps.shift();
             }
@@ -83,7 +88,7 @@ export function createGovernor(now: () => number): Governor {
         resetFrames() {
             lastFrame = null;
             slow = false;
-            slowStreak = 0;
+            stalledStreak = 0;
         },
         particleLimit,
         allowParticles: (wanted) => Math.max(0, Math.min(wanted, particleLimit() - particles)),

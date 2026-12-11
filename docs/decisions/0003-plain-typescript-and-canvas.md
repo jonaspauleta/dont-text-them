@@ -14,7 +14,7 @@ phone. A slower-looking page that always runs beats a faster one that sometimes 
 - Sprites scale by whole numbers with smoothing off. Animation is code only: idle bob, lunge and hit flash.
 - Sound is synthesised with Web Audio. No audio files and no image files for monsters.
 - One governor (`resources/js/chaos/governor.ts`) allows effects: at most 3 flashes per second, and particles are dropped
-  first when a frame runs long, then the decorative motion if frames stay slow. Every effect asks it before it starts, and a
+  first when a frame runs long, then the notifications, ads and ticker if frames stall. What answers a tap is never dropped. Every effect asks it before it starts, and a
   flash it grants is shown once, on whichever surface draws it.
 
 ## Consequences

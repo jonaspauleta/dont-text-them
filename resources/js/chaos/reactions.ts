@@ -92,7 +92,7 @@ function hit(amount: number, strength: 0.5 | 1 | 2, before: Tally, after: Tally,
     const { layers, calm, governor, stage, width, height, burst, show, play, vibrate, seedKey, random } = hands;
     // One ask for a flash, and the stage shows it as one: the sprite's, or the whole stage's for a super effective hit.
     const flash = !calm && governor.allow('flash');
-    stage?.punch({ ...jolt(hands), knock: true, flash: flash ? (strength === 2 ? 'stage' : 'sprite') : 'none' });
+    stage?.punch({ ...jolt(hands), flash: flash ? (strength === 2 ? 'stage' : 'sprite') : 'none' });
 
     if (layers.numbers) {
         const tone = strength === 2 ? 'super' : strength === 0.5 ? 'weak' : 'damage';
@@ -122,11 +122,11 @@ function missed({ layers, calm, burst, width, height, play }: Stagehands): void 
     if (layers.confetti) burst({ kind: 'confetti', x: width / 2, y: height * 0.4, count: 30 }, calm);
 }
 
-/** What a blow shakes and stops: the layers that are on, if the governor lets motion through. */
-function jolt({ layers, governor }: Stagehands): Pick<Feel, 'shake' | 'stop'> {
-    const moving = (layers.shake || layers.hitStop) && governor.allow('shake');
+/** What a blow moves, shakes and stops: the layers that are on, if the governor lets motion through. */
+function jolt({ layers, governor }: Stagehands): Pick<Feel, 'knock' | 'shake' | 'stop'> {
+    const moving = governor.allow('shake');
 
-    return { shake: moving && layers.shake, stop: moving && layers.hitStop };
+    return { knock: moving, shake: moving && layers.shake, stop: moving && layers.hitStop };
 }
 
 /** A tap on the cookie banner's REJECT ALL: the banner loses one of its seven, and the screen says so. */

@@ -200,6 +200,21 @@ test('every flash the governor grants is one flash on the screen', async ({ page
     expect(await flashesShown(page)).toEqual({ dom: 0, canvas: 4 });
 });
 
+test('a level-up wash asks the governor too, so it is refused when the flashes are spent', async ({ page }) => {
+    await openGame(page);
+    await pickFlags(page);
+    await playUntil(page, 'ex-fight', 'best');
+    const before = (await sessionState(page)).chaosLevel;
+    await watchFlashes(page);
+    await hitEvery(page, 300, 3);
+
+    // The next blow raises the level in the same second as the three flashes that were granted.
+    await playUntilState(page, (state) => state.chaosLevel > before, 'best', 'a higher level');
+
+    expect(await flashesShown(page)).toEqual({ dom: 0, canvas: 3 });
+    expect((await stats(page)).flashes).toBe(3);
+});
+
 /** Whether any stylesheet on the page has a rule for the debug panel. */
 const hasDebugStyles = (page: Page) =>
     page.evaluate(() =>
@@ -389,9 +404,13 @@ async function listenForSound(page: Page, refusals = 0) {
             resume() {
                 // A browser that is not yet sure of the visitor's tap says no, and a later tap may say yes.
                 if (audio.refusals > 0) return Promise.reject(new Error(`${audio.refusals--} more taps first`));
-                this.state = 'running';
-
-                return Promise.resolve();
+                // And one that is sure takes a moment, which the tap's own sound has to wait out.
+                return new Promise<void>((done) =>
+                    setTimeout(() => {
+                        this.state = 'running';
+                        done();
+                    }, 30),
+                );
             }
             createGain() {
                 return { gain: param(), connect() {} };
@@ -424,9 +443,8 @@ test('sound starts at the first tap, can be muted, and stops at the countdown', 
     expect(await heard()).toMatchObject({ contexts: 0, voices: 0 });
 
     await page.getByLabel('Controls').locator('button.chip').first().click();
-    const first = await heard();
-    expect(first.contexts).toBe(1);
-    expect(first.voices).toBeGreaterThan(0);
+    await expect.poll(async () => (await heard()).voices, { message: 'the first tap is heard' }).toBeGreaterThan(0);
+    expect((await heard()).contexts).toBe(1);
 
     await page.getByLabel('Controls').locator('button.chip').nth(1).click();
     await page.getByLabel('Controls').locator('button.chip').nth(2).click();
@@ -464,9 +482,8 @@ test('a browser that refuses to start the sound at the first tap gets it at the 
     expect(await heard()).toMatchObject({ contexts: 1, voices: 0 });
 
     await chips.nth(1).click();
-    const second = await heard();
-    expect(second.contexts).toBe(1);
-    expect(second.voices).toBeGreaterThan(0);
+    await expect.poll(async () => (await heard()).voices, { message: 'the second tap is heard' }).toBeGreaterThan(0);
+    expect((await heard()).contexts).toBe(1);
     expect(errors).toEqual([]);
 });
 

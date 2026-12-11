@@ -117,29 +117,42 @@ describe('frames', () => {
 });
 
 describe('the other effects', () => {
-    const decorative = ['shake', 'slot', 'notification', 'ad'] as const;
-    const always = ['number', 'banner', 'sound'] as const;
+    const ambient = ['notification', 'ad', 'ticker'] as const;
+    const answers = ['shake', 'slot', 'number', 'banner', 'sound'] as const;
 
     it('lets every effect start while frames are quick', () => {
         const { governor } = governed();
         frames(governor, 20, 16);
 
-        for (const effect of [...decorative, ...always]) expect(governor.allow(effect), effect).toBe(true);
+        for (const effect of [...ambient, ...answers]) expect(governor.allow(effect), effect).toBe(true);
     });
 
     it('does not shed anything but particles for a frame or two that ran long', () => {
         const { governor } = governed();
         frames(governor, 2, 50);
 
-        for (const effect of decorative) expect(governor.allow(effect), effect).toBe(true);
+        for (const effect of ambient) expect(governor.allow(effect), effect).toBe(true);
     });
 
-    it('sheds the decorative effects once frames stay slow and no particles are left to drop', () => {
+    it('sheds the ambient effects once frames stay stalled and no particles are left to drop', () => {
         const { governor } = governed();
         frames(governor, SLOW_STREAK + 1, 50);
 
-        for (const effect of decorative) expect(governor.allow(effect), effect).toBe(false);
-        for (const effect of always) expect(governor.allow(effect), effect).toBe(true);
+        for (const effect of ambient) expect(governor.allow(effect), effect).toBe(false);
+    });
+
+    it('keeps the answers to a tap however slow the frames are', () => {
+        const { governor } = governed();
+        frames(governor, SLOW_STREAK * 5, 120);
+
+        for (const effect of answers) expect(governor.allow(effect), effect).toBe(true);
+    });
+
+    it('keeps everything but particles on a steady 30 frames a second', () => {
+        const { governor } = governed();
+        frames(governor, SLOW_STREAK * 20, 1000 / 30);
+
+        for (const effect of [...ambient, ...answers]) expect(governor.allow(effect), effect).toBe(true);
     });
 
     it('drops particles before any other effect', () => {
@@ -148,7 +161,7 @@ describe('the other effects', () => {
         frames(governor, SLOW_STREAK + 1, 50);
 
         expect(governor.particleLimit()).toBe(20);
-        for (const effect of decorative) expect(governor.allow(effect), effect).toBe(true);
+        for (const effect of ambient) expect(governor.allow(effect), effect).toBe(true);
     });
 
     it('brings them back with the first quick frame', () => {
@@ -156,7 +169,7 @@ describe('the other effects', () => {
         const last = frames(governor, SLOW_STREAK + 1, 50);
         governor.frame(last + 16);
 
-        for (const effect of decorative) expect(governor.allow(effect), effect).toBe(true);
+        for (const effect of ambient) expect(governor.allow(effect), effect).toBe(true);
     });
 });
 
