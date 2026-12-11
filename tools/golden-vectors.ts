@@ -4,9 +4,9 @@ import { createHash } from 'node:crypto';
 import { isDeepStrictEqual } from 'node:util';
 
 import { sprite } from '../resources/js/sprite/data.ts';
-import { generateSprite } from '../resources/js/sprite/generate.ts';
+import { generateSprite, type Sprite } from '../resources/js/sprite/generate.ts';
 import { monsterName } from '../resources/js/sprite/name.ts';
-import { sampleSeedKeys } from '../resources/js/sprite/seed.ts';
+import { allSeedKeys, sampleSeedKeys } from '../resources/js/sprite/seed.ts';
 
 export const GOLDEN_COUNT = 200;
 export const GOLDEN_PATH = 'tests/golden/sprites.json';
@@ -23,19 +23,21 @@ export interface GoldenFile {
     version: number;
     /** SHA-256, in hex, of resources/data/sprite.json without its version, so art the vectors miss (the font) counts. */
     dataSha256: string;
+    /** SHA-256, in hex, of every sprite's pixel bytes then palette bytes, for all 2,024 keys in alphabetical order. */
+    allSpritesSha256: string;
     rule: string;
     vectors: GoldenVector[];
 }
 
-export function goldenFile(): GoldenFile {
+/** The golden file for the sprites `draw` makes; the real generator unless a test passes another. */
+export function goldenFile(draw: (seedKey: string) => Sprite = generateSprite): GoldenFile {
     return {
         version: sprite.version,
         dataSha256: sha256(JSON.stringify({ ...sprite, version: undefined })),
+        allSpritesSha256: sha256(...allSeedKeys().flatMap((seedKey) => spriteBytes(draw(seedKey)))),
         rule: `All 2,024 seed keys in alphabetical order; for i from 0 to ${GOLDEN_COUNT - 1}, the key at index floor(i * 2024 / ${GOLDEN_COUNT}).`,
         vectors: sampleSeedKeys(GOLDEN_COUNT).map((seedKey) => {
-            const { pixels, palette } = generateSprite(seedKey);
-
-            return { seedKey, sha256: sha256(pixels, Uint8Array.from(palette.flat())), ...monsterName(seedKey) };
+            return { seedKey, sha256: sha256(...spriteBytes(draw(seedKey))), ...monsterName(seedKey) };
         }),
     };
 }
@@ -53,6 +55,10 @@ export function goldenUpdateError(committed: GoldenFile | undefined, next: Golde
     }
 
     return undefined;
+}
+
+function spriteBytes({ pixels, palette }: Sprite): Uint8Array[] {
+    return [pixels, Uint8Array.from(palette.flat())];
 }
 
 function sha256(...parts: (string | Uint8Array)[]): string {

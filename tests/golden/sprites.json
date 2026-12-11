@@ -1,6 +1,7 @@
 {
     "version": 2,
     "dataSha256": "a0c264a383474ca126b4b41e4c97836360cf9c3a7bee7c91c97010404b36a273",
+    "allSpritesSha256": "9cc4d4dfa6972fcba57169d2dbea650d5a8560a3d8a105d2108888cf8e8516e6",
     "rule": "All 2,024 seed keys in alphabetical order; for i from 0 to 199, the key at index floor(i * 2024 / 200).",
     "vectors": [
         {

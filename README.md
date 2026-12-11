@@ -48,8 +48,8 @@ the browser tests. CI runs the same commands.
 | Release build | `cargo build --release` |
 | Browser tests (Playwright) | `npm run e2e` |
 
-The unit tests compare 200 sprites and the sprite data against golden vectors in `tests/golden/sprites.json`, and draw
-all 2,024 to check that no two match. After changing the art or the generator on purpose, raise `version` in
+The unit tests compare 200 sprites, a hash of all 2,024 and the sprite data against golden vectors in
+`tests/golden/sprites.json`, and draw all 2,024 to check that no two match. After changing the art or the generator on purpose, raise `version` in
 `resources/data/sprite.json` and run `npm run golden`. With `APP_ENV=local`, `/debug/sprites` shows 60 monsters at 6x,
 as in [docs/sprites.png](docs/sprites.png).
 
