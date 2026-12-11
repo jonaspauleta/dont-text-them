@@ -228,6 +228,11 @@
             "Defeated {monster} in {time}. Nearly typed 'hey'. Did not.",
             "{monster} lost in {time}. I lost a lot to the app. Worth it."
         ],
+        "winUntimed": [
+            "Won the fight against {monster}. Lost the argument. Still did not text.",
+            "{monster} fell. The final boss was me. Won on points.",
+            "Defeated {monster}. Nearly typed 'hey'. Did not."
+        ],
         "lose": [
             "I lost and the game wrote a text for me. Then it said it was kidding. Growth.",
             "{monster} won. Nothing was sent. I am counting that as a draw.",

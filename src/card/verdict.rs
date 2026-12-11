@@ -18,6 +18,8 @@ struct Copy {
 #[derive(Deserialize)]
 struct Share {
     win: Vec<String>,
+    #[serde(rename = "winUntimed")]
+    win_untimed: Vec<String>,
     lose: Vec<String>,
 }
 
@@ -30,33 +32,22 @@ static SHARE: LazyLock<Share> = LazyLock::new(|| {
 /// The randomness stream the verdict draws from (see `seed_from`).
 const VERDICT_STREAM: &str = "verdict";
 
-const TIME: &str = "{time}";
-
-/// Stands in for the time in a line that needs one, when the visitor shared none.
-const UNTIMED: &str = "a while";
-
-/// One line from `share.win` or `share.lose` in `copy.json`, chosen by the seed key, with the monster's name and
-/// the fight's length (as minutes and seconds) filled in. Without a length, lines that need one are skipped.
+/// One line from `share.win`, `share.winUntimed` or `share.lose` in `copy.json`, chosen by the seed key, with the
+/// monster's name and the fight's length (as minutes and seconds) filled in. A win shared without a length uses
+/// `share.winUntimed`, whose lines need none.
 pub fn verdict(seed_key: &str, outcome: Outcome, monster: &str, seconds: Option<u32>) -> String {
-    let lines = match outcome {
-        Outcome::Win => &SHARE.win,
-        Outcome::Lose => &SHARE.lose,
-    };
-    let untimed: Vec<&String> = lines.iter().filter(|line| !line.contains(TIME)).collect();
-    let candidates = if seconds.is_none() && !untimed.is_empty() {
-        untimed
-    } else {
-        lines.iter().collect()
+    let lines = match (outcome, seconds) {
+        (Outcome::Win, Some(_)) => &SHARE.win,
+        (Outcome::Win, None) => &SHARE.win_untimed,
+        (Outcome::Lose, _) => &SHARE.lose,
     };
     let mut random = Prng::new(seed_from(seed_key, data().version, VERDICT_STREAM));
-    let time = seconds.map_or_else(
-        || UNTIMED.to_owned(),
-        |seconds| format!("{}:{:02}", seconds / 60, seconds % 60),
-    );
+    let line = lines[random.below(lines.len())].replace("{monster}", monster);
 
-    candidates[random.below(candidates.len())]
-        .replace("{monster}", monster)
-        .replace(TIME, &time)
+    match seconds {
+        Some(seconds) => line.replace("{time}", &format!("{}:{:02}", seconds / 60, seconds % 60)),
+        None => line,
+    }
 }
 
 #[cfg(test)]
@@ -73,11 +64,29 @@ mod tests {
     }
 
     #[test]
-    fn an_untimed_loss_never_mentions_a_time() {
-        for line in SHARE.lose.iter().filter(|line| line.contains(TIME)) {
-            assert_ne!(verdict(KEY, Outcome::Lose, "X", None), line.replace("{monster}", "X"));
-        }
-        assert!(!verdict(KEY, Outcome::Lose, "X", None).contains(UNTIMED));
+    fn an_untimed_win_comes_from_the_untimed_lines() {
+        let line = verdict(KEY, Outcome::Win, "X", None);
+
+        assert!(
+            SHARE
+                .win_untimed
+                .iter()
+                .any(|template| template.replace("{monster}", "X") == line),
+            "{line}"
+        );
+    }
+
+    #[test]
+    fn a_loss_comes_from_the_losing_lines() {
+        let line = verdict(KEY, Outcome::Lose, "X", Some(9));
+
+        assert!(
+            SHARE
+                .lose
+                .iter()
+                .any(|template| template.replace("{monster}", "X") == line),
+            "{line}"
+        );
     }
 
     #[test]

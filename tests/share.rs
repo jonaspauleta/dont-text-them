@@ -1,72 +1,86 @@
-use app::card::{self, Format, Outcome};
+use laravel::axum::body::{Body, to_bytes};
+use laravel::axum::http::Request;
 use laravel::testing::prelude::*;
+use tower::ServiceExt;
 
 const KEY: &str = "always-busy.brings-up-2019.closure-coffee";
 
-/// The image a route should send, rendered directly so its bytes can be read; the test client gives the body only
-/// as text.
-fn expected(app: &Application, format: Format, outcome: Outcome, seconds: Option<u32>) -> Vec<u8> {
-    card::render(format, KEY, outcome, seconds, &app.config().app.url).unwrap()
+/// The raw body of a GET request. The test client gives the body only as lossy text, so this sends the request
+/// through the application's router directly.
+async fn body(app: &Application, path: &str) -> Vec<u8> {
+    let request = Request::get(path).body(Body::empty()).unwrap();
+    let response = app.clone().into_router().oneshot(request).await.unwrap();
+
+    to_bytes(response.into_body(), usize::MAX).await.unwrap().to_vec()
 }
 
+/// Decodes a PNG fully and returns its width and height.
 fn png_size(png: &[u8]) -> (u32, u32) {
-    assert_eq!(&png[..8], b"\x89PNG\r\n\x1a\n", "not a PNG");
-    assert_eq!(&png[12..16], b"IHDR");
-    let word = |at: usize| u32::from_be_bytes(png[at..at + 4].try_into().unwrap());
+    let mut reader = png::Decoder::new(std::io::Cursor::new(png))
+        .read_info()
+        .expect("a PNG header");
+    let mut pixels = vec![0; reader.output_buffer_size().expect("a sane size")];
+    let frame = reader.next_frame(&mut pixels).expect("PNG pixel data");
 
-    (word(16), word(20))
+    (frame.width, frame.height)
 }
 
 #[laravel::test]
 async fn the_card_is_a_1200_by_630_png(app: Application) {
     let response = app.get(format!("/card/{KEY}/win.png?t=65")).await;
-    let png = expected(&app, Format::Card, Outcome::Win, Some(65));
 
     response
         .assert_ok()
         .assert_header("content-type", "image/png")
         .assert_header("cache-control", "public, max-age=31536000, immutable")
         .assert_header_missing("set-cookie");
-    assert_eq!(response.text(), String::from_utf8_lossy(&png));
-    assert_eq!(png_size(&png), (1200, 630));
+    assert_eq!(
+        png_size(&body(&app, &format!("/card/{KEY}/win.png?t=65")).await),
+        (1200, 630)
+    );
 }
 
 #[laravel::test]
 async fn the_story_is_a_1080_by_1920_png(app: Application) {
     let response = app.get(format!("/story/{KEY}/lose.png")).await;
-    let png = expected(&app, Format::Story, Outcome::Lose, None);
 
     response
         .assert_ok()
         .assert_header("content-type", "image/png")
         .assert_header("cache-control", "public, max-age=31536000, immutable")
         .assert_header_missing("set-cookie");
-    assert_eq!(response.text(), String::from_utf8_lossy(&png));
-    assert_eq!(png_size(&png), (1080, 1920));
+    assert_eq!(
+        png_size(&body(&app, &format!("/story/{KEY}/lose.png")).await),
+        (1080, 1920)
+    );
 }
 
 #[laravel::test]
 async fn the_time_is_clamped_to_one_through_5999_seconds(app: Application) {
-    let too_long = app.get(format!("/card/{KEY}/win.png?t=999999")).await;
-    let too_short = app.get(format!("/card/{KEY}/win.png?t=0")).await;
+    let longest = body(&app, &format!("/card/{KEY}/win.png?t=5999")).await;
+    let shortest = body(&app, &format!("/card/{KEY}/win.png?t=1")).await;
 
-    assert_eq!(
-        too_long.text(),
-        String::from_utf8_lossy(&expected(&app, Format::Card, Outcome::Win, Some(5999)))
-    );
-    assert_eq!(
-        too_short.text(),
-        String::from_utf8_lossy(&expected(&app, Format::Card, Outcome::Win, Some(1)))
-    );
+    for t in ["6000", "4294967296", "99999999999999999999999"] {
+        assert!(
+            body(&app, &format!("/card/{KEY}/win.png?t={t}")).await == longest,
+            "t={t}"
+        );
+    }
+    for t in ["0", "-1", "-99999999999999999999999"] {
+        assert!(
+            body(&app, &format!("/card/{KEY}/win.png?t={t}")).await == shortest,
+            "t={t}"
+        );
+    }
 }
 
 #[laravel::test]
 async fn the_same_request_gives_the_same_image(app: Application) {
-    let first = app.get(format!("/story/{KEY}/win.png?t=42")).await;
-    let second = app.get(format!("/story/{KEY}/win.png?t=42")).await;
+    let path = format!("/story/{KEY}/win.png?t=42");
+    let first = body(&app, &path).await;
 
-    first.assert_ok();
-    assert_eq!(first.text(), second.text());
+    assert_eq!(png_size(&first), (1080, 1920));
+    assert!(first == body(&app, &path).await, "the second response differs");
 }
 
 #[laravel::test]
@@ -78,6 +92,7 @@ async fn bad_seed_keys_and_outcomes_are_not_found(app: Application) {
         "/card/always-busy.closure-coffee/win.png".to_owned(),
         "/card/closure-coffee.brings-up-2019.always-busy/win.png".to_owned(),
         "/story/always-busy.brings-up-2019.no-such-flag/lose.png".to_owned(),
+        format!("/card/{KEY}/win.png?t=soon"),
     ] {
         app.get(path).await.assert_not_found();
     }

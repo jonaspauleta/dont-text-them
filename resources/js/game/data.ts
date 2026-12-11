@@ -95,6 +95,8 @@ export interface Copy {
     };
     readonly share: {
         readonly win: readonly string[];
+        /** For a win shared without the fight's length. */
+        readonly winUntimed: readonly string[];
         readonly lose: readonly string[];
     };
     readonly live: {

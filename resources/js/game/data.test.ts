@@ -40,6 +40,7 @@ const MINIMUM_LINES: Record<string, number> = {
     'lose.draft': 3,
     'lose.reveal': 4,
     'share.win': 8,
+    'share.winUntimed': 3,
     'share.lose': 6,
     'live.awake': 6,
     'live.quiet': 6,
@@ -59,6 +60,7 @@ const SLOP_PLACEHOLDERS = ['agents', 'tokens', 'human_messages', 'commits', 'tes
 const ALLOWED_PLACEHOLDERS: Record<string, readonly string[]> = {
     reveal: ['monster'],
     'share.win': ['monster', 'time'],
+    'share.winUntimed': ['monster'],
     'share.lose': ['monster'],
     'live.awake': ['count'],
     'slop.footer': SLOP_PLACEHOLDERS,
@@ -345,6 +347,7 @@ describe('copy', () => {
             expect(line).toContain('{monster}');
             expect(line).toContain('{time}');
         }
+        for (const line of copy.share.winUntimed) expect(line).toContain('{monster}');
         for (const line of copy.live.awake) expect(line).toContain('{count}');
     });
 
