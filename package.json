@@ -12,6 +12,7 @@
         "test": "vp test run",
         "e2e": "playwright test",
         "budget": "node tools/check-budget.mjs",
+        "golden": "node tools/golden.mjs",
         "loadtest": "node tools/loadtest/run.mjs",
         "verify": "node tools/verify.mjs",
         "prepare": "node tools/install-hooks.mjs"

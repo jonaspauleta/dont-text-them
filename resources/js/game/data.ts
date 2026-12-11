@@ -1,7 +1,7 @@
-import copyJson from '../../data/copy.json';
-import flagsJson from '../../data/flags.json';
-import movesJson from '../../data/moves.json';
-import typesJson from '../../data/types.json';
+import copyJson from '../../data/copy.json' with { type: 'json' };
+import flagsJson from '../../data/flags.json' with { type: 'json' };
+import movesJson from '../../data/moves.json' with { type: 'json' };
+import typesJson from '../../data/types.json' with { type: 'json' };
 
 export type TypeId = 'gaslight' | 'therapy' | 'hot' | 'self-esteem' | 'nostalgia' | 'group-chat' | 'ambiguity';
 
