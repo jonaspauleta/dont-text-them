@@ -5,6 +5,7 @@ mod console;
 pub mod events;
 pub mod http;
 pub mod live;
+mod preview;
 pub mod routes;
 pub mod slop;
 pub mod sprite;

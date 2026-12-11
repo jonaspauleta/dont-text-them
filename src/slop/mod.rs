@@ -14,7 +14,7 @@ use ledger::Ledger;
 use receipts::Receipts;
 
 /// How the page opens. The words are the owner's: this is why the project exists.
-const ORIGIN: &str = "A bored developer had not used all of his Claude Code credits by the end of the week. He had some to spare. So here we are, building slop.";
+pub const ORIGIN: &str = "A bored developer had not used all of his Claude Code credits by the end of the week. He had some to spare. So here we are, building slop.";
 
 static LEDGER: LazyLock<Ledger> =
     LazyLock::new(|| Ledger::parse(include_str!("../../slop/ledger.json")).expect("ledger.json is valid"));

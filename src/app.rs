@@ -1,5 +1,6 @@
 use laravel::cookie::EncryptCookies;
 use laravel::foundation::ApplicationBuilder;
+use laravel::head::{Head, OgType, TwitterCard};
 use laravel::http::middleware::PreventRequestForgery;
 use laravel::rate_limit::TooManyAttempts;
 use laravel::session::StartSession;
@@ -28,6 +29,15 @@ pub fn configure() -> ApplicationBuilder {
             middleware.web(|web| {
                 web.append(inertia::middleware(HandleInertiaRequests));
             });
+        })
+        .with_head(|head, config| {
+            head.defaults(
+                Head::new()
+                    .og_type(OgType::Website)
+                    .og_site_name(&config.app.name)
+                    .twitter_card(TwitterCard::SummaryLargeImage)
+                    .twitter_creator("@jonaspauleta"),
+            );
         })
         .with_errors(|errors, _| {
             errors.render(|_: &TooManyAttempts, _, status| Some(rate_limited::response(status)));

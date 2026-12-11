@@ -1,10 +1,12 @@
+use laravel::head;
 use laravel::inertia::{self, Page};
 use laravel::prelude::*;
 
-use crate::slop;
+use crate::{preview, slop};
 
 /// The receipts page: where the agents' work is counted, and the messages the human typed.
 pub async fn show() -> Page {
+    head::merge(preview::slop(&laravel::config().app.url));
     inertia::render("Slop", slop::page())
 }
 
