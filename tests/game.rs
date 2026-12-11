@@ -8,6 +8,15 @@ async fn the_game_page_renders_the_premise(app: Application) {
 }
 
 #[laravel::test]
+async fn a_monster_address_renders_the_same_page(app: Application) {
+    app.get("/m/healing-podcast.love-bombing.situationship")
+        .await
+        .assert_ok()
+        .assert_see(PREMISE)
+        .assert_header_missing("set-cookie");
+}
+
+#[laravel::test]
 async fn the_game_page_sets_no_cookie(app: Application) {
     app.get("/").await.assert_ok().assert_header_missing("set-cookie");
 }
