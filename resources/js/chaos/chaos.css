@@ -291,6 +291,16 @@
     animation: fx-in 300ms backwards;
 }
 
+/* Frames are stalled and the governor has shed the ambient effects: what is already up rests until they recover. */
+.fx-root [data-shed],
+.fx-root [data-shed] * {
+    animation-play-state: paused;
+}
+
+.fx-root [data-shed] {
+    visibility: hidden;
+}
+
 /* Calm: where a layer would move, it fades. The numbers stay and stay put. */
 .fx-root[data-calm] .fx-number {
     animation: fx-in 200ms backwards;

@@ -9,6 +9,7 @@ import type { Layers } from './levels.ts';
 import type { Sfx } from './sound.ts';
 import { AD_EVERY_MS, NOTICE_EVERY_MS, TICKER_EVERY_MS } from './timing.ts';
 import { useCycle } from './use-layer.ts';
+import { useShed } from './use-shed.ts';
 
 interface Props {
     layers: Layers;
@@ -22,7 +23,10 @@ interface Props {
 
 const SEPARATOR = '   +++   ';
 
-/** Level 4's noise: a fake notification, a fake ad and a news ticker. */
+/**
+ * Level 4's noise: a fake notification, a fake ad and a news ticker. While the governor sheds the ambient effects the ones
+ * on screen rest (`data-shed`: paused and hidden, see chaos.css) and carry on when the frames recover.
+ */
 export function Feed({ layers, clock, governor, play, calm, seedKey }: Props) {
     return (
         <>
@@ -52,13 +56,20 @@ interface PartProps {
 /** A new notification every few seconds, if the governor lets it. Each arrives with a ping. */
 function Notification({ clock, governor, play, seedKey, leaving }: PartProps & Pick<Props, 'governor' | 'play'>) {
     const count = useCycle(!leaving, clock, NOTICE_EVERY_MS, () => governor.allow('notification'));
+    const shed = useShed(governor);
     useEffect(() => {
         if (count >= 0) play('ping');
     }, [count, play]);
     if (count < 0) return null;
 
     return (
-        <p key={count} data-effect="notification" data-leaving={leaving || undefined} className="fx-notice">
+        <p
+            key={count}
+            data-effect="notification"
+            data-leaving={leaving || undefined}
+            data-shed={shed || undefined}
+            className="fx-notice"
+        >
             {lineInRun(copy.notifications, seedKey, 'notification', count)}
         </p>
     );
@@ -66,10 +77,17 @@ function Notification({ clock, governor, play, seedKey, leaving }: PartProps & P
 
 function Ad({ clock, governor, seedKey, leaving }: PartProps & Pick<Props, 'governor'>) {
     const count = useCycle(!leaving, clock, AD_EVERY_MS, () => governor.allow('ad'));
+    const shed = useShed(governor);
     if (count < 0) return null;
 
     return (
-        <aside key={count} data-effect="ad" data-leaving={leaving || undefined} className="fx-ad">
+        <aside
+            key={count}
+            data-effect="ad"
+            data-leaving={leaving || undefined}
+            data-shed={shed || undefined}
+            className="fx-ad"
+        >
             <span className="fx-ad-tag">Ad</span>
             {lineInRun(copy.ads, seedKey, 'ad', count)}
         </aside>
@@ -82,10 +100,16 @@ function Ad({ clock, governor, seedKey, leaving }: PartProps & Pick<Props, 'gove
  */
 function Ticker({ clock, governor, calm, seedKey, leaving }: PartProps & Pick<Props, 'governor' | 'calm'>) {
     const count = useCycle(!leaving, clock, TICKER_EVERY_MS, () => governor.allow('ticker'));
+    const shed = useShed(governor);
     if (count < 0) return null;
 
     return (
-        <div data-effect="ticker" data-leaving={leaving || undefined} className="fx-ticker">
+        <div
+            data-effect="ticker"
+            data-leaving={leaving || undefined}
+            data-shed={shed || undefined}
+            className="fx-ticker"
+        >
             {calm ? (
                 <span key={count} className="fx-ticker-line">
                     {lineInRun(copy.ticker, seedKey, 'ticker', count)}

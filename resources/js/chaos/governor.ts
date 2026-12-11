@@ -23,6 +23,8 @@ const AMBIENT: ReadonlySet<Effect> = new Set(['notification', 'ad', 'ticker']);
 export interface GovernorStats {
     /** Flashes let through in the last second. */
     readonly flashes: number;
+    /** The ambient effects are being shed. */
+    readonly shed: boolean;
     readonly particles: number;
     readonly fps: number;
 }
@@ -44,6 +46,10 @@ export interface Governor {
     allowParticles: (wanted: number) => number;
     /** The particle field says how many are alive. */
     setParticles: (live: number) => void;
+    /** The ambient effects are shed: frames stay stalled and no particles are left to drop. The ones on screen should rest. */
+    shedding: () => boolean;
+    /** Calls `listener` whenever `shedding` changes, and gives back a way to stop. */
+    subscribe: (listener: () => void) => () => void;
     stats: () => GovernorStats;
 }
 
@@ -53,8 +59,17 @@ export function createGovernor(now: () => number): Governor {
     let particles = 0;
     let slow = false;
     let stalledStreak = 0;
+    let shed = false;
+    const listeners = new Set<() => void>();
     let lastFrame: number | null = null;
     const gaps: number[] = [];
+
+    const judge = () => {
+        const now = stalledStreak >= SLOW_STREAK && particles === 0;
+        if (now === shed) return;
+        shed = now;
+        listeners.forEach((listener) => listener());
+    };
 
     const recentFlashes = () => {
         const cutoff = now() - SECOND_MS;
@@ -73,7 +88,7 @@ export function createGovernor(now: () => number): Governor {
                 return true;
             }
 
-            return !(AMBIENT.has(effect) && stalledStreak >= SLOW_STREAK && particles === 0);
+            return !(AMBIENT.has(effect) && shed);
         },
         frame(timestamp) {
             if (lastFrame !== null) {
@@ -84,21 +99,35 @@ export function createGovernor(now: () => number): Governor {
                 if (gaps.length > FPS_WINDOW) gaps.shift();
             }
             lastFrame = timestamp;
+            judge();
         },
         resetFrames() {
             lastFrame = null;
             slow = false;
             stalledStreak = 0;
+            judge();
         },
         particleLimit,
         allowParticles: (wanted) => Math.max(0, Math.min(wanted, particleLimit() - particles)),
         setParticles(live) {
             particles = live;
+            judge();
+        },
+        shedding: () => shed,
+        subscribe(listener) {
+            listeners.add(listener);
+
+            return () => void listeners.delete(listener);
         },
         stats() {
             const mean = gaps.reduce((sum, gap) => sum + gap, 0) / (gaps.length || 1);
 
-            return { flashes: recentFlashes(), particles, fps: gaps.length === 0 ? 0 : Math.round(SECOND_MS / mean) };
+            return {
+                flashes: recentFlashes(),
+                shed,
+                particles,
+                fps: gaps.length === 0 ? 0 : Math.round(SECOND_MS / mean),
+            };
         },
     };
 }

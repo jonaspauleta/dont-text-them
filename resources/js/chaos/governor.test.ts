@@ -173,6 +173,57 @@ describe('the other effects', () => {
     });
 });
 
+describe('shedding', () => {
+    it('is on once the ambient effects are refused, and off with the first quick frame', () => {
+        const { governor } = governed();
+        expect(governor.shedding()).toBe(false);
+
+        const last = frames(governor, SLOW_STREAK + 1, 50);
+        expect(governor.shedding()).toBe(true);
+        governor.frame(last + 16);
+        expect(governor.shedding()).toBe(false);
+    });
+
+    it('waits for the particles to go first', () => {
+        const { governor } = governed();
+        governor.setParticles(40);
+        frames(governor, SLOW_STREAK + 1, 50);
+        expect(governor.shedding()).toBe(false);
+
+        governor.setParticles(0);
+        expect(governor.shedding()).toBe(true);
+    });
+
+    it('ends when a hidden page is shown again, as the frames start over', () => {
+        const { governor } = governed();
+        frames(governor, SLOW_STREAK + 1, 50);
+        governor.resetFrames();
+
+        expect(governor.shedding()).toBe(false);
+    });
+
+    it('tells a listener each time it changes, and no more often', () => {
+        const { governor } = governed();
+        const told: boolean[] = [];
+        const stop = governor.subscribe(() => told.push(governor.shedding()));
+
+        const last = frames(governor, SLOW_STREAK * 3, 50);
+        governor.frame(last + 16);
+        governor.frame(last + 32);
+        stop();
+        frames(governor, SLOW_STREAK + 1, 50, last + 5000);
+
+        expect(told).toEqual([true, false]);
+    });
+
+    it('shows in the stats, which a browser test reads', () => {
+        const { governor } = governed();
+        frames(governor, SLOW_STREAK + 1, 50);
+
+        expect(governor.stats().shed).toBe(true);
+    });
+});
+
 describe('particles', () => {
     it('allows the whole budget while frames are quick', () => {
         const { governor } = governed();

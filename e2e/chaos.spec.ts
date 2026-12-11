@@ -222,34 +222,73 @@ test('a level-up wash asks the governor too, so it is refused when the flashes a
     expect((await stats(page)).flashes).toBe(3);
 });
 
+/**
+ * Makes every frame take 60 ms until `unstall`, with the clock moving along so no particle outlives the frame that threw
+ * it. Resolves once eight frames in a row were that slow, which is when the governor sheds what the game puts up by itself.
+ */
+const stall = (page: Page) =>
+    page.evaluate(
+        () =>
+            new Promise<void>((started) => {
+                let frames = 0;
+                const slow = () => {
+                    const end = performance.now() + 60;
+                    while (performance.now() < end);
+                    window.__game!.advance(1000);
+                    if (++frames === 8) started();
+                    if (window.__stalled) requestAnimationFrame(slow);
+                };
+                window.__stalled = true;
+                requestAnimationFrame(slow);
+            }),
+    );
+const unstall = (page: Page) => page.evaluate(() => (window.__stalled = false));
+
+test('an ambient effect already on screen rests while the frames stall, and goes on when they recover', async ({
+    page,
+}) => {
+    await openGame(page);
+    await pickFlags(page);
+    await playUntilState(page, inFightAt(4), 'best');
+    await advance(page, 5000);
+    const crawl = page.locator('[data-effect=ticker] .fx-ticker-crawl');
+    await expect(crawl).toHaveCount(1);
+    const resting = () =>
+        page.evaluate(() => {
+            const ticker = document.querySelector('[data-effect=ticker]')!;
+            const crawling = ticker.querySelector('.fx-ticker-crawl')!;
+
+            return {
+                shed: window.__game!.stats.shed,
+                playState: getComputedStyle(crawling).animationPlayState,
+                visibility: getComputedStyle(ticker).visibility,
+                notices: [...document.querySelectorAll('[data-effect=notification], [data-effect=ad]')].map(
+                    (effect) => getComputedStyle(effect).visibility,
+                ),
+            };
+        });
+    expect(await resting()).toMatchObject({ shed: false, playState: 'running', visibility: 'visible' });
+
+    await stall(page);
+    await expect.poll(resting).toMatchObject({ shed: true, playState: 'paused', visibility: 'hidden' });
+    expect((await resting()).notices.every((visibility) => visibility === 'hidden')).toBe(true);
+
+    await unstall(page);
+    await expect.poll(resting).toMatchObject({ shed: false, playState: 'running', visibility: 'visible' });
+});
+
 test('a ticker the governor refused at its start crawls once the frames recover', async ({ page }) => {
     await openGame(page);
     await pickFlags(page);
     await playUntilState(page, inFightAt(3), 'best');
     await advance(page, 2000);
-    // Every frame takes 60 ms, and the clock moves with it so no particle outlives the frame that threw it. Once eight
-    // frames in a row were that slow, the governor sheds what the game puts up by itself.
-    await page.evaluate(
-        () =>
-            new Promise<void>((started) => {
-                let frames = 0;
-                const stall = () => {
-                    const end = performance.now() + 60;
-                    while (performance.now() < end);
-                    window.__game!.advance(1000);
-                    if (++frames === 8) started();
-                    if (window.__stalled) requestAnimationFrame(stall);
-                };
-                window.__stalled = true;
-                requestAnimationFrame(stall);
-            }),
-    );
+    await stall(page);
 
     await playUntilState(page, inFightAt(4), 'best');
     await settle(page);
     expect(await count(page, 'ticker')).toBe(0);
 
-    await page.evaluate(() => (window.__stalled = false));
+    await unstall(page);
     await settle(page);
     await settle(page);
     await advance(page, 5000);
