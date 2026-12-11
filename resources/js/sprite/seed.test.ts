@@ -12,6 +12,10 @@ describe('buildSeedKey', () => {
         expect(() => buildSeedKey(['always-busy', 'always-busy', 'replies-k'])).toThrow(InvalidSeedKey);
         expect(() => buildSeedKey(['always-busy', 'replies-k'])).toThrow(InvalidSeedKey);
     });
+
+    it('rejects a seed key passed as a single id', () => {
+        expect(() => buildSeedKey(['always-busy.replies-k.situationship'])).toThrow(InvalidSeedKey);
+    });
 });
 
 describe('parseSeedKey', () => {

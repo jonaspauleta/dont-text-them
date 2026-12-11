@@ -17,26 +17,35 @@ const byId = (a: string, b: string) => (a < b ? -1 : a > b ? 1 : 0);
 
 /** The seed key for three flag ids in any order: the ids sorted and joined with dots. */
 export function buildSeedKey(flagIds: readonly string[]): string {
-    const seedKey = [...flagIds].sort(byId).join(SEPARATOR);
-    parseSeedKey(seedKey);
+    knownFlags(flagIds, flagIds.join(', '));
+    if (new Set(flagIds).size !== flagIds.length) {
+        throw new InvalidSeedKey(`Flags must be different: "${flagIds.join(', ')}".`);
+    }
 
-    return seedKey;
+    return [...flagIds].sort(byId).join(SEPARATOR);
 }
 
 /** The three flags of a seed key, in key order. Unknown, repeated, missing or unsorted ids are rejected. */
 export function parseSeedKey(seedKey: string): readonly Flag[] {
     const ids = seedKey.split(SEPARATOR);
-    if (ids.length !== FLAGS_PER_MONSTER) {
-        throw new InvalidSeedKey(`A seed key has ${FLAGS_PER_MONSTER} flag ids, not ${ids.length}: "${seedKey}".`);
+    const known = knownFlags(ids, seedKey);
+    if (ids.some((id, index) => index > 0 && byId(ids[index - 1]!, id) >= 0)) {
+        throw new InvalidSeedKey(`Flags must be different and in alphabetical order: "${seedKey}".`);
     }
 
-    return ids.map((id, index) => {
+    return known;
+}
+
+/** The flags of exactly three known ids. `source` names the input in error messages. */
+function knownFlags(ids: readonly string[], source: string): Flag[] {
+    if (ids.length !== FLAGS_PER_MONSTER) {
+        throw new InvalidSeedKey(`A seed key has ${FLAGS_PER_MONSTER} flag ids, not ${ids.length}: "${source}".`);
+    }
+
+    return ids.map((id) => {
         const flag = flagsById.get(id);
         if (flag === undefined) {
-            throw new InvalidSeedKey(`Unknown flag "${id}" in "${seedKey}".`);
-        }
-        if (index > 0 && byId(ids[index - 1]!, id) >= 0) {
-            throw new InvalidSeedKey(`Flags must be different and in alphabetical order: "${seedKey}".`);
+            throw new InvalidSeedKey(`Unknown flag "${id}" in "${source}".`);
         }
 
         return flag;
