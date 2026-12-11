@@ -43,19 +43,27 @@ describe('where REJECT ALL runs', () => {
         }
     });
 
-    it('never lands where a thumb that tapped it could tap it again, in the room of a small phone at 200% zoom', () => {
-        // 128 px across the arena, an 80 px button, and two buttons of height.
-        const small: Room = { width: 48, height: 68, button: { width: 80, height: 44 } };
-        for (let from = 0; from < SPOTS.length; from++) {
-            const { x, y } = middleOf(from, small);
-            // The thumb may have tapped anywhere on the button, its edges included.
-            for (const [dx, dy] of [-1, -0.5, 0, 0.5, 1].flatMap((dx) => [-1, -0.5, 0, 0.5, 1].map((dy) => [dx, dy]))) {
-                const thumb = { x: x + (dx! * small.button.width) / 2, y: y + (dy! * small.button.height) / 2 };
-                const there = middleOf(escapeFrom(thumb, [from], small), small);
+    it('never lands on the place a thumb tapped, in the room of a small phone at 200% zoom', () => {
+        // 128 px across the arena, a 56 px button, and one button of height.
+        const small: Room = { width: 72, height: 0, button: { width: 56, height: 44 } };
+        const covers = (spot: number, thumb: { x: number; y: number }) => {
+            const { x, y } = middleOf(spot, small);
 
-                const apartAcross = Math.abs(x - there.x) >= small.button.width;
-                const apartDown = Math.abs(y - there.y) >= small.button.height;
-                expect(apartAcross || apartDown, `from ${from}, thumb ${dx} ${dy}`).toBe(true);
+            return Math.abs(thumb.x - x) <= small.button.width / 2 && Math.abs(thumb.y - y) <= small.button.height / 2;
+        };
+        for (let before = 0; before < SPOTS.length; before++) {
+            for (let from = 0; from < SPOTS.length; from++) {
+                if (before === from) continue;
+                const { x, y } = middleOf(from, small);
+                // The thumb may have tapped anywhere on the button, its edges included.
+                for (const dx of [-1, -0.5, 0, 0.5, 1]) {
+                    for (const dy of [-1, 0, 1]) {
+                        const thumb = { x: x + (dx * small.button.width) / 2, y: y + (dy * small.button.height) / 2 };
+                        const to = escapeFrom(thumb, [before, from], small);
+
+                        expect(covers(to, thumb), `from ${from} after ${before}, thumb ${dx} ${dy}`).toBe(false);
+                    }
+                }
             }
         }
     });

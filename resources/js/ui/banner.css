@@ -32,3 +32,13 @@
     left: calc((100% - var(--width)) * var(--x));
     top: calc((100% - 2.75rem) * var(--y));
 }
+
+/* On a small phone at 200% zoom the room is one button tall, so the button runs across: narrow enough to clear itself. */
+@media (width < 20rem) {
+    .cookie-banner .reject {
+        --width: 3.5rem;
+        border-left-width: 0.25rem;
+        padding-inline: 0.25rem;
+        font-size: 0.6875rem;
+    }
+}

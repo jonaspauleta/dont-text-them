@@ -419,17 +419,35 @@ test('the cookie banner can be beaten on a small phone at 200% zoom', async ({ p
     const reject = banner.getByRole('button', { name: 'Reject all' });
     await expect(banner).toHaveCSS('overflow-y', 'auto');
     await animationsDone(banner);
+    const shown = () =>
+        banner.evaluate((element) => {
+            const { top } = element.getBoundingClientRect();
+
+            return { top: top + element.clientTop, bottom: top + element.clientTop + element.clientHeight };
+        });
+    // Where on the button the thumb lands, as shares of its width and height: its edges as well as its middle.
+    const touches = [
+        [0.5, 0.5],
+        [0, 0],
+        [1, 1],
+        [1, 0],
+        [0, 1],
+        [0.5, 0],
+        [0.5, 1],
+    ] as const;
     for (let taps = 1; taps <= 7; taps++) {
-        // A visitor scrolls the banner to the button and touches where it is.
-        await reject.scrollIntoViewIfNeeded();
+        // However far the visitor has scrolled the banner back, the button stands whole in the part of it that shows.
+        await banner.evaluate((element, top) => element.scrollTo(0, top), taps % 2 === 0 ? 0 : 12);
         const box = (await reject.boundingBox())!;
-        const stage = (await page.getByLabel('Stage').boundingBox())!;
+        const before = await shown();
         expect(box.x).toBeGreaterThanOrEqual(0);
         expect(box.x + box.width).toBeLessThanOrEqual(160);
-        expect(box.y).toBeGreaterThanOrEqual(stage.y);
-        expect(box.y + box.height).toBeLessThanOrEqual(stage.y + stage.height);
+        expect(box.y, `tap ${taps}`).toBeGreaterThanOrEqual(before.top - 0.5);
+        expect(box.y + box.height, `tap ${taps}`).toBeLessThanOrEqual(before.bottom + 0.5);
 
-        const thumb = { x: box.x + box.width / 2, y: box.y + box.height / 2 };
+        const [across, down] = touches[taps - 1]!;
+        // A pixel inside the edge, so the tap is on the button and not beside it.
+        const thumb = { x: box.x + 1 + across * (box.width - 2), y: box.y + 1 + down * (box.height - 2) };
         await page.touchscreen.tap(thumb.x, thumb.y);
         expect((await sessionState(page)).cookieBoss.taps).toBe(taps);
         if (taps === 7) break;
@@ -438,14 +456,10 @@ test('the cookie banner can be beaten on a small phone at 200% zoom', async ({ p
         // stands whole in the part of the banner that shows, and the place the thumb tapped is no longer on it.
         await page.evaluate(() => new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done))));
         const moved = (await reject.boundingBox())!;
-        const shown = await banner.evaluate((element) => {
-            const { top } = element.getBoundingClientRect();
-
-            return { top: top + element.clientTop, bottom: top + element.clientTop + element.clientHeight };
-        });
-        const where = `tap ${taps}: ${JSON.stringify({ box, moved, shown })}`;
-        expect(moved.y, where).toBeGreaterThanOrEqual(shown.top - 0.5);
-        expect(moved.y + moved.height, where).toBeLessThanOrEqual(shown.bottom + 0.5);
+        const after = await shown();
+        const where = `tap ${taps}: ${JSON.stringify({ box, thumb, moved, after })}`;
+        expect(moved.y, where).toBeGreaterThanOrEqual(after.top - 0.5);
+        expect(moved.y + moved.height, where).toBeLessThanOrEqual(after.bottom + 0.5);
         const onIt =
             thumb.x >= moved.x &&
             thumb.x <= moved.x + moved.width &&

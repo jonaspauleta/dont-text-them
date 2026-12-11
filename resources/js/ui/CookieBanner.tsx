@@ -16,10 +16,9 @@ interface Props {
 /**
  * The cookie banner, its health bar, its list of choices (all on) and REJECT ALL, which runs from the thumb until it has
  * been caught 7 times. The banner scrolls inside the stage, so at a large text size or on a small screen the button is
- * still within reach. There the banner is as tall as it may be and the room the button runs in is as tall as what
- * shows of it (two buttons at most), so wherever it runs it stays in view and leaves the place a thumb tapped. It stops
- * above the stage's two switches (2rem up, 2.75rem high) and leaves them clear. The ex waits below it, in the corner:
- * the banner leaves the lower part of the stage alone.
+ * still within reach: the room the button runs in sticks to the bottom of the part that shows, so however far the banner
+ * is scrolled, wherever the button runs it stays in view. It stops above the stage's two switches (2rem up, 2.75rem
+ * high) and leaves them clear. The ex waits below it, in the corner: the banner leaves the lower part of the stage alone.
  */
 export function CookieBanner({ taps, seedKey, onTap }: Props) {
     const calm = useCalm();
@@ -43,7 +42,7 @@ export function CookieBanner({ taps, seedKey, onTap }: Props) {
         <section
             aria-labelledby="cookie-banner"
             data-calm={calm || undefined}
-            className="cookie-banner absolute inset-x-3 top-3 max-h-[min(56%,calc(100%-5.75rem))] overflow-y-auto border-4 border-ink bg-paper p-3 text-ink max-[20rem]:inset-x-1 max-[20rem]:h-[min(56%,calc(100%-5.75rem))] max-[20rem]:p-2 max-[20rem]:pb-0 shadow-[0_0.375rem_0_var(--color-flag-deep)] [--focus:var(--color-ink)]"
+            className="cookie-banner absolute inset-x-3 top-3 max-h-[min(56%,calc(100%-5.75rem))] overflow-y-auto border-4 border-ink bg-paper p-3 text-ink max-[20rem]:inset-x-1 max-[20rem]:p-2 shadow-[0_0.375rem_0_var(--color-flag-deep)] [--focus:var(--color-ink)]"
         >
             <div className="flex items-center justify-between gap-3">
                 <h2 id="cookie-banner" className="m-0 text-sm font-bold uppercase">
@@ -81,10 +80,7 @@ export function CookieBanner({ taps, seedKey, onTap }: Props) {
                     </li>
                 ))}
             </ul>
-            <div
-                ref={arena}
-                className="relative mt-2 h-11 max-[20rem]:h-[min(7rem,calc(100%+0.5rem))] [@media(min-height:48rem)]:h-[4.5rem]"
-            >
+            <div ref={arena} className="sticky bottom-0 mt-2 h-11 bg-paper [@media(min-height:48rem)]:h-[4.5rem]">
                 <button
                     type="button"
                     className="chip reject items-center text-center"
