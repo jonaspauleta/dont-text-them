@@ -1,16 +1,21 @@
 import { type ComponentType, useEffect, useState } from 'react';
 
+import type { ChaosProps } from '../chaos/Chaos.tsx';
 import type { FightGameProps } from './FightGame.tsx';
 
-type FightGame = ComponentType<FightGameProps>;
+/** What the picker waits for: the fight's screens and the effects that answer every tap. */
+interface Loaded {
+    readonly Fight: ComponentType<FightGameProps>;
+    readonly Chaos: ComponentType<ChaosProps>;
+}
 
-let loaded: FightGame | null = null;
-let loading: Promise<FightGame> | null = null;
+let loaded: Loaded | null = null;
+let loading: Promise<Loaded> | null = null;
 
-/** Fetches the fight's chunk once. A failed fetch is forgotten, so the next ask tries again. */
-function loadFight(): Promise<FightGame> {
-    loading ??= import('./FightGame.tsx').then(
-        (module) => (loaded = module.default),
+/** Fetches the fight's chunk and the effects' once. A failed fetch is forgotten, so the next ask tries again. */
+function loadFight(): Promise<Loaded> {
+    loading ??= Promise.all([import('./FightGame.tsx'), import('../chaos/Chaos.tsx')]).then(
+        ([fight, chaos]) => (loaded = { Fight: fight.default, Chaos: chaos.Chaos }),
         (error: unknown) => {
             loading = null;
             throw error;
@@ -21,28 +26,28 @@ function loadFight(): Promise<FightGame> {
 }
 
 /**
- * The fight's screens, fetched as soon as the picker is up. The picker waits for them (`Fight` is null until they are
- * here), so once a visitor can pick, nothing is left to download and the game plays with the network gone. `failed`
- * says the fetch did not work, with `retry` to ask once more.
+ * The fight's screens and the effects, fetched as soon as the picker is up. The picker waits for them (`fight` is null
+ * until they are here), so once a visitor can pick, nothing is left to download and the game plays with the network
+ * gone. `failed` says the fetch did not work, with `retry` to ask once more.
  */
-export function useFight(): { Fight: FightGame | null; failed: boolean; retry: () => void } {
-    const [Fight, setFight] = useState<FightGame | null>(loaded);
+export function useFight(): { fight: Loaded | null; failed: boolean; retry: () => void } {
+    const [fight, setFight] = useState<Loaded | null>(loaded);
     const [failed, setFailed] = useState(false);
     const [attempt, setAttempt] = useState(0);
 
     useEffect(() => {
-        if (Fight !== null) return;
+        if (fight !== null) return;
         let current = true;
         setFailed(false);
         loadFight().then(
-            (component) => current && setFight(() => component),
+            (components) => current && setFight(components),
             () => current && setFailed(true),
         );
 
         return () => {
             current = false;
         };
-    }, [Fight, attempt]);
+    }, [fight, attempt]);
 
-    return { Fight, failed, retry: () => setAttempt((n) => n + 1) };
+    return { fight, failed, retry: () => setAttempt((n) => n + 1) };
 }

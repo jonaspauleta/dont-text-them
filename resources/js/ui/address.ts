@@ -26,9 +26,9 @@ export function parseEntry(address: string): Entry {
 
 /**
  * Moves the address bar to the monster, or back to the picker, without a page load and without a new history entry.
- * The query stays, so `?test=1` survives a reload.
+ * The query and the fragment stay, so `?test=1` survives a reload and `#debug` survives the pick of the last flag.
  */
 export function showAddress(seedKey: string | null): void {
     const path = seedKey === null ? '/' : `/m/${seedKey}`;
-    window.history.replaceState(window.history.state, '', `${path}${window.location.search}`);
+    window.history.replaceState(window.history.state, '', `${path}${window.location.search}${window.location.hash}`);
 }

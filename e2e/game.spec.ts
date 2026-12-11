@@ -3,7 +3,16 @@ import { readFileSync } from 'node:fs';
 import { expect, type Page, test } from '@playwright/test';
 
 import { LAST_SNAP_MS } from '../resources/js/ui/timing.ts';
-import { advance, landLastPart, openGame, pickFlags, playUntil, SEED_KEY, sessionState } from './play.ts';
+import {
+    advance,
+    coveredPoints,
+    landLastPart,
+    openGame,
+    pickFlags,
+    playUntil,
+    SEED_KEY,
+    sessionState,
+} from './play.ts';
 
 const PREMISE = 'Your ex is a pixel monster. Beat it before you text it.';
 const copy = JSON.parse(readFileSync('resources/data/copy.json', 'utf8'));
@@ -438,18 +447,5 @@ test('nothing covers the bottom 40% of the screen in a fight', async ({ page, vi
     await playUntil(page, 'ex-fight', 'best');
     await expect(page.getByLabel('Controls').locator('button.chip')).toHaveCount(5);
 
-    const covered = await page.evaluate((height) => {
-        const controls = document.querySelector('[aria-label=Controls]')!;
-        const top = height * 0.6 + 4;
-        const strays: string[] = [];
-        for (let y = top; y < height; y += 24) {
-            for (let x = 4; x < window.innerWidth; x += 24) {
-                const hit = document.elementFromPoint(x, y);
-                if (hit !== null && !controls.contains(hit)) strays.push(`${x},${y}`);
-            }
-        }
-
-        return strays;
-    }, viewport!.height);
-    expect(covered).toEqual([]);
+    expect(await coveredPoints(page, viewport!.height)).toEqual([]);
 });

@@ -1,8 +1,10 @@
 import type { Clock } from './clock.ts';
+import type { Setup } from './setup.ts';
 import type { GameStore } from './store.ts';
 
-/** One game in the page: its state and the clock its screens read time from. */
+/** One game in the page: its state, the clock its screens read time from, and what the page shares with it. */
 export interface Game {
     readonly store: GameStore;
     readonly clock: Clock;
+    readonly setup: Setup;
 }

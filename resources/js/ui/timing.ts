@@ -2,6 +2,11 @@
 
 /** Without input in the picker, the page picks the rest of the flags. */
 export const IDLE_PICK_MS = 6000;
+/** A hit stop holds the picture for this long on impact. The spec allows 20 to 50 ms. */
+export const HIT_STOP_MS = 40;
+/** A shake is this many steps of this long, each to the other side. The spec keeps a shake under 150 ms. */
+export const SHAKE_STEP_MS = 30;
+export const SHAKE_STEPS = 4;
 /** The third part is left on the stage this long before the stage goes dark for the reveal. */
 export const LAST_SNAP_MS = 300;
 /** The monster stands alone before its name card appears. */

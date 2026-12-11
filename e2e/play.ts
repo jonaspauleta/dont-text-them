@@ -1,9 +1,9 @@
-import { expect, type Page } from '@playwright/test';
+import type { Page } from '@playwright/test';
 
 import { BASE_POWER } from '../resources/js/game/battle.ts';
 import { effectiveness } from '../resources/js/game/chart.ts';
 import type { PlayerMove, TypeId } from '../resources/js/game/data.ts';
-import type { Phase } from '../resources/js/game/session.ts';
+import type { Phase, SessionState } from '../resources/js/game/session.ts';
 import { LAST_SNAP_MS } from '../resources/js/ui/timing.ts';
 
 /** Three flags in the order a visitor might tap them: two hot ones and an ambiguous one. */
@@ -33,6 +33,22 @@ export async function pickFlags(page: Page): Promise<void> {
     for (const label of FLAG_LABELS) await page.getByRole('button', { name: label }).click();
 }
 
+/** The points of the bottom 40% of the screen, in a 24 pixel grid, where something other than the controls is on top. */
+export const coveredPoints = (page: Page, viewportHeight: number) =>
+    page.evaluate((height) => {
+        const controls = document.querySelector('[aria-label=Controls]')!;
+        const top = height * 0.6 + 4;
+        const strays: string[] = [];
+        for (let y = top; y < height; y += 24) {
+            for (let x = 4; x < window.innerWidth; x += 24) {
+                const hit = document.elementFromPoint(x, y);
+                if (hit !== null && !controls.contains(hit)) strays.push(`${x},${y}`);
+            }
+        }
+
+        return strays;
+    }, viewportHeight);
+
 const damage = (move: PlayerMove, defender: TypeId) =>
     move.power === 0 ? 0 : (move.power + BASE_POWER) * effectiveness(move.type, defender);
 
@@ -40,11 +56,20 @@ const damage = (move: PlayerMove, defender: TypeId) =>
  * Plays like a visitor, through the screen's own buttons, until the session reaches `phase`. A "best" player takes the
  * move that hits hardest, a "worst" player the one that hits least and costs most urge.
  */
-export async function playUntil(page: Page, phase: Phase, player: 'best' | 'worst'): Promise<void> {
+export const playUntil = (page: Page, phase: Phase, player: 'best' | 'worst'): Promise<void> =>
+    playUntilState(page, (state) => state.phase === phase, player, phase);
+
+/** The same, until `reached` is true of the session's state. `goal` names it when the session never gets there. */
+export async function playUntilState(
+    page: Page,
+    reached: (state: SessionState) => boolean,
+    player: 'best' | 'worst',
+    goal = 'the state',
+): Promise<void> {
     const controls = page.getByLabel('Controls');
     for (let turn = 0; turn < 600; turn++) {
         const state = await sessionState(page);
-        if (state.phase === phase) return;
+        if (reached(state)) return;
 
         switch (state.phase) {
             case 'picking':
@@ -81,5 +106,5 @@ export async function playUntil(page: Page, phase: Phase, player: 'best' | 'wors
                 await advance(page, 500);
         }
     }
-    expect(await sessionState(page), `never reached ${phase}`).toMatchObject({ phase });
+    throw new Error(`The session never reached ${goal}.`);
 }

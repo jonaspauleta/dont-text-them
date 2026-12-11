@@ -1,5 +1,6 @@
-import { useEffect, useMemo } from 'react';
+import { useEffect, useMemo, useRef } from 'react';
 
+import { Chaos } from '../chaos/Chaos.tsx';
 import type { Phase } from '../game/session.ts';
 import { generateSprite } from '../sprite/generate.ts';
 import { shedSprite } from '../sprite/shed.ts';
@@ -7,7 +8,7 @@ import { CookieBanner } from './CookieBanner.tsx';
 import { CountdownRing } from './CountdownRing.tsx';
 import { EnemyTag } from './EnemyTag.tsx';
 import { LoseCard } from './LoseCard.tsx';
-import { type Cue, MonsterStage } from './MonsterStage.tsx';
+import { type Cue, MonsterStage, type StageHandle } from './MonsterStage.tsx';
 import { MoveChips } from './MoveChips.tsx';
 import { Panel } from './Panel.tsx';
 import { QuoteScreen } from './QuoteScreen.tsx';
@@ -40,20 +41,20 @@ export function FightScreen({ onReplay }: Props) {
 }
 
 function Arena() {
-    const { store, clock } = useGameContext();
+    const { store, clock, setup } = useGameContext();
     const { session, log, resets, revealed, version, lastAction } = useView();
     const { phase, seedKey, events } = session;
+    const stage = useRef<StageHandle>(null);
     const own = OWN_MONSTER.includes(phase);
     const sprite = useMemo(
         () => (own ? shedSprite(seedKey!, session.flagsRemaining) : generateSprite(seedKey!)),
         [own, seedKey, session.flagsRemaining],
     );
-    const cue = useMemo<Cue | null>(() => {
-        if (lastAction === 'enemy-turn') return { kind: 'lunge', id: version };
-        const hurt = events.some((event) => event.kind === 'damage' && event.amount > 0);
-
-        return lastAction === 'move' && hurt ? { kind: 'hit', id: version } : null;
-    }, [version, lastAction, events]);
+    // The opponent's lunge is the stage's own. A hit on the opponent is the effects' business: see Chaos.
+    const cue = useMemo<Cue | null>(
+        () => (lastAction === 'enemy-turn' ? { kind: 'lunge', id: version } : null),
+        [version, lastAction],
+    );
 
     const move = (moveId: string) => store.dispatch({ type: 'move', moveId });
     const waiting = session.waitingFor === 'enemy' || phase === 'cookie-boss';
@@ -62,6 +63,7 @@ function Arena() {
         <Shell
             stage={
                 <MonsterStage
+                    ref={stage}
                     sprite={sprite}
                     clock={clock}
                     cue={cue}
@@ -70,6 +72,14 @@ function Arena() {
                     ghost={phase === 'countdown'}
                     dark={phase === 'reveal' && !revealed}
                 >
+                    <Chaos
+                        setup={setup}
+                        level={session.chaosLevel}
+                        version={version}
+                        events={events}
+                        seedKey={seedKey!}
+                        stage={stage}
+                    />
                     {phase === 'reveal' && revealed && <RevealCard seedKey={seedKey!} />}
                     {(phase === 'ex-fight' || phase === 'self-round') && <EnemyTag session={session} />}
                     {phase === 'cookie-boss' && (

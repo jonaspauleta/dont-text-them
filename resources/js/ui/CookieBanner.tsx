@@ -22,8 +22,9 @@ export function CookieBanner({ taps, seedKey, onTap }: Props) {
     return (
         <section
             aria-labelledby="cookie-banner"
-            // It scrolls inside the stage, so at a large text size or a small screen the button is still within reach.
-            className="absolute inset-x-3 top-3 max-h-[calc(100%-1.5rem)] overflow-y-auto border-4 border-ink bg-paper p-3 text-ink shadow-[0_0.375rem_0_var(--color-flag-deep)] [--focus:var(--color-ink)]"
+            // It scrolls inside the stage, so at a large text size or a small screen the button is still within reach. It sits
+            // above the stage's switches, which it may cover on a small screen, so that nothing is ever in its way.
+            className="absolute inset-x-3 top-3 z-20 max-h-[calc(100%-1.5rem)] overflow-y-auto border-4 border-ink bg-paper p-3 text-ink shadow-[0_0.375rem_0_var(--color-flag-deep)] [--focus:var(--color-ink)]"
         >
             <h2 id="cookie-banner" className="m-0 text-sm font-bold uppercase">
                 Cookie banner

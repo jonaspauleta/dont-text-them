@@ -19,7 +19,10 @@ export interface FightGameProps {
  */
 export default function FightGame({ setup, picks, onReplay }: FightGameProps) {
     const { clock, bridge } = setup;
-    const game = useMemo<Game>(() => ({ clock, store: createGameStore({ clock, picks }) }), [clock, picks]);
+    const game = useMemo<Game>(
+        () => ({ clock, setup, store: createGameStore({ clock, picks }) }),
+        [clock, setup, picks],
+    );
 
     useEffect(() => {
         game.store.start();

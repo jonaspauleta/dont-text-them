@@ -14,8 +14,11 @@ Every feature that is not needed to reach the flag picker competes with that.
 - The budget script reads the build manifest, follows static imports from the entry pages, gzips each file, and fails the
   build above the limit. Dynamic imports are not counted, which is the point of them.
 - Everything after the picker is split into chunks and may be prefetched after first paint: the fight (every screen
-  after the picker, `resources/js/ui/FightScreen.tsx`, fetched once the picker has painted), the chaos layers, the live
-  client and the debug panel. The test hooks and `#debug` never enter the first load.
+  after the picker, `resources/js/ui/FightScreen.tsx`) and the chaos layers with the sound code
+  (`resources/js/chaos/Chaos.tsx`), fetched together once the picker has painted and awaited together before the flags
+  can be tapped; then the live client and the debug panel. The test hooks and `#debug` never enter the first load.
+- What the first load does hold of the chaos code is small: the governor, the mute and CALM switches and what they
+  remember, which the stage itself reads.
 
 ## Consequences
 

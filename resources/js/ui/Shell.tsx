@@ -1,5 +1,7 @@
 import type { ReactNode } from 'react';
 
+import { StageControls } from './StageControls.tsx';
+
 const WIDTH = 'mx-auto w-full max-w-[max(20rem,calc(100dvh*0.56))]';
 
 interface Props {
@@ -16,6 +18,7 @@ export function Shell({ stage, panel }: Props) {
         <main className={`${WIDTH} grid h-dvh grid-rows-[minmax(0,3fr)_minmax(0,2fr)] overflow-hidden bg-ink`}>
             <section aria-label="Stage" className="relative min-h-0 overflow-hidden">
                 {stage}
+                <StageControls />
             </section>
             <section
                 aria-label="Controls"

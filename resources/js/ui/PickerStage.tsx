@@ -1,8 +1,10 @@
+import type { ReactNode, Ref } from 'react';
+
 import { copy } from '../game/data.ts';
 import { FLAGS_TO_PICK } from '../game/picking.ts';
 import { lineFor } from './lines.ts';
 import type { Clock } from './clock.ts';
-import { type Cue, MonsterStage } from './MonsterStage.tsx';
+import { type Cue, MonsterStage, type StageHandle } from './MonsterStage.tsx';
 import { PixelText } from './PixelText.tsx';
 import { previewSprite } from './preview.ts';
 
@@ -12,12 +14,16 @@ interface Props {
     cue: Cue | null;
     /** The part of the address that was not a monster, if the visitor came by one. */
     unknown: string | null;
+    stage: Ref<StageHandle>;
+    /** The effects that answer a tap. */
+    effects: ReactNode;
 }
 
 /** The monster so far, one part to each flag picked, under the premise. */
-export function PickerStage({ picked, clock, cue, unknown }: Props) {
+export function PickerStage({ picked, clock, cue, unknown, stage, effects }: Props) {
     return (
-        <MonsterStage sprite={previewSprite(picked)} clock={clock} cue={cue} ghost={picked.length === 0}>
+        <MonsterStage ref={stage} sprite={previewSprite(picked)} clock={clock} cue={cue} ghost={picked.length === 0}>
+            {effects}
             <div className="pointer-events-none absolute inset-x-0 top-0 flex flex-col items-center gap-2 px-4 pt-5 text-center">
                 <h1 className="m-0">
                     <PixelText text={copy.premise[0]!} columns={19} color="#f4f1ea" shadow="#8c1d2c" size="0.1875rem" />

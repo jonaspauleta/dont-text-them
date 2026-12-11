@@ -1,0 +1,333 @@
+/*
+ * The mess. It is imported by the chaos chunk alone, so none of it is in the first load. Every effect lives inside the
+ * stage, which is the top 60% of the screen: nothing here is positioned from the bottom of the page.
+ */
+
+.fx-root {
+    --fx-ink: #17121f;
+    --fx-paper: #f4f1ea;
+    --fx-gold: #ffd23f;
+    --fx-blush: #ff8fa6;
+    --fx-flag: #e0333f;
+    --fx-deep: #8c1d2c;
+    --fx-sand: #f2dfb4;
+    --fx-green: #9be8a8;
+
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    font-size: 0.75rem;
+    font-weight: 700;
+    line-height: 1.25;
+    color: var(--fx-paper);
+}
+
+/* A layer that is switched off, or an effect that has had its time, fades out and is then taken away. */
+.fx-root [data-leaving] {
+    opacity: 0;
+    transition: opacity 500ms linear;
+}
+
+.fx-particles {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+}
+
+@keyframes fx-in {
+    from {
+        opacity: 0;
+    }
+}
+
+@keyframes fx-rise {
+    to {
+        transform: translate(-50%, -3rem);
+    }
+}
+
+@keyframes fx-slide {
+    from {
+        transform: translateX(110%);
+    }
+}
+
+@keyframes fx-pop {
+    from {
+        transform: scale(0.6);
+    }
+}
+
+@keyframes fx-spin {
+    to {
+        transform: translateY(calc(var(--stops) * -1.75rem));
+    }
+}
+
+@keyframes fx-crawl {
+    to {
+        transform: translateX(-100%);
+    }
+}
+
+@keyframes fx-wash {
+    to {
+        opacity: 0;
+    }
+}
+
+/* Numbers rise from the monster's head. Each tone is a different colour as well as a different size. */
+.fx-number {
+    position: absolute;
+    top: 42%;
+    transform: translate(-50%, 0);
+    font-size: 1.375rem;
+    color: var(--fx-paper);
+    text-shadow: 2px 2px 0 var(--fx-deep);
+    white-space: nowrap;
+    animation:
+        fx-in 80ms backwards,
+        fx-rise 700ms ease-out forwards;
+}
+
+.fx-number[data-tone='super'] {
+    font-size: 1.875rem;
+    color: var(--fx-gold);
+}
+
+.fx-number[data-tone='weak'] {
+    font-size: 1rem;
+    color: var(--fx-sand);
+}
+
+.fx-number[data-tone='heal'] {
+    color: var(--fx-green);
+}
+
+.fx-number[data-tone='urge'] {
+    color: var(--fx-blush);
+    font-size: 1rem;
+}
+
+.fx-number[data-tone='relief'] {
+    color: var(--fx-sand);
+    font-size: 1rem;
+}
+
+.fx-banner {
+    position: absolute;
+    inset-inline: 0.75rem;
+    bottom: 6.25rem;
+    margin: 0;
+    padding: 0.25rem 0.5rem;
+    border: 2px solid var(--fx-gold);
+    background: rgb(23 18 31 / 0.9);
+    text-align: center;
+    color: var(--fx-gold);
+    animation:
+        fx-in 120ms backwards,
+        fx-pop 160ms steps(3) backwards;
+}
+
+.fx-banner[data-tone='level'] {
+    border-color: var(--fx-blush);
+    color: var(--fx-blush);
+}
+
+.fx-flash {
+    position: absolute;
+    inset: 0;
+    background: #fff;
+    opacity: 0.4;
+    animation: fx-wash 120ms linear forwards;
+}
+
+/* The counters in the top left, under the opponent's plate. The notification takes the same row on the right. */
+.fx-hud {
+    position: absolute;
+    top: 3.5rem;
+    left: 0.5rem;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.25rem;
+    max-width: 48%;
+}
+
+.fx-chip {
+    margin: 0;
+    padding: 0.125rem 0.375rem;
+    background: rgb(23 18 31 / 0.8);
+    color: var(--fx-gold);
+    font-size: 0.6875rem;
+    animation: fx-in 200ms backwards;
+}
+
+.fx-combo {
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+    padding: 0.125rem 0.375rem 0.25rem;
+    border-left: 4px solid var(--fx-flag);
+    background: rgb(23 18 31 / 0.8);
+    font-size: 0.6875rem;
+    animation: fx-in 200ms backwards;
+}
+
+.fx-combo-count {
+    font-size: 1.5rem;
+    line-height: 1.1;
+    color: var(--fx-paper);
+    text-shadow: 2px 2px 0 var(--fx-deep);
+}
+
+.fx-slot {
+    position: absolute;
+    top: 38%;
+    right: 0.75rem;
+    width: min(13rem, 62%);
+    padding: 0.375rem;
+    border: 3px solid var(--fx-gold);
+    background: rgb(23 18 31 / 0.92);
+    text-align: center;
+    animation: fx-in 120ms backwards;
+}
+
+.fx-reels {
+    display: flex;
+    justify-content: center;
+    gap: 0.25rem;
+}
+
+.fx-reel {
+    display: block;
+    width: 2.25rem;
+    height: 1.75rem;
+    overflow: hidden;
+    border: 2px solid var(--fx-paper);
+    background: var(--fx-paper);
+    color: var(--fx-ink);
+}
+
+.fx-strip {
+    display: flex;
+    flex-direction: column;
+    animation: fx-spin 700ms forwards;
+}
+
+.fx-face {
+    display: block;
+    height: 1.75rem;
+    line-height: 1.75rem;
+    font-size: 1.25rem;
+    text-align: center;
+}
+
+.fx-slot-line {
+    margin: 0.25rem 0 0;
+    font-size: 0.6875rem;
+    color: var(--fx-gold);
+}
+
+.fx-notice {
+    position: absolute;
+    top: 3.5rem;
+    right: 0;
+    width: min(12rem, 50%);
+    margin: 0;
+    padding: 0.375rem 0.5rem;
+    border-left: 4px solid var(--fx-blush);
+    background: rgb(244 241 234 / 0.94);
+    color: var(--fx-ink);
+    animation: fx-slide 260ms steps(5) backwards;
+}
+
+.fx-ad {
+    position: absolute;
+    right: 0.5rem;
+    bottom: 2.25rem;
+    width: min(11rem, 48%);
+    padding: 0.25rem 0.375rem;
+    border: 2px dashed var(--fx-paper);
+    background: rgb(140 29 44 / 0.92);
+    font-size: 0.6875rem;
+    animation: fx-in 300ms backwards;
+}
+
+.fx-ad-tag {
+    margin-right: 0.375rem;
+    padding: 0 0.25rem;
+    background: var(--fx-paper);
+    color: var(--fx-deep);
+    font-size: 0.625rem;
+    text-transform: uppercase;
+}
+
+.fx-ticker {
+    position: absolute;
+    inset-inline: 0;
+    bottom: 0;
+    height: 1.5rem;
+    overflow: hidden;
+    background: var(--fx-flag);
+    color: var(--fx-paper);
+    line-height: 1.5rem;
+    white-space: nowrap;
+}
+
+.fx-ticker-crawl {
+    display: inline-block;
+    padding-left: 100%;
+    animation: fx-crawl 80s linear infinite;
+}
+
+.fx-ticker-line {
+    display: block;
+    padding-inline: 0.5rem;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    animation: fx-in 300ms backwards;
+}
+
+.fx-debug {
+    position: absolute;
+    top: 3.5rem;
+    right: 0.5rem;
+    margin: 0;
+    padding: 0.25rem 0.375rem;
+    background: rgb(0 0 0 / 0.75);
+    font-size: 0.625rem;
+    line-height: 1.4;
+}
+
+.fx-debug div {
+    display: flex;
+    justify-content: space-between;
+    gap: 0.75rem;
+}
+
+.fx-debug dt,
+.fx-debug dd {
+    margin: 0;
+}
+
+/* Calm: where a layer would move, it fades. The numbers stay and stay put. */
+.fx-root[data-calm] .fx-number {
+    animation: fx-in 200ms backwards;
+}
+
+.fx-root[data-calm] .fx-banner,
+.fx-root[data-calm] .fx-notice {
+    animation: fx-in 300ms backwards;
+}
+
+.fx-root[data-calm] .fx-strip {
+    animation: none;
+    transform: translateY(calc(var(--stops) * -1.75rem));
+}
+
+.fx-root[data-calm] .fx-ticker-crawl {
+    animation: none;
+}

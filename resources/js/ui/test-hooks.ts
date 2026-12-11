@@ -1,3 +1,5 @@
+import type { EffectEvent } from '../chaos/events.ts';
+import { createGovernor, type GovernorStats } from '../chaos/governor.ts';
 import { FLAGS_TO_PICK } from '../game/picking.ts';
 import { type Action, initialSession, type SessionState, step } from '../game/session.ts';
 import { Prng } from '../sprite/prng.ts';
@@ -16,6 +18,10 @@ export interface TestHooks {
     readonly dispatch: (action: Action) => void;
     /** Moves the game's clock forward, running every timer that falls due. */
     readonly advance: (ms: number) => void;
+    /** Lands `count` super effective hits on the effects at this very instant, without touching the game's state. */
+    readonly fire: (count: number) => void;
+    /** What the governor reports now: the flashes of the last second, the live particles and the frame rate. */
+    readonly stats: GovernorStats;
 }
 
 declare global {
@@ -44,6 +50,8 @@ export function openTestSetup(): Setup {
     let picked: readonly string[] = [];
     let act: (action: Action) => void = () => {};
     let store: GameStore | null = null;
+    let effects: ((events: readonly EffectEvent[]) => void) | null = null;
+    const governor = createGovernor(clock.now);
 
     window.__game = {
         get state() {
@@ -54,11 +62,17 @@ export function openTestSetup(): Setup {
         },
         dispatch: (action) => (store?.dispatch ?? act)(action),
         advance: clock.advance,
+        fire: (count) =>
+            effects?.(Array.from({ length: count }, () => ({ kind: 'damage', amount: 120, effectiveness: 2 }))),
+        get stats() {
+            return governor.stats();
+        },
     };
 
     return {
         clock,
         random: () => random.next() / 2 ** 32,
+        governor,
         bridge: {
             picking(flags, actOn) {
                 picked = flags;
@@ -66,6 +80,9 @@ export function openTestSetup(): Setup {
             },
             playing(playing) {
                 store = playing;
+            },
+            effects(play) {
+                effects = play;
             },
         },
     };

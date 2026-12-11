@@ -13,7 +13,8 @@ phone. A slower-looking page that always runs beats a faster one that sometimes 
 - The browser game is plain TypeScript on a 2D canvas, plus the DOM. No WebAssembly and no WebGL in the main game.
 - Sprites scale by whole numbers with smoothing off. Animation is code only: idle bob, lunge and hit flash.
 - Sound is synthesised with Web Audio. No audio files and no image files for monsters.
-- One governor allows effects: at most 3 flashes per second, and particles are dropped first when a frame runs long.
+- One governor (`resources/js/chaos/governor.ts`) allows effects: at most 3 flashes per second, and particles are dropped
+  first when a frame runs long. Every flash and every particle asks it first.
 
 ## Consequences
 
