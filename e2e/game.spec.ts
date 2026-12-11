@@ -188,25 +188,27 @@ test('the countdown starts over on a touch and finishes after 5 seconds', async 
     expect((await sessionState(page)).phase).toBe('quote');
 });
 
-test('a full session leaves no cookie and no stored data, and replay returns to the picker', async ({
-    page,
-    context,
-}) => {
+test('a full session, its story image and a replay leave no cookie and no stored data', async ({ page, context }) => {
     // The jar at the end cannot show a cookie that was refused or deleted, so every response is asked for its header.
     const cookieHeaders: Promise<string[]>[] = [];
     context.on('response', (response) => cookieHeaders.push(response.headersArray().then(setCookies)));
+    const story = page.waitForResponse((response) => new URL(response.url()).pathname.startsWith('/story/'));
     await openGame(page);
     await pickFlags(page);
     await playUntil(page, 'result-win', 'best');
-    expect(await storage(page)).toEqual({ cookie: '', localStorage: 0, sessionStorage: 0, indexedDB: 0 });
-    expect(await context.cookies()).toEqual([]);
-    expect(cookieHeaders.length).toBeGreaterThan(5);
-    expect((await Promise.all(cookieHeaders)).flat()).toEqual([]);
+    expect((await story).ok()).toBe(true);
 
     await page.getByRole('button', { name: 'new red flags, same you' }).click();
     await expect(page.getByLabel('Controls').locator('button.chip')).toHaveCount(24);
     await expect(page).toHaveURL('/?test=1');
     expect((await sessionState(page)).phase).toBe('picking');
+    await pickFlags(page);
+    await playUntil(page, 'ex-fight', 'best');
+
+    expect(await storage(page)).toEqual({ cookie: '', localStorage: 0, sessionStorage: 0, indexedDB: 0 });
+    expect(await context.cookies()).toEqual([]);
+    expect(cookieHeaders.length).toBeGreaterThan(5);
+    expect((await Promise.all(cookieHeaders)).flat()).toEqual([]);
 });
 
 test('the whole session plays with every request blocked from the moment the flags can be tapped', async ({
