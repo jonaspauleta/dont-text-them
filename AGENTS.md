@@ -1,48 +1,81 @@
-# Laravel for Rust Application
+# Don't Text Them
 
-This is a full-stack Laravel for Rust application with an Inertia + React + TypeScript + Tailwind frontend.
+A one-page browser game: "Your ex is a pixel monster. Beat it before you text it." The server is Laravel for Rust
+(`laravel-rust =0.3.0`); the page is Inertia v3, React 19, TypeScript, Tailwind 4 and Vite Plus. The code is public and
+is meant to read like a well-kept Laravel application.
 
-## Project Layout
-
-- `src/app.rs` — Application configuration (`Application::configure()`), migrations, auth, routing, and middleware.
-- `src/routes/` — Route definitions (`web.rs`, `api.rs`, `channels.rs`).
-- `src/http/handlers/` — Request handlers organized by resource.
-- `src/http/middleware/` — Application middleware (including `HandleInertiaRequests`).
-- `src/models/` — Database models and factories.
-- `src/config/` — Application configuration structs.
-- `src/console/` — Console commands.
-- `src/events/` & `src/listeners/` — Application events and listeners.
-- `database/migrations/` — SQL migrations.
-- `resources/js/pages/` — Inertia React page components.
-- `tests/` — Feature and direct component tests (`#[laravel::test]`).
+The spec is `docs/spec.md`, the plan is `docs/plan.md`, and the reasons behind the big choices are in
+`docs/decisions/`. Where the plan and the spec disagree, the spec wins.
 
 ## Commands
 
-- Run tests: `cargo test` (filter by name, e.g. `cargo test posts`)
-- Run app commands: `laravel <command>` (e.g. `laravel route:list`, `laravel list`, `laravel migrate`), or `cargo run -- <command>` if the `laravel` CLI is not installed
-- Lint Rust: `cargo clippy --all-targets`
-- Format Rust: `cargo fmt`
-- Typecheck frontend: `npm run types:check`
-- Lint/format frontend: `npm run check` / `npm run check:fix`
-- Build frontend assets: `npm run build` (or `npm run build:ssr` for SSR)
+- `npm run verify` runs every check CI runs, in order, and stops at the first failure. Run it before you say anything is done.
+- `npm run verify -- --skip-e2e` leaves out the browser tests. The pre-push hook runs this.
+- Rust: `cargo fmt`, `cargo clippy --all-targets -- -D warnings`, `cargo test` (filter by name: `cargo test game`).
+- Frontend: `npm run check` (format and lint, `check:fix` repairs), `npm run types:check`, `npm test` (Vitest).
+- Assets and size: `npm run build`, then `npm run budget`.
+- Browser tests: `npm run e2e`. They start `target/release/dont-text-them`, so run `cargo build --release` first.
+- Development server: `npm run dev`. Framework commands: `cargo run -- <command>` (for example `route:list`).
 
-## Conventions
+## Directory map
 
-- Check the installed framework docs first. Never guess Laravel for Rust APIs from Laravel PHP or other Rust frameworks—use the `writing-laravel-rust-apps` skill to locate and read the exact Markdown docs for the installed `laravel-rust` version.
-- Check sibling files before adding new code and match the application's existing patterns. Be disciplined about creating new folders—organize cleanly by domain, keep a model's factory and policy in the same file as the model, and group small sets of events or listeners together rather than splitting every type into its own file.
-- Keep handlers lean and resource-oriented, using standard CRUD actions (`index`, `show`, `create`, `store`, `edit`, `update`, `destroy`). When an operation doesn't fit those verbs, create a focused sub-resource handler module rather than adding custom verb functions to an existing resource.
-- Write expressive, direct, idiomatic Rust. Favor clear domain names, short cohesive functions, and shallow structure over layers of indirection (no speculative repositories or abstract wrappers). Use comments sparingly—only for a non-obvious *why*, never to narrate what the code does.
-- Keep tests straightforward and focused on app behavior. Write HTTP feature tests (`app.get`, `app.post`, etc.) with subsystem fakes (`queue::fake`, `mail::fake`, etc.), and test jobs, listeners, and scheduled logic directly in their own test files. Verify changes with real tests rather than throwaway scripts, and do not test framework behavior itself.
+Directories appear as the plan reaches them.
+
+- `src/` is the Rust application. `src/http/handlers/` holds handlers, `src/routes/` routes, `src/config/` configuration.
+- `src/sprite/` and `src/card/` render sprites and share images. `src/live/` holds live-layer state.
+- `resources/data/` is game data and copy as JSON, read by both TypeScript and Rust.
+- `resources/js/game/` is pure battle rules and the session state machine. `sprite/`, `chaos/`, `live/` and `ui/`
+  sit beside it; `pages/` holds Inertia pages.
+- `tests/` holds Rust tests, `resources/js/**/*.test.ts` unit tests, `e2e/` browser tests.
+- `tools/` holds developer scripts. `harness/` records how agents built the project. `docs/decisions/` holds decision records.
+
+## Rules you must not break
+
+- **Zero storage.** The page sets no cookie and writes nothing to localStorage, sessionStorage or IndexedDB. The app has no
+  session, no CSRF token and no cookie middleware. A visitor's typed name never leaves the browser.
+- **No database, no accounts, no authentication.** Shared state lives in the cache. Nothing may need a database to build,
+  test or run.
+- **The browser game is plain TypeScript, a 2D canvas and the DOM.** No WebAssembly, no WebGL, no runtime AI calls, no
+  image files for monsters.
+- **The bottom 40% of the game screen is never covered.** At most 3 flashes per second, enforced by one governor. The game
+  never misreports the visitor's own numbers. The single-player game works with the network blocked after load.
+- **First load is at most 150 KB gzipped** of JavaScript and CSS. `npm run budget` enforces it. Later screens are code-split.
+- **Content rules for all visible copy.** Deadpan, and it never explains the joke. It aims at behaviours, at the visitor,
+  at the game and at the absurd. Exes are "they" or "your ex", never gendered. No slurs, and no jokes about bodies, looks,
+  race, religion, sexuality, disability or mental illness. No real people. No real brands, except that `/slop` names the
+  tools really used. Nothing borrowed from an existing game, film or show, and no capture or throwing mechanic. Copy comes
+  from `content/jokes.json` (laugh 4 or 5, no flag) unless a task says otherwise.
+- **Framework docs first.** Laravel for Rust is newer than your training data. Before using a framework API, read the
+  version-matched docs through the `writing-laravel-rust-apps` skill, or at https://laravel.com/rust/docs. Never guess an
+  API from Laravel PHP or another Rust framework.
+
+## Craft rules
+
+- Small files, one job each, plain names. Game data lives in `resources/data/`, never in code. Game rules are pure
+  functions with no rendering and no clock or randomness inside: both arrive as arguments.
+- Check sibling files before adding code and match them. Handlers stay lean and resource-oriented. Prefer shallow,
+  direct Rust over layers of indirection.
+- Comments only for a non-obvious why. Tests assert behaviour, and test output carries no warnings.
+- New dependencies need a stated reason. Prefer none.
+- Everything committed is held to this bar: workflows, scripts, test setup, configuration, docs and this file. Nothing
+  stock, nothing left over, nothing decorative. A tool script starts with a usage comment and returns a meaningful exit code.
+- Conventional commit messages (`feat:`, `fix:`, `docs:`, `chore:`, `test:`, `refactor:`).
+- When a change makes a decision record in `docs/decisions/` untrue or finishes a part of it, update the record.
+
+## Done means
+
+1. `npm run verify` passes, with the browser tests when you can run them.
+2. You read your own diff as a reviewer would: every requirement met, nothing built that was not asked for, names and
+   tests clear, no warnings in the output.
 
 ## Skills
 
-Load the relevant skill under `.agents/skills/` when working on these areas:
+Load the skill under `.agents/skills/` for the area you work in. The framework generated them for a larger starter, so
+ignore their passages on databases, sessions and authentication: this project has none.
 
-- `writing-laravel-rust-apps` — Locating version-matched framework docs, application structure, resource handlers, action functions, and Rust style.
-- `database-and-models` — Models, typed queries, relationships, forward-only migrations, schema builder, and factories.
-- `validation-and-input` — Typed request bodies (`Valid<T>`), query structs (`Query<T>`), authorization hooks, and custom rules.
-- `auth-and-authorization` — Session/request authentication, auth pages, `#[policy]` structs, and permission checks.
-- `queues-and-workflows` — Queued jobs, durable workflows, events, listeners, and scheduled tasks.
-- `testing-laravel-rust-apps` — Writing feature tests, database/factory/seeder setup, faking subsystems, and testing jobs and scheduled code directly.
-- `inertia-frontend` — Building Inertia v3 + React + TypeScript pages, forms, shared props, and Vite Plus assets.
-- `upgrading-laravel-rust` — Upgrading `laravel-rust` to the latest release and applying applicable changes from the bundled `docs/upgrade.md`.
+- `writing-laravel-rust-apps` finds the version-matched docs and covers structure, handlers and Rust style.
+- `validation-and-input` covers typed request bodies (`Valid<T>`) and query structs (`Query<T>`).
+- `queues-and-workflows` covers events, listeners and broadcasting.
+- `testing-laravel-rust-apps` covers feature tests and subsystem fakes.
+- `inertia-frontend` covers Inertia v3, React, shared props and Vite Plus assets.
+- `upgrading-laravel-rust` covers moving the pinned `laravel-rust` version.
