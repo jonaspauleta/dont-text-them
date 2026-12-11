@@ -243,6 +243,6 @@
       "review_rounds": 71,
       "findings_fixed": 173
     },
-    "not_counted": "tokens used by the controller session and by the reviewer"
+    "not_counted": "tokens used by the controller session and by the reviewer, and the two agents that closed these books and checked the live site (155,969 tokens)"
   }
 }
