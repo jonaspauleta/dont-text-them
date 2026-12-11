@@ -189,9 +189,8 @@ function visitorTurn(state: SessionState, moveId: string): SessionState {
         const won = withRelief(after);
         return state.phase === 'ex-fight' ? { ...won, phase: 'twist' } : winRound(won);
     }
-    // The cookie boss waits for level 4, so the levels it interrupts have all been shown.
     const halfDown = turn.state.enemyHp * 2 <= turn.state.enemyMaxHp;
-    if (state.phase === 'ex-fight' && !state.cookieBoss.seen && halfDown && state.chaosLevel === 4) {
+    if (state.phase === 'ex-fight' && !state.cookieBoss.seen && halfDown) {
         return { ...after, phase: 'cookie-boss', cookieBoss: { seen: true, taps: 0 } };
     }
 

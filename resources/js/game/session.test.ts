@@ -149,10 +149,8 @@ describe('the cookie boss', () => {
         expect(hit(state)).toBe(state);
     });
 
-    it('waits for chaos level 4 when the ex falls to half health sooner', () => {
-        const early = atChaos(3);
-        expect(early).toMatchObject({ phase: 'ex-fight', chaosLevel: 4, cookieBoss: { seen: false } });
-        expect(hit(run(early, { type: 'enemy-turn' })).phase).toBe('cookie-boss');
+    it('interrupts on the first crossing even before chaos reaches level 4, stepping up to it', () => {
+        expect(atChaos(3)).toMatchObject({ phase: 'cookie-boss', chaosLevel: 4, cookieBoss: { seen: true, taps: 0 } });
     });
 
     it('falls after seven taps and gives the ex fight back exactly as it was', () => {
