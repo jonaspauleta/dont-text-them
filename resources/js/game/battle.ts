@@ -26,7 +26,6 @@ export interface FightState {
     /** Player moves made in this fight. */
     readonly turn: number;
     readonly rngState: number;
-    readonly log: readonly string[];
 }
 
 export type BattleEvent =
@@ -44,7 +43,7 @@ export interface Turn {
 }
 
 export function startFight(enemy: Enemy, urge: number, rngState: number): FightState {
-    return { enemyHp: enemy.maxHp, enemyMaxHp: enemy.maxHp, urge, turn: 0, rngState, log: [] };
+    return { enemyHp: enemy.maxHp, enemyMaxHp: enemy.maxHp, urge, turn: 0, rngState };
 }
 
 export const isWon = (state: FightState): boolean => state.enemyHp <= 0;
@@ -56,7 +55,7 @@ export const isLost = (state: FightState): boolean => state.urge >= MAX_URGE;
  */
 export function playerMove(state: FightState, move: PlayerMove, enemy: Enemy): Turn {
     if (move.disabled) {
-        return { state: withLog(state, move.log), events: [{ kind: 'log', line: move.log }] };
+        return { state, events: [{ kind: 'log', line: move.log }] };
     }
 
     const random = new Prng(state.rngState);
@@ -67,8 +66,10 @@ export function playerMove(state: FightState, move: PlayerMove, enemy: Enemy): T
     } else {
         const strength = effectiveness(move.type, enemy.type);
         // Doubling the effectiveness keeps every step whole: 0.5, 1 and 2 become 1, 2 and 4.
-        const amount = Math.floor(((move.power + BASE_POWER) * strength * 2 * roll(random, DAMAGE_ROLL)) / 200);
-        enemyHp = Math.max(0, enemyHp - amount);
+        const rolled = Math.floor(((move.power + BASE_POWER) * strength * 2 * roll(random, DAMAGE_ROLL)) / 200);
+        // A finishing blow reports the health it took, which is what the health bar shows.
+        const amount = Math.min(rolled, enemyHp);
+        enemyHp -= amount;
         events.push({ kind: 'damage', amount, effectiveness: strength });
     }
 
@@ -78,7 +79,7 @@ export function playerMove(state: FightState, move: PlayerMove, enemy: Enemy): T
 
     const next = { ...state, enemyHp, urge, turn: state.turn + 1, rngState: random.state };
 
-    return { state: withLog(next, move.log), events };
+    return { state: next, events };
 }
 
 /** The opponent's answer: one of its moves, drawn by the seed. Its urge is scaled by a roll from 20 to 40 percent. */
@@ -99,7 +100,7 @@ export function enemyMove(state: FightState, enemy: Enemy): Turn {
     const line = move.log.replaceAll('{monster}', enemy.name);
     events.push({ kind: 'log', line });
 
-    return { state: withLog({ ...state, enemyHp, urge, rngState: random.state }, line), events };
+    return { state: { ...state, enemyHp, urge, rngState: random.state }, events };
 }
 
 /** Winning a fight halves the urge, rounded down, and says so in `line`. */
@@ -107,7 +108,7 @@ export function relieve(state: FightState, line: string): Turn {
     const urge = Math.floor(state.urge / 2);
 
     return {
-        state: withLog({ ...state, urge }, line),
+        state: { ...state, urge },
         events: [
             { kind: 'relief', amount: state.urge - urge },
             { kind: 'log', line },
@@ -121,8 +122,4 @@ function roll(random: Prng, range: { min: number; max: number }): number {
 
 function clampUrge(urge: number): number {
     return Math.min(MAX_URGE, Math.max(0, urge));
-}
-
-function withLog(state: FightState, line: string): FightState {
-    return { ...state, log: [...state.log, line] };
 }

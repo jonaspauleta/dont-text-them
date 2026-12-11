@@ -56,7 +56,6 @@ describe('playerMove', () => {
         expect(state.urge).toBe(50 + draft.urge + draft.selfDamage!);
         expect(events).toContainEqual({ kind: 'urge', amount: draft.urge + draft.selfDamage! });
         expect(events).toContainEqual({ kind: 'log', line: draft.log });
-        expect(state.log.at(-1)).toBe(draft.log);
         expect(state.turn).toBe(1);
     });
 
@@ -69,12 +68,26 @@ describe('playerMove', () => {
         const block: PlayerMove = move('block');
         const before = fight();
         const { state, events } = playerMove(before, block, enemy);
-        expect({ ...state, log: before.log }).toEqual(before);
+        expect(state).toEqual(before);
         expect(events).toEqual([{ kind: 'log', line: "You're not ready." }]);
     });
 
     it('never lets the enemy fall below zero', () => {
         expect(playerMove(fight({ enemyHp: 5 }), move('self-respect'), enemy).state.enemyHp).toBe(0);
+    });
+
+    it('reports the health a finishing blow took, not the whole roll', () => {
+        for (let seed = 0; seed < 50; seed++) {
+            const { state, events } = playerMove(fight({ enemyHp: 4, rngState: seed }), move('therapy'), enemy);
+            expect(state.enemyHp).toBe(0);
+            expect(events).toContainEqual({ kind: 'damage', amount: 4, effectiveness: 2 });
+        }
+    });
+
+    it('reports the whole roll when the enemy is left standing', () => {
+        const { state, events } = playerMove(fight({ enemyHp: 300 }), move('therapy'), enemy);
+        expect(events).toContainEqual({ kind: 'damage', amount: 300 - state.enemyHp, effectiveness: 2 });
+        expect(state.enemyHp).toBeGreaterThan(0);
     });
 
     it('is the same for the same state', () => {
@@ -114,7 +127,6 @@ describe('relieve', () => {
     it('halves the urge by integer division and says so', () => {
         const { state, events } = relieve(fight({ urge: 51 }), 'Relief.');
         expect(state.urge).toBe(25);
-        expect(state.log.at(-1)).toBe('Relief.');
         expect(events).toEqual([
             { kind: 'relief', amount: 26 },
             { kind: 'log', line: 'Relief.' },
