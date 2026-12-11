@@ -1,5 +1,5 @@
 use laravel::prelude::*;
-use laravel::validation::invalid;
+use laravel::validation::{ValidRequest, invalid};
 use serde_json::{Value, json};
 
 use crate::live::{band, presence};
@@ -15,12 +15,12 @@ pub struct Beat {
 }
 
 /// An open page says it is still here. The answer is how many people are awake now.
-pub async fn store(Valid(beat): Valid<Beat>) -> laravel::Result<Json<Value>> {
+pub async fn store(beat: ValidRequest<Beat>) -> laravel::Result<Json<Value>> {
     if !band::is_real(beat.offset) {
         invalid!(offset => "The offset must be a real UTC offset.");
     }
 
-    let awake = presence::beat(&beat.id, beat.offset).await?;
+    let awake = presence::beat(&beat.id, beat.offset, beat.request().ip()).await?;
 
     Ok(Json(json!({ "awake": awake })))
 }

@@ -9,7 +9,7 @@ use super::digest;
 /// count.
 pub async fn add(id: &str) -> laravel::Result<u64> {
     let today = laravel::time::today().to_string();
-    let counted = format!("live:resisted:{today}:{}", digest::page(id, today.as_bytes()));
+    let counted = format!("live:resisted:{today}:{}", digest::keyed(id, today.as_bytes()));
     if !cache::add(&counted, true, 1.days()).await? {
         return self::today().await;
     }

@@ -5,9 +5,11 @@ fn at(text: &str) -> Timestamp {
     text.parse().unwrap()
 }
 
-async fn beats(app: &Application, pages: u32, offset: i32) {
+/// Beats from `pages` pages, each behind an address of its own.
+async fn beats(app: &Application, pages: u8, offset: i32) {
     for page in 0..pages {
         app.post("/api/live/beat")
+            .with_ip([198, 51, 100, page])
             .json(json!({ "id": format!("{page:016x}"), "offset": offset }))
             .await
             .assert_ok();

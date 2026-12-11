@@ -57,6 +57,35 @@ async fn awake_comes_from_the_last_full_minute(app: Application) {
 }
 
 #[laravel::test]
+async fn one_address_adds_at_most_four_pages_to_a_minute(app: Application) {
+    app.travel_to(at("2026-12-11T10:00:05Z"));
+    for page in 0..6 {
+        app.post("/api/live/beat")
+            .json(json!({ "id": format!("{page:016x}"), "offset": 60 }))
+            .await
+            .assert_ok();
+    }
+    app.post("/api/live/beat")
+        .with_ip([203, 0, 113, 7])
+        .json(json!({ "id": PAGE, "offset": 60 }))
+        .await
+        .assert_ok();
+
+    app.travel_to(at("2026-12-11T10:01:05Z"));
+    app.get("/api/live/state?offset=60").await.assert_json_path("awake", 5);
+
+    // The next minute, the address may add four again.
+    for page in 0..4 {
+        app.post("/api/live/beat")
+            .json(json!({ "id": format!("{page:016x}"), "offset": 60 }))
+            .await
+            .assert_ok();
+    }
+    app.travel_to(at("2026-12-11T10:02:05Z"));
+    app.get("/api/live/state?offset=60").await.assert_json_path("awake", 4);
+}
+
+#[laravel::test]
 async fn a_beat_needs_a_page_id_and_a_real_offset(app: Application) {
     for body in [
         json!({ "offset": 60 }),

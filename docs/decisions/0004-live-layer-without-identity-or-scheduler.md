@@ -16,8 +16,9 @@ and managed Reverb that may not be attached at all.
   the picker, so the live code stays out of the first load and never competes with it. The server counts a page once a
   minute under a SHA-256 digest of the application key, the minute and the id, so the id itself is never kept and a page
   cannot be followed from one minute to the next. It keeps per-minute counters in the cache with atomic increments and
-  estimates "awake now" from the last full minute alone. No cookie, no stored id, and no address kept beyond rate
-  limiting.
+  estimates "awake now" from the last full minute alone. Page ids come from the client, so one address adds at most 4
+  pages to a minute's count, counted under the same kind of digest of the address. No cookie, no stored id, and no
+  address kept beyond rate limiting.
 - The boss has no scheduler. A visitor's band is their UTC offset in minutes, and the server decides from that offset and
   its own clock whether the band is inside its 02:00 hour. Offsets that are not real (a multiple of 15 minutes from -12:00
   to +14:00) are rejected. The page works out the same hour from the device's clock and time zone to offer the fight
@@ -80,6 +81,7 @@ own hit responses and the 10-second poll, which run whatever the socket does.
 |---|---|---|
 | That a page beat this minute | `live:beat:{minute}:{digest}`, 16 bytes of a SHA-256 of the app key, minute and id | 2 minutes |
 | Beats per minute, overall and per band | `live:awake:…:{minute}` | 3 minutes |
+| Pages an address added this minute | `live:beat:{minute}:address:{digest}`, 16 bytes of a SHA-256 of the app key, minute and address | 2 minutes |
 | Urges resisted per UTC day | `live:resisted:{date}` | 2 days |
 | That a page's win was counted today | `live:resisted:{date}:{digest}`, 16 bytes of a SHA-256 of the app key, date and id | 1 day |
 | A band's boss: generation, health and hits | `live:uup:{offset}:{night}:…` | 2 hours |
