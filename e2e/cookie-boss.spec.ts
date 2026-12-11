@@ -93,9 +93,11 @@ test('REJECT ALL runs from the thumb inside the stage and is caught on the seven
         expect(Math.hypot(after.x + after.width / 2 - thumb.x, after.y + after.height / 2 - thumb.y)).toBeGreaterThan(
             40,
         );
-        // Each escape has a line of its own, and the banner answers it with an attack in the log.
-        expect(copy.cookieBoss.reject).toContain(await banner.locator('p').textContent());
-        expect(copy.cookieBoss.attacks).toContain(await log.getByRole('listitem').last().textContent());
+        // Each escape has a line of its own, and the banner answers it with an attack: the log has both, as well as the banner.
+        const [rejected, attacked] = await log.getByRole('listitem').allTextContents();
+        expect(copy.cookieBoss.reject).toContain(rejected);
+        expect(copy.cookieBoss.attacks).toContain(attacked);
+        expect(await banner.locator('p').textContent()).toBe(rejected);
         await expect(banner.getByRole('progressbar', { name: 'Banner' })).toHaveAttribute(
             'aria-valuenow',
             String(COOKIE_TAPS - tap),

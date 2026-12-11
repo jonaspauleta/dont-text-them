@@ -9,7 +9,7 @@ import {
     step,
 } from '../game/session.ts';
 import type { Clock } from './clock.ts';
-import { attackLine, defeatLine, NO_COOKIES_LINE, shedLine } from './lines.ts';
+import { attackLine, defeatLine, NO_COOKIES_LINE, rejectLine, shedLine } from './lines.ts';
 import {
     DEFEAT_BEAT_MS,
     ENEMY_PAUSE_MS,
@@ -24,7 +24,7 @@ import {
 /** What the screen shows: the reducer's state, plus what only a screen needs to remember. */
 export interface GameView {
     readonly session: SessionState;
-    /** Every log line so far in order, because each new fight starts a fresh log of its own. */
+    /** The last lines said, which is all the log shows, kept across fights. */
     readonly log: readonly string[];
     /** How many times the visitor touched the screen during the countdown. */
     readonly resets: number;
@@ -55,6 +55,9 @@ export interface StoreOptions {
     /** The flags the monster is made of, picked before the game starts. */
     readonly picks: readonly string[];
 }
+
+/** The log shows two lines: the one before, quieter, and the newest. */
+const LOG_LINES = 2;
 
 /** The phases that end the fights: the countdown after a win, the draft after a loss. */
 const FIGHTS_OVER: readonly Phase[] = ['countdown', 'lose-draft'];
@@ -103,7 +106,7 @@ export function createGameStore({ clock, picks }: StoreOptions): GameStore {
     };
 
     const sayNoCookies = () => {
-        view = { ...view, log: [...view.log, NO_COOKIES_LINE] };
+        view = { ...view, log: said(view.log, [NO_COOKIES_LINE]) };
         listeners.forEach((listener) => listener());
     };
 
@@ -203,7 +206,7 @@ function apply(view: GameView, action: Action, now: number): GameView {
 
     return {
         session,
-        log: [...view.log, ...newLines(session, session.events)],
+        log: said(view.log, newLines(session, session.events)),
         resets: action.type === 'input' && view.session.phase === 'countdown' ? view.resets + 1 : view.resets,
         revealed: view.revealed,
         version: view.version + 1,
@@ -212,6 +215,8 @@ function apply(view: GameView, action: Action, now: number): GameView {
         playedMs: over ? now - startedAt : view.playedMs,
     };
 }
+
+const said = (log: readonly string[], lines: readonly string[]) => [...log, ...lines].slice(-LOG_LINES);
 
 function newLines(session: SessionState, events: readonly SessionEvent[]): string[] {
     const seedKey = session.seedKey!;
@@ -223,8 +228,11 @@ function newLines(session: SessionState, events: readonly SessionEvent[]): strin
             case 'shed':
                 return [shedLine(seedKey, FLAGS_TO_PICK - session.flagsRemaining.length)];
             // The seventh tap catches the banner instead of provoking it.
-            case 'reject':
-                return session.cookieBoss.taps < COOKIE_TAPS ? [attackLine(seedKey, session.cookieBoss.taps)] : [];
+            case 'reject': {
+                const { taps } = session.cookieBoss;
+
+                return taps < COOKIE_TAPS ? [rejectLine(seedKey, taps), attackLine(seedKey, taps)] : [];
+            }
             case 'banner-defeated':
                 return [defeatLine(seedKey)];
             default:

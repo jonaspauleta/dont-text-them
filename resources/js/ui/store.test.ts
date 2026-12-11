@@ -7,7 +7,7 @@ import { COOKIE_TAPS, COUNTDOWN_MS } from '../game/session.ts';
 import { parseSeedKey } from '../sprite/seed.ts';
 import { manualClock } from './manual-clock.ts';
 import { createGameStore, type GameStore } from './store.ts';
-import { attackLine, defeatLine, NO_COOKIES_LINE } from './lines.ts';
+import { attackLine, defeatLine, NO_COOKIES_LINE, rejectLine } from './lines.ts';
 import { DEFEAT_BEAT_MS, ENEMY_PAUSE_MS, REVEAL_CARD_MS, REVEAL_HOLD_MS, TICK_MS } from './timing.ts';
 
 const SEED_KEY = 'healing-podcast.love-bombing.situationship';
@@ -123,16 +123,18 @@ describe('the clock behind each screen', () => {
 });
 
 describe('a whole session', () => {
-    it('wins through the cookie boss, the twist and three self rounds, and keeps every relief line in the log', () => {
+    it('wins through the cookie boss, the twist and three self rounds, and says every relief line in the log', () => {
         const { clock, store } = open();
+        const said = new Set<string>();
+        store.subscribe(() => store.view().log.forEach((line) => said.add(line)));
         playTo(store, clock, 'result-win', 'best');
 
         const { session, log } = store.view();
         expect(session.phase).toBe('result-win');
         expect(session.cookieBoss.taps).toBe(COOKIE_TAPS);
         expect(session.flagsRemaining).toEqual([]);
-        expect(log.filter((line) => copy.relief.includes(line))).toHaveLength(4);
-        expect(log.filter((line) => copy.shed.includes(line))).toHaveLength(3);
+        expect(copy.relief.every((line) => said.has(line))).toBe(true);
+        expect(copy.shed.filter((line) => said.has(line)).length).toBeGreaterThanOrEqual(3);
         expect(log.at(-1)).toBe(copy.shed.at(-1));
     });
 
@@ -197,6 +199,20 @@ describe('the countdown', () => {
     });
 });
 
+describe('the log', () => {
+    it('keeps the two lines the screen shows, however often BLOCK is tapped', () => {
+        const { clock, store } = open();
+        clock.advance(REVEAL_HOLD_MS);
+        store.dispatch({ type: 'continue' });
+        for (let tap = 0; tap < 50; tap++) store.dispatch({ type: 'move', moveId: 'block' });
+
+        expect(store.view().log).toEqual(["You're not ready.", "You're not ready."]);
+        store.dispatch({ type: 'move', moveId: store.view().session.moves[0]!.id });
+        clock.advance(ENEMY_PAUSE_MS);
+        expect(store.view().log).toHaveLength(2);
+    });
+});
+
 describe('the cookie boss in the log', () => {
     const atBanner = () => {
         const { clock, store } = open();
@@ -205,35 +221,34 @@ describe('the cookie boss in the log', () => {
         return { clock, store };
     };
 
-    it('answers each tap that does not catch the banner with an attack, in the order the banner runs them', () => {
+    it('logs each escape: its reject line, then the attack that answers it, in the order the banner runs them', () => {
         const { store } = atBanner();
-        const before = store.view().log.length;
         for (let tap = 1; tap < COOKIE_TAPS; tap++) {
             store.dispatch({ type: 'cookie-tap' });
-            expect(store.view().log.at(-1), `tap ${tap}`).toBe(attackLine(SEED_KEY, tap));
+            expect(store.view().log, `tap ${tap}`).toEqual([rejectLine(SEED_KEY, tap), attackLine(SEED_KEY, tap)]);
         }
-        expect(store.view().log).toHaveLength(before + COOKIE_TAPS - 1);
     });
 
-    it('says the defeat line alone, then that the site sets no cookie, and only then lets the ex answer', () => {
+    it('says the defeat line alone, then that the banner sets no cookie, and only then lets the ex answer', () => {
         const { clock, store } = atBanner();
         for (let tap = 1; tap <= COOKIE_TAPS; tap++) store.dispatch({ type: 'cookie-tap' });
-        const length = store.view().log.length;
+        const caught = store.view().log;
 
         expect(store.view().session.phase).toBe('ex-fight');
-        expect(store.view().log.at(-1)).toBe(defeatLine(SEED_KEY));
+        expect(caught.at(-1)).toBe(defeatLine(SEED_KEY));
         clock.advance(DEFEAT_BEAT_MS - 1);
-        expect(store.view().log).toHaveLength(length);
+        expect(store.view().log).toEqual(caught);
 
         clock.advance(1);
-        expect(store.view().log.slice(-2)).toEqual([defeatLine(SEED_KEY), NO_COOKIES_LINE]);
+        expect(store.view().log).toEqual([defeatLine(SEED_KEY), NO_COOKIES_LINE]);
         // The ex's usual pause is long gone, and it still waits: both lines stay readable in the log.
         clock.advance(DEFEAT_BEAT_MS - 1);
-        expect(store.view()).toMatchObject({ session: { waitingFor: 'enemy' }, log: { length: length + 1 } });
+        expect(store.view()).toMatchObject({ session: { waitingFor: 'enemy' } });
+        expect(store.view().log).toEqual([defeatLine(SEED_KEY), NO_COOKIES_LINE]);
 
         clock.advance(1);
         expect(store.view().session.waitingFor).toBe('player');
-        expect(store.view().log.length).toBeGreaterThan(length + 1);
+        expect(store.view().log.at(-1)).not.toBe(NO_COOKIES_LINE);
     });
 });
 
