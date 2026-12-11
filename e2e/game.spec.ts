@@ -381,6 +381,20 @@ test('a slow download does not pick the flags for someone who could not tap them
     await page.waitForFunction(() => window.__game!.state.phase === 'reveal');
 });
 
+test('replaying the same three flags in the same order gives the last part its beat again', async ({ page }) => {
+    await openGame(page);
+    await pickFlags(page);
+    await playUntil(page, 'result-lose', 'worst');
+    await page.getByRole('button', { name: 'New red flags, same you' }).click();
+    await expect(page.getByLabel('Controls').locator('button.chip')).toHaveCount(24);
+
+    await pickFlags(page);
+    await advance(page, LAST_SNAP_MS - 1);
+    expect((await sessionState(page)).phase).toBe('picking');
+    await advance(page, 1);
+    await page.waitForFunction(() => window.__game!.state.phase === 'reveal');
+});
+
 test('playing again after an unknown address does not bring its warning back', async ({ page }) => {
     await openGame(page, '/m/not-a-monster');
     await expect(page.getByRole('status').filter({ hasText: /^404/ })).toHaveCount(1);

@@ -44,7 +44,13 @@ function Session({ setup, entry }: { setup: Setup; entry: Entry }) {
         [picked.length],
     );
 
-    if (settled && Fight !== null) return <Fight setup={setup} picks={picked} onReplay={reset} />;
+    // Starting over forgets the monster that landed, or the same three flags in the same order would skip their beat.
+    const startOver = () => {
+        setLanded(null);
+        reset();
+    };
+
+    if (settled && Fight !== null) return <Fight setup={setup} picks={picked} onReplay={startOver} />;
 
     let panel: ReactNode = <FlagGrid picked={picked} onPick={pick} disabled={Fight === null} />;
     if (failed) panel = <FightFailed seed={picked.join('.')} onRetry={retry} />;
