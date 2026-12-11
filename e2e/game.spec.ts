@@ -419,10 +419,9 @@ test('the cookie banner can be beaten on a small phone at 200% zoom', async ({ p
     const reject = banner.getByRole('button', { name: 'Reject all' });
     await expect(banner).toHaveCSS('overflow-y', 'auto');
     await animationsDone(banner);
-    let thumb: { x: number; y: number } | null = null;
     for (let taps = 1; taps <= 7; taps++) {
-        // A visitor scrolls the banner to the button and touches where it is. Nothing here scrolls it into view for them.
-        await banner.evaluate((element) => element.scrollTo(0, element.scrollHeight));
+        // A visitor scrolls the banner to the button and touches where it is.
+        await reject.scrollIntoViewIfNeeded();
         const box = (await reject.boundingBox())!;
         const stage = (await page.getByLabel('Stage').boundingBox())!;
         expect(box.x).toBeGreaterThanOrEqual(0);
@@ -430,15 +429,24 @@ test('the cookie banner can be beaten on a small phone at 200% zoom', async ({ p
         expect(box.y).toBeGreaterThanOrEqual(stage.y);
         expect(box.y + box.height).toBeLessThanOrEqual(stage.y + stage.height);
 
-        // Every escape is a real one: the button is no longer where the thumb was, even with a room one button tall.
-        if (thumb !== null) {
-            expect(
-                Math.hypot(box.x + box.width / 2 - thumb.x, box.y + box.height / 2 - thumb.y),
-            ).toBeGreaterThanOrEqual(16);
-        }
-        thumb = { x: box.x + box.width / 2, y: box.y + box.height / 2 };
+        const thumb = { x: box.x + box.width / 2, y: box.y + box.height / 2 };
         await page.touchscreen.tap(thumb.x, thumb.y);
         expect((await sessionState(page)).cookieBoss.taps).toBe(taps);
+        if (taps === 7) break;
+
+        // Every escape is a real one: nothing is scrolled yet, and the place the thumb tapped, with all of the button
+        // that was there, is no longer part of the button.
+        await page.evaluate(() => new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done))));
+        const moved = (await reject.boundingBox())!;
+        const apartAcross = moved.x >= box.x + box.width || moved.x + moved.width <= box.x;
+        const apartDown = moved.y >= box.y + box.height || moved.y + moved.height <= box.y;
+        expect(apartAcross || apartDown, `tap ${taps}: ${JSON.stringify({ box, moved })}`).toBe(true);
+        const hits = (point: { x: number; y: number }) =>
+            point.x >= moved.x &&
+            point.x <= moved.x + moved.width &&
+            point.y >= moved.y &&
+            point.y <= moved.y + moved.height;
+        expect(hits(thumb), `tap ${taps}: the thumb is still on the button`).toBe(false);
     }
     expect((await sessionState(page)).phase).toBe('ex-fight');
 });

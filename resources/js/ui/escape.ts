@@ -32,20 +32,28 @@ const middle = ({ x, y }: Spot, room: Room): Spot => ({
     y: y * room.height + room.button.height / 2,
 });
 
+/** Whether the button, standing in the two spots, would cover a point in common: a thumb on one could hit the other. */
+const overlap = (a: Spot, b: Spot, room: Room): boolean =>
+    Math.abs(a.x - b.x) * room.width < room.button.width && Math.abs(a.y - b.y) * room.height < room.button.height;
+
 /**
  * The spot the button runs to after a tap at `thumb` (pixels from the room's corner): the one farthest from the thumb that
- * it has not stood in lately. `recent` holds the spots it has stood in, latest last.
+ * it has not stood in lately, and that shares no point with the spot it stands in, so no thumb that tapped it can tap it
+ * again where it lands. Where the room is too small for that, the farthest spot will do. `recent` holds the spots it has
+ * stood in, latest last.
  */
 export function escapeFrom(thumb: Spot, recent: readonly number[], room: Room): number {
+    const standing = SPOTS[recent.at(-1)!]!;
     const away = SPOTS.map((spot, index) => {
         const { x, y } = middle(spot, room);
 
-        return { index, from: Math.hypot(x - thumb.x, y - thumb.y) };
+        return { index, spot, from: Math.hypot(x - thumb.x, y - thumb.y) };
     })
         .filter(({ index }) => !recent.slice(-MEMORY).includes(index))
         .sort((a, b) => b.from - a.from || a.index - b.index);
+    const clear = away.filter(({ spot }) => !overlap(spot, standing, room));
 
-    return away[0]!.index;
+    return (clear[0] ?? away[0]!).index;
 }
 
 /** Where the button's middle stands in a spot, in pixels: a thumb that tapped it taps about here. */

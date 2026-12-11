@@ -43,6 +43,30 @@ describe('where REJECT ALL runs', () => {
         }
     });
 
+    it('never lands where a thumb that tapped it could tap it again, in the room of a small phone at 200% zoom', () => {
+        // 128 px across the arena, an 80 px button, and two buttons of height.
+        const small: Room = { width: 48, height: 68, button: { width: 80, height: 44 } };
+        for (let from = 0; from < SPOTS.length; from++) {
+            const { x, y } = middleOf(from, small);
+            // The thumb may have tapped anywhere on the button, its edges included.
+            for (const [dx, dy] of [-1, -0.5, 0, 0.5, 1].flatMap((dx) => [-1, -0.5, 0, 0.5, 1].map((dy) => [dx, dy]))) {
+                const thumb = { x: x + (dx! * small.button.width) / 2, y: y + (dy! * small.button.height) / 2 };
+                const there = middleOf(escapeFrom(thumb, [from], small), small);
+
+                const apartAcross = Math.abs(x - there.x) >= small.button.width;
+                const apartDown = Math.abs(y - there.y) >= small.button.height;
+                expect(apartAcross || apartDown, `from ${from}, thumb ${dx} ${dy}`).toBe(true);
+            }
+        }
+    });
+
+    it('keeps clear of a thumb on the edge of the button, though a spot that overlaps it is farther away', () => {
+        const wide: Room = { width: 80, height: 10, button: { width: 80, height: 44 } };
+        const next = middleOf(escapeFrom({ x: 80, y: 0 }, [0], wide), wide);
+
+        expect(Math.abs(next.x - middleOf(0, wide).x)).toBeGreaterThanOrEqual(wide.button.width);
+    });
+
     it('stays inside the room whatever the thumb does', () => {
         for (const thumb of [
             { x: -50, y: -50 },

@@ -61,16 +61,16 @@ export const stageImage = (page: Page) =>
             ),
     );
 
-/** The stage's canvas as RGBA bytes, two frames on, so it has been drawn since the clock last moved. */
+/** The stage's canvas as RGBA bytes and its width, two frames on, so it has been drawn since the clock last moved. */
 export const stagePixels = (page: Page) =>
     page.evaluate(
         () =>
-            new Promise<number[]>((resolve) =>
+            new Promise<{ width: number; pixels: number[] }>((resolve) =>
                 requestAnimationFrame(() =>
                     requestAnimationFrame(() => {
                         const canvas = document.querySelector('[aria-label=Stage] canvas') as HTMLCanvasElement;
                         const { data } = canvas.getContext('2d')!.getImageData(0, 0, canvas.width, canvas.height);
-                        resolve(Array.from(data));
+                        resolve({ width: canvas.width, pixels: Array.from(data) });
                     }),
                 ),
             ),
@@ -87,19 +87,55 @@ export async function atRest(page: Page): Promise<void> {
     if (idleBob(now) !== 0) await advance(page, 450 - (now % 450));
 }
 
-/** How many pixels differ between two pictures of the stage. */
-export function changedPixels(before: readonly number[], after: readonly number[]): number {
-    let changed = 0;
+/** Where two RGBA pictures of the same size differ: the index of each pixel that has any channel different. */
+export function changedPixels(before: readonly number[], after: readonly number[]): number[] {
+    const changed: number[] = [];
     for (let at = 0; at < before.length; at += 4) {
-        if ([0, 1, 2, 3].some((channel) => before[at + channel] !== after[at + channel])) changed++;
+        if ([0, 1, 2, 3].some((channel) => before[at + channel] !== after[at + channel])) changed.push(at / 4);
     }
 
     return changed;
 }
 
-/** How many pixels of the sprite show differently from `before` to `after`. */
-export function spritePixelsChanged(before: Sprite, after: Sprite): number {
+/** Where the sprite shows differently from `before` to `after`: the index of each pixel that changed. */
+export function spritePixelsChanged(before: Sprite, after: Sprite): number[] {
     return changedPixels([...spriteRgba(before)], [...spriteRgba(after)]);
+}
+
+const corners = (indexes: readonly number[], width: number) => {
+    const across = indexes.map((index) => index % width);
+    const down = indexes.map((index) => Math.floor(index / width));
+
+    return { left: Math.min(...across), top: Math.min(...down), right: Math.max(...across), bottom: Math.max(...down) };
+};
+
+/**
+ * The whole number each sprite pixel is magnified by if the pixels that changed on the stage (`drawn`, on a canvas
+ * `canvasWidth` wide) are exactly the sprite pixels that changed (`changed`, in a sprite `spriteWidth` wide) as the
+ * visitor's monster draws them, turned to face the other way, each one a square. Null when they are not.
+ */
+export function magnification(
+    changed: readonly number[],
+    spriteWidth: number,
+    drawn: readonly number[],
+    canvasWidth: number,
+): number | null {
+    if (changed.length === 0 || drawn.length === 0) return null;
+    // Facing the other way: the sprite's left is the screen's right.
+    const turned = changed.map((index) => index - (index % spriteWidth) + (spriteWidth - 1 - (index % spriteWidth)));
+    const [small, large] = [corners(turned, spriteWidth), corners(drawn, canvasWidth)];
+    const scale = (large.right - large.left + 1) / (small.right - small.left + 1);
+    if (!Number.isInteger(scale) || scale < 1) return null;
+
+    const expected = new Set<number>();
+    for (const index of turned) {
+        const across = large.left + ((index % spriteWidth) - small.left) * scale;
+        const down = large.top + (Math.floor(index / spriteWidth) - small.top) * scale;
+        for (let y = 0; y < scale; y++)
+            for (let x = 0; x < scale; x++) expected.add((down + y) * canvasWidth + across + x);
+    }
+
+    return expected.size === drawn.length && drawn.every((index) => expected.has(index)) ? scale : null;
 }
 
 /** The points of the bottom 40% of the screen, in a 24 pixel grid, where something other than the controls is on top. */

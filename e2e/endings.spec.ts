@@ -20,6 +20,7 @@ import {
     changedPixels,
     FLAG_LABELS,
     landLastPart,
+    magnification,
     openGame,
     pickFlags,
     playUntil,
@@ -112,7 +113,9 @@ test.describe('the twist', () => {
     }) => {
         await openGame(page);
         await pickFlags(page);
-        const shown: { remaining: readonly string[]; pixels: number[] }[] = [];
+        const shown: { width: number; pixels: number[] }[] = [];
+        // The flags it carries in each round, in the order of the key: the first of them goes when the round is won.
+        const carried = (round: number) => SEED_KEY.split('.').slice(round - 1);
         for (const round of [1, 2, 3]) {
             await playUntilState(
                 page,
@@ -120,31 +123,27 @@ test.describe('the twist', () => {
                 'best',
                 `round ${round}`,
             );
-            const { flagsRemaining } = await sessionState(page);
-            expect(flagsRemaining).toHaveLength(4 - round);
+            expect((await sessionState(page)).flagsRemaining).toEqual(carried(round));
             await expect(
                 page.getByLabel('Stage').getByText(copy.selfNames[round * 2 - 1], { exact: true }),
             ).toBeVisible();
             // Each picture is taken with the monster at rest, in the same pose, so only its parts can differ.
             await atRest(page);
-            shown.push({ remaining: flagsRemaining, pixels: await stagePixels(page) });
+            shown.push(await stagePixels(page));
         }
 
         // What the stage draws changes by the parts of the flag that went and by nothing else: the pixels that differ
-        // are those of the sprite that differ, each one as big on the screen as one sprite pixel is.
-        const scales = [0, 1].map((n) => {
-            const [before, after] = [shown[n]!, shown[n + 1]!];
-            const parts = spritePixelsChanged(
-                shedSprite(SEED_KEY, before.remaining),
-                shedSprite(SEED_KEY, after.remaining),
-            );
-            expect(parts, `round ${n + 1} to ${n + 2}`).toBeGreaterThan(0);
+        // are where the sprite's differing pixels are, turned to face the other way, each one as big as the others.
+        const scales = [1, 2].map((round) => {
+            const [before, after] = [shown[round - 1]!, shown[round]!];
+            const [was, now] = [round, round + 1].map((n) => shedSprite(SEED_KEY, carried(n)));
+            const gone = spritePixelsChanged(was!, now!);
+            expect(gone.length, `round ${round} to ${round + 1}`).toBeGreaterThan(0);
 
-            return changedPixels(before.pixels, after.pixels) / parts;
+            return magnification(gone, was!.width, changedPixels(before.pixels, after.pixels), before.width);
         });
-        expect(Number.isInteger(Math.sqrt(scales[0]!))).toBe(true);
-        expect(scales[0]).toBeGreaterThanOrEqual(1);
-        expect(scales[1]).toBe(scales[0]);
+        expect(scales[0], 'round 1 to 2').not.toBeNull();
+        expect(scales[1], 'round 2 to 3').toBe(scales[0]);
     });
 });
 
