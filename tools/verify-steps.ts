@@ -4,7 +4,7 @@
 export interface Step {
     name: string;
     command: string;
-    /** Needs the release binary and an environment file: skipped by `--skip-e2e`. */
+    /** Needs the release binary and a .env file, which provides APP_KEY: left out by `--skip-e2e`. */
     browser?: boolean;
 }
 
@@ -12,6 +12,8 @@ export interface Failure {
     index: number;
     step: Step;
     exitCode: number | null;
+    /** Replaces the exit code in the summary when the step never got to run its command. */
+    reason?: string;
 }
 
 export interface Outcome {
@@ -37,15 +39,6 @@ export function selectSteps(steps: readonly Step[], options: { skipE2e: boolean 
     return steps.filter((step) => !(options.skipE2e && step.browser));
 }
 
-/** A browser step starts the release binary, which refuses to boot without APP_KEY from .env. */
-export function missingPrerequisites(steps: readonly Step[], found: { hasEnvFile: boolean }): string | null {
-    if (found.hasEnvFile || !steps.some((step) => step.browser)) {
-        return null;
-    }
-
-    return 'Missing .env. Run "cp .env.example .env && cargo run -- key:generate", or pass --skip-e2e.';
-}
-
 export function formatDuration(ms: number): string {
     const seconds = Math.floor(ms / 1000);
     if (seconds < 60) {
@@ -65,7 +58,7 @@ export function summary({ total, elapsedMs, failure }: Outcome): string {
         return `verify: all ${total} steps passed in ${elapsed}.`;
     }
 
-    const exit = failure.exitCode === null ? 'terminated by a signal' : `exit ${failure.exitCode}`;
+    const cause = failure.reason ?? (failure.exitCode === null ? 'terminated by a signal' : `exit ${failure.exitCode}`);
 
-    return `verify: FAILED at step ${failure.index + 1} of ${total}, "${failure.step.name}" (${exit}), after ${elapsed}.`;
+    return `verify: FAILED at step ${failure.index + 1} of ${total}, "${failure.step.name}" (${cause}), after ${elapsed}.`;
 }

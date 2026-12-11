@@ -1,14 +1,6 @@
 import { describe, expect, it } from 'vite-plus/test';
 
-import {
-    type Step,
-    STEPS,
-    formatDuration,
-    heading,
-    missingPrerequisites,
-    selectSteps,
-    summary,
-} from '../../../tools/verify-steps.ts';
+import { type Step, STEPS, formatDuration, heading, selectSteps, summary } from '../../../tools/verify-steps.ts';
 
 const step = (name: string, extra: Partial<Step> = {}): Step => ({ name, command: `run ${name}`, ...extra });
 
@@ -41,19 +33,6 @@ describe('selectSteps', () => {
 
     it('drops the browser steps when asked', () => {
         expect(selectSteps(steps, { skipE2e: true })).toEqual([step('Lint')]);
-    });
-});
-
-describe('missingPrerequisites', () => {
-    const steps = [step('Lint'), step('Browser', { browser: true })];
-
-    it('names the environment file when a browser step would run without it', () => {
-        expect(missingPrerequisites(steps, { hasEnvFile: false })).toContain('.env');
-    });
-
-    it('passes when the environment file exists or no browser step is selected', () => {
-        expect(missingPrerequisites(steps, { hasEnvFile: true })).toBeNull();
-        expect(missingPrerequisites([step('Lint')], { hasEnvFile: false })).toBeNull();
     });
 });
 
