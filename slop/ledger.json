@@ -183,14 +183,23 @@
         "tool_calls": 511,
         "review_rounds": 4,
         "findings_fixed": 14
+      },
+      {
+        "task": "12. Sharing and link previews",
+        "implementer": "Sonnet, high",
+        "agents": 8,
+        "subagent_tokens": 598412,
+        "tool_calls": 283,
+        "review_rounds": 4,
+        "findings_fixed": 9
       }
     ],
     "totals": {
-      "agents": 108,
-      "subagent_tokens": 7932721,
-      "tool_calls": 5217,
-      "review_rounds": 51,
-      "findings_fixed": 131
+      "agents": 116,
+      "subagent_tokens": 8531133,
+      "tool_calls": 5500,
+      "review_rounds": 55,
+      "findings_fixed": 140
     },
     "not_counted": "tokens used by the controller session and by the reviewer"
   }
