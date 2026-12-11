@@ -29,7 +29,7 @@ three red flags in the sprite, so the same three flags must always give the same
   holds a SHA-256 of the shared data without its version, so a font change counts, and one SHA-256 over all 2,024
   sprites, so a change outside the 200 seeds counts. `npm run golden` compares with the committed file and refuses to
   write a changed file at the same version. On a pull request, CI runs `npm run golden:check`, which compares
-  the golden file with the one on the base branch and fails when it changed without a higher version.
+  the golden file with the one at the pull request's base commit and fails when it changed without a higher version.
 
 ## Consequences
 

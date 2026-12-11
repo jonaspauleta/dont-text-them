@@ -1,4 +1,4 @@
-// Usage: npm run golden:check -- <base-ref>, for example origin/main (CI passes the branch a pull request merges into).
+// Usage: npm run golden:check -- <base-ref>, for example origin/main (CI passes the commit a pull request is based on).
 // Compares tests/golden/sprites.json with the copy at the base. A changed file needs a higher sprite data version, so
 // the art cannot change and the fixture be rewritten together at a version that still names the old art.
 // Exit code: 0 when the file is unchanged or its version rose, 1 when it changed without a raise or is gone, 2 on bad
