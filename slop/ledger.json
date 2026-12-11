@@ -174,14 +174,23 @@
         "tool_calls": 897,
         "review_rounds": 6,
         "findings_fixed": 15
+      },
+      {
+        "task": "11. The /slop page",
+        "implementer": "Sonnet, high",
+        "agents": 8,
+        "subagent_tokens": 612366,
+        "tool_calls": 511,
+        "review_rounds": 4,
+        "findings_fixed": 14
       }
     ],
     "totals": {
-      "agents": 100,
-      "subagent_tokens": 7320355,
-      "tool_calls": 4706,
-      "review_rounds": 47,
-      "findings_fixed": 117
+      "agents": 108,
+      "subagent_tokens": 7932721,
+      "tool_calls": 5217,
+      "review_rounds": 51,
+      "findings_fixed": 131
     },
     "not_counted": "tokens used by the controller session and by the reviewer"
   }
