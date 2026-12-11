@@ -44,6 +44,35 @@ fn assert_in_head(head: &str, tags: &[String]) {
     }
 }
 
+/// The text of the page's title, which must not be empty.
+#[track_caller]
+fn title(head: &str) -> String {
+    let open = "<title data-inertia=\"title\">";
+    let start = head.find(open).expect("the head has a title") + open.len();
+    let end = start + head[start..].find("</title>").expect("the title closes");
+    let title = &head[start..end];
+
+    assert!(!title.is_empty(), "the title is empty\n{head}");
+    title.to_owned()
+}
+
+/// The title, description and image a crawler is shown, which are the same on the card for X as on Open Graph.
+#[track_caller]
+fn assert_shared_with_x(head: &str, description: &str, image: &str, alt: &str) {
+    let title = title(head);
+
+    assert_in_head(
+        head,
+        &[
+            meta("og:title", &title),
+            format!("name=\"twitter:title\" content=\"{title}\">"),
+            format!("name=\"twitter:description\" content=\"{description}\">"),
+            format!("name=\"twitter:image\" content=\"{image}\">"),
+            format!("name=\"twitter:image:alt\" content=\"{alt}\">"),
+        ],
+    );
+}
+
 /// The tags every page shares, whatever it shows: how it is carded on X and what kind of thing it is.
 fn shared_tags() -> Vec<String> {
     vec![
@@ -73,10 +102,7 @@ async fn the_home_page_carries_its_preview_tags_in_the_html(app: Application) {
         ],
     );
     assert_in_head(&head, &shared_tags());
-    assert!(
-        head.contains("<title data-inertia=\"title\">"),
-        "the head has a title\n{head}"
-    );
+    assert_shared_with_x(&head, PREMISE, &card(KEY), &format!("{NAME}, defeated."));
 }
 
 #[laravel::test]
@@ -98,6 +124,7 @@ async fn a_monster_link_names_the_monster_and_shows_its_card(app: Application) {
         ],
     );
     assert_in_head(&head, &shared_tags());
+    assert_shared_with_x(&head, PREMISE, &card(OTHER_KEY), &format!("{OTHER_NAME}, defeated."));
     assert!(
         !head.contains(&card(KEY)),
         "the default monster's card is not this monster's"
@@ -181,6 +208,7 @@ async fn the_slop_page_carries_its_preview_tags_too(app: Application) {
         ],
     );
     assert_in_head(&head, &shared_tags());
+    assert_shared_with_x(&head, app::slop::ORIGIN, &card(KEY), &format!("{NAME}, defeated."));
 }
 
 #[laravel::test]

@@ -8,7 +8,7 @@ export interface Story {
     readonly file: File | null;
     /** A name was asked for and its copy is not ready yet, so what is shown is not yet what would be shared. */
     readonly preparing: boolean;
-    /** A name was asked for and could not be drawn: the plain story is what is shown, and what would be shared. */
+    /** A name was asked for and could not be drawn: the plain story is what is shown, and what would be shared. The caller drops the request. */
     readonly failed: boolean;
 }
 

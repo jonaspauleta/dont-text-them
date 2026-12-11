@@ -15,6 +15,14 @@ const SITE = 'https://donttextthem.lol';
 const INSTAGRAM =
     'Mozilla/5.0 (iPhone; CPU iPhone OS 17_4 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/21E219 Instagram 345.0.2.5.108 (iPhone14,5; iOS 17_4; en_US; en-US; scale=3.00; 1170x2532; 6)';
 
+/** The theme's ink as the browser reports a computed colour. */
+function inkColour(): string {
+    const hex = /--color-ink: #([0-9a-f]{6});/.exec(readFileSync('resources/css/theme.css', 'utf8'))![1]!;
+    const [r, g, b] = [0, 2, 4].map((at) => Number.parseInt(hex.slice(at, at + 2), 16));
+
+    return `rgb(${r}, ${g}, ${b})`;
+}
+
 const story = (page: Page) => page.getByRole('img', { name: /story image/i });
 
 /** Plays to the end. A visitor who typed `name` on the reveal screen has it there. */
@@ -101,6 +109,8 @@ test.describe('the story image', () => {
         await expect(page.getByRole('button', { name: 'Not copied' })).toBeVisible();
         const field = page.getByLabel('Link to this monster');
         await expect(field).toHaveValue(`${SITE}/m/${SEED_KEY}`);
+        // Once the selection goes, the text is what is read: ink on the paper field, not paper on paper.
+        await expect(field).toHaveCSS('color', inkColour());
         await expect(field).toBeFocused();
         expect(await field.evaluate((input: HTMLInputElement) => input.selectionEnd! - input.selectionStart!)).toBe(
             `${SITE}/m/${SEED_KEY}`.length,
@@ -295,7 +305,7 @@ test.describe('the name on the story', () => {
         expect(await page.evaluate(() => window.__shared.at(-1)?.files[0]?.size)).toBe(shownSize);
     });
 
-    test('says so and shares the plain story when the picture cannot be drawn', async ({ page }) => {
+    test('takes the tick off and shares the plain story when the picture cannot be drawn', async ({ page }) => {
         await page.addInitScript(() => {
             HTMLCanvasElement.prototype.toBlob = (done) => done(null);
         });
@@ -308,16 +318,12 @@ test.describe('the name on the story', () => {
 
         await page.getByLabel('Put the name on it').check();
 
-        await expect(page.getByText('The name would not go on. This is the plain picture.')).toBeVisible();
+        await expect(page.getByLabel('Put the name on it')).not.toBeChecked();
         await expect(story(page)).toHaveAttribute('src', plain);
         const share = page.getByRole('button', { name: 'Share', exact: true });
         await expect(share).toBeEnabled();
         await share.click();
         expect(await page.evaluate(() => window.__shared.at(-1)?.files[0]?.size)).toBe(plainSize);
-
-        // Taking the tick off clears the note.
-        await page.getByLabel('Put the name on it').uncheck();
-        await expect(page.getByText('The name would not go on.')).toHaveCount(0);
     });
 });
 

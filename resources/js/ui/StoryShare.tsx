@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 
 import { monsterName } from '../sprite/name.ts';
 import { monsterLink } from './address.ts';
@@ -27,7 +27,8 @@ function selectLink(field: HTMLInputElement | null): void {
 /**
  * The story image as an ordinary picture, so a long press saves it, with the ways to send it on: the share sheet where the
  * browser has one, and the link to copy (shown to select where the browser will not copy it). A visitor who gave a
- * name can put it on the picture (drawn in their browser, never sent), and what is shared waits for that picture. Inside another app's browser, which cannot do much of this, the way out is to open the site in a real one.
+ * name can put it on the picture (drawn in their browser, never sent), and what is shared waits for that picture. If it
+ * cannot be drawn, the tick comes off and the plain picture is what is shown and shared. Inside another app's browser, which cannot do much of this, the way out is to open the site in a real one.
  */
 export function StoryShare({ seedKey, won, playedMs, siteUrl }: Props) {
     const { name: monster } = monsterName(seedKey);
@@ -37,6 +38,9 @@ export function StoryShare({ seedKey, won, playedMs, siteUrl }: Props) {
     // The story is the server's. Offline the ending is complete without it, so it leaves no broken image behind.
     const [failed, setFailed] = useState(false);
     const [copied, setCopied] = useState<'copied' | 'failed' | null>(null);
+    useEffect(() => {
+        if (story.failed) setWithName(false);
+    }, [story.failed]);
     const link = monsterLink(siteUrl, seedKey);
     const verdict = won ? winVerdict(seedKey, monster, playedTime(playedMs)) : loseVerdict(seedKey, monster);
     const payload = sharePayload(navigator, story.file, verdict, link);
@@ -76,11 +80,6 @@ export function StoryShare({ seedKey, won, playedMs, siteUrl }: Props) {
                     Put the name on it
                 </label>
             )}
-            {withName && story.failed && (
-                <p role="status" className="m-0 text-xs text-gold">
-                    The name would not go on. This is the plain picture.
-                </p>
-            )}
             <div className="flex w-full gap-2">
                 {payload !== null && (
                     <button
@@ -106,7 +105,7 @@ export function StoryShare({ seedKey, won, playedMs, siteUrl }: Props) {
                     readOnly
                     value={link}
                     aria-label="Link to this monster"
-                    className="min-h-11 w-full border-2 border-ink bg-paper px-2 text-base"
+                    className="min-h-11 w-full border-2 border-ink bg-paper px-2 text-base text-ink"
                     onFocus={(event) => event.currentTarget.select()}
                 />
             )}
