@@ -16,6 +16,13 @@ describe('buildSeedKey', () => {
     it('rejects a seed key passed as a single id', () => {
         expect(() => buildSeedKey(['always-busy.replies-k.situationship'])).toThrow(InvalidSeedKey);
     });
+
+    it('rejects an array with an empty slot', () => {
+        const ids = ['always-busy', 'replies-k'];
+        ids.length = 3;
+
+        expect(() => buildSeedKey(ids)).toThrow(InvalidSeedKey);
+    });
 });
 
 describe('parseSeedKey', () => {

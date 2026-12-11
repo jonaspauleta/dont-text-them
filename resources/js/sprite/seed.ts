@@ -42,7 +42,8 @@ function knownFlags(ids: readonly string[], source: string): Flag[] {
         throw new InvalidSeedKey(`A seed key has ${FLAGS_PER_MONSTER} flag ids, not ${ids.length}: "${source}".`);
     }
 
-    return ids.map((id) => {
+    // Array.from visits empty slots of a sparse array, which map would skip.
+    return Array.from(ids, (id) => {
         const flag = flagsById.get(id);
         if (flag === undefined) {
             throw new InvalidSeedKey(`Unknown flag "${id}" in "${source}".`);
