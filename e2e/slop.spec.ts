@@ -196,6 +196,29 @@ test('at 200% zoom the line leaves the controls room for their buttons', async (
     expect(scroller!.height).toBeGreaterThanOrEqual(80);
 });
 
+// The strip is one line tall at that size, so the rest of the line is reached by scrolling it, never cut off.
+test('at 200% zoom the whole line can still be read', async ({ page }) => {
+    await page.setViewportSize({ width: 160, height: 284 });
+    await openGame(page);
+    await pickFlags(page);
+    await playUntil(page, 'ex-fight', 'best');
+    const strip = page.getByLabel('Controls').locator('> div').last();
+    const link = strip.locator('a[href="/slop"]');
+
+    await strip.evaluate((element) => element.scrollTo(0, element.scrollHeight));
+    const [stripBox, linkBox] = await Promise.all([strip.boundingBox(), link.boundingBox()]);
+    expect(linkBox!.y + linkBox!.height).toBeLessThanOrEqual(stripBox!.y + stripBox!.height);
+    expect(slop.footer.map(filled)).toContain(await link.textContent());
+});
+
+test('on a phone the whole line shows without scrolling', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto('/');
+    const strip = page.getByLabel('Controls').locator('> div').last();
+
+    expect(await strip.evaluate((element) => element.scrollHeight - element.clientHeight)).toBeLessThanOrEqual(0);
+});
+
 test('the receipts page ends with a line from the footer and the way back, and names no one', async ({ page }) => {
     await page.goto('/slop');
     const footer = page.locator('footer');
