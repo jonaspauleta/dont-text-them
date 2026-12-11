@@ -6,7 +6,10 @@ visitors for 5 minutes. It passes with 95% of messages within 500 ms and under 1
 ## Local
 
 Run on 2026-12-11 on an Apple M6 with 24 GB of memory, macOS 27.2.1, against the release build and the local Reverb
-server (`reverb:start`). Everything ran on one machine, so latency here is the server's own cost, not the network's.
+server (`reverb:start`). Everything ran on one machine, so latency here is the server's own cost, not the network's. The 36 ms figure is from this
+one run on this one machine: the same clock stamped each message and read its arrival, and nothing here measures a
+network or a second host. A run across hosts needs clocks that are synchronised, and the load test now fails when a
+message arrives before it was sent, which a clock ahead of the test's would cause.
 The file-descriptor limit was already 1,048,576, so nothing had to be raised.
 
 | Measure | Result |
@@ -23,7 +26,8 @@ The file-descriptor limit was already 1,048,576, so nothing had to be raised.
 | Latency p99 | 39 ms |
 | Verdict | Pass |
 
-The summary line the load test printed:
+The summary line the load test printed, before it also counted `negative_latencies` (messages that arrived before they
+were sent, which fail the run):
 
 ```json
 {"clients":2000,"opened":2000,"subscribed":2000,"failed":0,"dropped":0,"drop_rate":0,"protocol_errors":0,"expected":2400000,"received":2400000,"loss_rate":0,"p50_ms":22,"p95_ms":36,"p99_ms":39}

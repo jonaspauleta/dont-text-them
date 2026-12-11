@@ -21,6 +21,8 @@ export interface Measurements {
     failed: number;
     dropped: number;
     protocol_errors: number;
+    /** Pulses that arrived before their send time, which only a publisher clock ahead of this one can explain. */
+    negative_latencies: number;
     expected: number;
     latencies: number[];
 }
@@ -33,6 +35,7 @@ export interface Summary {
     dropped: number;
     drop_rate: number;
     protocol_errors: number;
+    negative_latencies: number;
     expected: number;
     received: number;
     loss_rate: number;
@@ -47,6 +50,11 @@ export function percentile(sorted: readonly number[], p: number): number | null 
     }
 
     return sorted[Math.max(0, Math.ceil((p / 100) * sorted.length) - 1)];
+}
+
+/** The delay of a Pulse, or null when it arrived before it was sent: the two clocks disagree, so it measures nothing. */
+export function latencyOf(sentAtMs: number, receivedAtMs: number): number | null {
+    return receivedAtMs >= sentAtMs ? receivedAtMs - sentAtMs : null;
 }
 
 /** The publisher's schedule, not what arrived, decides how many messages each connected window should hold. */
@@ -77,6 +85,7 @@ export function summarize({
     failed,
     dropped,
     protocol_errors,
+    negative_latencies,
     expected,
     latencies,
 }: Measurements): Summary {
@@ -93,6 +102,7 @@ export function summarize({
         dropped,
         drop_rate: clients === 0 ? 0 : dropped / clients,
         protocol_errors,
+        negative_latencies,
         expected,
         received,
         loss_rate: expected === 0 ? 0 : lost / expected,
@@ -113,6 +123,11 @@ export function failures(summary: Summary): string[] {
     }
     if (summary.protocol_errors > 0) {
         reasons.push(`${summary.protocol_errors} malformed or repeated frames`);
+    }
+    if (summary.negative_latencies > 0) {
+        reasons.push(
+            `${summary.negative_latencies} latency samples were negative: the publisher's clock is ahead of the test's`,
+        );
     }
     if (summary.loss_rate > MAX_LOSS_RATE) {
         reasons.push(

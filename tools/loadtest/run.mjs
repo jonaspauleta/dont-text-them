@@ -2,12 +2,16 @@
 // Opens --clients Pusher-protocol connections to a Reverb server, --ramp a second, and subscribes each to `live`.
 // Once every connection has subscribed it measures the Pulse broadcasts (`cargo run -- live:pulse --rate=<rate>`,
 // started first and run longer than this test) for --seconds, against the publisher's schedule of --rate a second.
+// The latency of a Pulse is this machine's clock minus the publisher's timestamp, so both must tell the same time: run
+// them on one machine, or on hosts whose clocks are synchronised, and know that the answer is only as good as that. A Pulse
+// that arrives before it was sent fails the run, because it shows the clocks disagree.
 // Prints progress to stderr and one JSON summary line to stdout.
 // Exit code: 0 on a pass; 1 when connections failed, drops or lost messages are above 1%, p95 latency is above
-// 500 ms (lost messages rank as never arriving) or a frame was malformed or repeated; 2 on bad usage.
+// 500 ms (lost messages rank as never arriving), a frame was malformed or repeated or a latency was negative; 2 on bad
+// usage.
 import { parseArgs } from 'node:util';
 
-import { expectedDeliveries, failures, readPulse, summarize } from './stats.ts';
+import { expectedDeliveries, failures, latencyOf, readPulse, summarize } from './stats.ts';
 
 const USAGE =
     'Usage: npm run loadtest -- --url <ws url> --key <app key> [--clients 2000] [--seconds 300] [--ramp 100] [--rate 4]';
@@ -27,6 +31,7 @@ try {
 const clients = [];
 const latencies = [];
 let protocolErrors = 0;
+let negativeLatencies = 0;
 let windowStart = Infinity;
 let windowEnd = Infinity;
 
@@ -72,6 +77,7 @@ const summary = summarize({
     failed: options.clients - subscribed.length,
     dropped: subscribed.filter((client) => client.closedAt !== null && client.closedAt <= windowEnd).length,
     protocol_errors: protocolErrors,
+    negative_latencies: negativeLatencies,
     expected: expectedDeliveries(
         options.rate,
         subscribed.map((client) => ({ from: windowStart, to: Math.min(client.closedAt ?? windowEnd, windowEnd) })),
@@ -154,7 +160,12 @@ function record(client, pulse) {
     }
     client.seen.add(pulse.seq);
     if (measured(client) && pulse.sent_at_ms >= windowStart && pulse.sent_at_ms < windowEnd) {
-        latencies.push(Date.now() - pulse.sent_at_ms);
+        const latency = latencyOf(pulse.sent_at_ms, Date.now());
+        if (latency === null) {
+            negativeLatencies++;
+        } else {
+            latencies.push(latency);
+        }
     }
 }
 

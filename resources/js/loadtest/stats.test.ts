@@ -1,6 +1,13 @@
 import { describe, expect, it } from 'vite-plus/test';
 
-import { expectedDeliveries, failures, percentile, readPulse, summarize } from '../../../tools/loadtest/stats.ts';
+import {
+    expectedDeliveries,
+    failures,
+    latencyOf,
+    percentile,
+    readPulse,
+    summarize,
+} from '../../../tools/loadtest/stats.ts';
 
 describe('percentile', () => {
     it('picks the nearest rank from sorted values', () => {
@@ -29,6 +36,17 @@ describe('expectedDeliveries', () => {
 
     it('counts nothing for a window that never opened', () => {
         expect(expectedDeliveries(4, [{ from: 1000, to: 500 }])).toBe(0);
+    });
+});
+
+describe('latencyOf', () => {
+    it("is the time from the publisher's send to the receipt", () => {
+        expect(latencyOf(1000, 1036)).toBe(36);
+        expect(latencyOf(1000, 1000)).toBe(0);
+    });
+
+    it('is nothing for a Pulse that arrived before it was sent, which only two clocks that disagree can show', () => {
+        expect(latencyOf(1036, 1000)).toBeNull();
     });
 });
 
@@ -62,6 +80,7 @@ describe('summarize', () => {
             failed: 0,
             dropped: 1,
             protocol_errors: 0,
+            negative_latencies: 0,
             expected: 5,
             latencies: [30, 10, 20, 40],
         });
@@ -74,6 +93,7 @@ describe('summarize', () => {
             dropped: 1,
             drop_rate: 0.25,
             protocol_errors: 0,
+            negative_latencies: 0,
             expected: 5,
             received: 4,
             loss_rate: 0.2,
@@ -91,6 +111,7 @@ describe('summarize', () => {
             failed: 0,
             dropped: 0,
             protocol_errors: 0,
+            negative_latencies: 0,
             expected: 1000,
             latencies: Array.from({ length: 990 }, (_, i) => (i < 941 ? 100 : 600)),
         });
@@ -109,6 +130,7 @@ describe('failures', () => {
         failed: 0,
         dropped: 2,
         protocol_errors: 0,
+        negative_latencies: 0,
         expected: 100,
         latencies: Array.from({ length: 99 }, () => 500),
     });
@@ -133,6 +155,12 @@ describe('failures', () => {
         expect(failures({ ...passing, subscribed: 150, failed: 50, protocol_errors: 2 })).toEqual([
             'subscribed 150 of 200 connections (50 failed)',
             '2 malformed or repeated frames',
+        ]);
+    });
+
+    it('fails when a latency sample was negative, since the two clocks cannot be compared', () => {
+        expect(failures({ ...passing, negative_latencies: 3 })).toEqual([
+            "3 latency samples were negative: the publisher's clock is ahead of the test's",
         ]);
     });
 
