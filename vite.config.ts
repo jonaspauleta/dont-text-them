@@ -15,6 +15,9 @@ export default defineConfig({
         singleQuote: true,
         ignorePatterns: ['**/*.md', 'resources/views/**', 'content/**', 'docs/**', 'slop/**'],
     },
+    test: {
+        include: ['resources/js/**/*.test.ts', 'tools/**/*.test.ts'],
+    },
     plugins: lazyPlugins(() => [
         laravel({
             input: 'resources/js/app.tsx',

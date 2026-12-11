@@ -1,64 +1,44 @@
-# dont-text-them
+# Don't Text Them
 
-## Development
+Your ex is a pixel monster. Beat it before you text it.
 
-Requires Rust 1.100.1 (pinned in `rust-toolchain.toml`), Node 24, and a PostgreSQL server at `DATABASE_URL` for the test suite (`refresh_database` creates an isolated database per test).
+A small browser game. The server is [Laravel for Rust](https://laravel.com/rust); the page is Inertia, React and TypeScript. It needs no database, sets no cookies and stores nothing in the browser.
 
-```shell
-# Install
-cp .env.example .env            # then set APP_KEY (laravel new generates one)
+## Install
+
+Requires Rust 1.100.1 (pinned in `rust-toolchain.toml`) and Node 24.
+
+```sh
 npm ci
-
-# Build
-npm run build                   # frontend assets into public/build
-cargo build --release
-
-# Check
-cargo fmt --check
-cargo clippy --all-targets -- -D warnings
-npm run types:check && npm run check
-
-# Test
-cargo test
-
-# Run (SERVER_PORT defaults to 8000)
-SERVER_PORT=8787 ./target/release/dont-text-them
-curl -i http://127.0.0.1:8787/up
+cp .env.example .env
+cargo run -- key:generate
+npx playwright install chromium
 ```
 
-For live reload during development: `~/.laravel/bin/laravel dev` (server, queue worker and Vite).
+## Build
 
----
+```sh
+npm run build
+cargo build --release
+```
 
-## About Laravel
+## Run
 
-Laravel for Rust is a full-stack web framework built for ambitious applications. We believe building software should be a productive, rewarding experience from day one. Laravel gives you everything you need out of the box by handling the foundational pieces of modern web development, such as:
+```sh
+SERVER_PORT=8787 ./target/release/dont-text-them
+```
 
-- [Simple, fast routing engine](https://laravel.com/rust/docs/routing).
-- Modern frontends in React or Vue with [Inertia](https://laravel.com/rust/docs/inertia).
-- Expressive [request validation](https://laravel.com/rust/docs/validation).
-- Multiple back-ends for [session](https://laravel.com/rust/docs/session) and [cache](https://laravel.com/rust/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/rust/docs/models).
-- Database agnostic [schema migrations](https://laravel.com/rust/docs/migrations).
-- [Robust background job processing](https://laravel.com/rust/docs/queues).
-- [Concurrent task management](https://laravel.com/rust/docs/tasks).
-- [Durable, fault-tolerant workflows](https://laravel.com/rust/docs/workflows).
-- [Real-time event broadcasting](https://laravel.com/rust/docs/broadcasting).
+Then open http://127.0.0.1:8787. For development with hot reload, run `npm run dev`.
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+## Test
 
-## Learning Laravel
-
-Laravel for Rust has extensive and thorough [documentation](https://laravel.com/rust/docs), making it a breeze to get started with the framework. If you're new to Laravel for Rust, start with the [installation guide](https://laravel.com/rust/docs/installation).
-
-## Code of Conduct
-
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
-
-## Security Vulnerabilities
-
-Please review [our security policy](https://github.com/laravel/rust/security/policy) on how to report security vulnerabilities.
-
-## License
-
-Laravel for Rust is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+| Kind | Command |
+| --- | --- |
+| Rust format | `cargo fmt --check` |
+| Rust lint | `cargo clippy --all-targets -- -D warnings` |
+| Rust feature tests | `cargo test` |
+| TypeScript types | `npm run types:check` |
+| TypeScript lint and format | `npm run check` |
+| TypeScript unit tests (Vitest) | `npm test` |
+| First-load size budget (after `npm run build`) | `npm run budget` |
+| Browser tests (Playwright, after both builds) | `npm run e2e` |

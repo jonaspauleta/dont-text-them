@@ -13,28 +13,14 @@ concurrency:
     cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
-    rust:
-        name: Rust
+    ci:
+        name: Checks and tests
         runs-on: ubuntu-latest
-        services:
-            postgres:
-                image: postgres:18-alpine
-                env:
-                    POSTGRES_PASSWORD: password
-                    POSTGRES_DB: laravel
-                ports:
-                    - 5432:5432
-                options: >-
-                    --health-cmd "pg_isready -U postgres"
-                    --health-interval 5s
-                    --health-timeout 5s
-                    --health-retries 10
         env:
             CARGO_TERM_COLOR: always
             CARGO_INCREMENTAL: 0
             # Override .cargo/config.toml's shared local build-dir for rust-cache...
             CARGO_BUILD_BUILD_DIR: '{workspace-root}/target'
-            DATABASE_URL: postgres://postgres:password@127.0.0.1:5432/laravel
         steps:
             - uses: actions/checkout@v7
 
@@ -42,24 +28,9 @@ jobs:
               with:
                   components: rustfmt, clippy
 
-            - name: Check formatting
-              run: cargo fmt --check
-
             - uses: Swatinem/rust-cache@v2
               with:
                   cache-on-failure: true
-
-            - name: Lint
-              run: cargo clippy --all-targets -- -D warnings
-
-            - name: Test
-              run: cargo test
-
-    frontend:
-        name: Frontend
-        runs-on: ubuntu-latest
-        steps:
-            - uses: actions/checkout@v7
 
             - uses: actions/setup-node@v7
               with:
@@ -69,11 +40,38 @@ jobs:
             - name: Install dependencies
               run: npm ci
 
+            - name: Check Rust formatting
+              run: cargo fmt --check
+
+            - name: Lint Rust
+              run: cargo clippy --all-targets -- -D warnings
+
+            - name: Test Rust
+              run: cargo test
+
             - name: Typecheck
               run: npm run types:check
 
-            - name: Lint and format
+            - name: Lint and format frontend
               run: npm run check
+
+            - name: Unit tests
+              run: npm test
 
             - name: Build assets
               run: npm run build
+
+            - name: Check the first-load budget
+              run: npm run budget
+
+            - name: Build the release binary
+              run: cargo build --release
+
+            - name: Create the environment file
+              run: cp .env.example .env && ./target/release/dont-text-them key:generate
+
+            - name: Install Chromium
+              run: npx playwright install --with-deps chromium
+
+            - name: Browser tests
+              run: npm run e2e
