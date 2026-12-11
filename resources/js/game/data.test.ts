@@ -243,7 +243,7 @@ describe('player moves', () => {
 
     it('gives BLOCK its own line and no effect', () => {
         const block = playerMoves.find((move) => move.name === 'BLOCK');
-        expect(block?.log.trim()).toBeTruthy();
+        expect(block?.log).toBe("You're not ready.");
         expect(block?.power).toBe(0);
         expect(block?.urge).toBe(0);
     });
@@ -311,8 +311,8 @@ describe('copy', () => {
         expect(copy.premise).toEqual([PREMISE]);
     });
 
-    // The owner's quote names a real person, which the content rules otherwise forbid. The brief
-    // fixes this attribution word for word, so it is the one exception.
+    // The owner's quote names a real person, which the content rules otherwise forbid. The spec
+    // (section 16) signs it "Marcus Aurelius, probably", so it is the one exception.
     it("opens the quotes with the owner's and the undercut with its answer", () => {
         expect(copy.quotes[0]).toEqual({
             text: 'You will lose friends, you will lose lovers, you will lose comfort, but if in losing them you find yourself, you have gained more than kings.',
