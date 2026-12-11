@@ -12,6 +12,12 @@ name = "app"
 [dependencies]
 laravel-rust = { version = "=0.3.0", features = ["redis", "reverb"] }
 mimalloc = "0.1"
+png = "0.18"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+[dev-dependencies]
+sha2 = "0.11"
 
 # Line tables keep panic and backtrace locations while making builds faster and binaries smaller.
 [profile.dev]

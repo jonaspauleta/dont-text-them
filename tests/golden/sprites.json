@@ -1,1208 +1,1208 @@
 {
-    "version": 2,
-    "dataSha256": "a0c264a383474ca126b4b41e4c97836360cf9c3a7bee7c91c97010404b36a273",
-    "allSpritesSha256": "9cc4d4dfa6972fcba57169d2dbea650d5a8560a3d8a105d2108888cf8e8516e6",
+    "version": 3,
+    "dataSha256": "dcb4e390a4715c7c90d7c26f4264860483590aea64d0e3ca747b9992c00504ae",
+    "allSpritesSha256": "a439d22a968ce80505bbbe9f1256df0a2a6e63d0bcdbe4d0edba2977f2486bf8",
     "rule": "All 2,024 seed keys in alphabetical order; for i from 0 to 199, the key at index floor(i * 2024 / 200).",
     "vectors": [
         {
             "seedKey": "always-busy.brings-up-2019.closure-coffee",
-            "sha256": "75dbe1c34c27be0d5d588e1d89a714c488910b871eb8e3ea412a10686a357bf9",
-            "name": "THE VANISHING WHATABOUTER",
-            "level": 37
+            "sha256": "30f8076a4f2c84e49dcf7c2c0dc56b729148e7e5c716168abeb94b4cd5d8454d",
+            "name": "THE CAFFEINATED WHATABOUTER",
+            "level": 88
         },
         {
             "seedKey": "always-busy.brings-up-2019.never-says-name",
-            "sha256": "7a0c5611cf9940ab101bcae69353e55453d7ae0d467c7e7c5554d858e9deadd7",
-            "name": "THE VANISHING FORGETTER",
-            "level": 17
+            "sha256": "36a7bbfec7598b9830b22ad882a5c105b71c166e09d206db580dbab9ecbd385a",
+            "name": "THE VANISHING WHATABOUTER",
+            "level": 16
         },
         {
             "seedKey": "always-busy.brings-up-2019.wyd-every-11-days",
-            "sha256": "7b042b7c841fb1452dc7cacd1c1f166165b3c3860e251b74edb45e5d094e1810",
-            "name": "THE DEFLECTING BREADCRUMBER",
-            "level": 21
+            "sha256": "af6a1f1ee098780264e67b6d790859e9cd15fc3c33359c8e542f6edce82df6dd",
+            "name": "THE DEFLECTING GHOSTER",
+            "level": 34
         },
         {
             "seedKey": "always-busy.closure-coffee.never-happened",
-            "sha256": "60d30e88b76001264c7d3714f9aaaca650f54e677fbc7a4ad2ff435dfe6c9e03",
-            "name": "THE VANISHING REWRITER",
-            "level": 96
+            "sha256": "ea90d039be2f16d034802cf4dcd95beec0ef9845d20ce23f30af1a617c5155d3",
+            "name": "THE REVISIONIST CLOSURE SELLER",
+            "level": 69
         },
         {
             "seedKey": "always-busy.closure-coffee.weaponized-boundary",
-            "sha256": "86fc3e8050a4c3f5dc2368cf1e5430c823ea8fa5a1b417898b86d4aed997021b",
-            "name": "THE CAFFEINATED GHOSTER",
-            "level": 10
-        },
-        {
-            "seedKey": "always-busy.healing-podcast.never-happened",
-            "sha256": "840b82e16dbf7d9550a36f2da146f7a72a3874a14e5b535b5e9579e95e1e3d7c",
-            "name": "THE VANISHING SELF-IMPROVER",
-            "level": 54
-        },
-        {
-            "seedKey": "always-busy.healing-podcast.weaponized-boundary",
-            "sha256": "ef2fbc8d5d5351d299d58941683ef322f8f5a52f712909f10e0e63aa2471b2aa",
-            "name": "THE ENLIGHTENED GHOSTER",
-            "level": 51
-        },
-        {
-            "seedKey": "always-busy.hot-and-cold.never-says-name",
-            "sha256": "2fb291af0893c370f150de4e4107e6769c8777d974e1845713cd3b86e3d69b15",
-            "name": "THE NAMELESS HOT-AND-COLD",
-            "level": 62
-        },
-        {
-            "seedKey": "always-busy.hot-and-cold.wyd-every-11-days",
-            "sha256": "1481f8a924e9b35ff8c2743c10ad7c553a59eeca86c5e883ec0ca0f403b12898",
-            "name": "THE BREADCRUMBING GHOSTER",
-            "level": 65
-        },
-        {
-            "seedKey": "always-busy.ive-been-thinking.situationship",
-            "sha256": "b0580b9d113c42fb3b88d129b4c1f03bb03322029db3b61fde516fb43e188b5a",
-            "name": "THE VANISHING MIRROR",
-            "level": 98
-        },
-        {
-            "seedKey": "always-busy.just-seeing-this.likes-the-meme",
-            "sha256": "23878a91827c29552ccbe9b1caa876d199180406459e4d15b200776953f63ec8",
-            "name": "THE INNOCENT TIME TRAVELER",
-            "level": 1
-        },
-        {
-            "seedKey": "always-busy.just-seeing-this.story-viewer",
-            "sha256": "031206b253a49220d7c63d3b71d8e0aa6724bb38af69a1db7f0278e518b17b7a",
-            "name": "THE BELATED GROUP-CHAT SPY",
-            "level": 80
-        },
-        {
-            "seedKey": "always-busy.likes-2019-photo.never-says-name",
-            "sha256": "e4860378014ebf7d41d6f6827af6a992b8c738020c723debe0c865a224fddd14",
-            "name": "THE VANISHING FORGETTER",
-            "level": 60
-        },
-        {
-            "seedKey": "always-busy.likes-2019-photo.wyd-every-11-days",
-            "sha256": "179a2bfc61413432a9a1ce89b1a0e8d7b4ab64a660a689d229daa540af20d1e7",
-            "name": "THE SENTIMENTAL GHOSTER",
-            "level": 3
-        },
-        {
-            "seedKey": "always-busy.likes-the-meme.splits-the-bill",
-            "sha256": "c019f91f6e78bd4f6522768bb9bb674321d945c01a384c9d26caa44cd8c83f03",
-            "name": "THE ITEMIZED BYSTANDER",
+            "sha256": "abf57e097d37aaccae28f1f65f6646cf552e9b63149a60f1ede6422240c3d787",
+            "name": "THE CLINICAL GHOSTER",
             "level": 71
         },
         {
-            "seedKey": "always-busy.love-bombing.not-ready",
-            "sha256": "6c296ac5a0287092c7ebb32dab012f82e24ea5eae010293a6751d72c128685e7",
-            "name": "THE VANISHING PHILOSOPHER",
-            "level": 14
+            "seedKey": "always-busy.healing-podcast.never-happened",
+            "sha256": "7cf14725b987ede0a740378551d246d561dd2519bfaea8ec5962da0537dc2799",
+            "name": "THE REVISIONIST SELF-IMPROVER",
+            "level": 79
         },
         {
-            "seedKey": "always-busy.love-bombing.youre-angry",
-            "sha256": "47f85f0b8e7eb1cf71a8d2827871b7c6018f844ec47addeb527c2457eff73b49",
-            "name": "THE VANISHING PROJECTOR",
-            "level": 85
+            "seedKey": "always-busy.healing-podcast.weaponized-boundary",
+            "sha256": "3c14fd86af29f66a4a049e8029d7b5f2bcd22ca750b43b5d8a1555153b3c7b1d",
+            "name": "THE VANISHING BOUNDARY-SETTER",
+            "level": 16
         },
         {
-            "seedKey": "always-busy.mistake-list.weaponized-boundary",
-            "sha256": "14a0ddf8595ec4dfa8cd527353c07226c5428203c8d70de53154da37db727ae1",
-            "name": "THE LAMINATED BOUNDARY-SETTER",
-            "level": 96
-        },
-        {
-            "seedKey": "always-busy.never-happened.typing-since-march",
-            "sha256": "a6c216aa897dba4f2b73d0221f292d7dd2c2e23b3c7d7249d439e62dd96d4aca",
-            "name": "THE VANISHING REWRITER",
-            "level": 73
-        },
-        {
-            "seedKey": "always-busy.never-says-name.story-viewer",
-            "sha256": "1715adfd338253dbaee7a31b0288b0aa7d95d33081355f91d15b494ad64628b9",
-            "name": "THE NAMELESS GROUP-CHAT SPY",
-            "level": 32
-        },
-        {
-            "seedKey": "always-busy.not-ready.story-viewer",
-            "sha256": "2bf716696342c678f2c8806162652022b281d37994253be4c324fc6fac6c3a88",
-            "name": "THE NONCOMMITTAL GHOSTER",
-            "level": 22
-        },
-        {
-            "seedKey": "always-busy.replies-k.typing-since-march",
-            "sha256": "c1b6bea38160fa09e3c25940c8f14847e5a2240b564bbd5af6b4eb63041cac80",
-            "name": "THE UNSENT GHOSTER",
-            "level": 25
-        },
-        {
-            "seedKey": "always-busy.situationship.weaponized-boundary",
-            "sha256": "02a30f0df8a515bca1e635d10695bf6635410af7c82abf2706b3ca8204e735e5",
-            "name": "THE CLINICAL GHOSTER",
-            "level": 36
-        },
-        {
-            "seedKey": "always-busy.splits-the-bill.story-viewer",
-            "sha256": "41b250bdf69d9c787b1691b2107ac1ab123bb286af89f17e9c10915affef01f9",
-            "name": "THE VANISHING GROUP-CHAT SPY",
-            "level": 65
-        },
-        {
-            "seedKey": "always-busy.story-viewer.youre-angry",
-            "sha256": "6d0a924a22d63fb4d437d2dc3b7abc0bfcd9f7c2b2d958a5fe20c8f272b365ca",
-            "name": "THE PROJECTING GHOSTER",
-            "level": 73
-        },
-        {
-            "seedKey": "brings-up-2019.closure-coffee.healing-podcast",
-            "sha256": "93349d743f2e186deae585a17cc48d88e496ffe63429956fd5d98b6349409afa",
-            "name": "THE CAFFEINATED WHATABOUTER",
-            "level": 92
-        },
-        {
-            "seedKey": "brings-up-2019.closure-coffee.not-ready",
-            "sha256": "1c4cc55e3aba05294413c28f3377522e15827651551a7defd697f3ca78511443",
-            "name": "THE NONCOMMITTAL WHATABOUTER",
-            "level": 57
-        },
-        {
-            "seedKey": "brings-up-2019.closure-coffee.youre-angry",
-            "sha256": "6deb6942f1630a054544769a3ca9579673c3992c2cc3859aec2b776db8aeddf6",
-            "name": "THE DEFLECTING PROJECTOR",
-            "level": 64
-        },
-        {
-            "seedKey": "brings-up-2019.healing-podcast.not-ready",
-            "sha256": "a109c6a45be03ab09710a152265f5cb4642561423a8ec02ad359a44cf477ed10",
-            "name": "THE DEFLECTING PHILOSOPHER",
-            "level": 66
-        },
-        {
-            "seedKey": "brings-up-2019.healing-podcast.youre-angry",
-            "sha256": "778be50740180b15305544755f8aecd73432de06faae29c8581a0b73ef817066",
-            "name": "THE PROJECTING SELF-IMPROVER",
+            "seedKey": "always-busy.hot-and-cold.never-says-name",
+            "sha256": "7ded619cd7c3d08fe23df2e77fa7b2239e6718fe39866cf99a0136eb83fff37a",
+            "name": "THE VANISHING FORGETTER",
             "level": 94
         },
         {
+            "seedKey": "always-busy.hot-and-cold.wyd-every-11-days",
+            "sha256": "772b6dcf8e815805f3fcc9a18e4c58a55815f4793f248190cde0856a784ef6c2",
+            "name": "THE FLUCTUATING BREADCRUMBER",
+            "level": 44
+        },
+        {
+            "seedKey": "always-busy.ive-been-thinking.situationship",
+            "sha256": "6901e708969317bf43f8a69381f326fae7296c9ef8ae3ef9fc8586c1be95f35c",
+            "name": "THE VANISHING MIRROR",
+            "level": 65
+        },
+        {
+            "seedKey": "always-busy.just-seeing-this.likes-the-meme",
+            "sha256": "a712163b1951b0cc7d23548d9137912bf0e2ae41e4fc61da686a995129386cf0",
+            "name": "THE BELATED GHOSTER",
+            "level": 22
+        },
+        {
+            "seedKey": "always-busy.just-seeing-this.story-viewer",
+            "sha256": "965640173ec935650c4a96bbb2ce4d8b8163f5a3fea3f9601ed18526f4c00a22",
+            "name": "THE WATCHFUL GHOSTER",
+            "level": 30
+        },
+        {
+            "seedKey": "always-busy.likes-2019-photo.never-says-name",
+            "sha256": "4cb6bd3d737ad019a817c1f3082dd0bfb05c16c69ed6fe27a463669a4b158875",
+            "name": "THE VANISHING FORGETTER",
+            "level": 26
+        },
+        {
+            "seedKey": "always-busy.likes-2019-photo.wyd-every-11-days",
+            "sha256": "4463fec55bd7f00c2a2561aaa6382845cd74370abbbcca22a836761d50569e2b",
+            "name": "THE VANISHING BREADCRUMBER",
+            "level": 56
+        },
+        {
+            "seedKey": "always-busy.likes-the-meme.splits-the-bill",
+            "sha256": "8f750d89a1dd285fab999a110f85a1d63537d90c1277d40b885b71f9d73ad978",
+            "name": "THE VANISHING BYSTANDER",
+            "level": 93
+        },
+        {
+            "seedKey": "always-busy.love-bombing.not-ready",
+            "sha256": "9795bdac1d850944c0d0eb4fc7797df0924e5d08ecdf3abd6b917d0a8e778ab0",
+            "name": "THE NONCOMMITTAL LOVEBOMBER",
+            "level": 24
+        },
+        {
+            "seedKey": "always-busy.love-bombing.youre-angry",
+            "sha256": "bacdb6da90ad0089aad64d97384d52232f72e106bea77db05fa76669dcc0bf9f",
+            "name": "THE PROJECTING LOVEBOMBER",
+            "level": 45
+        },
+        {
+            "seedKey": "always-busy.mistake-list.weaponized-boundary",
+            "sha256": "7ef861168d9fcc8f78d328d967f401acd7f36679bd5024647ebc0605d560afe9",
+            "name": "THE CLINICAL AUDITOR",
+            "level": 55
+        },
+        {
+            "seedKey": "always-busy.never-happened.typing-since-march",
+            "sha256": "0c9cfb2525e51e7a879a04cd20b8232dce04e8ab358fb5c988988f2d7c55b594",
+            "name": "THE VANISHING DRAFT FOLDER",
+            "level": 8
+        },
+        {
+            "seedKey": "always-busy.never-says-name.story-viewer",
+            "sha256": "7802ac261bd574e0de879ebf4cfe4d8c3b3678d69a0f83f0af476f455c2cc841",
+            "name": "THE WATCHFUL FORGETTER",
+            "level": 54
+        },
+        {
+            "seedKey": "always-busy.not-ready.story-viewer",
+            "sha256": "ef6f895c2aff54e8d0a25173280585cc80568c7f4ca6bf9333f3b26943b05c2e",
+            "name": "THE WATCHFUL GHOSTER",
+            "level": 5
+        },
+        {
+            "seedKey": "always-busy.replies-k.typing-since-march",
+            "sha256": "fa0521cc0c99d0d2d1ff9d5953d250c28463563c2174f40d0fff30365a0ebec5",
+            "name": "THE UNSENT GHOSTER",
+            "level": 24
+        },
+        {
+            "seedKey": "always-busy.situationship.weaponized-boundary",
+            "sha256": "b8e638d4b46e516767b633f4cce5a41647f4941991516fc319f5e3d5ac1f5b64",
+            "name": "THE UNLABELED BOUNDARY-SETTER",
+            "level": 69
+        },
+        {
+            "seedKey": "always-busy.splits-the-bill.story-viewer",
+            "sha256": "89eb6ca7ee16c50f5e21449ceabd06b3e242a73013862ad07a694140519bde91",
+            "name": "THE ITEMIZED GROUP-CHAT SPY",
+            "level": 77
+        },
+        {
+            "seedKey": "always-busy.story-viewer.youre-angry",
+            "sha256": "522af1fdf1651cefe5d02a38a669bf1a6d7b07def6a9792b917164d0a4290b0c",
+            "name": "THE PROJECTING GROUP-CHAT SPY",
+            "level": 15
+        },
+        {
+            "seedKey": "brings-up-2019.closure-coffee.healing-podcast",
+            "sha256": "009b869cff5866325a795accf70a60a561bee890277a00cbafb9f4dbc5c94709",
+            "name": "THE DEFLECTING CLOSURE SELLER",
+            "level": 95
+        },
+        {
+            "seedKey": "brings-up-2019.closure-coffee.not-ready",
+            "sha256": "76728ef04e62d457ae742801ab76c7ed62401d91916bd4c66f79fe9d689c09c6",
+            "name": "THE DEFLECTING PHILOSOPHER",
+            "level": 86
+        },
+        {
+            "seedKey": "brings-up-2019.closure-coffee.youre-angry",
+            "sha256": "2a460332ab46457ad2018bba16c2ead1f16fd17c4c4af27d342df7528bb1d7ae",
+            "name": "THE PROJECTING CLOSURE SELLER",
+            "level": 70
+        },
+        {
+            "seedKey": "brings-up-2019.healing-podcast.not-ready",
+            "sha256": "9067c49e2640a5b6541fda6fa35d31730a13288358caae1503d65452fab5521e",
+            "name": "THE NONCOMMITTAL SELF-IMPROVER",
+            "level": 94
+        },
+        {
+            "seedKey": "brings-up-2019.healing-podcast.youre-angry",
+            "sha256": "7f8355caa193e247466b2eb080601e35f0d5d936ef27f752acca55a72ddc409a",
+            "name": "THE ENLIGHTENED PROJECTOR",
+            "level": 10
+        },
+        {
             "seedKey": "brings-up-2019.hot-and-cold.replies-k",
-            "sha256": "da585b2a88de90a92af4741b1f864c265c77c257dfd436934fb67ff265a402fd",
-            "name": "THE DEFLECTING ONE-WORD",
-            "level": 20
+            "sha256": "b855de9f09920388850958610923888cf983462cd2e4ff9c15b745e50cec5d93",
+            "name": "THE FLUCTUATING WHATABOUTER",
+            "level": 45
         },
         {
             "seedKey": "brings-up-2019.ive-been-thinking.just-seeing-this",
-            "sha256": "3b4fde0d2a834a2137b981be0d0737d51a20e8fca7f25e22069e34b4e7a1f76a",
-            "name": "THE BELATED MIRROR",
-            "level": 80
+            "sha256": "cddd4b2693c6268eea26f24acb91114fe7560bc01bfe1f4e4047195c39560ba6",
+            "name": "THE DEFLECTING MIRROR",
+            "level": 18
         },
         {
             "seedKey": "brings-up-2019.ive-been-thinking.sorry-with-but",
-            "sha256": "35b61507dac4957f138df4c8cca7e75285835c18bc8e52ca54abad51cd1a05d8",
-            "name": "THE CONDITIONAL WHATABOUTER",
-            "level": 38
+            "sha256": "d0a5a6f66779ffb531e8680293f22f90132cff2fbf9ae83a52cbaa2241384e60",
+            "name": "THE NOCTURNAL WHATABOUTER",
+            "level": 98
         },
         {
             "seedKey": "brings-up-2019.just-seeing-this.love-bombing",
-            "sha256": "321c10a207550575c5a28f4c090c064817ff4395abef783641326fb4c8afb2e2",
-            "name": "THE LOVEBOMBING TIME TRAVELER",
-            "level": 51
+            "sha256": "69f6d0dfadbe8223142fe6fcc3ccfc1c0fa67dbf2e787b11944cb67ce7cfe1f9",
+            "name": "THE BELATED LOVEBOMBER",
+            "level": 14
         },
         {
             "seedKey": "brings-up-2019.just-seeing-this.vague-quote",
-            "sha256": "dc96610fbecb939c646002d0e8ee5e65ca6a9fd50edfa62e799e67076cc047ba",
-            "name": "THE VAGUE TIME TRAVELER",
-            "level": 28
+            "sha256": "0a1adea5eaa43e7b455230b2e3c34d25695fc1cb999b71b0d097502899eb7457",
+            "name": "THE BELATED VAGUEPOSTER",
+            "level": 83
         },
         {
             "seedKey": "brings-up-2019.likes-2019-photo.replies-k",
-            "sha256": "0350092653d02f5a5ec770b56968d65de3a5aa4ad034bd87fac6e30298bc8e53",
+            "sha256": "cbfa8504689a6fd61561a18f06ad66870ce85fc9e6efec3449b49d4bf2d21d7e",
             "name": "THE DEFLECTING NOSTALGIC",
-            "level": 35
+            "level": 41
         },
         {
             "seedKey": "brings-up-2019.likes-the-meme.love-bombing",
-            "sha256": "c52c043666a1f5ed55f69d4d552a6956639e430aa8d57c4ce70b5810cc84670f",
+            "sha256": "d22990cfb46e5959bf34695dd2c68952509ed2df0a81b616b93c96995d8aea5f",
             "name": "THE LOVEBOMBING BYSTANDER",
-            "level": 52
+            "level": 92
         },
         {
             "seedKey": "brings-up-2019.likes-the-meme.typing-since-march",
-            "sha256": "b50e5f4d01e5ed12c858b61329fc828b2f23557d23e5de9841df2025bde25377",
-            "name": "THE DEFLECTING DRAFT FOLDER",
-            "level": 83
+            "sha256": "8a9eac9ff811c1256b35260f4d2631720cc64a9d639d2bf39039e3fd959665a5",
+            "name": "THE DEFLECTING BYSTANDER",
+            "level": 37
         },
         {
             "seedKey": "brings-up-2019.love-bombing.situationship",
-            "sha256": "6e3a5f00b3ff4b20f417d6eae4a9c7feefed5abe2b35a280be5edf535328ce43",
-            "name": "THE DEFLECTING LOVEBOMBER",
-            "level": 21
+            "sha256": "9c07ecda0e91f57f76df0b20201f9031cee3a817f3ca73c8f91fcf05fbc3b15b",
+            "name": "THE LOVEBOMBING SITUATIONSHIP",
+            "level": 26
         },
         {
             "seedKey": "brings-up-2019.mistake-list.never-says-name",
-            "sha256": "95326f4c70970e06775be794acb9587ef3c0ac593fd871a0585a2de7e9fa9070",
-            "name": "THE NAMELESS AUDITOR",
-            "level": 90
+            "sha256": "9338e0229e59f342e9aae5bfad78fae6d4386ca3715ad536034ad7153e71cd62",
+            "name": "THE LAMINATED FORGETTER",
+            "level": 40
         },
         {
             "seedKey": "brings-up-2019.mistake-list.wyd-every-11-days",
-            "sha256": "c92f2a1a5f26d529ee6eaa74c2d9d3516b47687ec6bb6ac509e57200dc15296d",
-            "name": "THE BREADCRUMBING WHATABOUTER",
-            "level": 83
+            "sha256": "c61f7596f97bc381c32744a55e0df77df057c8750c9726981308599b660b214b",
+            "name": "THE BREADCRUMBING AUDITOR",
+            "level": 86
         },
         {
             "seedKey": "brings-up-2019.never-happened.vague-quote",
             "sha256": "1a06de0957c13dffd09a270277fd7c27f533c39305ea36226d0d6f2104f1ac5b",
-            "name": "THE VAGUE WHATABOUTER",
-            "level": 47
+            "name": "THE DEFLECTING REWRITER",
+            "level": 90
         },
         {
             "seedKey": "brings-up-2019.never-says-name.vague-quote",
-            "sha256": "aa6930e61e432f796d49a230ef6d850178c2aa9b73f36954a778e38646801b96",
-            "name": "THE NAMELESS WHATABOUTER",
-            "level": 22
+            "sha256": "d9ef3b5afbf4fdc883a511b53a6d2283654a6919c4754b33bac234391015cb23",
+            "name": "THE VAGUE FORGETTER",
+            "level": 75
         },
         {
             "seedKey": "brings-up-2019.not-ready.vague-quote",
-            "sha256": "beca1aa15567497d1a00b79d0e6cd43a393e455f14ca22d795b20c38c25e56b8",
-            "name": "THE NONCOMMITTAL WHATABOUTER",
-            "level": 2
+            "sha256": "ff5a10ba7077484eaff449ac8601d3cea963f1e4006155e5ef7d0a26a6405900",
+            "name": "THE NONCOMMITTAL VAGUEPOSTER",
+            "level": 79
         },
         {
             "seedKey": "brings-up-2019.replies-k.weaponized-boundary",
-            "sha256": "2510b77cb488a860c395f8d26075e2e980c173f7c2256f04c4bbadc7647d4693",
-            "name": "THE MONOSYLLABIC WHATABOUTER",
-            "level": 99
+            "sha256": "2211d35d14f4b586bdfab307edca6d0107c1239ccaec3745862a5a25817ae03e",
+            "name": "THE CLINICAL WHATABOUTER",
+            "level": 26
         },
         {
             "seedKey": "brings-up-2019.situationship.youre-angry",
-            "sha256": "ea15f254ae07c71d894950a05594faab40dd8bddcbf8b336ef6576806a750ef0",
-            "name": "THE UNLABELED PROJECTOR",
-            "level": 85
-        },
-        {
-            "seedKey": "brings-up-2019.splits-the-bill.vague-quote",
-            "sha256": "dbd041a20a09b2edefd61581dc21833eda0fabf3f739e2ef9f398f54cff98340",
-            "name": "THE VAGUE WHATABOUTER",
-            "level": 80
-        },
-        {
-            "seedKey": "brings-up-2019.typing-since-march.weaponized-boundary",
-            "sha256": "ba904e4c28f31672c983af5ab21d4f47e21ae82297989f7b9df6d23278209a40",
-            "name": "THE UNSENT WHATABOUTER",
-            "level": 16
-        },
-        {
-            "seedKey": "closure-coffee.healing-podcast.ive-been-thinking",
-            "sha256": "236103b7d1b6653e148e5f63bc62d3d8a5b4e90785efdc273606c885fb9962ec",
-            "name": "THE NOCTURNAL CLOSURE SELLER",
-            "level": 85
-        },
-        {
-            "seedKey": "closure-coffee.healing-podcast.situationship",
-            "sha256": "c3ec446593712b658f7b80ff2435370718d2be047a8cd1e36cedf6f36b2628cc",
-            "name": "THE CAFFEINATED SITUATIONSHIP",
-            "level": 39
-        },
-        {
-            "seedKey": "closure-coffee.hot-and-cold.likes-2019-photo",
-            "sha256": "79e5390269e7e4b0f240f9292b5a45ded4ae042a345d10148ac763b9dd19e623",
-            "name": "THE FLUCTUATING NOSTALGIC",
-            "level": 99
-        },
-        {
-            "seedKey": "closure-coffee.hot-and-cold.splits-the-bill",
-            "sha256": "6b166eb71f5ac1f66425c3bb6a75843cb55a86ce3c82cc9658d93c563e51e954",
-            "name": "THE ITEMIZED CLOSURE SELLER",
-            "level": 44
-        },
-        {
-            "seedKey": "closure-coffee.ive-been-thinking.love-bombing",
-            "sha256": "d58b53c8a49feceebc462c5026bf7b9b0b29c4e835c83b76a367edca61c617bc",
-            "name": "THE LOVEBOMBING MIRROR",
-            "level": 59
-        },
-        {
-            "seedKey": "closure-coffee.ive-been-thinking.typing-since-march",
-            "sha256": "7cbf06f700ae0bdb214b86c162d77d914de0e221bbd908cea41bf80e5276f025",
-            "name": "THE CAFFEINATED DRAFT FOLDER",
-            "level": 89
-        },
-        {
-            "seedKey": "closure-coffee.just-seeing-this.never-says-name",
-            "sha256": "5d91d964865505e45a0a244b6f6b0a1cbd6de24da8e68db0dd06bfc9161ea9b7",
-            "name": "THE CAFFEINATED FORGETTER",
-            "level": 87
-        },
-        {
-            "seedKey": "closure-coffee.just-seeing-this.wyd-every-11-days",
-            "sha256": "c44bc417939fc095f007870f263ec9f7441610870495116bbeb443a2ee5a6bfb",
-            "name": "THE BELATED BREADCRUMBER",
-            "level": 78
-        },
-        {
-            "seedKey": "closure-coffee.likes-2019-photo.sorry-with-but",
-            "sha256": "328bef8ac174e7f680d26e0e56548c8fe30598e49a93018254a9ac04f5937243",
-            "name": "THE CAFFEINATED NOSTALGIC",
-            "level": 65
-        },
-        {
-            "seedKey": "closure-coffee.likes-the-meme.never-happened",
-            "sha256": "1c6538af0ebe10f4bb614eca8feccf95571a34fca7e8b6cec32b726dc3c36aeb",
-            "name": "THE CAFFEINATED REWRITER",
-            "level": 60
-        },
-        {
-            "seedKey": "closure-coffee.likes-the-meme.weaponized-boundary",
-            "sha256": "d363dde25e208e0b81d35769359f4933463f8cc9547f96ebb79a4c27649cf99e",
-            "name": "THE CAFFEINATED BYSTANDER",
-            "level": 85
-        },
-        {
-            "seedKey": "closure-coffee.love-bombing.story-viewer",
-            "sha256": "9e1e1d333e4127c1b30440401bf0bf711478243431f0ff0995544cc3ff2b0db3",
-            "name": "THE LOVEBOMBING CLOSURE SELLER",
-            "level": 91
-        },
-        {
-            "seedKey": "closure-coffee.mistake-list.situationship",
-            "sha256": "c40f4c625bbbc7369e6e585b79bfafa03267e726e273b8d280aa7e565ac4be76",
-            "name": "THE UNLABELED CLOSURE SELLER",
-            "level": 97
-        },
-        {
-            "seedKey": "closure-coffee.never-happened.not-ready",
-            "sha256": "4af5c2771005a78285da557b28bc2359b434f5560cc13a413400be971d5c6d78",
-            "name": "THE REVISIONIST CLOSURE SELLER",
-            "level": 58
-        },
-        {
-            "seedKey": "closure-coffee.never-happened.youre-angry",
-            "sha256": "7cc23d75dd39c27bfb9b44188d72539341ced394e9df9c83959aaa283806ed8e",
-            "name": "THE REVISIONIST CLOSURE SELLER",
-            "level": 32
-        },
-        {
-            "seedKey": "closure-coffee.never-says-name.wyd-every-11-days",
-            "sha256": "43baec7f415326c043324ff0afc98d8ad3ba1ea377032620388eb4040fe602a0",
-            "name": "THE BREADCRUMBING FORGETTER",
-            "level": 14
-        },
-        {
-            "seedKey": "closure-coffee.not-ready.wyd-every-11-days",
-            "sha256": "73997eb2074b97c2cf928ebcbda59f48c61373780eb85fd03f4a5cb2d220c81c",
-            "name": "THE NONCOMMITTAL BREADCRUMBER",
-            "level": 9
-        },
-        {
-            "seedKey": "closure-coffee.replies-k.youre-angry",
-            "sha256": "ffbf4f1a7356db546eb02e4142bd45f5af92f4a3d545d33e89fd3beb7f5fa272",
-            "name": "THE MONOSYLLABIC CLOSURE SELLER",
-            "level": 22
-        },
-        {
-            "seedKey": "closure-coffee.sorry-with-but.story-viewer",
-            "sha256": "2c2a6cc2e4863b5cd8617129f803aa1d5edc4d1447aa5663713771ba2e8afa6e",
-            "name": "THE CONDITIONAL CLOSURE SELLER",
-            "level": 92
-        },
-        {
-            "seedKey": "closure-coffee.splits-the-bill.youre-angry",
-            "sha256": "b1022e64c1f43f6f3d014cd648c45b085a0d0c463b3d3419b87b92b01723b914",
-            "name": "THE CAFFEINATED ACCOUNTANT",
-            "level": 59
-        },
-        {
-            "seedKey": "closure-coffee.vague-quote.weaponized-boundary",
-            "sha256": "04ad71b744ec56dc2e2eeec27868870439f6a0d280a2e94c6d2eafcefd7771ee",
-            "name": "THE CAFFEINATED BOUNDARY-SETTER",
-            "level": 54
-        },
-        {
-            "seedKey": "healing-podcast.hot-and-cold.love-bombing",
-            "sha256": "d67680b8959934fafea18b4abd9848c4958904d57c243c0dc04cd9a7c70a3992",
-            "name": "THE FLUCTUATING LOVEBOMBER",
+            "sha256": "38b3de5bdef04b8c05cb0f551268b95d1cf8c87968ee1ef6cc794a33afb53ed6",
+            "name": "THE DEFLECTING SITUATIONSHIP",
             "level": 51
         },
         {
-            "seedKey": "healing-podcast.hot-and-cold.typing-since-march",
-            "sha256": "33cea1e18ad6fa76255735a0fa5d3b475cc15ee296946e7aa4a108a5689ee0d6",
-            "name": "THE ENLIGHTENED HOT-AND-COLD",
+            "seedKey": "brings-up-2019.splits-the-bill.vague-quote",
+            "sha256": "bd8bf563dc8eda827433395e0a5603496c714c792348f74c315a315fe173bbe4",
+            "name": "THE VAGUE ACCOUNTANT",
+            "level": 14
+        },
+        {
+            "seedKey": "brings-up-2019.typing-since-march.weaponized-boundary",
+            "sha256": "be13b5173bcd30a103589a0613d996356f4d31da96dbf245785db0b600bfc139",
+            "name": "THE DEFLECTING BOUNDARY-SETTER",
+            "level": 51
+        },
+        {
+            "seedKey": "closure-coffee.healing-podcast.ive-been-thinking",
+            "sha256": "a085bcf92cfead34b450e1e3107a3e38e795b2c8a7e84b53c743ba45941ee6bf",
+            "name": "THE CAFFEINATED MIRROR",
+            "level": 91
+        },
+        {
+            "seedKey": "closure-coffee.healing-podcast.situationship",
+            "sha256": "8b971ca2cb2b28316445c08cca8e43fba851076cc8e62449cdba073ba073c885",
+            "name": "THE UNLABELED SELF-IMPROVER",
+            "level": 75
+        },
+        {
+            "seedKey": "closure-coffee.hot-and-cold.likes-2019-photo",
+            "sha256": "f458a915a16e7694a99901ccbdd2e09f28bbe4f3601c07defb31be1b549a0af3",
+            "name": "THE FLUCTUATING CLOSURE SELLER",
+            "level": 22
+        },
+        {
+            "seedKey": "closure-coffee.hot-and-cold.splits-the-bill",
+            "sha256": "09582c1768dcb41140072c4298a7d30fb4dbc4c63dcfbd2d1dc5b8a8f8331a72",
+            "name": "THE ITEMIZED HOT-AND-COLD",
+            "level": 38
+        },
+        {
+            "seedKey": "closure-coffee.ive-been-thinking.love-bombing",
+            "sha256": "6cdeb06d6a9fe335396eab5afab2570534828bccddcc9bc6f88a2a690f3bcbd7",
+            "name": "THE NOCTURNAL CLOSURE SELLER",
+            "level": 81
+        },
+        {
+            "seedKey": "closure-coffee.ive-been-thinking.typing-since-march",
+            "sha256": "b0d4924beab4f84c5e3324046932e9c0f7f4b96502d952656c0064b9d197686a",
+            "name": "THE CAFFEINATED DRAFT FOLDER",
+            "level": 50
+        },
+        {
+            "seedKey": "closure-coffee.just-seeing-this.never-says-name",
+            "sha256": "b0e1cd98d9a0f239529d3f08c45485f8fb7fb881031496e1dcab1f851cf7b92f",
+            "name": "THE NAMELESS TIME TRAVELER",
+            "level": 7
+        },
+        {
+            "seedKey": "closure-coffee.just-seeing-this.wyd-every-11-days",
+            "sha256": "88a7158ad4dec0d4a1f5466b39f04bfce0bd8168db563a14814715fe2820c251",
+            "name": "THE CAFFEINATED TIME TRAVELER",
+            "level": 2
+        },
+        {
+            "seedKey": "closure-coffee.likes-2019-photo.sorry-with-but",
+            "sha256": "8b88b9a703b6ebd52ef3994303015aace8b68074e1e4460d541d71c5678b8622",
+            "name": "THE SENTIMENTAL CLOSURE SELLER",
+            "level": 22
+        },
+        {
+            "seedKey": "closure-coffee.likes-the-meme.never-happened",
+            "sha256": "0daea5d75916e15e53ec374c742e794373c6c33f1ccbeef3b78ef8b1e74e5812",
+            "name": "THE INNOCENT REWRITER",
             "level": 74
+        },
+        {
+            "seedKey": "closure-coffee.likes-the-meme.weaponized-boundary",
+            "sha256": "085b2aa90515b3434e2fc8995f2632b9e1add1170494865ae5e1d9a6cb037933",
+            "name": "THE CAFFEINATED BOUNDARY-SETTER",
+            "level": 44
+        },
+        {
+            "seedKey": "closure-coffee.love-bombing.story-viewer",
+            "sha256": "b610b7cac6880ad06cbb623af6978c10b18eaf1b2ed4434041b3201682be4659",
+            "name": "THE LOVEBOMBING CLOSURE SELLER",
+            "level": 1
+        },
+        {
+            "seedKey": "closure-coffee.mistake-list.situationship",
+            "sha256": "5d64a76ad1118e1edb110cecfea163aa4c3d23bdcf1ef905a2846c50ff9c0b34",
+            "name": "THE UNLABELED CLOSURE SELLER",
+            "level": 23
+        },
+        {
+            "seedKey": "closure-coffee.never-happened.not-ready",
+            "sha256": "6ffdc73846d5e06f27f763646b5801b57266b571013502619383999ec80b7aa2",
+            "name": "THE NONCOMMITTAL CLOSURE SELLER",
+            "level": 40
+        },
+        {
+            "seedKey": "closure-coffee.never-happened.youre-angry",
+            "sha256": "9f5da5f561c56a07d803b25c97558d3baab9d39c755937aed36b7ca2040c9e5c",
+            "name": "THE PROJECTING CLOSURE SELLER",
+            "level": 56
+        },
+        {
+            "seedKey": "closure-coffee.never-says-name.wyd-every-11-days",
+            "sha256": "f16c38681a76474b55190a6e696c3207c466fbf397db1a5e4e19213ac4877bd7",
+            "name": "THE BREADCRUMBING FORGETTER",
+            "level": 47
+        },
+        {
+            "seedKey": "closure-coffee.not-ready.wyd-every-11-days",
+            "sha256": "1ff4612cbcfcc06d72427c26103d03a88c2447f75c7650557217e2d30307764a",
+            "name": "THE NONCOMMITTAL BREADCRUMBER",
+            "level": 88
+        },
+        {
+            "seedKey": "closure-coffee.replies-k.youre-angry",
+            "sha256": "59953a381750894bd6890c6f66ee32b697182dfc9e472533e473f69f3a67527e",
+            "name": "THE CAFFEINATED ONE-WORD",
+            "level": 84
+        },
+        {
+            "seedKey": "closure-coffee.sorry-with-but.story-viewer",
+            "sha256": "73eb00b50a0d992a4e38fb7d16166716446c19a61cf8296321f536e8073ee385",
+            "name": "THE CONDITIONAL GROUP-CHAT SPY",
+            "level": 88
+        },
+        {
+            "seedKey": "closure-coffee.splits-the-bill.youre-angry",
+            "sha256": "2febe50814a2086a8c48dce98296d1976aca4ec53572790d7d6be09c02b66a5e",
+            "name": "THE ITEMIZED CLOSURE SELLER",
+            "level": 91
+        },
+        {
+            "seedKey": "closure-coffee.vague-quote.weaponized-boundary",
+            "sha256": "54638c563593779fc2ae8593f820f63b426232d656f777709e889529c6af5a71",
+            "name": "THE CAFFEINATED VAGUEPOSTER",
+            "level": 67
+        },
+        {
+            "seedKey": "healing-podcast.hot-and-cold.love-bombing",
+            "sha256": "3417b2302ba984f07431b16b37edcfff48b673843d1daa4bd84871f4b24bc3e2",
+            "name": "THE LOVEBOMBING SELF-IMPROVER",
+            "level": 95
+        },
+        {
+            "seedKey": "healing-podcast.hot-and-cold.typing-since-march",
+            "sha256": "15ab259171cc01e9a150aae6369e38c72b4ff3450f5263f5145d3b44bd9349e2",
+            "name": "THE UNSENT HOT-AND-COLD",
+            "level": 68
         },
         {
             "seedKey": "healing-podcast.ive-been-thinking.never-happened",
             "sha256": "f6544e2be578b399cccd19913843f1e46f456fc85c84838a3842cd6d56253258",
-            "name": "THE ENLIGHTENED REWRITER",
-            "level": 21
-        },
-        {
-            "seedKey": "healing-podcast.ive-been-thinking.weaponized-boundary",
-            "sha256": "8b79bfbbdb648dd487b4e2103b0db9c5ce583c0b9a9a0723b4704c16b09799b4",
             "name": "THE NOCTURNAL SELF-IMPROVER",
-            "level": 57
-        },
-        {
-            "seedKey": "healing-podcast.just-seeing-this.replies-k",
-            "sha256": "a8906d74a334522945e2f8eddb0fa0a1c08fce8b5333b8b0cca531da31ee8a60",
-            "name": "THE MONOSYLLABIC TIME TRAVELER",
-            "level": 31
-        },
-        {
-            "seedKey": "healing-podcast.likes-2019-photo.likes-the-meme",
-            "sha256": "9304763e16721476dd6efc273fa0edd507a824c641803e7dae6deebd62110c66",
-            "name": "THE SENTIMENTAL BYSTANDER",
-            "level": 11
-        },
-        {
-            "seedKey": "healing-podcast.likes-2019-photo.typing-since-march",
-            "sha256": "4fd298b45730425c2fe3e7fd490630b10fb20661e12fd0fe184ded04650bee77",
-            "name": "THE SENTIMENTAL SELF-IMPROVER",
-            "level": 35
-        },
-        {
-            "seedKey": "healing-podcast.likes-the-meme.replies-k",
-            "sha256": "4f3d9e3e7829a3d38460f34406524f32f1f3a631627d2075dc2a5c6f3f8d3109",
-            "name": "THE ENLIGHTENED BYSTANDER",
-            "level": 37
-        },
-        {
-            "seedKey": "healing-podcast.love-bombing.mistake-list",
-            "sha256": "06b2bc94268073641289266b098cc53a3197cf67c9e09551c242e06f8097a63c",
-            "name": "THE LAMINATED LOVEBOMBER",
-            "level": 12
-        },
-        {
-            "seedKey": "healing-podcast.love-bombing.vague-quote",
-            "sha256": "dec34ee18a8aac85bcf409c0ea3718ce101a24390666c25b41f6e9621a8d3550",
-            "name": "THE ENLIGHTENED VAGUEPOSTER",
-            "level": 1
-        },
-        {
-            "seedKey": "healing-podcast.mistake-list.splits-the-bill",
-            "sha256": "249d15503b0dbba43373fb49a49b1d51671496c2dab0802365ab89dcc69a637b",
-            "name": "THE ENLIGHTENED ACCOUNTANT",
-            "level": 12
-        },
-        {
-            "seedKey": "healing-podcast.never-happened.situationship",
-            "sha256": "14b798ef4371612d644b54f4edd181dc2deb197b21a156d4530ed91785a329cf",
-            "name": "THE UNLABELED SELF-IMPROVER",
-            "level": 39
-        },
-        {
-            "seedKey": "healing-podcast.never-says-name.replies-k",
-            "sha256": "09808fc6f393b97ddb3108281d27908cca9d3b584f376e9661797940d2c4ebb8",
-            "name": "THE MONOSYLLABIC SELF-IMPROVER",
-            "level": 7
-        },
-        {
-            "seedKey": "healing-podcast.not-ready.replies-k",
-            "sha256": "9db38eb875c6430053121f02b3d6fcaf98bec53aa4b3b46b70fc84a39ce2d87e",
-            "name": "THE MONOSYLLABIC SELF-IMPROVER",
-            "level": 5
-        },
-        {
-            "seedKey": "healing-podcast.replies-k.situationship",
-            "sha256": "5703252c60a5b00c0a820389a6dde0ae6d3f60fbb4fa2433ae3b2433e4df0c28",
-            "name": "THE ENLIGHTENED SITUATIONSHIP",
-            "level": 99
-        },
-        {
-            "seedKey": "healing-podcast.situationship.story-viewer",
-            "sha256": "da383f811645b8c5ef02ab095d017f504fb650774f86bcffa5553662cb64a1f5",
-            "name": "THE UNLABELED GROUP-CHAT SPY",
-            "level": 55
-        },
-        {
-            "seedKey": "healing-podcast.sorry-with-but.weaponized-boundary",
-            "sha256": "b73f79ae717e0abecd79288ebddbccf30e8e1ab6ab75cf298c6c2808575ef257",
-            "name": "THE ENLIGHTENED BOUNDARY-SETTER",
-            "level": 44
-        },
-        {
-            "seedKey": "healing-podcast.story-viewer.vague-quote",
-            "sha256": "3193f4ad4867ebcc12b7fc3c2245d3a023224da1bb2090435733fc6cf3e412a2",
-            "name": "THE VAGUE GROUP-CHAT SPY",
-            "level": 72
-        },
-        {
-            "seedKey": "healing-podcast.vague-quote.youre-angry",
-            "sha256": "91bb51f3e1883b9cc9065895d6579b4ee98cfe47e6d57ca52f27224a0ea65596",
-            "name": "THE ENLIGHTENED PROJECTOR",
-            "level": 12
-        },
-        {
-            "seedKey": "hot-and-cold.ive-been-thinking.never-says-name",
-            "sha256": "afa4a4f3b6b396182bb3f8aa992bfed3f6e5dc3318f38784f8c78e3163a60312",
-            "name": "THE FLUCTUATING MIRROR",
-            "level": 69
-        },
-        {
-            "seedKey": "hot-and-cold.ive-been-thinking.wyd-every-11-days",
-            "sha256": "e925058f64d3557411a5ac7d687c71c4dc57e2701c59f8a4502e10a26e2ac2e0",
-            "name": "THE NOCTURNAL BREADCRUMBER",
-            "level": 66
-        },
-        {
-            "seedKey": "hot-and-cold.just-seeing-this.situationship",
-            "sha256": "d3e69abbeeb61d52f3fbd1f04524c9c56d643899ba79ecb96b8ca3eec346adbf",
-            "name": "THE BELATED SITUATIONSHIP",
-            "level": 73
-        },
-        {
-            "seedKey": "hot-and-cold.likes-2019-photo.love-bombing",
-            "sha256": "8e8b4260739db8a54d50662d4d99a63b27acd4b75b9910a03985202178e9f1a9",
-            "name": "THE LOVEBOMBING HOT-AND-COLD",
-            "level": 63
-        },
-        {
-            "seedKey": "hot-and-cold.likes-2019-photo.vague-quote",
-            "sha256": "e2802919052b87893200da9ab353fb3da4bf696a0bfd79f07c33c99b20dde7fd",
-            "name": "THE SENTIMENTAL VAGUEPOSTER",
-            "level": 66
-        },
-        {
-            "seedKey": "hot-and-cold.likes-the-meme.situationship",
-            "sha256": "ada5c2d7b592699b298b2b2c467e46ec874b553b2cb445474bbe66e7142c5989",
-            "name": "THE UNLABELED BYSTANDER",
-            "level": 25
-        },
-        {
-            "seedKey": "hot-and-cold.love-bombing.never-happened",
-            "sha256": "6898ffcaf023660afb6e783c5dedd31fdcdde7ad26afa51b413010d08843785e",
-            "name": "THE LOVEBOMBING REWRITER",
-            "level": 33
-        },
-        {
-            "seedKey": "hot-and-cold.love-bombing.weaponized-boundary",
-            "sha256": "657e67f3d647d813529308d94f54c81a7ffb95cb80710a4227224ea0b7045940",
-            "name": "THE FLUCTUATING LOVEBOMBER",
-            "level": 77
-        },
-        {
-            "seedKey": "hot-and-cold.mistake-list.story-viewer",
-            "sha256": "83c39c226c53a691064a650e35004032f3261977c6a9dceec1aa06c560280487",
-            "name": "THE LAMINATED HOT-AND-COLD",
-            "level": 13
-        },
-        {
-            "seedKey": "hot-and-cold.never-happened.sorry-with-but",
-            "sha256": "e214697c5ff20cbea179cb55bd9f3d83359706eeeb7a16e880d1e4b3fe98603c",
-            "name": "THE CONDITIONAL REWRITER",
-            "level": 26
-        },
-        {
-            "seedKey": "hot-and-cold.never-says-name.situationship",
-            "sha256": "6d7523c5619e29739941065131069c090479c1ece92f2fcc0fa0e7cc0934a152",
-            "name": "THE UNLABELED HOT-AND-COLD",
-            "level": 92
-        },
-        {
-            "seedKey": "hot-and-cold.not-ready.situationship",
-            "sha256": "ccd527cdbe17c0cc07ac467047eb163f8e082e9423fb23d1759f1dfa7394160a",
-            "name": "THE NONCOMMITTAL SITUATIONSHIP",
-            "level": 58
-        },
-        {
-            "seedKey": "hot-and-cold.replies-k.splits-the-bill",
-            "sha256": "b5a417ae1239de021eb8048904e7691d30e2cc11e902b699052a3ff952852d6c",
-            "name": "THE FLUCTUATING ONE-WORD",
-            "level": 65
-        },
-        {
-            "seedKey": "hot-and-cold.situationship.typing-since-march",
-            "sha256": "077909eaedda3138dbdbc37a86bdbc8d960159fe55fc816e19f4be909bf5a44e",
-            "name": "THE UNLABELED HOT-AND-COLD",
-            "level": 28
-        },
-        {
-            "seedKey": "hot-and-cold.sorry-with-but.wyd-every-11-days",
-            "sha256": "327c44c829440277d2d2900f70623a48312e159307e98d83195b2bccef1b2700",
-            "name": "THE FLUCTUATING SORRY-NOT-SORRY",
-            "level": 71
-        },
-        {
-            "seedKey": "hot-and-cold.story-viewer.weaponized-boundary",
-            "sha256": "a30d2f0b24de31bbf39527fa7f9d85179dc639ef3416df467a2e7a3cce9360b0",
-            "name": "THE CLINICAL HOT-AND-COLD",
-            "level": 12
-        },
-        {
-            "seedKey": "hot-and-cold.weaponized-boundary.wyd-every-11-days",
-            "sha256": "1b179e76fbff03276c7a6394b4a7410a41369ec852b5fef59aa3edbc4fcfa0d6",
-            "name": "THE BREADCRUMBING HOT-AND-COLD",
-            "level": 2
-        },
-        {
-            "seedKey": "ive-been-thinking.just-seeing-this.replies-k",
-            "sha256": "7d7cce8add4292a05fb23e17811410b50bd4be97f814bc14bb2e887c5e2128ec",
-            "name": "THE NOCTURNAL ONE-WORD",
-            "level": 45
-        },
-        {
-            "seedKey": "ive-been-thinking.likes-2019-photo.likes-the-meme",
-            "sha256": "33dcb7abc465a24883489effae1876f7a761df2323d191e0cbee1b4255902089",
-            "name": "THE NOCTURNAL NOSTALGIC",
-            "level": 74
-        },
-        {
-            "seedKey": "ive-been-thinking.likes-2019-photo.story-viewer",
-            "sha256": "d572497ea4f69e18809f609be30f525b687962d84f0892e4d80aa50ff89123ff",
-            "name": "THE NOCTURNAL GROUP-CHAT SPY",
-            "level": 64
-        },
-        {
-            "seedKey": "ive-been-thinking.likes-the-meme.not-ready",
-            "sha256": "6b307f7563dcbd61bc4d8bc3571781e46aa7fdecc413cb669eb83ab1c30c5fd4",
-            "name": "THE INNOCENT MIRROR",
-            "level": 43
-        },
-        {
-            "seedKey": "ive-been-thinking.love-bombing.mistake-list",
-            "sha256": "137ed5ca53a724df225dd072a8c720ff4f24e95ac9cd5b291531be556776517a",
-            "name": "THE NOCTURNAL AUDITOR",
-            "level": 20
-        },
-        {
-            "seedKey": "ive-been-thinking.love-bombing.vague-quote",
-            "sha256": "66cdfa755a74a26457669b3b368650b1983a40b4460a69e3861d041ce4cf3dd8",
-            "name": "THE LOVEBOMBING VAGUEPOSTER",
-            "level": 19
-        },
-        {
-            "seedKey": "ive-been-thinking.mistake-list.splits-the-bill",
-            "sha256": "3792371b5f6a43084e9d203ae0ba6dac2faf1bf2220e6e12d9b0502106d76148",
-            "name": "THE LAMINATED ACCOUNTANT",
-            "level": 21
-        },
-        {
-            "seedKey": "ive-been-thinking.never-happened.situationship",
-            "sha256": "7462b1b2f71f939b2dd820efa89a30d08b301c9667befd556731e49e55227000",
-            "name": "THE NOCTURNAL REWRITER",
-            "level": 41
-        },
-        {
-            "seedKey": "ive-been-thinking.never-says-name.replies-k",
-            "sha256": "22519d62a8751909ad94dae97b9f364f683979bda635a3cd6c2d5e10d590d0ce",
-            "name": "THE NOCTURNAL ONE-WORD",
-            "level": 97
-        },
-        {
-            "seedKey": "ive-been-thinking.not-ready.replies-k",
-            "sha256": "08ece73c6677ad86e40e157896f39fba971680d5494587d4fb4048126bfc42f9",
-            "name": "THE NOCTURNAL PHILOSOPHER",
-            "level": 60
-        },
-        {
-            "seedKey": "ive-been-thinking.replies-k.situationship",
-            "sha256": "f47ca8a8d36ed2551301c32cb16ae1e9a6abd37389a07ac71025579a9e13a341",
-            "name": "THE MONOSYLLABIC SITUATIONSHIP",
-            "level": 58
-        },
-        {
-            "seedKey": "ive-been-thinking.situationship.splits-the-bill",
-            "sha256": "ea52b509d58f6ac92bbe8d687648e7ce4fc5959ceed51e68bc145d4edb24f15b",
-            "name": "THE ITEMIZED MIRROR",
-            "level": 80
-        },
-        {
-            "seedKey": "ive-been-thinking.sorry-with-but.weaponized-boundary",
-            "sha256": "4e4416c9359694c006a8e185bae4bcad15f51fcc6765a39d86433dd368753e18",
-            "name": "THE NOCTURNAL SORRY-NOT-SORRY",
-            "level": 68
-        },
-        {
-            "seedKey": "ive-been-thinking.story-viewer.vague-quote",
-            "sha256": "defcc51e7f7d206896e5fe8d3c3b4f2984252bb24bace04ec9a6da28fcc3bf26",
-            "name": "THE WATCHFUL VAGUEPOSTER",
-            "level": 65
-        },
-        {
-            "seedKey": "ive-been-thinking.vague-quote.youre-angry",
-            "sha256": "331c93214e57c5e857eea7a124f59b613db3d9d0340cc058e13c366839402984",
-            "name": "THE NOCTURNAL VAGUEPOSTER",
-            "level": 77
-        },
-        {
-            "seedKey": "just-seeing-this.likes-2019-photo.replies-k",
-            "sha256": "a430f0706d744e43e1da715cd655d1c2f4dfdcc3e6155e66f0b866561c1011ba",
-            "name": "THE BELATED ONE-WORD",
-            "level": 42
-        },
-        {
-            "seedKey": "just-seeing-this.likes-the-meme.love-bombing",
-            "sha256": "14b591d6b2f2497fd9a4d2d1fcd9ab1d6b6ac32775aec83450969f7067ca7389",
-            "name": "THE INNOCENT LOVEBOMBER",
-            "level": 86
-        },
-        {
-            "seedKey": "just-seeing-this.likes-the-meme.typing-since-march",
-            "sha256": "099b673885aa2eb53446e40e7a05c20d7fd7f48f9be7a3eb40c6000e0bebfd71",
-            "name": "THE INNOCENT TIME TRAVELER",
-            "level": 33
-        },
-        {
-            "seedKey": "just-seeing-this.love-bombing.situationship",
-            "sha256": "89b37001565dc435fcce355686894364a16f7fec383f8c65c8e951cb3eed7223",
-            "name": "THE LOVEBOMBING TIME TRAVELER",
-            "level": 37
-        },
-        {
-            "seedKey": "just-seeing-this.mistake-list.never-says-name",
-            "sha256": "5de29bc88ed6cdfa40d9b0f383e0c08190b52a1a5bf082be8a919b991274abce",
-            "name": "THE NAMELESS AUDITOR",
-            "level": 50
-        },
-        {
-            "seedKey": "just-seeing-this.mistake-list.youre-angry",
-            "sha256": "afc2e389fc308df3dabd13a7c35e06e08db5cab0eebc84fcece952855bd2675d",
-            "name": "THE BELATED PROJECTOR",
-            "level": 16
-        },
-        {
-            "seedKey": "just-seeing-this.never-happened.weaponized-boundary",
-            "sha256": "e2c0e638311efc8d338374d94750c6e1b2801c82a47ad781d19277a32596fdff",
-            "name": "THE REVISIONIST BOUNDARY-SETTER",
-            "level": 5
-        },
-        {
-            "seedKey": "just-seeing-this.never-says-name.vague-quote",
-            "sha256": "d62bdfa74df8ba5e1c881a5ca85af309da896b8c7998012830c2497efbf92d4b",
-            "name": "THE NAMELESS VAGUEPOSTER",
-            "level": 64
-        },
-        {
-            "seedKey": "just-seeing-this.not-ready.vague-quote",
-            "sha256": "672c7084fb9e6babcca6adf5dec87c262212e4042f30a91e30dc9e138c98d576",
-            "name": "THE BELATED VAGUEPOSTER",
-            "level": 18
-        },
-        {
-            "seedKey": "just-seeing-this.replies-k.weaponized-boundary",
-            "sha256": "268e2549114f5fc1431e4ba13f62c3b6a81d32ddc35d7c55605d328628374aa6",
-            "name": "THE CLINICAL TIME TRAVELER",
-            "level": 29
-        },
-        {
-            "seedKey": "just-seeing-this.situationship.youre-angry",
-            "sha256": "12a4c2b07def73780bd2ae71786e02f3b4e602b205b5f7ad9a9108eb50ceaba1",
-            "name": "THE PROJECTING SITUATIONSHIP",
-            "level": 95
-        },
-        {
-            "seedKey": "just-seeing-this.splits-the-bill.vague-quote",
-            "sha256": "feb01003defccda4fcf344464f3064fd53cc0075ef4ff1192230bcdcd93f51de",
-            "name": "THE VAGUE ACCOUNTANT",
-            "level": 44
-        },
-        {
-            "seedKey": "just-seeing-this.typing-since-march.weaponized-boundary",
-            "sha256": "0cf19e59b99d21b41fc0cf2189b5133ff1868b8be42f0b9d23131429aca2db6a",
-            "name": "THE UNSENT BOUNDARY-SETTER",
-            "level": 12
-        },
-        {
-            "seedKey": "likes-2019-photo.likes-the-meme.mistake-list",
-            "sha256": "d101106d25e551b0c523b23a3235a0f38d5d1f2e3e45907a13596b2c48e705ab",
-            "name": "THE SENTIMENTAL BYSTANDER",
-            "level": 79
-        },
-        {
-            "seedKey": "likes-2019-photo.likes-the-meme.weaponized-boundary",
-            "sha256": "29338c9b2357478c8b1d66ba4bd60afec79f57820e4a23065d5469634e222296",
-            "name": "THE SENTIMENTAL BYSTANDER",
-            "level": 62
-        },
-        {
-            "seedKey": "likes-2019-photo.love-bombing.splits-the-bill",
-            "sha256": "1d6a62d1b7671812e2dcebabcba2f88d07527424c7d5b834d4a83526bc010ce2",
-            "name": "THE ITEMIZED LOVEBOMBER",
-            "level": 26
-        },
-        {
-            "seedKey": "likes-2019-photo.mistake-list.replies-k",
-            "sha256": "2827f2ab1e415b036add1a41a3f3d28757a26a8032b9560973c55f85dad07e8e",
-            "name": "THE MONOSYLLABIC AUDITOR",
-            "level": 97
-        },
-        {
-            "seedKey": "likes-2019-photo.never-happened.never-says-name",
-            "sha256": "58589b9f14212852abc75f7a83efdf54730e241408deec467d1f993470ca7249",
-            "name": "THE NAMELESS REWRITER",
-            "level": 70
-        },
-        {
-            "seedKey": "likes-2019-photo.never-happened.wyd-every-11-days",
-            "sha256": "db004df53496317bf58441479118e923a3ff1370f893529db40cfbcacac30190",
-            "name": "THE SENTIMENTAL REWRITER",
-            "level": 31
-        },
-        {
-            "seedKey": "likes-2019-photo.never-says-name.weaponized-boundary",
-            "sha256": "7486a7017348438631f81f82dd4bf61d8ef7ec74866a9585daac2264094a6820",
-            "name": "THE SENTIMENTAL BOUNDARY-SETTER",
-            "level": 23
-        },
-        {
-            "seedKey": "likes-2019-photo.not-ready.weaponized-boundary",
-            "sha256": "3af109ff38833068162e23d583ab0c8f6587e3ad25c5f6233c67933acd7be975",
-            "name": "THE CLINICAL NOSTALGIC",
-            "level": 95
-        },
-        {
-            "seedKey": "likes-2019-photo.replies-k.wyd-every-11-days",
-            "sha256": "4f923351cc939317ce6454f953b94150ba46407db475e1cced0df226aa5fdbb9",
-            "name": "THE SENTIMENTAL BREADCRUMBER",
-            "level": 96
-        },
-        {
-            "seedKey": "likes-2019-photo.sorry-with-but.story-viewer",
-            "sha256": "972e9eb489a849e023f83e581d72b7803923e30c943cb6decc4c56e3fb48f62d",
-            "name": "THE WATCHFUL SORRY-NOT-SORRY",
-            "level": 38
-        },
-        {
-            "seedKey": "likes-2019-photo.splits-the-bill.wyd-every-11-days",
-            "sha256": "84ef39d9c516c63c8f4a2eb142c3b19dce8a260493a4c497398dd40c8cb04d12",
-            "name": "THE ITEMIZED BREADCRUMBER",
-            "level": 39
-        },
-        {
-            "seedKey": "likes-2019-photo.typing-since-march.youre-angry",
-            "sha256": "d3f6b44ed321fc437cf7472b531790c15a4eb855de1d313947ae3ddf093ec86e",
-            "name": "THE PROJECTING NOSTALGIC",
-            "level": 15
-        },
-        {
-            "seedKey": "likes-the-meme.love-bombing.not-ready",
-            "sha256": "ad2407a9a1aa8d8fcef4d4ba34d6220545aebd004c74a0fd3e9a54df6d2cf9d3",
-            "name": "THE LOVEBOMBING BYSTANDER",
-            "level": 94
-        },
-        {
-            "seedKey": "likes-the-meme.love-bombing.youre-angry",
-            "sha256": "061dcbed2d4362106ff3901384c0f4dcccb8782321fa8e75eacb5b51757a9652",
-            "name": "THE INNOCENT LOVEBOMBER",
-            "level": 3
-        },
-        {
-            "seedKey": "likes-the-meme.mistake-list.vague-quote",
-            "sha256": "8913f8fe3fe9e3f0896244358ce577d7bdf6c7bb57db8db5e4537f87191fa397",
-            "name": "THE INNOCENT AUDITOR",
-            "level": 68
-        },
-        {
-            "seedKey": "likes-the-meme.never-happened.story-viewer",
-            "sha256": "26db4675d69fa863df0feac785a9b1007ac57ea94fc8450f0f8b429c65d65df7",
-            "name": "THE WATCHFUL BYSTANDER",
-            "level": 58
-        },
-        {
-            "seedKey": "likes-the-meme.never-says-name.splits-the-bill",
-            "sha256": "79878162fc7d2884928082c6b444c98e91ccef429967fc12d88f4ace52a78573",
-            "name": "THE ITEMIZED BYSTANDER",
-            "level": 65
-        },
-        {
-            "seedKey": "likes-the-meme.not-ready.story-viewer",
-            "sha256": "d48bed2bb6d48918a80ee3f048d70d2f2511847a20427a18ac6f98422f923a39",
-            "name": "THE WATCHFUL BYSTANDER",
-            "level": 76
-        },
-        {
-            "seedKey": "likes-the-meme.replies-k.typing-since-march",
-            "sha256": "6c5535ff4e7f87ede6ae3e2f76b1254af4f6fc51ab7bb31615decd751088023f",
-            "name": "THE INNOCENT DRAFT FOLDER",
-            "level": 42
-        },
-        {
-            "seedKey": "likes-the-meme.situationship.weaponized-boundary",
-            "sha256": "211dbb0d0ca3ccd796796ef96a9d94272d9b04627deac3de1f9c12546b95ca04",
-            "name": "THE INNOCENT SITUATIONSHIP",
-            "level": 15
-        },
-        {
-            "seedKey": "likes-the-meme.splits-the-bill.story-viewer",
-            "sha256": "3fcc9d6068e814fbb950c4e2568608435f27b979317eb35622408185a647ebf1",
-            "name": "THE ITEMIZED BYSTANDER",
-            "level": 24
-        },
-        {
-            "seedKey": "likes-the-meme.story-viewer.youre-angry",
-            "sha256": "d27526776baf1773001d069188f25e3b218e1bde1f47c3ce1b24d20071d98a1f",
-            "name": "THE INNOCENT GROUP-CHAT SPY",
-            "level": 53
-        },
-        {
-            "seedKey": "likes-the-meme.wyd-every-11-days.youre-angry",
-            "sha256": "13c41f92d9eb06aaf39fe65848069ffa526a5ef926a86dc515f1e835dc76432e",
-            "name": "THE INNOCENT PROJECTOR",
-            "level": 82
-        },
-        {
-            "seedKey": "love-bombing.mistake-list.vague-quote",
-            "sha256": "db401557d84aef1f2d16a58c9cc084bed02d9597a6cf2a32ba78357ad1c523b4",
-            "name": "THE VAGUE AUDITOR",
             "level": 32
         },
         {
-            "seedKey": "love-bombing.never-happened.story-viewer",
-            "sha256": "7097ce151c902833d7f2c58282ca06a5063e575d18d50561a3843c86909cd06a",
-            "name": "THE WATCHFUL REWRITER",
+            "seedKey": "healing-podcast.ive-been-thinking.weaponized-boundary",
+            "sha256": "6f79ecc39c94cf3dff77ca5cf2d2ad07786f9ef64583d3e7914f280d93625834",
+            "name": "THE ENLIGHTENED BOUNDARY-SETTER",
+            "level": 40
+        },
+        {
+            "seedKey": "healing-podcast.just-seeing-this.replies-k",
+            "sha256": "f73e3bd9e49ee7abe1abd6efc1676e9327749f1caf4265689d30accbb83f6a55",
+            "name": "THE BELATED SELF-IMPROVER",
+            "level": 1
+        },
+        {
+            "seedKey": "healing-podcast.likes-2019-photo.likes-the-meme",
+            "sha256": "97c848ccb9a85bd5661878071b5a04a645e14de7109ddea841657a2b41030b9a",
+            "name": "THE ENLIGHTENED NOSTALGIC",
+            "level": 10
+        },
+        {
+            "seedKey": "healing-podcast.likes-2019-photo.typing-since-march",
+            "sha256": "fe9ec0c3e7ac46c01cf451ffe3f76699ed94e56693f378d036d921bfb1a8751a",
+            "name": "THE SENTIMENTAL SELF-IMPROVER",
+            "level": 12
+        },
+        {
+            "seedKey": "healing-podcast.likes-the-meme.replies-k",
+            "sha256": "417db034a973277fe210bc89bf9bdc559a7f795fc4e765b7c8f682b347ce26bd",
+            "name": "THE INNOCENT SELF-IMPROVER",
+            "level": 55
+        },
+        {
+            "seedKey": "healing-podcast.love-bombing.mistake-list",
+            "sha256": "c5c0d3894b2786ee1901cd19733ba68865881f76f879a8e367647cb09d18c695",
+            "name": "THE ENLIGHTENED AUDITOR",
+            "level": 6
+        },
+        {
+            "seedKey": "healing-podcast.love-bombing.vague-quote",
+            "sha256": "c563229418edd5a7af0b977097440bebfcb39408afb3a780f1d7a41276291d5f",
+            "name": "THE ENLIGHTENED LOVEBOMBER",
+            "level": 27
+        },
+        {
+            "seedKey": "healing-podcast.mistake-list.splits-the-bill",
+            "sha256": "ddfb0a3710296fe822565ef1b295d555b94e765ee04e033f4a2b24cafd5a4c2d",
+            "name": "THE LAMINATED SELF-IMPROVER",
+            "level": 36
+        },
+        {
+            "seedKey": "healing-podcast.never-happened.situationship",
+            "sha256": "026325f8b24132f10d71d01014facaafc1012b180615913d65e164e197782f5a",
+            "name": "THE UNLABELED SELF-IMPROVER",
+            "level": 19
+        },
+        {
+            "seedKey": "healing-podcast.never-says-name.replies-k",
+            "sha256": "482c8fcfca559526fd9316bc0446a61e7d8e9a63dcdb7ba45a4bdf91aeab15f2",
+            "name": "THE MONOSYLLABIC SELF-IMPROVER",
+            "level": 13
+        },
+        {
+            "seedKey": "healing-podcast.not-ready.replies-k",
+            "sha256": "043f061eae4fc1385721b45e000e4d4ee4af665a459a4ec983e969599c828510",
+            "name": "THE ENLIGHTENED PHILOSOPHER",
+            "level": 88
+        },
+        {
+            "seedKey": "healing-podcast.replies-k.situationship",
+            "sha256": "2cc656fa3be26bbccc70e91a1ac80634575018a9e71dc9e68667e9b9af3782c3",
+            "name": "THE ENLIGHTENED ONE-WORD",
+            "level": 28
+        },
+        {
+            "seedKey": "healing-podcast.situationship.story-viewer",
+            "sha256": "0917a65e84b8c325c9d5400fe32568a0cc27f8330d087d6df00a0de85081ad69",
+            "name": "THE UNLABELED GROUP-CHAT SPY",
+            "level": 93
+        },
+        {
+            "seedKey": "healing-podcast.sorry-with-but.weaponized-boundary",
+            "sha256": "300cadfc1cd6e833306fe1dd5f9bf656a9b9cb003cbfcef068ca25417407080a",
+            "name": "THE CONDITIONAL BOUNDARY-SETTER",
+            "level": 39
+        },
+        {
+            "seedKey": "healing-podcast.story-viewer.vague-quote",
+            "sha256": "a1c856fdd7522b89bf0a7e908997522857e621a48da5da2a7d033c2bb72b5689",
+            "name": "THE WATCHFUL VAGUEPOSTER",
+            "level": 56
+        },
+        {
+            "seedKey": "healing-podcast.vague-quote.youre-angry",
+            "sha256": "e6e750e47a2a1730def73d97a69645e087b8637bc544dd7aa149d064e5a79072",
+            "name": "THE ENLIGHTENED PROJECTOR",
+            "level": 31
+        },
+        {
+            "seedKey": "hot-and-cold.ive-been-thinking.never-says-name",
+            "sha256": "1ace3b398613678bbb4a8353caf596f74399954b65aa83626d019f8e5c238faf",
+            "name": "THE NOCTURNAL FORGETTER",
+            "level": 73
+        },
+        {
+            "seedKey": "hot-and-cold.ive-been-thinking.wyd-every-11-days",
+            "sha256": "abc279a041b27f832bd1fa1ff0d14c343ac7c6fbc408005c2c260196bd6b9e17",
+            "name": "THE BREADCRUMBING MIRROR",
+            "level": 52
+        },
+        {
+            "seedKey": "hot-and-cold.just-seeing-this.situationship",
+            "sha256": "d84e8cd60e8172886bc8a4fd77442f12a0687ef5c8712e40d852bc98beeabace",
+            "name": "THE FLUCTUATING TIME TRAVELER",
+            "level": 84
+        },
+        {
+            "seedKey": "hot-and-cold.likes-2019-photo.love-bombing",
+            "sha256": "4138f35d8db57085dbc1b1db66ad9e9745bd5099f1033ccecf540674f4e22470",
+            "name": "THE SENTIMENTAL LOVEBOMBER",
+            "level": 31
+        },
+        {
+            "seedKey": "hot-and-cold.likes-2019-photo.vague-quote",
+            "sha256": "05186fe76bcd9d6d850fb840a8a75ef63d300509d6ffe848c128c68e7b0d06fa",
+            "name": "THE VAGUE NOSTALGIC",
+            "level": 21
+        },
+        {
+            "seedKey": "hot-and-cold.likes-the-meme.situationship",
+            "sha256": "108a720bd00867f2440b0cf017e0fba9881eaf5c217ef4f2648c083437242842",
+            "name": "THE UNLABELED HOT-AND-COLD",
+            "level": 42
+        },
+        {
+            "seedKey": "hot-and-cold.love-bombing.never-happened",
+            "sha256": "8aab4333b2dfd495aeab44ce5a4e582815e6295792c0de291fb5f5deb29e0c59",
+            "name": "THE FLUCTUATING REWRITER",
+            "level": 92
+        },
+        {
+            "seedKey": "hot-and-cold.love-bombing.weaponized-boundary",
+            "sha256": "e43e9836b970698c4118ef43a6b8bbd87e08434f06be7d62a454ab6dc05c65d9",
+            "name": "THE CLINICAL LOVEBOMBER",
+            "level": 43
+        },
+        {
+            "seedKey": "hot-and-cold.mistake-list.story-viewer",
+            "sha256": "dcefa0aeb8660e72b9d4a35de3de141fb9a0d238d394a94178fd959570cbc5d8",
+            "name": "THE LAMINATED GROUP-CHAT SPY",
+            "level": 65
+        },
+        {
+            "seedKey": "hot-and-cold.never-happened.sorry-with-but",
+            "sha256": "d6584779d46b5b0fe1a724de4e4fe31a83515f65e84e122e9017f93640ea5828",
+            "name": "THE FLUCTUATING REWRITER",
+            "level": 29
+        },
+        {
+            "seedKey": "hot-and-cold.never-says-name.situationship",
+            "sha256": "6ed6899e17d238639fef208d87d54f5261ba4ee6f312f43cff6c5a9741f492cb",
+            "name": "THE FLUCTUATING FORGETTER",
             "level": 68
+        },
+        {
+            "seedKey": "hot-and-cold.not-ready.situationship",
+            "sha256": "51818abb5eecb5275580825350d6bad521c22b8a999dbdfe3dec4aaea7b875e4",
+            "name": "THE NONCOMMITTAL HOT-AND-COLD",
+            "level": 13
+        },
+        {
+            "seedKey": "hot-and-cold.replies-k.splits-the-bill",
+            "sha256": "1263e01073bf022ee72e7dc4acbe37c8848b489d281fd3ec3b2a2d3c2b174b10",
+            "name": "THE FLUCTUATING ACCOUNTANT",
+            "level": 37
+        },
+        {
+            "seedKey": "hot-and-cold.situationship.typing-since-march",
+            "sha256": "084d25e1887e23365ea3adb454e6cb9c005078823e1aa2bafc4bfe1d85795a21",
+            "name": "THE UNLABELED DRAFT FOLDER",
+            "level": 62
+        },
+        {
+            "seedKey": "hot-and-cold.sorry-with-but.wyd-every-11-days",
+            "sha256": "da03039064c12da49888483068eb63d8ef16c0d019884c55fb43913446642a6c",
+            "name": "THE CONDITIONAL HOT-AND-COLD",
+            "level": 67
+        },
+        {
+            "seedKey": "hot-and-cold.story-viewer.weaponized-boundary",
+            "sha256": "43aae44f88fa408e099c1a156ef3ce807011636735ed84c51827948734b9f468",
+            "name": "THE FLUCTUATING BOUNDARY-SETTER",
+            "level": 72
+        },
+        {
+            "seedKey": "hot-and-cold.weaponized-boundary.wyd-every-11-days",
+            "sha256": "f05f7a28aa2485a0616c92e008c86389b682b57a094c6c14639bcf114650d949",
+            "name": "THE FLUCTUATING BOUNDARY-SETTER",
+            "level": 80
+        },
+        {
+            "seedKey": "ive-been-thinking.just-seeing-this.replies-k",
+            "sha256": "f79b20e03fd4743e85ed6d389e3d69f3c2f6c7c5b6f65aaeb403cf84f015d8ca",
+            "name": "THE NOCTURNAL ONE-WORD",
+            "level": 7
+        },
+        {
+            "seedKey": "ive-been-thinking.likes-2019-photo.likes-the-meme",
+            "sha256": "48f94646ad9651b5d7e873ea3c8dc6fe696672bb8295b2b921078e281b7068ca",
+            "name": "THE INNOCENT NOSTALGIC",
+            "level": 26
+        },
+        {
+            "seedKey": "ive-been-thinking.likes-2019-photo.story-viewer",
+            "sha256": "f93780a18479171c9a5f408efd65df78d7269cd881905f92474942e35631736b",
+            "name": "THE WATCHFUL NOSTALGIC",
+            "level": 58
+        },
+        {
+            "seedKey": "ive-been-thinking.likes-the-meme.not-ready",
+            "sha256": "bd26bd022c6e3b7314552ffac419ac6e9b84d550e451bfe682bfad9a68d1c232",
+            "name": "THE INNOCENT PHILOSOPHER",
+            "level": 42
+        },
+        {
+            "seedKey": "ive-been-thinking.love-bombing.mistake-list",
+            "sha256": "6ef91d04a4164726cc86f3f96ff2d43396ea62f7c5834a1df07d94d9d9dd3014",
+            "name": "THE LAMINATED LOVEBOMBER",
+            "level": 40
+        },
+        {
+            "seedKey": "ive-been-thinking.love-bombing.vague-quote",
+            "sha256": "b27aad659fce8fa307476675a93b17f3ed78bf43b6a6b5804c6a6591db7b3af2",
+            "name": "THE VAGUE MIRROR",
+            "level": 42
+        },
+        {
+            "seedKey": "ive-been-thinking.mistake-list.splits-the-bill",
+            "sha256": "120a8b3d1fc2bd6a8ec933bb61127e59d612060f8111ce20f912fe6d9e1e1539",
+            "name": "THE LAMINATED ACCOUNTANT",
+            "level": 68
+        },
+        {
+            "seedKey": "ive-been-thinking.never-happened.situationship",
+            "sha256": "e5eef095bb76672aff4fa899905e737321344c156c91700215612a3ba0a122c6",
+            "name": "THE NOCTURNAL REWRITER",
+            "level": 68
+        },
+        {
+            "seedKey": "ive-been-thinking.never-says-name.replies-k",
+            "sha256": "10d66c9258945cf45f704fbe57dc26093e1376805639b958775a4697de8bc9ef",
+            "name": "THE NAMELESS MIRROR",
+            "level": 59
+        },
+        {
+            "seedKey": "ive-been-thinking.not-ready.replies-k",
+            "sha256": "874a5857708dbd9b53632573c780dba841a5b438fc581ebb5be9e1369d8163b4",
+            "name": "THE NOCTURNAL PHILOSOPHER",
+            "level": 46
+        },
+        {
+            "seedKey": "ive-been-thinking.replies-k.situationship",
+            "sha256": "d5b75d9076f93b4dcde881c9fe7857a8f1f462542a73338f80ca960516ee279c",
+            "name": "THE UNLABELED ONE-WORD",
+            "level": 33
+        },
+        {
+            "seedKey": "ive-been-thinking.situationship.splits-the-bill",
+            "sha256": "22ce31cfb3a20178ba4354a05a3c6996ea4b97c15fe863e5197148dc1684f6e1",
+            "name": "THE UNLABELED ACCOUNTANT",
+            "level": 33
+        },
+        {
+            "seedKey": "ive-been-thinking.sorry-with-but.weaponized-boundary",
+            "sha256": "690b652798906378a5c49ae61439645046ef3eca6d0b026723e2e990519c8772",
+            "name": "THE NOCTURNAL BOUNDARY-SETTER",
+            "level": 63
+        },
+        {
+            "seedKey": "ive-been-thinking.story-viewer.vague-quote",
+            "sha256": "dd7854d436b52a90ca48d95ad329d796b8ae5e03db68272fa1bd5adaeacb9f6a",
+            "name": "THE WATCHFUL VAGUEPOSTER",
+            "level": 71
+        },
+        {
+            "seedKey": "ive-been-thinking.vague-quote.youre-angry",
+            "sha256": "6a67901bb0b5f77f42d9e05b4c078db418e165dac93e32c6fdc6f1958a2bb7e7",
+            "name": "THE NOCTURNAL VAGUEPOSTER",
+            "level": 96
+        },
+        {
+            "seedKey": "just-seeing-this.likes-2019-photo.replies-k",
+            "sha256": "9af252b7b65df978c31f8d43e198c4c2a9cef2af564d3c8dafb6c5035fcb1c75",
+            "name": "THE BELATED ONE-WORD",
+            "level": 93
+        },
+        {
+            "seedKey": "just-seeing-this.likes-the-meme.love-bombing",
+            "sha256": "d64b5c5113077deab1250f8c15167f3e74ed14c433dbff8dd1a4e0499730e750",
+            "name": "THE INNOCENT LOVEBOMBER",
+            "level": 1
+        },
+        {
+            "seedKey": "just-seeing-this.likes-the-meme.typing-since-march",
+            "sha256": "ebc92eea30800d239a0bdbe7bc5704a797d3325d697ab76d859ed7e3461adb7e",
+            "name": "THE BELATED DRAFT FOLDER",
+            "level": 64
+        },
+        {
+            "seedKey": "just-seeing-this.love-bombing.situationship",
+            "sha256": "387e298feaf03c50f3e7570618e00734a0ee0e61cf42a79c10b06a876ec1659e",
+            "name": "THE LOVEBOMBING SITUATIONSHIP",
+            "level": 54
+        },
+        {
+            "seedKey": "just-seeing-this.mistake-list.never-says-name",
+            "sha256": "3aefbba53f2a21267d22275ef2a1d5ed49a4c997cf41dde6ece5d2645761d259",
+            "name": "THE BELATED AUDITOR",
+            "level": 66
+        },
+        {
+            "seedKey": "just-seeing-this.mistake-list.youre-angry",
+            "sha256": "d3e01ec41f034bd463c03b97366d22598c75cbcf3893de4462109d8b65bce62c",
+            "name": "THE LAMINATED PROJECTOR",
+            "level": 59
+        },
+        {
+            "seedKey": "just-seeing-this.never-happened.weaponized-boundary",
+            "sha256": "a8b38297b3b65fee92808ad36327a38ff54020c88d911ead61c94915ccb9b2b3",
+            "name": "THE REVISIONIST BOUNDARY-SETTER",
+            "level": 15
+        },
+        {
+            "seedKey": "just-seeing-this.never-says-name.vague-quote",
+            "sha256": "5a18eb2f363570deb6199282c66e0490f960028fb8b99afcd66a3a87b53f0feb",
+            "name": "THE VAGUE FORGETTER",
+            "level": 13
+        },
+        {
+            "seedKey": "just-seeing-this.not-ready.vague-quote",
+            "sha256": "25ab0a462eb6b80464fc16941e76d1dab99da5502e7f6e618d3c9bfe2449444c",
+            "name": "THE NONCOMMITTAL VAGUEPOSTER",
+            "level": 7
+        },
+        {
+            "seedKey": "just-seeing-this.replies-k.weaponized-boundary",
+            "sha256": "a9505b5fa2baf25407ac4dc559857dab423a5225220a39a8e208c2d815cf31c2",
+            "name": "THE MONOSYLLABIC TIME TRAVELER",
+            "level": 12
+        },
+        {
+            "seedKey": "just-seeing-this.situationship.youre-angry",
+            "sha256": "346a43e4188a3e16ee1f1faf3f75b98948f90cc5d9ab578cc937e7c283c1618c",
+            "name": "THE BELATED SITUATIONSHIP",
+            "level": 28
+        },
+        {
+            "seedKey": "just-seeing-this.splits-the-bill.vague-quote",
+            "sha256": "1939b8220414ea2b035aba49931800f278e7a1b802645e3bf27a4c763f48ff54",
+            "name": "THE VAGUE TIME TRAVELER",
+            "level": 50
+        },
+        {
+            "seedKey": "just-seeing-this.typing-since-march.weaponized-boundary",
+            "sha256": "2e287376e8475cb0e684a1031bd214a1a9a90d2093193cab9323ae62f1bb881b",
+            "name": "THE BELATED DRAFT FOLDER",
+            "level": 45
+        },
+        {
+            "seedKey": "likes-2019-photo.likes-the-meme.mistake-list",
+            "sha256": "cb858c86bb521ffc77cd6eb0c430c5ad6417f5de978b5f8d476f0f57ead537f0",
+            "name": "THE SENTIMENTAL BYSTANDER",
+            "level": 7
+        },
+        {
+            "seedKey": "likes-2019-photo.likes-the-meme.weaponized-boundary",
+            "sha256": "132af4f68681f592faaf6162327b33bc9994baa340e28298d6a516f160f68d4a",
+            "name": "THE CLINICAL NOSTALGIC",
+            "level": 24
+        },
+        {
+            "seedKey": "likes-2019-photo.love-bombing.splits-the-bill",
+            "sha256": "6dc34af0dd704f61f0b7174c82c678c21778343ef177978c7ccc2e95b61c29c8",
+            "name": "THE ITEMIZED LOVEBOMBER",
+            "level": 57
+        },
+        {
+            "seedKey": "likes-2019-photo.mistake-list.replies-k",
+            "sha256": "7d16485b4ed06f52655b61738a972bae5bb647e5a7c8daf647d69f5f74b90dad",
+            "name": "THE MONOSYLLABIC NOSTALGIC",
+            "level": 53
+        },
+        {
+            "seedKey": "likes-2019-photo.never-happened.never-says-name",
+            "sha256": "5023e1e1d5b65d1974f74db4efd9c8268e1097fb5e259739586e6d2d268b0468",
+            "name": "THE NAMELESS NOSTALGIC",
+            "level": 59
+        },
+        {
+            "seedKey": "likes-2019-photo.never-happened.wyd-every-11-days",
+            "sha256": "e54f3bf598d8b40448c6b7a90462f4ee236fe392dbaa5d57acebfb3ef24c3270",
+            "name": "THE BREADCRUMBING REWRITER",
+            "level": 58
+        },
+        {
+            "seedKey": "likes-2019-photo.never-says-name.weaponized-boundary",
+            "sha256": "a8041584e8591557d4c34d31f760ec3b4c4c1a23dfc4bc6a90ccdc33e4d161fb",
+            "name": "THE SENTIMENTAL FORGETTER",
+            "level": 98
+        },
+        {
+            "seedKey": "likes-2019-photo.not-ready.weaponized-boundary",
+            "sha256": "1cc90c11b890989600942f38ce1cd4fbd4b92508b830e8ddc456623895faa9bf",
+            "name": "THE NONCOMMITTAL BOUNDARY-SETTER",
+            "level": 43
+        },
+        {
+            "seedKey": "likes-2019-photo.replies-k.wyd-every-11-days",
+            "sha256": "012ceb599889ad08d9bcebaa581b2a75653780caca8730e2e4eb964b675b9239",
+            "name": "THE BREADCRUMBING NOSTALGIC",
+            "level": 29
+        },
+        {
+            "seedKey": "likes-2019-photo.sorry-with-but.story-viewer",
+            "sha256": "cf6167a232aa5a2127b086f78e1dc19c6b694d0a58bb4390723d32c90fd53755",
+            "name": "THE WATCHFUL NOSTALGIC",
+            "level": 92
+        },
+        {
+            "seedKey": "likes-2019-photo.splits-the-bill.wyd-every-11-days",
+            "sha256": "d9c8c2b4afe28d52a37823197fc10dab81dab6942ad442cbaef7b0f8d640ac5f",
+            "name": "THE BREADCRUMBING NOSTALGIC",
+            "level": 35
+        },
+        {
+            "seedKey": "likes-2019-photo.typing-since-march.youre-angry",
+            "sha256": "ebdf8626ae7b82baa26b0f37c83e0c222af56d5a82cbd62b759cb66c89c7274c",
+            "name": "THE SENTIMENTAL PROJECTOR",
+            "level": 26
+        },
+        {
+            "seedKey": "likes-the-meme.love-bombing.not-ready",
+            "sha256": "2074c18f3402cb6fbfb977c8e8ad25ff6e553d3ebbbbe3caada985b2907a31e9",
+            "name": "THE NONCOMMITTAL LOVEBOMBER",
+            "level": 74
+        },
+        {
+            "seedKey": "likes-the-meme.love-bombing.youre-angry",
+            "sha256": "c832a3f9b68f9aa159fe46b7a5a97799fabbc6e6b853e7e9af3ce50562e4f937",
+            "name": "THE LOVEBOMBING BYSTANDER",
+            "level": 89
+        },
+        {
+            "seedKey": "likes-the-meme.mistake-list.vague-quote",
+            "sha256": "660e9f8377eb19285e2b88bc62aa050b6c1b79747a75eaae5410169b2e1c87a1",
+            "name": "THE LAMINATED BYSTANDER",
+            "level": 32
+        },
+        {
+            "seedKey": "likes-the-meme.never-happened.story-viewer",
+            "sha256": "05b09311b62083afb88e09af59865e2d2dafced99fb2188e5fc4f25115d85efe",
+            "name": "THE REVISIONIST GROUP-CHAT SPY",
+            "level": 84
+        },
+        {
+            "seedKey": "likes-the-meme.never-says-name.splits-the-bill",
+            "sha256": "16eb8c44b2cbb3ced577ae6d31737464fac2abb55631303b1776fcd01204c2f4",
+            "name": "THE ITEMIZED BYSTANDER",
+            "level": 1
+        },
+        {
+            "seedKey": "likes-the-meme.not-ready.story-viewer",
+            "sha256": "d666ea97f535a2a80d2429bcbe6c89d938d1a1e48ef40b5544e0837e3be33e11",
+            "name": "THE WATCHFUL PHILOSOPHER",
+            "level": 59
+        },
+        {
+            "seedKey": "likes-the-meme.replies-k.typing-since-march",
+            "sha256": "46859d49f082f49f24fba3fd2c65553aa239e1c907b4f685d8692bf5938017aa",
+            "name": "THE MONOSYLLABIC BYSTANDER",
+            "level": 15
+        },
+        {
+            "seedKey": "likes-the-meme.situationship.weaponized-boundary",
+            "sha256": "b0862e773fccda5568d36e0445ec6cc7a4dd35a054b93687e3e9a4e8b6f076fc",
+            "name": "THE CLINICAL SITUATIONSHIP",
+            "level": 14
+        },
+        {
+            "seedKey": "likes-the-meme.splits-the-bill.story-viewer",
+            "sha256": "08fd7629c940e6aff732155ca193864a078a2603ae7dc829d1d80571bc0e556d",
+            "name": "THE INNOCENT GROUP-CHAT SPY",
+            "level": 93
+        },
+        {
+            "seedKey": "likes-the-meme.story-viewer.youre-angry",
+            "sha256": "1ed6c6930402155919cf4c25fb2e19926a4e1269216a9cdee31163746565d848",
+            "name": "THE WATCHFUL BYSTANDER",
+            "level": 93
+        },
+        {
+            "seedKey": "likes-the-meme.wyd-every-11-days.youre-angry",
+            "sha256": "f1fb29fd95b22cba25d20174d19262bb4431e81a683137fdc7edcafb47798275",
+            "name": "THE BREADCRUMBING PROJECTOR",
+            "level": 89
+        },
+        {
+            "seedKey": "love-bombing.mistake-list.vague-quote",
+            "sha256": "7c6ae8060f45ec02f0f9b647a8e21b50e9110262595af6f93841818597f707c1",
+            "name": "THE LAMINATED LOVEBOMBER",
+            "level": 10
+        },
+        {
+            "seedKey": "love-bombing.never-happened.story-viewer",
+            "sha256": "fa0661ed0227dfd44b01ac58c9d8b602638286d1b3766d8ea1fd737adef2634f",
+            "name": "THE WATCHFUL LOVEBOMBER",
+            "level": 21
         },
         {
             "seedKey": "love-bombing.never-says-name.splits-the-bill",
             "sha256": "81a00fa96624dd77bafb15c13269ddea920f1bec2653945c70ab0b560e3e0df8",
             "name": "THE LOVEBOMBING FORGETTER",
-            "level": 63
-        },
-        {
-            "seedKey": "love-bombing.not-ready.story-viewer",
-            "sha256": "cf465f2f7c7004fd6754fbac61d31f63fadfec86a896544e07e4df5b5a16b498",
-            "name": "THE NONCOMMITTAL GROUP-CHAT SPY",
-            "level": 3
-        },
-        {
-            "seedKey": "love-bombing.replies-k.typing-since-march",
-            "sha256": "5d10ccfae9997656e05bec819ca36fef15e8da977a125281dab1c9834930e172",
-            "name": "THE MONOSYLLABIC DRAFT FOLDER",
-            "level": 33
-        },
-        {
-            "seedKey": "love-bombing.situationship.weaponized-boundary",
-            "sha256": "0412cf0f99aee2e2fa8877f4ec304886a36cfab4da832ffa75c4db740eedd389",
-            "name": "THE LOVEBOMBING SITUATIONSHIP",
-            "level": 71
-        },
-        {
-            "seedKey": "love-bombing.splits-the-bill.story-viewer",
-            "sha256": "e7b9733e101a626022126293312115180140fededb32cf3fcf557aa3316dbb60",
-            "name": "THE ITEMIZED LOVEBOMBER",
-            "level": 3
-        },
-        {
-            "seedKey": "love-bombing.story-viewer.youre-angry",
-            "sha256": "ef0909b39bdad96399267d593ecc42606d1f2d69458499973573a361f7bc3353",
-            "name": "THE WATCHFUL PROJECTOR",
-            "level": 92
-        },
-        {
-            "seedKey": "love-bombing.wyd-every-11-days.youre-angry",
-            "sha256": "1c6f5fb139e32103269c96f988f1ce3426b0e4132d6720ddda566816621ae487",
-            "name": "THE BREADCRUMBING PROJECTOR",
-            "level": 84
-        },
-        {
-            "seedKey": "mistake-list.never-happened.weaponized-boundary",
-            "sha256": "c777223235034a2722a3f7962b340faf6a7bf6e8c4c666ce6741a7768dd9f736",
-            "name": "THE CLINICAL AUDITOR",
-            "level": 45
-        },
-        {
-            "seedKey": "mistake-list.never-says-name.vague-quote",
-            "sha256": "92576effe560c449dcc213e222ed35d60fbdd01ebf0ba7a3fc447ec99616e591",
-            "name": "THE LAMINATED VAGUEPOSTER",
             "level": 89
         },
         {
-            "seedKey": "mistake-list.not-ready.weaponized-boundary",
-            "sha256": "ee02f49bb487097c11395465f7a064983a944613cebb9aab26817c5667e05947",
-            "name": "THE CLINICAL PHILOSOPHER",
-            "level": 60
+            "seedKey": "love-bombing.not-ready.story-viewer",
+            "sha256": "67de6c41dd5c70913ccefe76041cacdfd52e7e0fd33432f7f7b2ed03f35dea91",
+            "name": "THE NONCOMMITTAL GROUP-CHAT SPY",
+            "level": 52
         },
         {
-            "seedKey": "mistake-list.replies-k.wyd-every-11-days",
-            "sha256": "b48b17169679d3b74af19d81764d827afe0f0f41cb81221eabc5bd507ba9d348",
-            "name": "THE BREADCRUMBING AUDITOR",
-            "level": 12
+            "seedKey": "love-bombing.replies-k.typing-since-march",
+            "sha256": "569b733b4c97d444f33bbf9300ed60fad80857af71061354ddca551faa17c2f3",
+            "name": "THE LOVEBOMBING ONE-WORD",
+            "level": 83
         },
         {
-            "seedKey": "mistake-list.sorry-with-but.splits-the-bill",
-            "sha256": "cf80602f01e60bdf8c7d05f626af32b71d3b08aab6eade3e12249418cff83db2",
-            "name": "THE CONDITIONAL ACCOUNTANT",
-            "level": 91
-        },
-        {
-            "seedKey": "mistake-list.splits-the-bill.weaponized-boundary",
-            "sha256": "ec24beb0cc5abdecc23ee0b688e41a08726e74f999b3476a0c4b87dddc976242",
-            "name": "THE CLINICAL ACCOUNTANT",
-            "level": 47
-        },
-        {
-            "seedKey": "mistake-list.typing-since-march.wyd-every-11-days",
-            "sha256": "075bca59e00adef421eda72472b311519334bf190c06efa3a3a9f344288217e0",
-            "name": "THE LAMINATED DRAFT FOLDER",
-            "level": 56
-        },
-        {
-            "seedKey": "never-happened.never-says-name.situationship",
-            "sha256": "913cb896d1894740b8c823c8f745429821292f2911719589409fce4cb56ecb61",
-            "name": "THE NAMELESS SITUATIONSHIP",
+            "seedKey": "love-bombing.situationship.weaponized-boundary",
+            "sha256": "a7e952d30454aa96f18b28f72199cff931ef74702443399a64227eaa9b6eb6cd",
+            "name": "THE LOVEBOMBING BOUNDARY-SETTER",
             "level": 78
         },
         {
-            "seedKey": "never-happened.not-ready.situationship",
-            "sha256": "bdd93a6aacec013f39a1ac92d122df4410846b1bbead46e46413ab0d980e77c5",
-            "name": "THE UNLABELED PHILOSOPHER",
-            "level": 99
-        },
-        {
-            "seedKey": "never-happened.replies-k.sorry-with-but",
-            "sha256": "591896bceb3824fc40a397c13297ef7cbcbd7588abc79a67dee3945c5ac8f65a",
-            "name": "THE MONOSYLLABIC REWRITER",
-            "level": 1
-        },
-        {
-            "seedKey": "never-happened.situationship.typing-since-march",
-            "sha256": "f470ebca83db18bd29cb057e2f4df0a59bbad68b3e5e3d653073fb9dbfc19a9d",
-            "name": "THE UNLABELED DRAFT FOLDER",
-            "level": 60
-        },
-        {
-            "seedKey": "never-happened.sorry-with-but.wyd-every-11-days",
-            "sha256": "990cef0aed0b1fbf13ccf1ce255b4c5750d638a5636dbe87c3d0d4b153930f7e",
-            "name": "THE BREADCRUMBING SORRY-NOT-SORRY",
-            "level": 50
-        },
-        {
-            "seedKey": "never-happened.story-viewer.weaponized-boundary",
-            "sha256": "357cdf608654f9c101347bf68226540e8b6efcf3ebd5d0ae787904ddb96ba105",
-            "name": "THE CLINICAL REWRITER",
-            "level": 7
-        },
-        {
-            "seedKey": "never-happened.weaponized-boundary.wyd-every-11-days",
-            "sha256": "7a291f7d4037107bdae27f8f44aee8cce71a4671a4730cec7637e02e831996fa",
-            "name": "THE CLINICAL BREADCRUMBER",
-            "level": 43
-        },
-        {
-            "seedKey": "never-says-name.not-ready.weaponized-boundary",
-            "sha256": "78ef3339be4b6d410fb654c6c7248a642e045843da73d1206ee7b7566712d0aa",
-            "name": "THE NONCOMMITTAL FORGETTER",
-            "level": 43
-        },
-        {
-            "seedKey": "never-says-name.replies-k.wyd-every-11-days",
-            "sha256": "c913eb30a29eeca92c81353433fce94febc7706ac9143af0ec880e8a092982de",
-            "name": "THE BREADCRUMBING FORGETTER",
-            "level": 81
-        },
-        {
-            "seedKey": "never-says-name.sorry-with-but.splits-the-bill",
-            "sha256": "275a8ae918cdd61038bdefab83e3e1820e32345880e7fcabd7efa4c49138a51d",
-            "name": "THE ITEMIZED SORRY-NOT-SORRY",
-            "level": 22
-        },
-        {
-            "seedKey": "never-says-name.splits-the-bill.weaponized-boundary",
-            "sha256": "bd3ebf6220b578e34087292e39bcac8b865808af181b61f06cb4a82fbe61ab4e",
-            "name": "THE ITEMIZED FORGETTER",
-            "level": 13
-        },
-        {
-            "seedKey": "never-says-name.typing-since-march.wyd-every-11-days",
-            "sha256": "08b48a86ffe9aced611b8e7bb84ca616525e39ae595ea4e096251412dc160169",
-            "name": "THE BREADCRUMBING DRAFT FOLDER",
-            "level": 60
-        },
-        {
-            "seedKey": "not-ready.replies-k.story-viewer",
-            "sha256": "678e50921ce96768a056f4213f6d0a2862f68dfd872864f1dfe5f1337a38dc8b",
-            "name": "THE NONCOMMITTAL GROUP-CHAT SPY",
-            "level": 62
-        },
-        {
-            "seedKey": "not-ready.situationship.vague-quote",
-            "sha256": "6b208d3b0aca178d12a389b49f49cde9b5e4b812f446c3edb4944c16d57697fa",
-            "name": "THE NONCOMMITTAL SITUATIONSHIP",
-            "level": 57
-        },
-        {
-            "seedKey": "not-ready.sorry-with-but.youre-angry",
-            "sha256": "c44ec662e424559dbff95e5c63bf8c1c21802e3217217e902d298f57d2b93dc4",
-            "name": "THE PROJECTING SORRY-NOT-SORRY",
-            "level": 13
-        },
-        {
-            "seedKey": "not-ready.story-viewer.wyd-every-11-days",
-            "sha256": "9122ce8fe2c16c9b7a099e34839f3f9efd2481185ddb7a7d9e965716c7126da1",
-            "name": "THE NONCOMMITTAL GROUP-CHAT SPY",
-            "level": 56
-        },
-        {
-            "seedKey": "not-ready.weaponized-boundary.youre-angry",
-            "sha256": "1990b14a5f65b3de5d36fe5155914abe347f419523a9fbe98bae64a52251fc6e",
-            "name": "THE PROJECTING PHILOSOPHER",
-            "level": 50
-        },
-        {
-            "seedKey": "replies-k.sorry-with-but.splits-the-bill",
-            "sha256": "a381326c8a04ffb0ffc6fc088f57395e4388dbbc301f708c20d53db147b4d074",
-            "name": "THE MONOSYLLABIC SORRY-NOT-SORRY",
-            "level": 69
-        },
-        {
-            "seedKey": "replies-k.splits-the-bill.weaponized-boundary",
-            "sha256": "6753ee2ac264d8b6b22c8381beead43b03c89ed73cb8782e92f47b912f43c72f",
-            "name": "THE MONOSYLLABIC BOUNDARY-SETTER",
-            "level": 69
-        },
-        {
-            "seedKey": "replies-k.typing-since-march.wyd-every-11-days",
-            "sha256": "e33786aaf4cf0f8e2a57b3d57811d8457a468940a74c9f815766b02eea969c84",
-            "name": "THE BREADCRUMBING ONE-WORD",
-            "level": 1
-        },
-        {
-            "seedKey": "situationship.sorry-with-but.vague-quote",
-            "sha256": "66083d490bec4704fe0f5dc784ad05106f73170ac8461fbef321782dbd047d5f",
-            "name": "THE CONDITIONAL SITUATIONSHIP",
-            "level": 70
-        },
-        {
-            "seedKey": "situationship.story-viewer.typing-since-march",
-            "sha256": "8715759281d2da744cd59207dd1ca467bdf867fad6bba7fd68476dd6c8b5c76c",
-            "name": "THE UNLABELED DRAFT FOLDER",
-            "level": 74
-        },
-        {
-            "seedKey": "situationship.vague-quote.wyd-every-11-days",
-            "sha256": "c514dd60d6debcc252ea696cbb8efa0eca91cf5191902a61c9fe3455ae17059b",
-            "name": "THE VAGUE SITUATIONSHIP",
-            "level": 2
-        },
-        {
-            "seedKey": "sorry-with-but.splits-the-bill.youre-angry",
-            "sha256": "ca014c4db6d3f6a916ef7afb48a323e90c099d73f8b91028de40d4df3d04a224",
-            "name": "THE PROJECTING SORRY-NOT-SORRY",
-            "level": 44
-        },
-        {
-            "seedKey": "sorry-with-but.vague-quote.weaponized-boundary",
-            "sha256": "cd757445f7f2d9d669b54dd7baa006e70e6b5fe264ad2658d6ad7266e812777b",
-            "name": "THE VAGUE SORRY-NOT-SORRY",
-            "level": 19
-        },
-        {
-            "seedKey": "splits-the-bill.story-viewer.youre-angry",
-            "sha256": "d5b1975f2874bad5a0633d8baf26c49a58df6e42fe132f8f5b96b547eb4659a6",
+            "seedKey": "love-bombing.splits-the-bill.story-viewer",
+            "sha256": "494c6525aa9508f104e344f534618f7a86439eecff017930564599d94c1316d5",
             "name": "THE WATCHFUL ACCOUNTANT",
-            "level": 59
+            "level": 93
         },
         {
-            "seedKey": "splits-the-bill.wyd-every-11-days.youre-angry",
-            "sha256": "0674d0d7fab0924ba2d769828c549b25b2b7d81da1431343fee4008af5f958bc",
-            "name": "THE BREADCRUMBING PROJECTOR",
+            "seedKey": "love-bombing.story-viewer.youre-angry",
+            "sha256": "07001d45ae80e5914c1587000409982da23272656bca5d88b3986d26a030d5cc",
+            "name": "THE WATCHFUL LOVEBOMBER",
+            "level": 50
+        },
+        {
+            "seedKey": "love-bombing.wyd-every-11-days.youre-angry",
+            "sha256": "39ae360dd18821824b9eb729e692cdb35e4d71ed3bc7a48dbeae285e18ed4ae6",
+            "name": "THE BREADCRUMBING LOVEBOMBER",
+            "level": 16
+        },
+        {
+            "seedKey": "mistake-list.never-happened.weaponized-boundary",
+            "sha256": "ac05463a298e3bcf4d41baddc9d03a6004503bb0cd169c032473b020f70bb335",
+            "name": "THE CLINICAL REWRITER",
+            "level": 42
+        },
+        {
+            "seedKey": "mistake-list.never-says-name.vague-quote",
+            "sha256": "237d937583af261c8ed3b26865da3ce87225602bbcaed357952b0b5270dd733b",
+            "name": "THE NAMELESS AUDITOR",
+            "level": 45
+        },
+        {
+            "seedKey": "mistake-list.not-ready.weaponized-boundary",
+            "sha256": "3727fe626f319179e272f4ee8f64419c6b16f31b6864ee7c082852911533f9df",
+            "name": "THE NONCOMMITTAL BOUNDARY-SETTER",
+            "level": 33
+        },
+        {
+            "seedKey": "mistake-list.replies-k.wyd-every-11-days",
+            "sha256": "fd3de6aaaee0799e020c7725c9e153032615596f3fdb8b266d9e7352a943416d",
+            "name": "THE MONOSYLLABIC BREADCRUMBER",
+            "level": 11
+        },
+        {
+            "seedKey": "mistake-list.sorry-with-but.splits-the-bill",
+            "sha256": "fd3c932afc884302733ab2fcb0fead982fa809636f331644fc78839b10f99e66",
+            "name": "THE ITEMIZED SORRY-NOT-SORRY",
+            "level": 18
+        },
+        {
+            "seedKey": "mistake-list.splits-the-bill.weaponized-boundary",
+            "sha256": "8d0ebc083b277c688c19ca84550952a949084cc4a9031321ac858c62062d68e4",
+            "name": "THE ITEMIZED AUDITOR",
+            "level": 23
+        },
+        {
+            "seedKey": "mistake-list.typing-since-march.wyd-every-11-days",
+            "sha256": "b04acea7a91b7a4b15b99108488a8dd2899b489f90cc75000bba70f6d3557e69",
+            "name": "THE LAMINATED BREADCRUMBER",
             "level": 92
         },
         {
+            "seedKey": "never-happened.never-says-name.situationship",
+            "sha256": "04ac5c327c18ab9aa3e4a767db43e90d3486bc6d6b28b2af1fb3918da14de04a",
+            "name": "THE REVISIONIST FORGETTER",
+            "level": 33
+        },
+        {
+            "seedKey": "never-happened.not-ready.situationship",
+            "sha256": "2c130fb02c1283eb1525e2606a16ba0926eb1733ac6025443a2da0ab76859fb7",
+            "name": "THE UNLABELED PHILOSOPHER",
+            "level": 91
+        },
+        {
+            "seedKey": "never-happened.replies-k.sorry-with-but",
+            "sha256": "8309bc92aba6bfa184e3cdfdbb00fd058d5eadb7159b49f91b1c35fb8aa3feff",
+            "name": "THE REVISIONIST SORRY-NOT-SORRY",
+            "level": 45
+        },
+        {
+            "seedKey": "never-happened.situationship.typing-since-march",
+            "sha256": "6358537a98a1583e4d6dff77ed0456be412bfb8abeb571c5f1205a0c5887c46b",
+            "name": "THE UNLABELED DRAFT FOLDER",
+            "level": 17
+        },
+        {
+            "seedKey": "never-happened.sorry-with-but.wyd-every-11-days",
+            "sha256": "cab6a587f9880dbc964a4ec722b57426b3f5ea16cfb4ac1da50fd347076e2da2",
+            "name": "THE BREADCRUMBING REWRITER",
+            "level": 40
+        },
+        {
+            "seedKey": "never-happened.story-viewer.weaponized-boundary",
+            "sha256": "000de6fc86be2229f0e19f8d6d0a8f6fe7f561d8d5a39cae3544b48eafa3d655",
+            "name": "THE WATCHFUL BOUNDARY-SETTER",
+            "level": 46
+        },
+        {
+            "seedKey": "never-happened.weaponized-boundary.wyd-every-11-days",
+            "sha256": "bf750ab1cc06cccded26850919902758a2e8fa1b8bdb32d3b64248f81902b412",
+            "name": "THE CLINICAL REWRITER",
+            "level": 77
+        },
+        {
+            "seedKey": "never-says-name.not-ready.weaponized-boundary",
+            "sha256": "16f1cc00b518ffc4c268f8d4c92c57dfe1dfccc55fec2a496055485fa881fa69",
+            "name": "THE NONCOMMITTAL FORGETTER",
+            "level": 94
+        },
+        {
+            "seedKey": "never-says-name.replies-k.wyd-every-11-days",
+            "sha256": "0bc78b5802f6c62c36605a13a01a83b016241fa7aa70670a4ee41c8c09ef016e",
+            "name": "THE BREADCRUMBING ONE-WORD",
+            "level": 73
+        },
+        {
+            "seedKey": "never-says-name.sorry-with-but.splits-the-bill",
+            "sha256": "f845c2a09b9c30d4d3430bd697851c067f67533be7ad8d647d0864b60150d0c4",
+            "name": "THE ITEMIZED FORGETTER",
+            "level": 14
+        },
+        {
+            "seedKey": "never-says-name.splits-the-bill.weaponized-boundary",
+            "sha256": "30ea38e257f0657e5b730eef763fe8bf7908f3e884cca56e522ab0975ff5d0a4",
+            "name": "THE NAMELESS ACCOUNTANT",
+            "level": 48
+        },
+        {
+            "seedKey": "never-says-name.typing-since-march.wyd-every-11-days",
+            "sha256": "4181950dcc06b6445f520fb75a75e66dfd1fc6b0c60ba9d3f380164616e4209d",
+            "name": "THE NAMELESS DRAFT FOLDER",
+            "level": 79
+        },
+        {
+            "seedKey": "not-ready.replies-k.story-viewer",
+            "sha256": "6b714e71385778b2fe969c0c41efb96620099a582802634a94d78096f78dce21",
+            "name": "THE NONCOMMITTAL ONE-WORD",
+            "level": 56
+        },
+        {
+            "seedKey": "not-ready.situationship.vague-quote",
+            "sha256": "9ad3b40fb6832c777d66bb6cd3fa5bb6d68e8d27051d728c52491e1d4420e344",
+            "name": "THE VAGUE SITUATIONSHIP",
+            "level": 63
+        },
+        {
+            "seedKey": "not-ready.sorry-with-but.youre-angry",
+            "sha256": "bf9bc9f26bf7d573b2ace54f72de19bcc345f270cdd57a6c000e024bc7424b1c",
+            "name": "THE NONCOMMITTAL SORRY-NOT-SORRY",
+            "level": 72
+        },
+        {
+            "seedKey": "not-ready.story-viewer.wyd-every-11-days",
+            "sha256": "14d5ef7f314b6f27b10ff008074d6ec36a325aa331ffeeb382ff8e5d0a22b1b0",
+            "name": "THE NONCOMMITTAL GROUP-CHAT SPY",
+            "level": 47
+        },
+        {
+            "seedKey": "not-ready.weaponized-boundary.youre-angry",
+            "sha256": "59f664b3c5ecf04fe17a126923b8c0008719b64a0cd6ee5c5e2f999a56ad1f6f",
+            "name": "THE CLINICAL PROJECTOR",
+            "level": 21
+        },
+        {
+            "seedKey": "replies-k.sorry-with-but.splits-the-bill",
+            "sha256": "c5a51b269285ea658b37edc24f692cbdc0523eb4e32ef3aa5fe950bc6c509822",
+            "name": "THE ITEMIZED SORRY-NOT-SORRY",
+            "level": 15
+        },
+        {
+            "seedKey": "replies-k.splits-the-bill.weaponized-boundary",
+            "sha256": "14e02b411236b62e4dbdcdb6a8bb3aa8db03b04a221232425084a3637fb139d7",
+            "name": "THE CLINICAL ONE-WORD",
+            "level": 12
+        },
+        {
+            "seedKey": "replies-k.typing-since-march.wyd-every-11-days",
+            "sha256": "94ca19beebac5c4f9344bc7be6ca053c73087b3ed16cc57184e4c2517d8a9a70",
+            "name": "THE UNSENT BREADCRUMBER",
+            "level": 4
+        },
+        {
+            "seedKey": "situationship.sorry-with-but.vague-quote",
+            "sha256": "01fe72bd845cbbe531f0b17eeec06d10d65e22ed6b05783b2036b66e83f93ae9",
+            "name": "THE UNLABELED VAGUEPOSTER",
+            "level": 38
+        },
+        {
+            "seedKey": "situationship.story-viewer.typing-since-march",
+            "sha256": "a3e633d852e478a615fef7260a137bbb6eff0486c254f3fbd6c0dbf49752fee9",
+            "name": "THE UNLABELED GROUP-CHAT SPY",
+            "level": 48
+        },
+        {
+            "seedKey": "situationship.vague-quote.wyd-every-11-days",
+            "sha256": "52036e1a29f9ef541ca0fedf948b763bde5083010d7b6c63aa5032ddf0af87ca",
+            "name": "THE VAGUE BREADCRUMBER",
+            "level": 63
+        },
+        {
+            "seedKey": "sorry-with-but.splits-the-bill.youre-angry",
+            "sha256": "0852d816ef59f1bda371e1172c80395681a38d77f96dd436415922d2623ef09f",
+            "name": "THE ITEMIZED PROJECTOR",
+            "level": 39
+        },
+        {
+            "seedKey": "sorry-with-but.vague-quote.weaponized-boundary",
+            "sha256": "b30617aa97483b898160e2ea1eb4363bdf9808f9aab6cb48dba50316b206fc9a",
+            "name": "THE CONDITIONAL BOUNDARY-SETTER",
+            "level": 36
+        },
+        {
+            "seedKey": "splits-the-bill.story-viewer.youre-angry",
+            "sha256": "e742ce0a488584eaa45877cdfadac1439a9ee604985c61d535c976a7af793f5c",
+            "name": "THE ITEMIZED PROJECTOR",
+            "level": 48
+        },
+        {
+            "seedKey": "splits-the-bill.wyd-every-11-days.youre-angry",
+            "sha256": "9c35cd4518f4a9d706c28499daf260c998e4b64f68e05f6561d62f06b2772def",
+            "name": "THE BREADCRUMBING PROJECTOR",
+            "level": 56
+        },
+        {
             "seedKey": "story-viewer.wyd-every-11-days.youre-angry",
-            "sha256": "2fa84cdda324cbbbd4881481be480bc71b25cabe56363874de75658ad85e3190",
-            "name": "THE WATCHFUL PROJECTOR",
-            "level": 25
+            "sha256": "00c6c144a5cfe597a1589ff6449416fa7827fabe9d6567a8b2bda9e09d00604a",
+            "name": "THE PROJECTING GROUP-CHAT SPY",
+            "level": 8
         }
     ]
 }

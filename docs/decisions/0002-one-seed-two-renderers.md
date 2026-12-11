@@ -1,7 +1,7 @@
 # 0002. One seed, two renderers, checked by golden vectors
 
-Status: accepted. Built in TypeScript (`resources/js/sprite/`, Task 4) with the golden file. Not built yet: the Rust
-renderer (Task 5 in `docs/plan.md`).
+Status: accepted. Built in TypeScript (`resources/js/sprite/`, Task 4) and in Rust (`src/sprite/`, Task 5), both
+checked against the golden file (`resources/js/sprite/golden.test.ts` and `tests/sprite_golden.rs`).
 
 ## Context
 

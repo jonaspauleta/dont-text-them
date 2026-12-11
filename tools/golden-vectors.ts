@@ -1,5 +1,5 @@
 // The golden sprite vectors: tools/golden.mjs writes them to tests/golden/sprites.json and
-// resources/js/sprite/golden.test.ts checks TypeScript against them. The Rust renderer will be checked against them too.
+// resources/js/sprite/golden.test.ts and tests/sprite_golden.rs check both renderers against them.
 import { createHash } from 'node:crypto';
 import { isDeepStrictEqual } from 'node:util';
 
