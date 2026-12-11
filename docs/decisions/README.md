@@ -6,7 +6,7 @@ follows, and states plainly whether it is built yet. The task that builds or cha
 | Record | Status |
 | --- | --- |
 | [0001 Zero storage and no database](0001-zero-storage-and-no-database.md) | Built for the skeleton; session tests to come |
-| [0002 One seed, two renderers, checked by golden vectors](0002-one-seed-two-renderers.md) | Not built yet |
+| [0002 One seed, two renderers, checked by golden vectors](0002-one-seed-two-renderers.md) | Built in TypeScript; Rust renderer to come |
 | [0003 Plain TypeScript and canvas, not WebAssembly or WebGL](0003-plain-typescript-and-canvas.md) | In force; the game is not built yet |
 | [0004 A live layer with no identity and no scheduler](0004-live-layer-without-identity-or-scheduler.md) | Not built yet |
 | [0005 The 150 KB first-load budget](0005-first-load-budget.md) | Built; Lighthouse check to come |

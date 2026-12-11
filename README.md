@@ -48,6 +48,10 @@ the browser tests. CI runs the same commands.
 | Release build | `cargo build --release` |
 | Browser tests (Playwright) | `npm run e2e` |
 
+The unit tests compare every sprite against golden vectors in `tests/golden/sprites.json`. After changing the art or the
+generator on purpose, raise `version` in `resources/data/sprite.json` and run `npm run golden`. With `APP_ENV=local`,
+`/debug/sprites` shows 60 monsters at 6x, as in [docs/sprites.png](docs/sprites.png).
+
 ## More
 
 - [CONTRIBUTING.md](CONTRIBUTING.md): how to work on it, the definition of done, the content rules.
