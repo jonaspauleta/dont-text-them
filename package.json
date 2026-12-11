@@ -21,16 +21,16 @@
         "prepare": "node tools/install-hooks.mjs"
     },
     "dependencies": {
-        "@inertiajs/react": "^3.8.0",
-        "@inertiajs/vite": "^3.8.0",
+        "@inertiajs/react": "^3.11.0",
+        "@inertiajs/vite": "^3.11.0",
         "@laravel/echo-react": "^2.6.3",
-        "@tailwindcss/vite": "^4.3.3",
-        "@types/react": "^19.3.0",
-        "@vitejs/plugin-react": "^6.1.1",
+        "@tailwindcss/vite": "^4.3.5",
+        "@types/react": "^19.3.3",
+        "@vitejs/plugin-react": "^6.3.1",
         "laravel-echo": "^2.6.3",
         "pusher-js": "^8.6.0",
-        "react": "^19.3.0",
-        "react-dom": "^19.3.0",
+        "react": "^19.3.1",
+        "react-dom": "^19.3.1",
         "tailwindcss": "^4.3.3",
         "typescript": "^5.9.3",
         "vite": "npm:@voidzero-dev/vite-plus-core@8.3.8001"
@@ -38,11 +38,11 @@
     "devDependencies": {
         "@playwright/test": "1.65.2",
         "@types/node": "^22.13.5",
-        "concurrently": "^10.0.6",
-        "laravel-vite-plugin": "^3.2.0",
+        "concurrently": "^10.1.0",
+        "laravel-vite-plugin": "^3.2.1",
         "lighthouse": "^13.8.0",
-        "nodemon": "3.1.11",
-        "vite-plus": "1.8.0",
+        "nodemon": "3.1.14",
+        "vite-plus": "1.9.0",
         "yaml": "^2.9.1"
     },
     "overrides": {
