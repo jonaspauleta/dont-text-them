@@ -25,14 +25,14 @@ const enemy: Enemy = {
 const fight = (overrides: Partial<FightState> = {}): FightState => ({ ...startFight(enemy, 50, 12345), ...overrides });
 
 describe('playerMove', () => {
-    it('deals whole damage from power, effectiveness and a roll of 85 to 115 percent', () => {
+    it('deals whole damage from power, effectiveness and a roll of 90 to 110 percent', () => {
         for (let seed = 0; seed < 200; seed++) {
             const { state, events } = playerMove(fight({ rngState: seed }), move('therapy'), enemy);
             const damage = 300 - state.enemyHp;
-            // THERAPY (35) is strong against gaslight: (35 + 20) x 2 x 0.85 to 1.15.
+            // THERAPY (35) is strong against gaslight: (35 + 60) x 2 x 0.9 to 1.1.
             expect(Number.isInteger(damage)).toBe(true);
-            expect(damage).toBeGreaterThanOrEqual(93);
-            expect(damage).toBeLessThanOrEqual(126);
+            expect(damage).toBeGreaterThanOrEqual(171);
+            expect(damage).toBeLessThanOrEqual(209);
             expect(events).toContainEqual({ kind: 'damage', amount: damage, effectiveness: 2 });
         }
     });

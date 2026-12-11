@@ -5,9 +5,9 @@ import type { EnemyMove, PlayerMove, TypeId } from './data.ts';
 export const MAX_URGE = 100;
 
 /** Added to every move with power, so a weak move on a weak spot still beats a strong move on a resisting one. */
-const BASE_POWER = 20;
+export const BASE_POWER = 60;
 /** The player's damage roll, in percent of the move's base damage. */
-const DAMAGE_ROLL = { min: 85, max: 115 };
+const DAMAGE_ROLL = { min: 90, max: 110 };
 /** The enemy's urge roll, in percent of the move's urge. */
 const URGE_ROLL = { min: 20, max: 40 };
 
@@ -51,7 +51,7 @@ export const isWon = (state: FightState): boolean => state.enemyHp <= 0;
 export const isLost = (state: FightState): boolean => state.urge >= MAX_URGE;
 
 /**
- * The visitor's move. Damage is floor((power + 20) x effectiveness x roll / 100) with the roll drawn from 85 to 115, then
+ * The visitor's move. Damage is floor((power + BASE_POWER) x effectiveness x roll / 100) with the roll drawn from 90 to 110, then
  * the move's urge and self-damage are applied. A move with no power misses. BLOCK only says its line.
  */
 export function playerMove(state: FightState, move: PlayerMove, enemy: Enemy): Turn {
