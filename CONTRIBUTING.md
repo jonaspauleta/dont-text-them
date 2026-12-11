@@ -43,9 +43,8 @@ Commit messages are conventional: `feat:`, `fix:`, `docs:`, `chore:`, `test:`, `
 - The page sets no cookie and stores nothing in the browser. There is no database.
 - First load stays under 150 KB gzipped. `npm run budget` checks it.
 - Sprites and effects are drawn by code. There are no image files for monsters.
-- Copy is deadpan and never explains the joke. It aims at behaviours, at the visitor, at the game and at the absurd.
-  Exes are "they" or "your ex". No slurs and no jokes about bodies, looks, race, religion, sexuality, disability or mental
-  illness. No real people. No real brands, except that `/slop` names the tools really used. Nothing borrowed from an
-  existing game, film or show.
+- Copy is deadpan and never explains the joke, and it never borrows from an existing game, film, show or messaging app.
+  Exes are "they" or "your ex". No slurs, no real people, and no jokes about bodies, looks or weight.
 
-`AGENTS.md` holds the full rules, and is the first file a coding agent reads.
+The full content rules, with the rest of the list, are in the "Rules you must not break" section of `AGENTS.md`. That
+file is the single source, and the first one a coding agent reads.

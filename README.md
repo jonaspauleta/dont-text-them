@@ -35,16 +35,18 @@ Then open http://127.0.0.1:8787. For development with hot reload, run `npm run d
 `npm run verify` runs every check below in order and stops at the first failure. `npm run verify -- --skip-e2e` leaves out
 the browser tests. CI runs the same commands.
 
-| Kind | Command |
+| Step | Command |
 | --- | --- |
 | Rust format | `cargo fmt --check` |
 | Rust lint | `cargo clippy --all-targets -- -D warnings` |
-| Rust feature tests | `cargo test` |
-| TypeScript types | `npm run types:check` |
 | TypeScript lint and format | `npm run check` |
+| TypeScript types | `npm run types:check` |
 | TypeScript unit tests (Vitest) | `npm test` |
-| First-load size budget (after `npm run build`) | `npm run budget` |
-| Browser tests (Playwright, after both builds) | `npm run e2e` |
+| Rust feature tests | `cargo test` |
+| Asset build | `npm run build` |
+| First-load size budget | `npm run budget` |
+| Release build | `cargo build --release` |
+| Browser tests (Playwright) | `npm run e2e` |
 
 ## More
 

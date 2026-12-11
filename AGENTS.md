@@ -1,11 +1,8 @@
 # Don't Text Them
 
-A one-page browser game: "Your ex is a pixel monster. Beat it before you text it." The server is Laravel for Rust
-(`laravel-rust =0.3.0`); the page is Inertia v3, React 19, TypeScript, Tailwind 4 and Vite Plus. The code is public and
-is meant to read like a well-kept Laravel application.
-
-The spec is `docs/spec.md`, the plan is `docs/plan.md`, and the reasons behind the big choices are in
-`docs/decisions/`. Where the plan and the spec disagree, the spec wins.
+A one-page browser game ("Your ex is a pixel monster. Beat it before you text it.") on Laravel for Rust (`laravel-rust =0.3.0`),
+Inertia v3, React 19, TypeScript, Tailwind 4 and Vite Plus. The code is public and meant to read like a well-kept Laravel
+application; the spec is `docs/spec.md`, the plan `docs/plan.md` (the spec wins), and the reasons behind big choices `docs/decisions/`.
 
 ## Commands
 
@@ -42,8 +39,10 @@ Directories appear as the plan reaches them.
 - **First load is at most 150 KB gzipped** of JavaScript and CSS. `npm run budget` enforces it. Later screens are code-split.
 - **Content rules for all visible copy.** Deadpan, and it never explains the joke. It aims at behaviours, at the visitor,
   at the game and at the absurd. Exes are "they" or "your ex", never gendered. No slurs, and no jokes about bodies, looks,
-  race, religion, sexuality, disability or mental illness. No real people. No real brands, except that `/slop` names the
-  tools really used. Nothing borrowed from an existing game, film or show, and no capture or throwing mechanic. Copy comes
+  weight, race, religion, sexuality, disability or mental illness. No real people. No real brands, except that `/slop`
+  names the tools really used. Nothing borrowed from an existing game, film or show (no names, creatures, items,
+  catchphrases, fonts, sounds or screen layouts), no capture or throwing mechanic, and nothing that looks like a real
+  messaging app. Copy comes
   from `content/jokes.json` (laugh 4 or 5, no flag) unless a task says otherwise.
 - **Framework docs first.** Laravel for Rust is newer than your training data. Before using a framework API, read the
   version-matched docs through the `writing-laravel-rust-apps` skill, or at https://laravel.com/rust/docs. Never guess an

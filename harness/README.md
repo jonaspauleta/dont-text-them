@@ -34,7 +34,9 @@ questioned and reused. Nothing here runs in the product.
       machine-readable verdict line;
    3. while the verdict has open findings, a fresh implementer fixes exactly those, and a re-review checks only the fix
       ([`prompts/`](prompts));
-   4. the loop stops when the review is clean, or after five rounds and reports that it hit the cap.
+   4. the loop stops when the review is clean, or after five fix rounds and reports that it hit the cap. "Clean" means
+      the spec check passes and there are no critical or important findings, so minor findings alone do not open a fix
+      round. The review count in the build log is the initial review plus one re-review per fix round.
 
    Results of each task go into [`build-log.md`](build-log.md).
 
