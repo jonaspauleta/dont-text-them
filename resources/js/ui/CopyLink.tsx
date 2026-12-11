@@ -1,5 +1,7 @@
 import { type RefObject, useEffect, useRef, useState } from 'react';
 
+import { writeToClipboard } from './clipboard.ts';
+
 /**
  * Copies `link` to the clipboard. A browser that will not copy leaves the link selected in its field, ready for a long
  * press, and `state` says which way the last try went.
@@ -22,13 +24,10 @@ export function useCopyLink(link: string): {
     }, [state]);
 
     const copy = () => {
-        navigator.clipboard.writeText(link).then(
-            () => setState('copied'),
-            () => {
-                setState('failed');
-                select();
-            },
-        );
+        void writeToClipboard(link, navigator.clipboard).then((copied) => {
+            setState(copied ? 'copied' : 'failed');
+            if (!copied) select();
+        });
     };
 
     return { state, copy, field };
