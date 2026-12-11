@@ -1,38 +1,58 @@
+# Runs the same commands as `npm run verify` (see tools/verify-steps.ts), split into jobs that run in parallel.
+# resources/js/verify/ci-parity.test.ts fails when the two drift apart.
 name: CI
 
 on:
     push:
-        branches: [main, master, 0.x]
+        branches: [main]
     pull_request:
+    workflow_dispatch:
 
 permissions:
     contents: read
 
 concurrency:
     group: ${{ github.workflow }}-${{ github.ref }}
-    cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+    # Superseded runs stop, except on main, where every commit keeps its own result.
+    cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
+
+env:
+    CARGO_TERM_COLOR: always
+    CARGO_INCREMENTAL: 0
 
 jobs:
-    ci:
-        name: Checks and tests
+    rust:
+        name: Rust
         runs-on: ubuntu-latest
-        env:
-            CARGO_TERM_COLOR: always
-            CARGO_INCREMENTAL: 0
-            # Override .cargo/config.toml's shared local build-dir for rust-cache...
-            CARGO_BUILD_BUILD_DIR: '{workspace-root}/target'
+        timeout-minutes: 20
         steps:
-            - uses: actions/checkout@v7
+            - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
-            - uses: dtolnay/rust-toolchain@stable
-              with:
-                  components: rustfmt, clippy
+            # Reads rust-toolchain.toml, so the pinned toolchain has one source of truth.
+            - name: Install the pinned Rust toolchain
+              run: rustup toolchain install
 
-            - uses: Swatinem/rust-cache@v2
+            - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
               with:
                   cache-on-failure: true
 
-            - uses: actions/setup-node@v7
+            - name: Rust format
+              run: cargo fmt --check
+
+            - name: Rust lint
+              run: cargo clippy --all-targets -- -D warnings
+
+            - name: Rust tests
+              run: cargo test
+
+    frontend:
+        name: Frontend
+        runs-on: ubuntu-latest
+        timeout-minutes: 10
+        steps:
+            - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+            - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
               with:
                   node-version: 24
                   cache: npm
@@ -40,31 +60,44 @@ jobs:
             - name: Install dependencies
               run: npm ci
 
-            - name: Check Rust formatting
-              run: cargo fmt --check
-
-            - name: Lint Rust
-              run: cargo clippy --all-targets -- -D warnings
-
-            - name: Test Rust
-              run: cargo test
-
-            - name: Typecheck
-              run: npm run types:check
-
-            - name: Lint and format frontend
+            - name: Frontend format and lint
               run: npm run check
+
+            - name: Types
+              run: npm run types:check
 
             - name: Unit tests
               run: npm test
 
+    browser:
+        name: Build and browser tests
+        runs-on: ubuntu-latest
+        timeout-minutes: 30
+        steps:
+            - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+            - name: Install the pinned Rust toolchain
+              run: rustup toolchain install
+
+            - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+              with:
+                  cache-on-failure: true
+
+            - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+              with:
+                  node-version: 24
+                  cache: npm
+
+            - name: Install dependencies
+              run: npm ci
+
             - name: Build assets
               run: npm run build
 
-            - name: Check the first-load budget
+            - name: Budget
               run: npm run budget
 
-            - name: Build the release binary
+            - name: Release build
               run: cargo build --release
 
             - name: Create the environment file
@@ -75,3 +108,12 @@ jobs:
 
             - name: Browser tests
               run: npm run e2e
+
+            - name: Upload the Playwright report
+              if: failure()
+              uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+              with:
+                  name: playwright-report
+                  path: playwright-report/
+                  if-no-files-found: ignore
+                  retention-days: 7

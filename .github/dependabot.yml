@@ -1,0 +1,33 @@
+# One pull request per ecosystem each week for minor and patch updates; a major update gets its own.
+version: 2
+
+updates:
+    - package-ecosystem: cargo
+      directory: /
+      schedule:
+          interval: weekly
+      commit-message:
+          prefix: 'chore(deps)'
+      groups:
+          cargo:
+              update-types: [minor, patch]
+
+    - package-ecosystem: npm
+      directory: /
+      schedule:
+          interval: weekly
+      commit-message:
+          prefix: 'chore(deps)'
+      groups:
+          npm:
+              update-types: [minor, patch]
+
+    - package-ecosystem: github-actions
+      directory: /
+      schedule:
+          interval: weekly
+      commit-message:
+          prefix: 'chore(ci)'
+      groups:
+          github-actions:
+              update-types: [minor, patch]
