@@ -52,7 +52,10 @@ and managed Reverb that may not be attached at all.
 - A won session counts one urge resisted. The page sends its id with the win, the server counts each id at most once
   per UTC day under the same kind of digest presence uses, and an address may report 5 wins an hour.
 - No names, no chat and no free text between visitors, so there is nothing to moderate.
-- The socket opens only on the boss fight and closes on leaving it. The fight asks for the state every 10 seconds whatever
+- The socket opens only on the boss fight and closes on leaving it. Every fight in a page load shares one Echo connection
+  (each client Pusher makes stays in memory), which each fight takes its own channel and callbacks off when it leaves, and
+  the last one to leave closes it. The socket counts as live once its channel is subscribed, and fails if that takes more
+  than 5 seconds from the fight's start, import included. The fight asks for the state every 10 seconds whatever
   the socket does, because the socket carries only the boss and not who is awake or the echoes. If the socket fails, is
   refused or is not configured, that poll is all the fight hears, and if it fails too the fight says so in a line from
   `system.offline`. Pusher's habit of remembering the last transport in localStorage is pointed at the page's memory.

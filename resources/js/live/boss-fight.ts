@@ -53,7 +53,7 @@ export const ENTERING: BossFightView = {
     quiet: false,
     echoes: null,
     echoed: 0,
-    link: 'socket',
+    link: 'polling',
     refused: null,
     unconfirmed: false,
     over: false,
@@ -127,7 +127,11 @@ export function enterBossFight(
         if (due > 0) update({ echoed: view.echoed + due });
     };
 
-    const close = openSocket(offset, { onBoss: heard, onDown: () => update({ link: 'polling' }) }, clock);
+    const close = openSocket(
+        offset,
+        { onBoss: heard, onLive: () => update({ link: 'socket' }), onDown: () => update({ link: 'polling' }) },
+        clock,
+    );
     const batcher = createBatcher(clock, (count) => {
         void api.hits(page, offset, count).then((answer) => {
             if (answer.ok) {

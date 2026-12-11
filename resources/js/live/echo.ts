@@ -6,11 +6,20 @@ interface PusherRuntime {
 }
 
 /**
- * A new Echo connection to Reverb, or null when the build had no `VITE_REVERB_APP_KEY`: managed Reverb is not attached.
- * Imported on demand so the WebSocket client stays out of the first-load bundle. The boss fight is the only screen that
- * opens one.
+ * Wraps `open` so it runs once, and every ask gets that one answer. An `open` that fails is forgotten, so the next ask tries
+ * again.
  */
-export async function connectLiveEcho(): Promise<Echo<'reverb'> | null> {
+export function pageScoped<T>(open: () => Promise<T>): () => Promise<T> {
+    let opened: Promise<T> | null = null;
+
+    return () =>
+        (opened ??= open().catch((error: unknown) => {
+            opened = null;
+            throw error;
+        }));
+}
+
+async function openLiveEcho(): Promise<Echo<'reverb'> | null> {
     if (!import.meta.env.VITE_REVERB_APP_KEY) return null;
     const [{ configureEcho, echo }, { default: Pusher }] = await Promise.all([
         import('@laravel/echo-react'),
@@ -22,6 +31,14 @@ export async function connectLiveEcho(): Promise<Echo<'reverb'> | null> {
 
     return echo<'reverb'>();
 }
+
+/**
+ * The page's connection to Reverb, the same one for every boss fight (each `configureEcho` makes a new client, and Pusher
+ * keeps every client it made), or null when the build had no `VITE_REVERB_APP_KEY`: managed Reverb is not attached.
+ * Imported on demand so the WebSocket client stays out of the first-load bundle. The boss fight is the only screen that
+ * opens one.
+ */
+export const connectLiveEcho = pageScoped(openLiveEcho);
 
 /**
  * Pusher keeps the transport that last connected in localStorage. The page writes nothing there, so Pusher keeps it in

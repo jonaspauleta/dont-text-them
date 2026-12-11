@@ -30,6 +30,7 @@ function fight({ busy = true, echoes = null as Echoes | null } = {}) {
         socket: {
             ...socket,
             send: (b: Boss) => socket.handlers!.onBoss(b),
+            live: () => socket.handlers!.onLive(),
             drop: () => socket.handlers!.onDown(),
             closed: () => socket.closed,
         },
@@ -39,11 +40,22 @@ function fight({ busy = true, echoes = null as Echoes | null } = {}) {
 it('starts from the state and follows the socket', async () => {
     const { fight: bossFight, socket } = fight();
     await settle();
-    expect(bossFight.view()).toMatchObject({ boss: { health: 400 }, awake: 9, quiet: false, link: 'socket' });
+    expect(bossFight.view()).toMatchObject({ boss: { health: 400 }, awake: 9, quiet: false, link: 'polling' });
 
+    socket.live();
+    expect(bossFight.view().link).toBe('socket');
     socket.send(boss(350, 50));
 
     expect(bossFight.view().boss).toEqual(boss(350, 50));
+});
+
+it('says it is offline when polling fails and the socket never became live', async () => {
+    const clock = testWallClock(START);
+    const server = fakeApi();
+    const bossFight = enterBossFight(60, PAGE, server.api, clock, () => () => {});
+    await settle();
+
+    expect(bossFight.view().link).toBe('offline');
 });
 
 it('asks for the state every ten seconds, however busy the socket and the taps are', async () => {
