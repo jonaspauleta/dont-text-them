@@ -1,18 +1,18 @@
 {
-    "commits": 97,
+    "commits": 99,
     "tests": {
-        "rust": 69,
-        "unit": 456,
-        "browser": 80,
-        "total": 605
+        "rust": 83,
+        "unit": 457,
+        "browser": 88,
+        "total": 628
     },
     "first_load": {
-        "bytes": 136628,
+        "bytes": 136380,
         "budget_bytes": 150000
     },
     "lines": {
-        "rust": 2934,
-        "typescript": 14122
+        "rust": 3403,
+        "typescript": 15023
     },
     "stack_proof": {
         "clients": 2000,
