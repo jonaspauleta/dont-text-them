@@ -17,11 +17,22 @@ export const REVEAL_CARD_MS = 3800;
 export const ENEMY_PAUSE_MS = 600;
 /** Time between two countdown ticks. */
 export const TICK_MS = 100;
+/** The screen is black and silent this long after the countdown, before the quote. */
+export const QUOTE_BEAT_MS = 1000;
 /** The undercut line comes in this long after the quote. */
 export const UNDERCUT_DELAY_MS = 2000;
-export const QUOTE_MS = 6000;
+/** The quote screen stays this long, the black beat included, and then the result comes. */
+export const QUOTE_MS = 7000;
 /** The fake send never takes longer than 3 seconds. */
 export const FAKE_SEND_MS = 2500;
 export const LOSE_REVEAL_MS = 4500;
+/** The ex takes this long to fall when the twist begins. */
+export const TWIST_FALL_MS = 900;
+/** Then the stage is silent for this long, before the first line. */
+export const TWIST_SILENCE_MS = 1200;
 /** Time between two lines of the twist. */
 export const TWIST_LINE_MS = 1300;
+/** The visitor's own monster takes this long to walk in, from the first line. */
+export const TWIST_WALK_MS = 1500;
+/** A friend's link greets the visitor this long before the reveal. */
+export const FRIEND_GREETING_MS = 2500;

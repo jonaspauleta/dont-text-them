@@ -1,0 +1,22 @@
+/* The cookie banner slides in over the stage from above. It is in the fight's chunk, so none of it is in the first load. */
+
+@keyframes banner-in {
+    from {
+        transform: translateY(-115%);
+    }
+}
+
+@keyframes banner-fade {
+    from {
+        opacity: 0;
+    }
+}
+
+.cookie-banner {
+    animation: banner-in 360ms steps(6) both;
+}
+
+/* CALM, and a device that asks for reduced motion, turn the slide into a fade. */
+.cookie-banner[data-calm] {
+    animation: banner-fade 360ms linear both;
+}

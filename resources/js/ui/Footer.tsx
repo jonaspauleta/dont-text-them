@@ -1,0 +1,48 @@
+const INSTAGRAM = 'https://instagram.com/jonaspauleta';
+const X = 'https://x.com/jonaspauleta';
+const HELPLINES = 'https://findahelpline.com';
+
+const link = 'underline underline-offset-2';
+
+/** The credit, with a link to each of the owner's profiles. The visible words are the credit line, in full. */
+function Credit() {
+    return (
+        <p className="m-0 text-xs text-dust">
+            built by{' '}
+            <a
+                className={link}
+                href={INSTAGRAM}
+                aria-label="João on Instagram"
+                target="_blank"
+                rel="noopener noreferrer"
+            >
+                João
+            </a>{' '}
+            ·{' '}
+            <a className={link} href={X} aria-label="@jonaspauleta on X" target="_blank" rel="noopener noreferrer">
+                @jonaspauleta
+            </a>
+        </p>
+    );
+}
+
+/** A quiet line for the night that is not a game. It says it once, and does not explain. */
+export function Helpline({ className = '' }: { className?: string }) {
+    return (
+        <p className={`m-0 text-xs text-dust ${className}`}>
+            <a className={link} href={HELPLINES} target="_blank" rel="noopener noreferrer">
+                If tonight is actually rough, talk to a person.
+            </a>
+        </p>
+    );
+}
+
+/** The foot of an ending: who built it and, where `help` is on, the helpline. */
+export function Footer({ help }: { help: boolean }) {
+    return (
+        <footer className="mt-auto flex flex-col items-center gap-2 pt-4">
+            <Credit />
+            {help && <Helpline />}
+        </footer>
+    );
+}

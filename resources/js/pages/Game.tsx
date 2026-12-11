@@ -3,6 +3,7 @@ import { type ReactNode, useEffect, useLayoutEffect, useMemo, useRef, useState }
 
 import type { EffectEvent } from '../chaos/events.ts';
 import { FLAGS_TO_PICK } from '../game/picking.ts';
+import { buildSeedKey } from '../sprite/seed.ts';
 import { FightFailed } from '../ui/FightFailed.tsx';
 import { FlagGrid } from '../ui/FlagGrid.tsx';
 import { type Cue, type StageHandle } from '../ui/MonsterStage.tsx';
@@ -29,7 +30,11 @@ export default function Game() {
 /** The picker, and the fight once the flags are in. The picker is only usable once the fight's code is here. */
 function Session({ setup, entry }: { setup: Setup; entry: Entry }) {
     const { fight, failed, retry } = useFight();
-    const { picked, unknown, pick, reset } = usePicker(setup, entry, fight !== null);
+    // The visitor is building a friend's monster, not playing: nothing is picked for them and no fight follows.
+    const [forFriend, setForFriend] = useState(false);
+    // Plays finished in this page load: only the first can come by a friend's link, and only the first gets the owner's quote.
+    const [plays, setPlays] = useState(0);
+    const { picked, unknown, pick, reset } = usePicker(setup, entry, fight !== null, forFriend);
     const stage = useRef<StageHandle>(null);
     const done = picked.length === FLAGS_TO_PICK;
     // A monster that came with the address has nothing to snap; one picked by hand shows its last part for a beat first.
@@ -52,16 +57,40 @@ function Session({ setup, entry }: { setup: Setup; entry: Entry }) {
     );
 
     // Starting over forgets the monster that landed, or the same three flags in the same order would skip their beat.
-    const startOver = () => {
+    const startOver = (friend: boolean) => {
         setLanded(null);
+        setForFriend(friend);
         reset();
     };
+    const finish = (friend: boolean) => {
+        setPlays((count) => count + 1);
+        startOver(friend);
+    };
 
-    if (settled && fight !== null) return <fight.Fight setup={setup} picks={picked} onReplay={startOver} />;
+    if (settled && fight !== null && !forFriend) {
+        return (
+            <fight.Fight
+                setup={setup}
+                picks={picked}
+                fromFriend={entry.friend && plays === 0}
+                firstPlay={plays === 0}
+                onReplay={() => finish(false)}
+                onBuildFriend={() => finish(true)}
+            />
+        );
+    }
 
     let panel: ReactNode = <FlagGrid picked={picked} onPick={pick} disabled={fight === null} />;
     if (failed) panel = <FightFailed seed={picked.join('.')} onRetry={retry} />;
-    else if (settled) panel = null;
+    else if (settled && forFriend && fight !== null) {
+        panel = (
+            <fight.FriendLink
+                seedKey={buildSeedKey(picked)}
+                onAnother={() => startOver(true)}
+                onOwn={() => startOver(false)}
+            />
+        );
+    } else if (settled) panel = null;
 
     return (
         <Shell
@@ -71,6 +100,7 @@ function Session({ setup, entry }: { setup: Setup; entry: Entry }) {
                     clock={setup.clock}
                     cue={cue}
                     unknown={unknown}
+                    title={forFriend ? "Build your friend's ex" : undefined}
                     stage={stage}
                     effects={
                         fight && (

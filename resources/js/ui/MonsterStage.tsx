@@ -9,7 +9,7 @@ import { drawPlatform, drawScene, NIGHT } from './scene.ts';
 
 /** Something that just happened to the monster. A new `id` starts the motion again. */
 export interface Cue {
-    readonly kind: 'lunge' | 'snap';
+    readonly kind: Motion['kind'];
     readonly id: number;
 }
 
@@ -95,13 +95,14 @@ export function MonsterStage({
             const unit = Math.max(2, Math.floor(full / 2));
             const floorY = Math.round((height * 0.8) / unit) * unit;
 
-            const { dx, dy, shake, flash, wash, dim } = pose({
+            const { dx, dy, shake, flash, wash, dim, tilt, fade, slide } = pose({
                 time,
                 scale,
                 unit,
                 calm,
                 motion: motion.current,
                 blow: blow.current,
+                span: width,
             });
             // The canvas says when it is flashing, so what the governor allowed can be seen at work.
             if (element.dataset.flash !== String(flash)) element.dataset.flash = String(flash);
@@ -118,13 +119,21 @@ export function MonsterStage({
             drawPlatform(context, Math.round(centerX), floorY, size * 0.42, unit);
 
             context.save();
-            context.globalAlpha = ghost ? 0.28 : dim ? 0.5 : 1;
+            context.globalAlpha = (ghost ? 0.28 : dim ? 0.5 : 1) * fade;
             if (mirrored) {
                 context.translate(width, 0);
                 context.scale(-1, 1);
             }
-            const x = mirrored ? width - left - size : left;
-            drawSprite(context, sprite, x + dx, floorY - size + 2 * scale + dy, scale, { flash });
+            // Mirrored, the screen's right is the drawing's left.
+            const x = (mirrored ? width - left - size : left) + dx + (mirrored ? -slide : slide);
+            const y = floorY - size + 2 * scale + dy;
+            if (tilt !== 0) {
+                // A fall turns the monster over about its middle, towards the screen's right.
+                context.translate(x + size / 2, y + size / 2);
+                context.rotate(mirrored ? -tilt : tilt);
+                context.translate(-(x + size / 2), -(y + size / 2));
+            }
+            drawSprite(context, sprite, x, y, scale, { flash });
             context.restore();
             context.restore();
             if (wash) {

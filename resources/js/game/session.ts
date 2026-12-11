@@ -56,7 +56,9 @@ export type SessionEvent =
     | BattleEvent
     | { readonly kind: 'shed'; readonly flagId: string }
     /** A tap on the cookie banner's REJECT ALL that counted. */
-    | { readonly kind: 'reject' };
+    | { readonly kind: 'reject' }
+    /** The seventh tap: the banner is caught and the ex fight resumes. */
+    | { readonly kind: 'banner-defeated' };
 
 export interface SessionState {
     readonly phase: Phase;
@@ -214,9 +216,12 @@ function tapCookieBoss(state: SessionState): SessionState {
     const taps = state.cookieBoss.taps + 1;
     const cookieBoss = { seen: true, taps };
 
-    const events = [{ kind: 'reject' as const }];
+    const caught = taps >= COOKIE_TAPS;
+    const events = caught
+        ? [{ kind: 'reject' as const }, { kind: 'banner-defeated' as const }]
+        : [{ kind: 'reject' as const }];
 
-    return { ...state, phase: taps >= COOKIE_TAPS ? 'ex-fight' : 'cookie-boss', cookieBoss, events };
+    return { ...state, phase: caught ? 'ex-fight' : 'cookie-boss', cookieBoss, events };
 }
 
 /** A self round won: the first flag left, in seed order, is shed. */

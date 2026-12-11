@@ -2,7 +2,18 @@ import { describe, expect, it } from 'vite-plus/test';
 
 import { copy } from '../game/data.ts';
 import { sampleSeedKeys } from '../sprite/seed.ts';
-import { closingLines, lineFor, lineInRun, resetLine, shedLine } from './lines.ts';
+import {
+    attackLine,
+    closingLines,
+    defeatLines,
+    entranceLine,
+    lineFor,
+    lineInRun,
+    rejectLine,
+    resetLine,
+    shedLine,
+    winVerdict,
+} from './lines.ts';
 
 const keys = sampleSeedKeys(40);
 
@@ -49,15 +60,58 @@ describe('resetLine', () => {
 });
 
 describe('closingLines', () => {
-    it('pairs the owner quote with the undercut written for it, and any other with a different one', () => {
-        const owner = copy.quotes[0]!;
-        const seen = keys.map((key) => closingLines(key));
-
-        for (const { quote, undercut } of seen) {
-            expect(copy.undercut.includes(undercut)).toBe(true);
-            expect(undercut === copy.undercut[0]).toBe(quote === owner);
+    it('gives the owner quote, with the undercut written for it, on the first play whatever the monster', () => {
+        for (const key of keys) {
+            expect(closingLines(key, true)).toEqual({ quote: copy.quotes[0], undercut: copy.undercut[0] });
         }
-        expect(seen.some(({ quote }) => quote === owner)).toBe(true);
-        expect(seen.some(({ quote }) => quote !== owner)).toBe(true);
+    });
+
+    it('gives any other quote, with a different undercut, on later plays', () => {
+        const later = keys.map((key) => closingLines(key, false));
+
+        for (const { quote, undercut } of later) {
+            expect(quote).not.toBe(copy.quotes[0]);
+            expect(copy.quotes).toContain(quote);
+            expect(undercut).not.toBe(copy.undercut[0]);
+            expect(copy.undercut).toContain(undercut);
+        }
+        expect(new Set(later.map(({ quote }) => quote)).size).toBeGreaterThan(1);
+    });
+});
+
+describe('the cookie boss lines', () => {
+    it('says one of its entrance lines as it comes in', () => {
+        expect(copy.cookieBoss.entrance).toContain(entranceLine(keys[0]!));
+    });
+
+    it('answers six escapes with six different attacks, and six taps with four rejects that run before repeating', () => {
+        const attacks = [1, 2, 3, 4, 5, 6].map((tap) => attackLine(keys[0]!, tap));
+        expect(new Set(attacks)).toEqual(new Set(copy.cookieBoss.attacks));
+
+        const rejects = [1, 2, 3, 4].map((tap) => rejectLine(keys[0]!, tap));
+        expect(new Set(rejects)).toEqual(new Set(copy.cookieBoss.reject));
+        expect(rejectLine(keys[0]!, 5)).toBe(rejects[0]);
+    });
+
+    it('ends on a defeat line and then the true one: the site sets no cookie', () => {
+        const [defeat, punchline] = defeatLines(keys[0]!);
+        expect(copy.cookieBoss.defeat).toContain(defeat);
+        expect(punchline).toBe('This site uses 0 cookies. We just like the drama.');
+    });
+});
+
+describe('winVerdict', () => {
+    it('names the monster and the time, from the win lines that carry a time', () => {
+        for (const key of keys) {
+            const line = winVerdict(key, 'THE TEST', '2:07');
+            expect(line).not.toMatch(/[{}]/);
+            expect(copy.share.win.filter((template) => template.includes('{time}'))).toContain(
+                line.replace('2:07', '{time}').replace('THE TEST', '{monster}'),
+            );
+        }
+    });
+
+    it('is the same every time for a monster', () => {
+        expect(winVerdict(keys[0]!, 'THE TEST', '2:07')).toBe(winVerdict(keys[0]!, 'THE TEST', '2:07'));
     });
 });

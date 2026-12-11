@@ -2,11 +2,13 @@ import { type ComponentType, useEffect, useState } from 'react';
 
 import type { ChaosProps } from '../chaos/Chaos.tsx';
 import type { FightGameProps } from './FightGame.tsx';
+import type { FriendLink } from './FriendLink.tsx';
 
-/** What the picker waits for: the fight's screens and the effects that answer every tap. */
+/** What the picker waits for: the fight's screens, the effects that answer every tap, and the friend's link. */
 interface Loaded {
     readonly Fight: ComponentType<FightGameProps>;
     readonly Chaos: ComponentType<ChaosProps>;
+    readonly FriendLink: typeof FriendLink;
 }
 
 let loaded: Loaded | null = null;
@@ -14,8 +16,9 @@ let loading: Promise<Loaded> | null = null;
 
 /** Fetches the fight's chunk and the effects' once. A failed fetch is forgotten, so the next ask tries again. */
 function loadFight(): Promise<Loaded> {
-    loading ??= Promise.all([import('./FightGame.tsx'), import('../chaos/Chaos.tsx')]).then(
-        ([fight, chaos]) => (loaded = { Fight: fight.default, Chaos: chaos.Chaos }),
+    loading ??= Promise.all([import('./FightGame.tsx'), import('../chaos/Chaos.tsx'), import('./FriendLink.tsx')]).then(
+        ([fight, chaos, friend]) =>
+            (loaded = { Fight: fight.default, Chaos: chaos.Chaos, FriendLink: friend.FriendLink }),
         (error: unknown) => {
             loading = null;
             throw error;

@@ -22,19 +22,25 @@ export interface Picker {
 /**
  * The flags picked so far. Six seconds without a tap, a key, a focus move or a scroll pick the rest of them, counted
  * from the moment the flags can be tapped (`ready`). The address follows the monster once the last flag is in.
+ *
+ * For a friend (`forFriend`) the visitor is building someone else's monster, so nothing is picked for them and the
+ * address stays where it is: the link they are making is not the page they are on.
  */
-export function usePicker({ clock, random, bridge }: Setup, entry: Entry, ready: boolean): Picker {
+export function usePicker({ clock, random, bridge }: Setup, entry: Entry, ready: boolean, forFriend: boolean): Picker {
     const [picked, setPicked] = useState<readonly string[]>(entry.picks);
     const [unknown, setUnknown] = useState(entry.unknown);
     // The latest picks, ahead of the render, so two picks made in one tick (a test's dispatches) both count.
     const latest = useRef(entry.picks);
 
-    const choose = useCallback((next: readonly string[]) => {
-        latest.current = next;
-        setPicked(next);
-        setUnknown(null);
-        if (next.length === FLAGS_TO_PICK) showAddress(buildSeedKey(next));
-    }, []);
+    const choose = useCallback(
+        (next: readonly string[]) => {
+            latest.current = next;
+            setPicked(next);
+            setUnknown(null);
+            if (next.length === FLAGS_TO_PICK && !forFriend) showAddress(buildSeedKey(next));
+        },
+        [forFriend],
+    );
 
     const pick = useCallback(
         (flagId: string) => {
@@ -45,7 +51,7 @@ export function usePicker({ clock, random, bridge }: Setup, entry: Entry, ready:
     );
 
     useEffect(() => {
-        if (!ready || picked.length === FLAGS_TO_PICK) return;
+        if (!ready || forFriend || picked.length === FLAGS_TO_PICK) return;
         const idle = idleTimer(clock, IDLE_PICK_MS, () =>
             choose(completePicks(picked, Math.floor(random() * 2 ** 32))),
         );
@@ -59,7 +65,7 @@ export function usePicker({ clock, random, bridge }: Setup, entry: Entry, ready:
             SIGNS.forEach((sign) => window.removeEventListener(sign, restart));
             window.removeEventListener('scroll', restart, true);
         };
-    }, [ready, picked, clock, random, choose]);
+    }, [ready, forFriend, picked, clock, random, choose]);
 
     useEffect(() => {
         bridge?.picking(picked, (action) => {

@@ -1,10 +1,10 @@
-import type { Page } from '@playwright/test';
+import type { Locator, Page } from '@playwright/test';
 
 import { BASE_POWER } from '../resources/js/game/battle.ts';
 import { effectiveness } from '../resources/js/game/chart.ts';
-import type { PlayerMove, TypeId } from '../resources/js/game/data.ts';
+import { copy, type PlayerMove, type TypeId } from '../resources/js/game/data.ts';
 import type { Phase, SessionState } from '../resources/js/game/session.ts';
-import { LAST_SNAP_MS } from '../resources/js/ui/timing.ts';
+import { LAST_SNAP_MS, TWIST_FALL_MS, TWIST_LINE_MS, TWIST_SILENCE_MS } from '../resources/js/ui/timing.ts';
 
 /** Three flags in the order a visitor might tap them: two hot ones and an ambiguous one. */
 export const FLAG_LABELS = [
@@ -14,11 +14,18 @@ export const FLAG_LABELS = [
 ];
 export const SEED_KEY = 'hot-and-cold.love-bombing.situationship';
 
+/** The twist runs this long before its button comes: the fall, the silence, each line and a beat after the last. */
+export const TWIST_MS = TWIST_FALL_MS + TWIST_SILENCE_MS + copy.twist.length * TWIST_LINE_MS;
+
 /** Opens the game with the test hooks on: time stands still until `advance` moves it. */
 export async function openGame(page: Page, path = '/'): Promise<void> {
-    await page.goto(`${path}?test=1`);
+    await page.goto(`${path}${path.includes('?') ? '&' : '?'}test=1`);
     await page.waitForFunction(() => window.__game !== undefined);
 }
+
+/** Waits for the CSS animations on `locator`'s element to finish, so the box a test reads is where the element stays. */
+export const animationsDone = (locator: Locator) =>
+    locator.evaluate((element) => Promise.all(element.getAnimations().map((animation) => animation.finished)));
 
 export const sessionState = (page: Page) => page.evaluate(() => structuredClone(window.__game!.state));
 export const advance = (page: Page, ms: number) => page.evaluate((by) => window.__game!.advance(by), ms);
@@ -32,6 +39,19 @@ export async function landLastPart(page: Page): Promise<void> {
 export async function pickFlags(page: Page): Promise<void> {
     for (const label of FLAG_LABELS) await page.getByRole('button', { name: label }).click();
 }
+
+/** The stage's canvas as a picture, two frames on, so it has been drawn since the clock last moved. */
+export const stageImage = (page: Page) =>
+    page.evaluate(
+        () =>
+            new Promise<string>((resolve) =>
+                requestAnimationFrame(() =>
+                    requestAnimationFrame(() =>
+                        resolve((document.querySelector('[aria-label=Stage] canvas') as HTMLCanvasElement).toDataURL()),
+                    ),
+                ),
+            ),
+    );
 
 /** The points of the bottom 40% of the screen, in a 24 pixel grid, where something other than the controls is on top. */
 export const coveredPoints = (page: Page, viewportHeight: number) =>
@@ -97,6 +117,7 @@ export async function playUntilState(
                 await page.getByRole('button', { name: 'Reject all' }).click();
                 break;
             case 'twist':
+                await advance(page, TWIST_MS);
                 await controls.getByRole('button', { name: 'Face it' }).click();
                 break;
             case 'countdown':

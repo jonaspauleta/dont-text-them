@@ -1,9 +1,11 @@
+import { useRef, useState } from 'react';
+
+import { useCalm } from '../chaos/preferences.ts';
 import { copy } from '../game/data.ts';
 import { COOKIE_TAPS } from '../game/session.ts';
-import { lineFor, lineInRun } from './lines.ts';
-
-/** Where the reject button stands after each tap, as a share of the room it has to run in. */
-const RUN = [0, 62, 8, 70, 20, 52, 0];
+import { escapeFrom, SPOTS, START } from './escape.ts';
+import { entranceLine, lineInRun, rejectLine } from './lines.ts';
+import './banner.css';
 
 interface Props {
     taps: number;
@@ -11,59 +13,85 @@ interface Props {
     onTap: () => void;
 }
 
-/** The cookie banner and its health bar. REJECT ALL runs from the thumb until it has been caught 7 times. */
+/**
+ * The cookie banner, its health bar, its list of choices (all on) and REJECT ALL, which runs from the thumb until it has
+ * been caught 7 times. The banner scrolls inside the stage, so at a large text size or on a small screen the button is
+ * still within reach, and it stops above the stage's two switches (2rem up, 2.75rem high) and leaves them clear. The
+ * ex waits below it, in the corner: the banner leaves the lower part of the stage alone.
+ */
 export function CookieBanner({ taps, seedKey, onTap }: Props) {
-    const toggles = [0, 1, 2].map((n) => lineInRun(copy.cookieBoss.toggles, seedKey, 'toggle', n));
-    const said =
-        taps === 0
-            ? lineFor(copy.cookieBoss.entrance, seedKey, 'entrance')
-            : lineFor(copy.cookieBoss.reject, seedKey, 'reject', taps);
+    const calm = useCalm();
+    const arena = useRef<HTMLDivElement>(null);
+    const [stood, setStood] = useState([START]);
+    const spot = SPOTS[stood.at(-1)!]!;
+    const toggles = copy.cookieBoss.toggles.map((_, n) => lineInRun(copy.cookieBoss.toggles, seedKey, 'toggle', n));
+    const said = taps === 0 ? entranceLine(seedKey) : rejectLine(seedKey, taps);
+
+    const run = (thumb: { clientX: number; clientY: number }, button: DOMRect) => {
+        const room = arena.current!.getBoundingClientRect();
+        const next = escapeFrom({ x: thumb.clientX - room.left, y: thumb.clientY - room.top }, stood, {
+            width: room.width - button.width,
+            height: room.height - button.height,
+            button: { width: button.width, height: button.height },
+        });
+        setStood([...stood, next]);
+    };
 
     return (
         <section
             aria-labelledby="cookie-banner"
-            // It scrolls inside the stage, so at a large text size or a small screen the button is still within reach. It stops
-            // above the stage's two switches (2rem up, 2.75rem high) and leaves them clear.
-            className="absolute inset-x-3 top-3 max-h-[calc(100%-5.75rem)] overflow-y-auto border-4 border-ink bg-paper p-3 text-ink shadow-[0_0.375rem_0_var(--color-flag-deep)] [--focus:var(--color-ink)]"
+            data-calm={calm || undefined}
+            className="cookie-banner absolute inset-x-3 top-3 max-h-[min(56%,calc(100%-5.75rem))] overflow-y-auto border-4 border-ink bg-paper p-3 text-ink shadow-[0_0.375rem_0_var(--color-flag-deep)] [--focus:var(--color-ink)]"
         >
-            <h2 id="cookie-banner" className="m-0 text-sm font-bold uppercase">
-                Cookie banner
-            </h2>
+            <div className="flex items-center justify-between gap-3">
+                <h2 id="cookie-banner" className="m-0 text-sm font-bold uppercase">
+                    Cookie banner
+                </h2>
+                <div
+                    className="meter w-24 shrink-0"
+                    role="progressbar"
+                    aria-label="Banner"
+                    aria-valuenow={COOKIE_TAPS - taps}
+                    aria-valuemin={0}
+                    aria-valuemax={COOKIE_TAPS}
+                >
+                    <span
+                        style={{
+                            width: `${((COOKIE_TAPS - taps) / COOKIE_TAPS) * 100}%`,
+                            background: 'var(--color-flag-deep)',
+                        }}
+                    />
+                </div>
+            </div>
             <p className="m-0 mt-1 text-xs leading-snug" aria-live="polite">
                 {said}
             </p>
-            <ul className="m-0 mt-2 list-none space-y-1 p-0 text-[0.6875rem]">
+            <ul
+                aria-label="Choices, all on"
+                // The list scrolls on its own, and takes the keyboard's arrows once it has focus.
+                tabIndex={0}
+                className="m-0 mt-2 h-14 list-none [@media(min-height:48rem)]:h-[4.25rem] overflow-y-auto overscroll-contain border-2 border-ink/30 p-1 text-[0.6875rem]"
+            >
                 {toggles.map((toggle) => (
-                    <li key={toggle} className="flex items-center justify-between border-b border-ink/20 pb-1">
+                    <li key={toggle} className="flex items-center justify-between gap-2 border-b border-ink/20 py-0.5">
                         <span>{toggle}</span>
-                        <span aria-hidden="true" className="h-3 w-6 border-2 border-ink bg-flag" />
+                        <span className="border-2 border-ink bg-gold px-1 text-[0.625rem] font-bold">ON</span>
                     </li>
                 ))}
             </ul>
-            <div
-                className="meter mt-2"
-                role="progressbar"
-                aria-label="Banner"
-                aria-valuenow={COOKIE_TAPS - taps}
-                aria-valuemin={0}
-                aria-valuemax={COOKIE_TAPS}
-            >
-                <span
-                    style={{
-                        width: `${((COOKIE_TAPS - taps) / COOKIE_TAPS) * 100}%`,
-                        background: 'var(--color-flag-deep)',
-                    }}
-                />
-            </div>
-            <div className="relative mt-3 h-11">
+            <div ref={arena} className="relative mt-2 h-11 [@media(min-height:48rem)]:h-[4.5rem]">
                 <button
                     type="button"
-                    className="chip absolute top-0 items-center text-center"
+                    className="chip absolute items-center text-center"
                     style={{
-                        width: 'min(11rem, 100%)',
-                        left: `calc((100% - min(11rem, 100%)) * ${RUN[taps % RUN.length]! / 100})`,
+                        width: 'min(8rem, 100%)',
+                        left: `calc((100% - min(8rem, 100%)) * ${spot.x})`,
+                        top: `calc((100% - 2.75rem) * ${spot.y})`,
                     }}
-                    onClick={onTap}
+                    onClick={(event) => {
+                        run(event, event.currentTarget.getBoundingClientRect());
+                        onTap();
+                    }}
                 >
                     Reject all
                 </button>

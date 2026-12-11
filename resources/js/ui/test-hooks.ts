@@ -22,6 +22,8 @@ export interface TestHooks {
     readonly fire: (count: number) => void;
     /** What the governor reports now: the flashes of the last second, the live particles and the frame rate. */
     readonly stats: GovernorStats;
+    /** How long the fights took, in milliseconds on the game's clock, once they are over; null before. */
+    readonly played: number | null;
 }
 
 declare global {
@@ -66,6 +68,9 @@ export function openTestSetup(): Setup {
             effects?.(Array.from({ length: count }, () => ({ kind: 'damage', amount: 120, effectiveness: 2 }))),
         get stats() {
             return governor.stats();
+        },
+        get played() {
+            return store?.view().playedMs ?? null;
         },
     };
 

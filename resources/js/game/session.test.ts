@@ -167,11 +167,12 @@ describe('the cookie boss', () => {
         expect(resumed.moves).toEqual(state.moves);
     });
 
-    it('reports each tap as a rejected banner, the last one included', () => {
+    it('reports each tap as a rejected banner, and the seventh as the banner falling', () => {
         let state = atHalf();
         for (let tap = 1; tap <= COOKIE_TAPS; tap++) {
             state = step(state, { type: 'cookie-tap' });
-            expect(state.events, `tap ${tap}`).toEqual([{ kind: 'reject' }]);
+            const fell = tap === COOKIE_TAPS ? [{ kind: 'banner-defeated' }] : [];
+            expect(state.events, `tap ${tap}`).toEqual([{ kind: 'reject' }, ...fell]);
         }
         expect(state.phase).toBe('ex-fight');
     });

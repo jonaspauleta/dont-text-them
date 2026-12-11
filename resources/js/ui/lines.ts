@@ -28,10 +28,41 @@ export function resetLine(seedKey: string, count: number): string {
     return lineInRun(copy.countdown.reset, seedKey, 'reset', count - 1);
 }
 
-/** The closing quote and its undercut. The owner's quote always comes with the undercut written for it. */
-export function closingLines(seedKey: string): { quote: Quote; undercut: string } {
-    const index = draw(copy.quotes.length, seedKey, 'quote');
+/** What the banner says as it comes in, drawn from the monster's seed. */
+export const entranceLine = (seedKey: string): string => lineFor(copy.cookieBoss.entrance, seedKey, 'entrance');
+
+/** The line for the `tap`th escape of REJECT ALL, from 1. Four lines serve seven taps, so they run in a seeded order. */
+export const rejectLine = (seedKey: string, tap: number): string =>
+    lineInRun(copy.cookieBoss.reject, seedKey, 'reject', tap - 1);
+
+/** The banner's attack after the `tap`th tap, from 1. The six attacks serve the six taps that do not catch it. */
+export const attackLine = (seedKey: string, tap: number): string =>
+    lineInRun(copy.cookieBoss.attacks, seedKey, 'attack', tap - 1);
+
+/** What the banner says as it falls, and then the punchline, which is true: the page sets no cookie. */
+export const defeatLines = (seedKey: string): readonly string[] => [
+    lineFor(copy.cookieBoss.defeat, seedKey, 'defeat'),
+    copy.system.privacy[0]!,
+];
+
+/**
+ * The closing quote and its undercut. The owner's quote, with the undercut written for it, comes on the first play of a
+ * page load. Later plays get one of the others, with one of the other undercuts.
+ */
+export function closingLines(seedKey: string, firstPlay: boolean): { quote: Quote; undercut: string } {
+    const index = firstPlay ? 0 : 1 + draw(copy.quotes.length - 1, seedKey, 'quote');
     const undercut = index === 0 ? 0 : 1 + draw(copy.undercut.length - 1, seedKey, 'undercut');
 
     return { quote: copy.quotes[index]!, undercut: copy.undercut[undercut]! };
+}
+
+/**
+ * The verdict on a win: the line the win's share card carries, drawn the way the server draws it (`src/card/verdict.rs`)
+ * so the page and the card say the same thing. A win played with a time takes the win lines that show `{time}`.
+ */
+export function winVerdict(seedKey: string, monster: string, time: string): string {
+    const lines = copy.share.win.filter((line) => line.includes('{time}'));
+    const line = lines[new Prng(seedFrom(seedKey, sprite.version, 'verdict')).below(lines.length)]!;
+
+    return line.replaceAll('{monster}', monster).replaceAll('{time}', time);
 }

@@ -1,31 +1,41 @@
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 
 import { copy } from '../game/data.ts';
+import { generateSprite } from '../sprite/generate.ts';
 import { monsterName } from '../sprite/name.ts';
-import { lineFor } from './lines.ts';
+import { Footer, Helpline } from './Footer.tsx';
+import { lineFor, winVerdict } from './lines.ts';
+import { MonsterStage } from './MonsterStage.tsx';
+import { playedSeconds, playedTime } from './played.ts';
 import { PixelText } from './PixelText.tsx';
 import { Column } from './Shell.tsx';
+import { useGameContext } from './use-game.ts';
 
 interface Props {
     seedKey: string;
     won: boolean;
+    /** How long the fights took. */
+    playedMs: number;
     onReplay: () => void;
+    onBuildFriend: () => void;
 }
 
-// The win lines that do not name a fight length: the page does not time the fight.
-const untimedWins = copy.share.win.filter((line) => !line.includes('{time}'));
-
-/** The end: what the game says about it, the card the server draws for this monster, and the way back to the picker. */
-export function ResultScreen({ seedKey, won, onReplay }: Props) {
+/**
+ * The end: the monster, what the game says about it, how long it took, the card the server draws for this monster, and
+ * the ways on: a new game, or a monster for a friend. On a loss the helpline has a place of its own, under the verdict.
+ */
+export function ResultScreen({ seedKey, won, playedMs, onReplay, onBuildFriend }: Props) {
+    const { clock } = useGameContext();
     const { name } = monsterName(seedKey);
+    const sprite = useMemo(() => generateSprite(seedKey), [seedKey]);
     // The card comes from the server. Offline the ending is complete without it, so it leaves no broken image behind.
     const [cardFailed, setCardFailed] = useState(false);
-    const verdict = (
-        won ? lineFor(untimedWins, seedKey, 'verdict') : lineFor(copy.lose.reveal, seedKey, 'lose-reveal')
-    ).replaceAll('{monster}', name);
+    const time = playedTime(playedMs);
+    // Only a win names the time, so a lost card is the same image for every play of the monster and the server keeps one.
+    const card = `/card/${seedKey}/${won ? `win.png?t=${playedSeconds(playedMs)}` : 'lose.png'}`;
 
     return (
-        <Column className="items-center justify-center gap-4 p-4 pb-8 text-center">
+        <Column className="items-center gap-4 p-4 pb-6 text-center">
             <h1 className="m-0 mt-2">
                 <PixelText
                     text={won ? 'You did not text them' : 'Nothing was sent'}
@@ -35,12 +45,23 @@ export function ResultScreen({ seedKey, won, onReplay }: Props) {
                     size="0.1875rem"
                 />
             </h1>
+            <div
+                role="img"
+                aria-label={`${name}, ${won ? 'defeated' : 'undefeated'}`}
+                className="relative h-40 w-full shrink-0 overflow-hidden border-4 border-paper/30"
+            >
+                <MonsterStage sprite={sprite} clock={clock} ghost={won} />
+            </div>
             <p className="m-0 max-w-[24rem] text-sm leading-snug font-bold" role="status">
-                {verdict}
+                {won ? winVerdict(seedKey, name, time) : lineFor(copy.lose.reveal, seedKey, 'lose-reveal')}
             </p>
+            <p className="m-0 text-xs text-dust">
+                Time played <span className="font-bold text-paper">{time}</span>
+            </p>
+            {!won && <Helpline />}
             {!cardFailed && (
                 <img
-                    src={`/card/${seedKey}/${won ? 'win' : 'lose'}.png`}
+                    src={card}
                     width={1200}
                     height={630}
                     alt={`The share card: ${name}, ${won ? 'defeated' : 'undefeated'}.`}
@@ -51,7 +72,10 @@ export function ResultScreen({ seedKey, won, onReplay }: Props) {
             <button type="button" className="chip w-full items-center text-center text-base" onClick={onReplay}>
                 New red flags, same you
             </button>
-            <p className="m-0 text-xs text-dust">built by João · @jonaspauleta</p>
+            <button type="button" className="chip w-full items-center text-center text-base" onClick={onBuildFriend}>
+                Build your friend's ex
+            </button>
+            <Footer help={won} />
         </Column>
     );
 }

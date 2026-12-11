@@ -7,6 +7,7 @@ import { COOKIE_TAPS, COUNTDOWN_MS } from '../game/session.ts';
 import { parseSeedKey } from '../sprite/seed.ts';
 import { manualClock } from './manual-clock.ts';
 import { createGameStore, type GameStore } from './store.ts';
+import { attackLine, defeatLines } from './lines.ts';
 import { ENEMY_PAUSE_MS, REVEAL_CARD_MS, REVEAL_HOLD_MS, TICK_MS } from './timing.ts';
 
 const SEED_KEY = 'healing-podcast.love-bombing.situationship';
@@ -193,5 +194,97 @@ describe('the countdown', () => {
         clock.advance(COUNTDOWN_MS);
         clock.advance(10_000);
         expect(store.view().session.phase).toBe('result-win');
+    });
+});
+
+describe('the cookie boss in the log', () => {
+    const atBanner = () => {
+        const { clock, store } = open();
+        playTo(store, clock, 'cookie-boss', 'best');
+
+        return store;
+    };
+
+    it('answers each tap that does not catch the banner with an attack, in the order the banner runs them', () => {
+        const store = atBanner();
+        const before = store.view().log.length;
+        for (let tap = 1; tap < COOKIE_TAPS; tap++) {
+            store.dispatch({ type: 'cookie-tap' });
+            expect(store.view().log.at(-1), `tap ${tap}`).toBe(attackLine(SEED_KEY, tap));
+        }
+        expect(store.view().log).toHaveLength(before + COOKIE_TAPS - 1);
+    });
+
+    it('says the defeat line and then that the site sets no cookie when the seventh tap catches it', () => {
+        const store = atBanner();
+        for (let tap = 1; tap <= COOKIE_TAPS; tap++) store.dispatch({ type: 'cookie-tap' });
+
+        expect(store.view().log.slice(-2)).toEqual(defeatLines(SEED_KEY));
+        expect(store.view().log.at(-1)).toBe('This site uses 0 cookies. We just like the drama.');
+    });
+});
+
+describe('the time played', () => {
+    it('runs from the start of the ex fight to the start of the countdown, and not a moment more', () => {
+        const { clock, store } = open();
+        clock.advance(REVEAL_HOLD_MS);
+        expect(store.view().playedMs).toBeNull();
+        store.dispatch({ type: 'continue' });
+        const began = clock.now();
+        expect(store.view().startedAt).toBe(began);
+
+        clock.advance(40_000);
+        playTo(store, clock, 'countdown', 'best');
+        const { playedMs } = store.view();
+        expect(playedMs).toBe(clock.now() - began);
+
+        clock.advance(COUNTDOWN_MS + 3000);
+        expect(store.view().playedMs).toBe(playedMs);
+    });
+
+    it('ends at the draft in a loss', () => {
+        const { clock, store } = open();
+        store.dispatch({ type: 'continue' });
+        const began = clock.now();
+        playTo(store, clock, 'lose-draft', 'worst');
+
+        expect(store.view().playedMs).toBe(clock.now() - began);
+    });
+});
+
+describe('the name card while a name is typed', () => {
+    const atCard = () => {
+        const { clock, store } = open();
+        clock.advance(REVEAL_HOLD_MS);
+
+        return { clock, store };
+    };
+
+    it('does not start the fight while it is held, however long', () => {
+        const { clock, store } = atCard();
+        store.holdReveal(true);
+        clock.advance(60_000);
+
+        expect(store.view().session.phase).toBe('reveal');
+    });
+
+    it('gives the whole time again when it is let go', () => {
+        const { clock, store } = atCard();
+        clock.advance(REVEAL_CARD_MS - 1);
+        store.holdReveal(true);
+        store.holdReveal(false);
+
+        clock.advance(REVEAL_CARD_MS - 1);
+        expect(store.view().session.phase).toBe('reveal');
+        clock.advance(1);
+        expect(store.view().session.phase).toBe('ex-fight');
+    });
+
+    it('is not a way to hold the hold: before the card shows there is nothing to wait for', () => {
+        const { clock, store } = open();
+        store.holdReveal(true);
+        clock.advance(REVEAL_HOLD_MS + REVEAL_CARD_MS);
+
+        expect(store.view().session.phase).toBe('ex-fight');
     });
 });

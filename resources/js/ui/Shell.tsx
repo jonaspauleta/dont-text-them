@@ -30,7 +30,19 @@ export function Shell({ stage, panel }: Props) {
     );
 }
 
-/** A screen with no stage and no panel, in the same phone-shaped column. */
-export function Column({ children, className = '' }: { children: ReactNode; className?: string }) {
-    return <main className={`${WIDTH} flex min-h-dvh flex-col overflow-y-auto bg-ink ${className}`}>{children}</main>;
+/** A screen with no stage and no panel, in the same phone-shaped column. `black` is for the one screen that is pure black. */
+export function Column({
+    children,
+    className = '',
+    black = false,
+}: {
+    children: ReactNode;
+    className?: string;
+    black?: boolean;
+}) {
+    const ground = black ? 'bg-black' : 'bg-ink';
+
+    return (
+        <main className={`${WIDTH} flex min-h-dvh flex-col overflow-y-auto ${ground} ${className}`}>{children}</main>
+    );
 }

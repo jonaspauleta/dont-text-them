@@ -1,7 +1,15 @@
 import { FLAGS_TO_PICK } from '../game/picking.ts';
-import { type Action, initialSession, type SessionEvent, type SessionState, step } from '../game/session.ts';
+import {
+    type Action,
+    COOKIE_TAPS,
+    initialSession,
+    type Phase,
+    type SessionEvent,
+    type SessionState,
+    step,
+} from '../game/session.ts';
 import type { Clock } from './clock.ts';
-import { shedLine } from './lines.ts';
+import { attackLine, defeatLines, shedLine } from './lines.ts';
 import {
     ENEMY_PAUSE_MS,
     FAKE_SEND_MS,
@@ -24,6 +32,10 @@ export interface GameView {
     /** Counts every action that changed the state, so a screen can tell a new action from the same state again. */
     readonly version: number;
     readonly lastAction: Action['type'] | null;
+    /** The game's time when the ex fight began, or null before it. */
+    readonly startedAt: number | null;
+    /** How long the fights took, from the first move to the last one: set once, when the countdown or the draft begins. */
+    readonly playedMs: number | null;
 }
 
 export interface GameStore {
@@ -33,6 +45,8 @@ export interface GameStore {
     /** Starts the timers the current screen needs. Call once when it appears, and `stop` when it goes. */
     start: () => void;
     stop: () => void;
+    /** The name card waits while `held` (the visitor is typing a name), and gives the full time again when it is let go. */
+    holdReveal: (held: boolean) => void;
 }
 
 export interface StoreOptions {
@@ -41,10 +55,25 @@ export interface StoreOptions {
     readonly picks: readonly string[];
 }
 
-const fresh: GameView = { session: initialSession, log: [], resets: 0, revealed: false, version: 0, lastAction: null };
+/** The phases that end the fights: the countdown after a win, the draft after a loss. */
+const FIGHTS_OVER: readonly Phase[] = ['countdown', 'lose-draft'];
+
+const fresh: GameView = {
+    session: initialSession,
+    log: [],
+    resets: 0,
+    revealed: false,
+    version: 0,
+    lastAction: null,
+    startedAt: null,
+    playedMs: null,
+};
 
 export function createGameStore({ clock, picks }: StoreOptions): GameStore {
-    let view = picks.reduce<GameView>((current, flagId) => apply(current, { type: 'pick', flagId }), fresh);
+    let view = picks.reduce<GameView>(
+        (current, flagId) => apply(current, { type: 'pick', flagId }, clock.now()),
+        fresh,
+    );
     const listeners = new Set<() => void>();
     const timers = new Set<number>();
     let screen = '';
@@ -116,7 +145,7 @@ export function createGameStore({ clock, picks }: StoreOptions): GameStore {
     };
 
     const dispatch = (action: Action) => {
-        const next = apply(view, action);
+        const next = apply(view, action, clock.now());
         if (next === view) return;
         view = next;
         sync();
@@ -142,13 +171,22 @@ export function createGameStore({ clock, picks }: StoreOptions): GameStore {
             timers.forEach((handle) => clock.clearTimeout(handle));
             timers.clear();
         },
+        holdReveal(held) {
+            if (!running || view.session.phase !== 'reveal' || !view.revealed) return;
+            timers.forEach((handle) => clock.clearTimeout(handle));
+            timers.clear();
+            if (!held) later(REVEAL_CARD_MS, () => dispatch({ type: 'continue' }));
+        },
     };
 }
 
-/** The next view after `action`, or `view` itself when the reducer ignored it. */
-function apply(view: GameView, action: Action): GameView {
+/** The next view after `action` at game time `now`, or `view` itself when the reducer ignored it. */
+function apply(view: GameView, action: Action, now: number): GameView {
     const session = step(view.session, action);
     if (session === view.session) return view;
+
+    const startedAt = view.startedAt ?? (session.phase === 'ex-fight' ? now : null);
+    const over = view.playedMs === null && startedAt !== null && FIGHTS_OVER.includes(session.phase);
 
     return {
         session,
@@ -157,14 +195,27 @@ function apply(view: GameView, action: Action): GameView {
         revealed: view.revealed,
         version: view.version + 1,
         lastAction: action.type,
+        startedAt,
+        playedMs: over ? now - startedAt : view.playedMs,
     };
 }
 
 function newLines(session: SessionState, events: readonly SessionEvent[]): string[] {
-    return events.flatMap((event) => {
-        if (event.kind === 'log') return [event.line];
-        if (event.kind === 'shed') return [shedLine(session.seedKey!, FLAGS_TO_PICK - session.flagsRemaining.length)];
+    const seedKey = session.seedKey!;
 
-        return [];
+    return events.flatMap((event) => {
+        switch (event.kind) {
+            case 'log':
+                return [event.line];
+            case 'shed':
+                return [shedLine(seedKey, FLAGS_TO_PICK - session.flagsRemaining.length)];
+            // The seventh tap catches the banner instead of provoking it.
+            case 'reject':
+                return session.cookieBoss.taps < COOKIE_TAPS ? [attackLine(seedKey, session.cookieBoss.taps)] : [];
+            case 'banner-defeated':
+                return defeatLines(seedKey);
+            default:
+                return [];
+        }
     });
 }

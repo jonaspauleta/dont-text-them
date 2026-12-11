@@ -5,6 +5,7 @@ import { expect, type Page, test } from '@playwright/test';
 import { LAST_SNAP_MS } from '../resources/js/ui/timing.ts';
 import {
     advance,
+    animationsDone,
     coveredPoints,
     landLastPart,
     openGame,
@@ -12,6 +13,7 @@ import {
     playUntil,
     SEED_KEY,
     sessionState,
+    stageImage,
 } from './play.ts';
 
 const PREMISE = 'Your ex is a pixel monster. Beat it before you text it.';
@@ -114,7 +116,10 @@ test('a scripted session wins, and the countdown asks for the phone to be put do
     await playUntil(page, 'result-win', 'best');
 
     await expect(page.getByRole('heading', { name: 'You did not text them' })).toBeVisible();
-    await expect(page.getByRole('img', { name: /share card/i })).toHaveAttribute('src', `/card/${SEED_KEY}/win.png`);
+    await expect(page.getByRole('img', { name: /share card/i })).toHaveAttribute(
+        'src',
+        new RegExp(`^/card/${SEED_KEY}/win\\.png\\?t=\\d+$`),
+    );
     expect((await sessionState(page)).flagsRemaining).toEqual([]);
 });
 
@@ -244,18 +249,6 @@ const stageColours = (page: Page) =>
                             colours.add(`${data[i]},${data[i + 1]},${data[i + 2]}`);
                         resolve([...colours]);
                     }),
-                ),
-            ),
-    );
-
-const stageImage = (page: Page) =>
-    page.evaluate(
-        () =>
-            new Promise<string>((resolve) =>
-                requestAnimationFrame(() =>
-                    requestAnimationFrame(() =>
-                        resolve((document.querySelector('[aria-label=Stage] canvas') as HTMLCanvasElement).toDataURL()),
-                    ),
                 ),
             ),
     );
@@ -425,6 +418,7 @@ test('the cookie banner can be beaten on a small phone at 200% zoom', async ({ p
     const banner = page.getByRole('region', { name: 'Cookie banner' });
     const reject = banner.getByRole('button', { name: 'Reject all' });
     await expect(banner).toHaveCSS('overflow-y', 'auto');
+    await animationsDone(banner);
     for (let taps = 1; taps <= 7; taps++) {
         // A visitor scrolls the banner to the button and touches where it is. Nothing here scrolls it into view for them.
         await banner.evaluate((element) => element.scrollTo(0, element.scrollHeight));

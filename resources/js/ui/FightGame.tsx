@@ -1,7 +1,8 @@
-import { useEffect, useMemo } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 
 import type { Game } from './game.ts';
 import { FightScreen } from './FightScreen.tsx';
+import { Greeting } from './Greeting.tsx';
 import type { Setup } from './setup.ts';
 import { createGameStore } from './store.ts';
 import { GameProvider } from './use-game.ts';
@@ -10,18 +11,30 @@ export interface FightGameProps {
     setup: Setup;
     /** The flags the monster is made of, in the order they were picked. */
     picks: readonly string[];
+    /** A friend built this monster: the game says so before the reveal. */
+    fromFriend: boolean;
+    /** Nothing has been played yet in this page load. */
+    firstPlay: boolean;
     onReplay: () => void;
+    onBuildFriend: () => void;
 }
 
 /**
  * Everything after the picker, and the chunk that holds the battle rules. The picker loads without it and fetches it once
  * the page is up. The game starts when this appears, so no timer runs while the chunk is still on its way.
  */
-export default function FightGame({ setup, picks, onReplay }: FightGameProps) {
+export default function FightGame({ fromFriend, ...props }: FightGameProps) {
+    const [greeted, setGreeted] = useState(!fromFriend);
+    const greet = useCallback(() => setGreeted(true), []);
+
+    return greeted ? <Playing {...props} /> : <Greeting clock={props.setup.clock} onDone={greet} />;
+}
+
+function Playing({ setup, picks, firstPlay, onReplay, onBuildFriend }: Omit<FightGameProps, 'fromFriend'>) {
     const { clock, bridge } = setup;
     const game = useMemo<Game>(
-        () => ({ clock, setup, store: createGameStore({ clock, picks }) }),
-        [clock, setup, picks],
+        () => ({ clock, setup, firstPlay, store: createGameStore({ clock, picks }) }),
+        [clock, setup, firstPlay, picks],
     );
 
     useEffect(() => {
@@ -36,7 +49,7 @@ export default function FightGame({ setup, picks, onReplay }: FightGameProps) {
 
     return (
         <GameProvider value={game}>
-            <FightScreen onReplay={onReplay} />
+            <FightScreen onReplay={onReplay} onBuildFriend={onBuildFriend} />
         </GameProvider>
     );
 }
