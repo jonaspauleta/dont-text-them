@@ -1,13 +1,20 @@
-// Usage: npm run loadtest -- --url <ws url> --key <app key> [--clients 2000] [--seconds 300] [--ramp 100]
-// Opens --clients Pusher-protocol connections to a Reverb server, --ramp a second, subscribes each to `live`
-// and measures the Pulse broadcasts (`cargo run -- live:pulse`) for --seconds from the start, ramp included.
+// Usage: npm run loadtest -- --url <ws url> --key <app key> [--clients 2000] [--seconds 300] [--ramp 100] [--rate 4]
+// Opens --clients Pusher-protocol connections to a Reverb server, --ramp a second, and subscribes each to `live`.
+// Once every connection has subscribed it measures the Pulse broadcasts (`cargo run -- live:pulse --rate=<rate>`,
+// started first and run longer than this test) for --seconds, against the publisher's schedule of --rate a second.
 // Prints progress to stderr and one JSON summary line to stdout.
-// Exit code: 0 on a pass, 1 when p95 latency is above 500 ms, drops are above 1% or connections failed, 2 on bad usage.
+// Exit code: 0 on a pass; 1 when connections failed, drops or lost messages are above 1%, p95 latency is above
+// 500 ms or a frame was malformed; 2 on bad usage.
 import { parseArgs } from 'node:util';
 
-import { expectedMessages, failures, summarize } from './stats.ts';
+import { expectedDeliveries, failures, readPulse, summarize } from './stats.ts';
 
-const USAGE = 'Usage: npm run loadtest -- --url <ws url> --key <app key> [--clients 2000] [--seconds 300] [--ramp 100]';
+const USAGE =
+    'Usage: npm run loadtest -- --url <ws url> --key <app key> [--clients 2000] [--seconds 300] [--ramp 100] [--rate 4]';
+// Pulses sent near the end of the window still get this long to arrive.
+const DELIVERY_GRACE_MS = 2000;
+// Connections that have not subscribed this long after the ramp count as failed.
+const SETUP_GRACE_MS = 30_000;
 
 let options;
 try {
@@ -18,10 +25,10 @@ try {
 }
 
 const clients = [];
-const sentAt = new Map();
 const latencies = [];
-const startedAt = Date.now();
-const endsAt = startedAt + options.seconds * 1000;
+let protocolErrors = 0;
+let windowStart = Infinity;
+let windowEnd = Infinity;
 
 const ramp = setInterval(() => {
     for (let i = 0; i < options.ramp && clients.length < options.clients; i++) {
@@ -33,15 +40,25 @@ const ramp = setInterval(() => {
 }, 1000);
 
 const progress = setInterval(() => {
-    const open = clients.filter((client) => client.subscribedAt !== null && client.closedAt === null).length;
-    console.error(`${Math.round((Date.now() - startedAt) / 1000)}s: ${open} subscribed, ${latencies.length} received`);
+    const live = clients.filter((client) => client.subscribedAt !== null && client.closedAt === null).length;
+    console.error(`${live} subscribed, ${latencies.length} received`);
 }, 10_000);
 
-await new Promise((resolve) => setTimeout(resolve, endsAt - Date.now()));
+const setupDeadline = Date.now() + Math.ceil(options.clients / options.ramp) * 1000 + SETUP_GRACE_MS;
+while (Date.now() < setupDeadline && !(clients.length === options.clients && clients.every(settled))) {
+    await sleep(100);
+}
 clearInterval(ramp);
+
+windowStart = Date.now();
+windowEnd = windowStart + options.seconds * 1000;
+console.error(
+    `measuring ${clients.filter((client) => client.subscribedAt !== null).length} connections for ${options.seconds}s`,
+);
+await sleep(windowEnd + DELIVERY_GRACE_MS - Date.now());
 clearInterval(progress);
 
-const finishedAt = Date.now();
+const subscribed = clients.filter((client) => client.subscribedAt !== null);
 for (const client of clients) {
     client.finishing = true;
     client.socket.close();
@@ -49,20 +66,20 @@ for (const client of clients) {
 
 const summary = summarize({
     clients: options.clients,
-    opened: clients.filter((client) => client.subscribedAt !== null).length,
-    dropped: clients.filter((client) => client.closedAt !== null).length,
-    expected: expectedMessages(
-        [...sentAt.values()],
-        clients
-            .filter((client) => client.subscribedAt !== null)
-            .map((client) => ({ from: client.subscribedAt, to: client.closedAt ?? finishedAt })),
+    subscribed: subscribed.length,
+    failed: options.clients - subscribed.length,
+    dropped: subscribed.filter((client) => client.closedAt !== null && client.closedAt <= windowEnd).length,
+    protocol_errors: protocolErrors,
+    expected: expectedDeliveries(
+        options.rate,
+        subscribed.map((client) => ({ from: windowStart, to: Math.min(client.closedAt ?? windowEnd, windowEnd) })),
     ),
     latencies,
 });
 const reasons = failures(summary);
 
 console.error(reasons.length === 0 ? 'loadtest: PASS' : `loadtest: FAIL (${reasons.join('; ')})`);
-console.log(JSON.stringify(summary));
+await new Promise((resolve) => process.stdout.write(`${JSON.stringify(summary)}\n`, resolve));
 process.exit(reasons.length === 0 ? 0 : 1);
 
 function connect() {
@@ -70,7 +87,7 @@ function connect() {
     const url = `${options.url}/app/${encodeURIComponent(options.key)}?protocol=7&client=js&version=8.6.0`;
 
     client.socket = new WebSocket(url);
-    client.socket.addEventListener('message', ({ data }) => handle(client, JSON.parse(data)));
+    client.socket.addEventListener('message', ({ data }) => handle(client, data));
     client.socket.addEventListener('close', () => {
         if (!client.finishing && client.closedAt === null) {
             client.closedAt = Date.now();
@@ -80,8 +97,20 @@ function connect() {
     return client;
 }
 
-function handle(client, message) {
-    switch (message.event) {
+function settled(client) {
+    return client.subscribedAt !== null || client.closedAt !== null;
+}
+
+function handle(client, frame) {
+    let event;
+    try {
+        event = JSON.parse(frame).event;
+    } catch {
+        protocolErrors++;
+        return;
+    }
+
+    switch (event) {
         case 'pusher:connection_established':
             send(client, 'pusher:subscribe', { channel: 'live' });
             break;
@@ -91,17 +120,28 @@ function handle(client, message) {
         case 'pusher:ping':
             send(client, 'pusher:pong', {});
             break;
-        case 'Pulse': {
-            const pulse = JSON.parse(message.data);
-            sentAt.set(pulse.seq, pulse.sent_at_ms);
-            latencies.push(Date.now() - pulse.sent_at_ms);
+        case 'Pulse':
+            record(readPulse(frame));
             break;
-        }
+    }
+}
+
+function record(pulse) {
+    if (pulse === null) {
+        protocolErrors++;
+        return;
+    }
+    if (pulse.sent_at_ms >= windowStart && pulse.sent_at_ms < windowEnd) {
+        latencies.push(Date.now() - pulse.sent_at_ms);
     }
 }
 
 function send(client, event, data) {
     client.socket.send(JSON.stringify({ event, data }));
+}
+
+function sleep(ms) {
+    return new Promise((resolve) => setTimeout(resolve, Math.max(0, ms)));
 }
 
 function readOptions(args) {
@@ -113,10 +153,11 @@ function readOptions(args) {
             clients: { type: 'string', default: '2000' },
             seconds: { type: 'string', default: '300' },
             ramp: { type: 'string', default: '100' },
+            rate: { type: 'string', default: '4' },
         },
     });
 
-    if (!values.url?.startsWith('ws') || !values.key) {
+    if (!URL.canParse(values.url ?? '') || !['ws:', 'wss:'].includes(new URL(values.url).protocol) || !values.key) {
         throw new Error('--url (ws:// or wss://) and --key are required.');
     }
 
@@ -126,6 +167,7 @@ function readOptions(args) {
         clients: positive('clients', values.clients),
         seconds: positive('seconds', values.seconds),
         ramp: positive('ramp', values.ramp),
+        rate: positive('rate', values.rate),
     };
 }
 

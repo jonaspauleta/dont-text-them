@@ -2,27 +2,38 @@
 
 export const MAX_P95_MS = 500;
 export const MAX_DROP_RATE = 0.01;
+export const MAX_LOSS_RATE = 0.01;
 
 export interface Window {
     from: number;
     to: number;
 }
 
+export interface Pulse {
+    seq: number;
+    sent_at_ms: number;
+}
+
 export interface Measurements {
     clients: number;
-    opened: number;
+    subscribed: number;
+    failed: number;
     dropped: number;
+    protocol_errors: number;
     expected: number;
     latencies: number[];
 }
 
 export interface Summary {
     clients: number;
-    opened: number;
+    subscribed: number;
+    failed: number;
     dropped: number;
     drop_rate: number;
+    protocol_errors: number;
     expected: number;
     received: number;
+    loss_rate: number;
     p50_ms: number | null;
     p95_ms: number | null;
     p99_ms: number | null;
@@ -36,21 +47,47 @@ export function percentile(sorted: readonly number[], p: number): number | null 
     return sorted[Math.max(0, Math.ceil((p / 100) * sorted.length) - 1)];
 }
 
-/** Every pulse sent while a client was subscribed is one message that client should receive. */
-export function expectedMessages(sentAt: readonly number[], windows: readonly Window[]): number {
-    return windows.reduce((total, { from, to }) => total + sentAt.filter((at) => at >= from && at <= to).length, 0);
+/** The publisher's schedule, not what arrived, decides how many messages each connected window should hold. */
+export function expectedDeliveries(rate: number, windows: readonly Window[]): number {
+    return windows.reduce((total, { from, to }) => total + Math.max(0, Math.floor(((to - from) / 1000) * rate)), 0);
 }
 
-export function summarize({ clients, opened, dropped, expected, latencies }: Measurements): Summary {
+/** A Pulse frame on `live` with numeric fields, or null for anything malformed. */
+export function readPulse(frame: string): Pulse | null {
+    try {
+        const message = JSON.parse(frame);
+        if (message?.event !== 'Pulse' || message.channel !== 'live') {
+            return null;
+        }
+        const { seq, sent_at_ms } = JSON.parse(message.data);
+
+        return Number.isInteger(seq) && Number.isFinite(sent_at_ms) ? { seq, sent_at_ms } : null;
+    } catch {
+        return null;
+    }
+}
+
+export function summarize({
+    clients,
+    subscribed,
+    failed,
+    dropped,
+    protocol_errors,
+    expected,
+    latencies,
+}: Measurements): Summary {
     const sorted = [...latencies].sort((a, b) => a - b);
 
     return {
         clients,
-        opened,
+        subscribed,
+        failed,
         dropped,
         drop_rate: clients === 0 ? 0 : dropped / clients,
+        protocol_errors,
         expected,
         received: sorted.length,
+        loss_rate: expected === 0 ? 0 : Math.max(0, expected - sorted.length) / expected,
         p50_ms: percentile(sorted, 50),
         p95_ms: percentile(sorted, 95),
         p99_ms: percentile(sorted, 99),
@@ -60,11 +97,19 @@ export function summarize({ clients, opened, dropped, expected, latencies }: Mea
 export function failures(summary: Summary): string[] {
     const reasons: string[] = [];
 
-    if (summary.opened < summary.clients) {
-        reasons.push(`opened ${summary.opened} of ${summary.clients} connections`);
+    if (summary.subscribed < summary.clients) {
+        reasons.push(`subscribed ${summary.subscribed} of ${summary.clients} connections (${summary.failed} failed)`);
     }
     if (summary.drop_rate > MAX_DROP_RATE) {
         reasons.push(`drops ${(summary.drop_rate * 100).toFixed(1)}% > ${MAX_DROP_RATE * 100}%`);
+    }
+    if (summary.protocol_errors > 0) {
+        reasons.push(`${summary.protocol_errors} malformed frames`);
+    }
+    if (summary.loss_rate > MAX_LOSS_RATE) {
+        reasons.push(
+            `lost ${(summary.loss_rate * 100).toFixed(1)}% of ${summary.expected} messages > ${MAX_LOSS_RATE * 100}%`,
+        );
     }
     if (summary.p95_ms === null) {
         reasons.push('no messages received');

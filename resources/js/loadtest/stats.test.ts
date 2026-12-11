@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vite-plus/test';
 
-import { expectedMessages, failures, percentile, summarize } from '../../../tools/loadtest/stats.ts';
+import { expectedDeliveries, failures, percentile, readPulse, summarize } from '../../../tools/loadtest/stats.ts';
 
 describe('percentile', () => {
     it('picks the nearest rank from sorted values', () => {
@@ -16,41 +16,65 @@ describe('percentile', () => {
     });
 });
 
-describe('expectedMessages', () => {
-    const pulses = [1000, 1250, 1500, 1750];
-
-    it('counts each pulse sent while a client was subscribed', () => {
-        expect(expectedMessages(pulses, [{ from: 1000, to: 2000 }])).toBe(4);
-        expect(expectedMessages(pulses, [{ from: 1200, to: 1600 }])).toBe(2);
+describe('expectedDeliveries', () => {
+    it('counts the scheduled pulses in each connected window, whatever arrived', () => {
+        expect(expectedDeliveries(4, [{ from: 0, to: 300_000 }])).toBe(1200);
+        expect(
+            expectedDeliveries(4, [
+                { from: 0, to: 1000 },
+                { from: 0, to: 500 },
+            ]),
+        ).toBe(6);
     });
 
-    it('adds the clients together', () => {
+    it('counts nothing for a window that never opened', () => {
+        expect(expectedDeliveries(4, [{ from: 1000, to: 500 }])).toBe(0);
+    });
+});
+
+describe('readPulse', () => {
+    it('reads a Pulse on the live channel', () => {
+        const frame = JSON.stringify({
+            event: 'Pulse',
+            channel: 'live',
+            data: JSON.stringify({ seq: 3, sent_at_ms: 1000 }),
+        });
+
+        expect(readPulse(frame)).toEqual({ seq: 3, sent_at_ms: 1000 });
+    });
+
+    it('rejects malformed frames, other channels and missing fields', () => {
+        expect(readPulse('{not json')).toBeNull();
         expect(
-            expectedMessages(pulses, [
-                { from: 0, to: 9999 },
-                { from: 1600, to: 9999 },
-            ]),
-        ).toBe(5);
+            readPulse(JSON.stringify({ event: 'Pulse', channel: 'other', data: '{"seq":1,"sent_at_ms":1}' })),
+        ).toBeNull();
+        expect(readPulse(JSON.stringify({ event: 'Pulse', channel: 'live', data: '{"seq":1}' }))).toBeNull();
+        expect(readPulse(JSON.stringify({ event: 'Pulse', channel: 'live', data: '{oops' }))).toBeNull();
     });
 });
 
 describe('summarize', () => {
-    it('reports counts, drop rate and latency percentiles', () => {
+    it('reports counts, rates and latency percentiles', () => {
         const summary = summarize({
             clients: 4,
-            opened: 4,
+            subscribed: 4,
+            failed: 0,
             dropped: 1,
+            protocol_errors: 0,
             expected: 10,
             latencies: [30, 10, 20, 40],
         });
 
         expect(summary).toEqual({
             clients: 4,
-            opened: 4,
+            subscribed: 4,
+            failed: 0,
             dropped: 1,
             drop_rate: 0.25,
+            protocol_errors: 0,
             expected: 10,
             received: 4,
+            loss_rate: 0.6,
             p50_ms: 20,
             p95_ms: 40,
             p99_ms: 40,
@@ -59,9 +83,17 @@ describe('summarize', () => {
 });
 
 describe('failures', () => {
-    const passing = summarize({ clients: 200, opened: 200, dropped: 2, expected: 4, latencies: [100, 200, 300, 500] });
+    const passing = summarize({
+        clients: 200,
+        subscribed: 200,
+        failed: 0,
+        dropped: 2,
+        protocol_errors: 0,
+        expected: 100,
+        latencies: Array.from({ length: 99 }, () => 500),
+    });
 
-    it('passes at 1% drops and a p95 of 500 ms', () => {
+    it('passes at 1% drops, 1% loss and a p95 of 500 ms', () => {
         expect(failures(passing)).toEqual([]);
     });
 
@@ -69,14 +101,22 @@ describe('failures', () => {
         expect(failures({ ...passing, dropped: 3, drop_rate: 0.015 })).toEqual(['drops 1.5% > 1%']);
     });
 
+    it('fails when more than 1% of scheduled messages never arrived', () => {
+        expect(failures({ ...passing, received: 98, loss_rate: 0.02 })).toEqual(['lost 2.0% of 100 messages > 1%']);
+    });
+
     it('fails when p95 is above 500 ms', () => {
         expect(failures({ ...passing, p95_ms: 501 })).toEqual(['p95 501 ms > 500 ms']);
     });
 
-    it('fails when connections did not all open or no message arrived', () => {
-        expect(failures({ ...passing, opened: 150, received: 0, p95_ms: null })).toEqual([
-            'opened 150 of 200 connections',
-            'no messages received',
+    it('fails on connections that never subscribed and on protocol errors', () => {
+        expect(failures({ ...passing, subscribed: 150, failed: 50, protocol_errors: 2 })).toEqual([
+            'subscribed 150 of 200 connections (50 failed)',
+            '2 malformed frames',
         ]);
+    });
+
+    it('fails when no message arrived', () => {
+        expect(failures({ ...passing, received: 0, loss_rate: 1, p95_ms: null })).toContain('no messages received');
     });
 });

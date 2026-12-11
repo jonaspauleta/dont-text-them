@@ -30,9 +30,15 @@ pub async fn live_pulse(
         .dispatch()
         .await?;
 
-        // Sleep to a fixed schedule so slow publishes do not stretch the run...
+        // A publish that runs past the next slot would bunch pulses up or stretch the run, so stop instead.
         let next = started + period * seq;
-        task::sleep(next.saturating_duration_since(Instant::now())).await;
+        let now = Instant::now();
+        if now > next + period {
+            return Err(laravel::Error::msg(format!(
+                "Fell behind {rate} pulses a second at pulse {seq}; the proof would not hold."
+            )));
+        }
+        task::sleep(next.saturating_duration_since(now)).await;
     }
 
     console.success(format!("Sent {total} pulses."));
