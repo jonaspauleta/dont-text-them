@@ -107,12 +107,25 @@ describe('the ex fight', () => {
         expect(blocked.fight!.turn).toBe(0);
     });
 
-    it('raises the chaos level from 1 to 4 as the ex loses half its health', () => {
-        const levels = [1, 0.8, 0.7, 0.55].map(
+    it('raises the chaos level from 1 to 4 before the ex falls to half health', () => {
+        const levels = [1, 0.85, 0.7, 0.55].map(
             (share) => settle(setFight(exFight(), { enemyHp: EX_MAX_HP * share })).chaosLevel,
         );
-        expect(levels).toEqual([1, 2, 2, 3]);
-        expect(settle(setFight(exFight(), { enemyHp: EX_MAX_HP / 2 + 10 })).chaosLevel).toBe(3);
+        expect(levels).toEqual([1, 2, 3, 4]);
+    });
+
+    it('reaches each level through moves and keeps the highest one through heals', () => {
+        const before = settle(setFight(exFight(), { enemyHp: (EX_MAX_HP * 5) / 8 + 1 }));
+        expect(before.chaosLevel).toBe(3);
+        // COLD SHOWER hits for at most 140, so the ex stays above half health and the cookie boss waits.
+        const shower = playerMoves.find((move) => move.id === 'cold-shower')!;
+        const pressed = step(
+            { ...before, moves: [shower, ...before.moves.slice(1)] },
+            { type: 'move', moveId: shower.id },
+        );
+        expect(pressed).toMatchObject({ phase: 'ex-fight', chaosLevel: 4 });
+        const healed = settle(setFight(pressed, { enemyHp: EX_MAX_HP }));
+        expect(healed.chaosLevel).toBe(4);
     });
 });
 
@@ -229,6 +242,24 @@ describe('losing', () => {
             phase: 'lose-draft',
             fight: { urge: 100 },
         });
+    });
+});
+
+describe('a move that ends the fight both ways', () => {
+    const both = (state: SessionState) => {
+        const fight = setFight(state, { enemyHp: 1, urge: 90 });
+        const draft = playerMoves.find((move) => move.id === 'drunk-draft')!;
+        return step({ ...fight, moves: [draft, ...fight.moves.slice(1)] }, { type: 'move', moveId: draft.id });
+    };
+
+    it('loses the ex fight with no relief when the urge reaches 100 on the finishing blow', () => {
+        const state = both(exFight());
+        expect(state).toMatchObject({ phase: 'lose-draft', fight: { enemyHp: 0, urge: 100 } });
+        expect(state.events.some((event) => event.kind === 'relief')).toBe(false);
+    });
+
+    it('loses a self round the same way', () => {
+        expect(both(selfRound())).toMatchObject({ phase: 'lose-draft', fight: { urge: 100 } });
     });
 });
 

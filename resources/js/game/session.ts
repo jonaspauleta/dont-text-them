@@ -20,9 +20,9 @@ import { drawMoveset } from './moveset.ts';
 /** The randomness stream the fights draw from (see `seedFrom`). */
 export const BATTLE_STREAM = 'battle';
 export const FLAGS_TO_PICK = 3;
-export const EX_MAX_HP = 600;
+export const EX_MAX_HP = 1500;
 /** Each self round's opponent has less health than the last. */
-export const SELF_ROUND_HP = [260, 235, 210] as const;
+export const SELF_ROUND_HP = [440, 436, 424] as const;
 export const COOKIE_TAPS = 7;
 export const COUNTDOWN_MS = 5000;
 
@@ -98,7 +98,7 @@ export const initialSession: SessionState = {
 export function step(state: SessionState, action: Action): SessionState {
     const next = transition(state, action);
 
-    return next === state ? state : { ...next, chaosLevel: chaosLevel(next) };
+    return next === state ? state : { ...next, chaosLevel: chaosLevel(next, state.chaosLevel) };
 }
 
 function transition(state: SessionState, action: Action): SessionState {
@@ -183,11 +183,12 @@ function visitorTurn(state: SessionState, moveId: string): SessionState {
     if (move.disabled) return { ...state, fight: turn.state, events: turn.events };
 
     const after = { ...state, fight: turn.state, events: turn.events, waitingFor: 'enemy' as const };
+    // A finishing blow that also fills the urge is a loss: the draft is already written.
+    if (isLost(turn.state)) return { ...after, phase: 'lose-draft' };
     if (isWon(turn.state)) {
         const won = withRelief(after);
         return state.phase === 'ex-fight' ? { ...won, phase: 'twist' } : winRound(won);
     }
-    if (isLost(turn.state)) return { ...after, phase: 'lose-draft' };
     if (state.phase === 'ex-fight' && !state.cookieBoss.seen && turn.state.enemyHp * 2 <= turn.state.enemyMaxHp) {
         return { ...after, phase: 'cookie-boss', cookieBoss: { seen: true, taps: 0 } };
     }
@@ -264,8 +265,11 @@ function movesOf(keyFlags: readonly Flag[]) {
     return keyFlags.map((flag) => enemyMovesById.get(flag.enemyMove)!);
 }
 
-/** The spec's session table: 1 while picking, 1 to 4 across the ex fight, 4 for the cookie boss, then 5, 3, 1, 0. */
-function chaosLevel(state: SessionState): number {
+/**
+ * The spec's session table: 1 while picking, 1 to 4 across the ex fight, 4 for the cookie boss, then 5, 3, 1, 0. In the ex
+ * fight a level rises with each eighth of health lost, reaching 4 before the cookie boss at half, and a heal never lowers it.
+ */
+function chaosLevel(state: SessionState, previous: number): number {
     switch (state.phase) {
         case 'picking':
             return state.picked.length === 0 ? 0 : 1;
@@ -274,8 +278,8 @@ function chaosLevel(state: SessionState): number {
         case 'ex-fight': {
             if (state.cookieBoss.taps >= COOKIE_TAPS) return 5;
             const fight = state.fight!;
-            const lost = (fight.enemyMaxHp - fight.enemyHp) / fight.enemyMaxHp;
-            return Math.min(4, 1 + Math.floor(lost * 6));
+            const eighthsLost = Math.floor(((fight.enemyMaxHp - fight.enemyHp) * 8) / fight.enemyMaxHp);
+            return Math.max(previous, Math.min(4, 1 + eighthsLost));
         }
         case 'cookie-boss':
             return 4;
