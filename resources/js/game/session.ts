@@ -247,6 +247,8 @@ function startSelfRound(state: SessionState, round: number, events: readonly Ses
 }
 
 function tick(state: SessionState, ms: number): SessionState {
+    // A clock that stepped back or gave no number has not run the countdown down, and has not lengthened it either.
+    if (!(ms > 0)) return state;
     const countdownMs = Math.max(0, state.countdownMs - ms);
 
     return { ...state, phase: countdownMs === 0 ? 'quote' : 'countdown', countdownMs, events: [] };

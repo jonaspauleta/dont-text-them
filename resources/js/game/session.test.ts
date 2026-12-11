@@ -229,6 +229,7 @@ describe('the twist and the self rounds', () => {
         expect(third.enemy!.moves.map((move) => move.id)).toEqual(['youre-angry']);
         expect(done).toMatchObject({ phase: 'countdown', chaosLevel: 0, countdownMs: COUNTDOWN_MS });
     });
+
 });
 
 describe('the countdown and the win', () => {
@@ -244,6 +245,14 @@ describe('the countdown and the win', () => {
         const result = step(quote, { type: 'continue' });
         expect(result).toMatchObject({ phase: 'result-win', chaosLevel: 0 });
         expect(step(result, { type: 'continue' })).toBe(result);
+    });
+
+    it('ignores a tick that is negative or not a number', () => {
+        const ticked = step(countdown(), { type: 'tick', ms: 3000 });
+        for (const ms of [-1, -5000, Number.NaN, Number.NEGATIVE_INFINITY]) {
+            expect(step(ticked, { type: 'tick', ms }), String(ms)).toBe(ticked);
+        }
+        expect(step(ticked, { type: 'tick', ms: 0 })).toBe(ticked);
     });
 });
 
