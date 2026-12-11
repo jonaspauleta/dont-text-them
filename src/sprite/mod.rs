@@ -10,7 +10,7 @@ mod seed;
 
 pub use data::{Flag, SpriteData, data, flags};
 pub use font::{TextBitmap, has_glyph, text_bitmap};
-pub use generate::{Rgb, Sprite, generate_sprite};
+pub use generate::{Rgb, Sprite, generate_portrait, generate_sprite};
 pub use name::{MonsterName, monster_name};
 pub use prng::{Prng, seed_from};
 pub use seed::{InvalidSeedKey, all_seed_keys, parse_seed_key};
