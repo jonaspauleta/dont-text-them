@@ -14,6 +14,7 @@
         "budget": "node tools/check-budget.mjs",
         "golden": "node tools/golden.mjs",
         "loadtest": "node tools/loadtest/run.mjs",
+        "slop:stats": "node tools/slop-stats.mjs",
         "verify": "node tools/verify.mjs",
         "prepare": "node tools/install-hooks.mjs"
     },
