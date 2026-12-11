@@ -189,7 +189,9 @@ function visitorTurn(state: SessionState, moveId: string): SessionState {
         const won = withRelief(after);
         return state.phase === 'ex-fight' ? { ...won, phase: 'twist' } : winRound(won);
     }
-    if (state.phase === 'ex-fight' && !state.cookieBoss.seen && turn.state.enemyHp * 2 <= turn.state.enemyMaxHp) {
+    // The cookie boss waits for level 4, so the levels it interrupts have all been shown.
+    const halfDown = turn.state.enemyHp * 2 <= turn.state.enemyMaxHp;
+    if (state.phase === 'ex-fight' && !state.cookieBoss.seen && halfDown && state.chaosLevel === 4) {
         return { ...after, phase: 'cookie-boss', cookieBoss: { seen: true, taps: 0 } };
     }
 
@@ -267,7 +269,7 @@ function movesOf(keyFlags: readonly Flag[]) {
 
 /**
  * The spec's session table: 1 while picking, 1 to 4 across the ex fight, 4 for the cookie boss, then 5, 3, 1, 0. In the ex
- * fight a level rises with each eighth of health lost, reaching 4 before the cookie boss at half, and a heal never lowers it.
+ * fight the level follows each eighth of health lost, one level per action so none is skipped, and a heal never lowers it.
  */
 function chaosLevel(state: SessionState, previous: number): number {
     switch (state.phase) {
@@ -279,7 +281,8 @@ function chaosLevel(state: SessionState, previous: number): number {
             if (state.cookieBoss.taps >= COOKIE_TAPS) return 5;
             const fight = state.fight!;
             const eighthsLost = Math.floor(((fight.enemyMaxHp - fight.enemyHp) * 8) / fight.enemyMaxHp);
-            return Math.max(previous, Math.min(4, 1 + eighthsLost));
+            const target = Math.min(4, 1 + eighthsLost);
+            return target > previous ? previous + 1 : previous;
         }
         case 'cookie-boss':
             return 4;

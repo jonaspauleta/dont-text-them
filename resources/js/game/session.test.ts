@@ -29,6 +29,7 @@ const hit = (state: SessionState) =>
 
 /** BLOCK changes nothing but the log, so it shows the derived fields for a hand-made state. */
 const settle = (state: SessionState) => step(state, { type: 'move', moveId: 'block' });
+const blocks = (count: number) => Array.from({ length: count }, () => ({ type: 'move', moveId: 'block' }) as const);
 
 /** The urge the visitor's own move added, before any relief. */
 const urgeChange = (events: SessionState['events']) =>
@@ -109,13 +110,21 @@ describe('the ex fight', () => {
 
     it('raises the chaos level from 1 to 4 before the ex falls to half health', () => {
         const levels = [1, 0.85, 0.7, 0.55].map(
-            (share) => settle(setFight(exFight(), { enemyHp: EX_MAX_HP * share })).chaosLevel,
+            (share) => run(setFight(exFight(), { enemyHp: EX_MAX_HP * share }), ...blocks(3)).chaosLevel,
         );
         expect(levels).toEqual([1, 2, 3, 4]);
     });
 
+    it('climbs one level per action, so no level is skipped', () => {
+        const states = blocks(4).reduce<SessionState[]>(
+            (seen, action) => [...seen, step(seen.at(-1)!, action)],
+            [setFight(exFight(), { enemyHp: EX_MAX_HP * 0.55 })],
+        );
+        expect(states.slice(1).map((state) => state.chaosLevel)).toEqual([2, 3, 4, 4]);
+    });
+
     it('reaches each level through moves and keeps the highest one through heals', () => {
-        const before = settle(setFight(exFight(), { enemyHp: (EX_MAX_HP * 5) / 8 + 1 }));
+        const before = run(setFight(exFight(), { enemyHp: (EX_MAX_HP * 5) / 8 + 1 }), ...blocks(2));
         expect(before.chaosLevel).toBe(3);
         // COLD SHOWER hits for at most 140, so the ex stays above half health and the cookie boss waits.
         const shower = playerMoves.find((move) => move.id === 'cold-shower')!;
@@ -130,12 +139,20 @@ describe('the ex fight', () => {
 });
 
 describe('the cookie boss', () => {
-    const atHalf = () => hit(setFight(exFight(), { enemyHp: EX_MAX_HP / 2 + 1, urge: 30 }));
+    const atChaos = (chaosLevel: number) =>
+        hit(setFight({ ...exFight(), chaosLevel }, { enemyHp: EX_MAX_HP / 2 + 1, urge: 30 }));
+    const atHalf = () => atChaos(4);
 
     it('interrupts the ex fight once, when the ex first falls to half health', () => {
         const state = atHalf();
         expect(state).toMatchObject({ phase: 'cookie-boss', chaosLevel: 4, cookieBoss: { seen: true, taps: 0 } });
         expect(hit(state)).toBe(state);
+    });
+
+    it('waits for chaos level 4 when the ex falls to half health sooner', () => {
+        const early = atChaos(3);
+        expect(early).toMatchObject({ phase: 'ex-fight', chaosLevel: 4, cookieBoss: { seen: false } });
+        expect(hit(run(early, { type: 'enemy-turn' })).phase).toBe('cookie-boss');
     });
 
     it('falls after seven taps and gives the ex fight back exactly as it was', () => {

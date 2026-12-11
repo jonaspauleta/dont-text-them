@@ -25,6 +25,8 @@ interface Outcome {
     readonly exType: TypeId;
     /** Player turns per fight: the ex fight first, then each self round reached. */
     readonly turns: number[];
+    /** How chaos broke its order in the ex fight: a level skipped, the cookie boss arriving before level 4, or never. */
+    readonly chaosBreaks: string[];
 }
 
 function play(seedKey: string, choose: typeof strongest): Outcome {
@@ -35,6 +37,7 @@ function play(seedKey: string, choose: typeof strongest): Outcome {
     state = step(state, { type: 'continue' });
     const exType = state.enemy!.type;
     const turns: number[] = [];
+    const chaosBreaks: string[] = [];
 
     while (true) {
         let action: Action;
@@ -56,13 +59,21 @@ function play(seedKey: string, choose: typeof strongest): Outcome {
                 action = { type: 'continue' };
                 break;
             case 'countdown':
-                return { seedKey, won: true, exType, turns };
+                return { seedKey, won: true, exType, turns, chaosBreaks };
             case 'lose-draft':
-                return { seedKey, won: false, exType, turns };
+                return { seedKey, won: false, exType, turns, chaosBreaks };
             default:
                 throw new Error(`unexpected phase ${state.phase}`);
         }
-        state = step(state, action);
+        const next = step(state, action);
+        if (state.phase === 'ex-fight' && next.chaosLevel > state.chaosLevel + 1) {
+            chaosBreaks.push(`${seedKey}: chaos ${state.chaosLevel} to ${next.chaosLevel}`);
+        }
+        if (state.phase === 'ex-fight' && next.phase === 'cookie-boss' && state.chaosLevel !== 4) {
+            chaosBreaks.push(`${seedKey}: cookie boss at chaos ${state.chaosLevel}`);
+        }
+        if (next.phase === 'twist' && !next.cookieBoss.seen) chaosBreaks.push(`${seedKey}: no cookie boss`);
+        state = next;
     }
 }
 
@@ -83,6 +94,10 @@ describe(`tuning over ${SESSIONS} seeded sessions`, () => {
             }),
         );
         expect(outside).toEqual([]);
+    });
+
+    it('switches chaos levels on one at a time and reaches level 4 before the cookie boss', () => {
+        expect([...strong, ...weak].flatMap((outcome) => outcome.chaosBreaks)).toEqual([]);
     });
 
     it('lets a player who always picks the strongest move win 95% overall and 90% against every type', () => {
