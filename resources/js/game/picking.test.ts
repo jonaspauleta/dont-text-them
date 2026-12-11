@@ -16,6 +16,12 @@ describe('addFlag', () => {
         expect(addFlag(picked, a)).toBe(picked);
         expect(addFlag(picked, 'not-a-flag')).toBe(picked);
     });
+
+    it('returns the same picks once all three are in', () => {
+        const picked = [a, b, c];
+
+        expect(addFlag(picked, flags[3]!.id)).toBe(picked);
+    });
 });
 
 describe('completePicks', () => {

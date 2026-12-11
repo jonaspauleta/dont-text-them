@@ -22,10 +22,10 @@ export interface Picker {
 }
 
 /**
- * The flags picked so far. Six seconds without a tap, a key, a focus move or a scroll pick the rest of them. The
- * address follows the monster once the last flag is in.
+ * The flags picked so far. Six seconds without a tap, a key, a focus move or a scroll pick the rest of them, counted
+ * from the moment the flags can be tapped (`ready`). The address follows the monster once the last flag is in.
  */
-export function usePicker({ clock, random, bridge }: Setup, entry: Entry): Picker {
+export function usePicker({ clock, random, bridge }: Setup, entry: Entry, ready: boolean): Picker {
     const [picked, setPicked] = useState<readonly string[]>(entry.picks);
     const [unknown, setUnknown] = useState(entry.unknown);
     const [byHand, setByHand] = useState(false);
@@ -49,7 +49,7 @@ export function usePicker({ clock, random, bridge }: Setup, entry: Entry): Picke
     );
 
     useEffect(() => {
-        if (picked.length === FLAGS_TO_PICK) return;
+        if (!ready || picked.length === FLAGS_TO_PICK) return;
         const idle = idleTimer(clock, IDLE_PICK_MS, () =>
             choose(completePicks(picked, Math.floor(random() * 2 ** 32))),
         );
@@ -63,12 +63,14 @@ export function usePicker({ clock, random, bridge }: Setup, entry: Entry): Picke
             SIGNS.forEach((sign) => window.removeEventListener(sign, restart));
             window.removeEventListener('scroll', restart, true);
         };
-    }, [picked, clock, random, choose]);
+    }, [ready, picked, clock, random, choose]);
 
     useEffect(() => {
         bridge?.picking(picked, (action) => {
             if (action.type === 'pick') pick(action.flagId);
-            if (action.type === 'idle-timeout') choose(completePicks(latest.current, action.seed));
+            if (action.type === 'idle-timeout' && latest.current.length < FLAGS_TO_PICK) {
+                choose(completePicks(latest.current, action.seed));
+            }
         });
     }, [bridge, picked, pick, choose]);
 

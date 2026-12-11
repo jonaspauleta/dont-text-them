@@ -26,9 +26,9 @@ export default function Game() {
 
 /** The picker, and the fight once the flags are in. The picker is only usable once the fight's code is here. */
 function Session({ setup, entry }: { setup: Setup; entry: Entry }) {
-    const { picked, unknown, byHand, pick, reset } = usePicker(setup, entry);
-    const done = picked.length === FLAGS_TO_PICK;
     const { Fight, failed, retry } = useFight();
+    const { picked, unknown, byHand, pick, reset } = usePicker(setup, entry, Fight !== null);
+    const done = picked.length === FLAGS_TO_PICK;
     const cue = useMemo<Cue | null>(
         () => (picked.length === 0 ? null : { kind: 'snap', id: picked.length }),
         [picked.length],

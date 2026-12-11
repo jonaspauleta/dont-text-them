@@ -256,6 +256,39 @@ test('picks dispatched through the hooks in one go all count', async ({ page }) 
     expect((await sessionState(page)).seedKey).toBe(SEED_KEY);
 });
 
+test('a fourth pick dispatched with the third does not strand the session', async ({ page }) => {
+    await openGame(page);
+    await page.evaluate(() => {
+        for (const flagId of ['love-bombing', 'situationship', 'hot-and-cold', 'never-happened'])
+            window.__game!.dispatch({ type: 'pick', flagId });
+    });
+
+    await page.waitForFunction(() => window.__game!.state.phase === 'reveal');
+    expect((await sessionState(page)).seedKey).toBe(SEED_KEY);
+});
+
+test('a slow download does not pick the flags for someone who could not tap them', async ({ page }) => {
+    let release!: () => void;
+    const held = new Promise<void>((resolve) => (release = resolve));
+    await page.route('**/FightGame*', async (route) => {
+        await held;
+        await route.continue();
+    });
+    await openGame(page);
+    await advance(page, 10000);
+    release();
+    const chips = page.getByLabel('Controls').locator('button.chip');
+    await expect(chips.first()).toBeEnabled();
+
+    expect(await sessionState(page)).toMatchObject({ phase: 'picking', picked: [] });
+    await expect(page).toHaveURL('/?test=1');
+    // The wait starts when the first tap is possible.
+    await advance(page, 5999);
+    expect((await sessionState(page)).phase).toBe('picking');
+    await advance(page, 1);
+    await page.waitForFunction(() => window.__game!.state.phase === 'reveal');
+});
+
 test('playing again after an unknown address does not bring its warning back', async ({ page }) => {
     await openGame(page, '/m/not-a-monster');
     await expect(page.getByRole('status').filter({ hasText: /^404/ })).toHaveCount(1);
