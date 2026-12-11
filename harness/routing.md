@@ -1,6 +1,8 @@
 # Which model did which work
 
-The controller session planned, decided and integrated. It did not write application code.
+The controller session planned, decided, wrote the briefs and integrated. Apart from two small CI fixes
+([f0824c7](https://github.com/jonaspauleta/dont-text-them/commit/f0824c7) and [aecb2b6](https://github.com/jonaspauleta/dont-text-them/commit/aecb2b6)),
+it did not write code.
 
 | Work | Model and effort | Why |
 |---|---|---|
@@ -15,4 +17,5 @@ The controller session planned, decided and integrated. It did not write applica
 | Running commands and reporting output | Haiku, low | No judgement involved |
 | Code review of every task | Codex (GPT), high, read-only | An independent reviewer from a different model family |
 
-Escalation happened only on evidence: a failed attempt moved one step up, never in anticipation.
+A fixer moved up a model or effort after rounds that did not close the findings. The build log names those tasks, and
+the final fix wave ran the server fixes on Opus, medium and the rest on Sonnet, high.
