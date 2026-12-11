@@ -14,15 +14,11 @@ interface Loaded {
 let loaded: Loaded | null = null;
 let loading: Promise<Loaded> | null = null;
 
-/** Fetches the fight's chunk and the effects' once. A failed fetch is forgotten, so the next ask tries again. */
+/** Fetches the fight's chunk and the effects' once. */
 function loadFight(): Promise<Loaded> {
     loading ??= Promise.all([import('./FightGame.tsx'), import('../chaos/Chaos.tsx'), import('./FriendLink.tsx')]).then(
         ([fight, chaos, friend]) =>
             (loaded = { Fight: fight.default, Chaos: chaos.Chaos, FriendLink: friend.FriendLink }),
-        (error: unknown) => {
-            loading = null;
-            throw error;
-        },
     );
 
     return loading;
@@ -40,17 +36,16 @@ function afterPaint(then: () => void): () => void {
 /**
  * The fight's screens and the effects, fetched as soon as the picker has painted, so they stay out of the first load. The picker waits for them (`fight` is null
  * until they are here), so once a visitor can pick, nothing is left to download and the game plays with the network
- * gone. `failed` says the fetch did not work, with `retry` to ask once more.
+ * gone. `failed` says the fetch did not work. `retry` reloads this address: a failed chunk or stylesheet can stay failed for
+ * the document that asked for it, and a deploy may have replaced the chunks the page was built to ask for.
  */
 export function useFight(): { fight: Loaded | null; failed: boolean; retry: () => void } {
     const [fight, setFight] = useState<Loaded | null>(loaded);
     const [failed, setFailed] = useState(false);
-    const [attempt, setAttempt] = useState(0);
 
     useEffect(() => {
         if (fight !== null) return;
         let current = true;
-        setFailed(false);
         const cancel = afterPaint(() =>
             loadFight().then(
                 (components) => current && setFight(components),
@@ -62,7 +57,7 @@ export function useFight(): { fight: Loaded | null; failed: boolean; retry: () =
             current = false;
             cancel();
         };
-    }, [fight, attempt]);
+    }, [fight]);
 
-    return { fight, failed, retry: () => setAttempt((n) => n + 1) };
+    return { fight, failed, retry: () => window.location.reload() };
 }

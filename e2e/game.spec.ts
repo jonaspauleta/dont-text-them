@@ -240,14 +240,17 @@ test('the flags cannot be tapped until the fight has downloaded', async ({ page 
     await expect(chips.first()).toBeEnabled();
 });
 
-test('a fight that fails to download says so, and plays on after another try', async ({ page }) => {
+test('a fight that fails to download says so, and plays on after another try, in a fresh page', async ({ page }) => {
     await page.route('**/FightGame*', (route) => route.abort());
     await page.goto('/');
 
     const line = await page.getByRole('alert').textContent();
     expect(copy.system.offline).toContain(line);
     await page.unroute('**/FightGame*');
-    await page.getByRole('button', { name: 'Try again' }).click();
+    // A failed import can stay failed for the document that asked for it, so the try is a reload of this address.
+    await page.evaluate(() => Object.assign(window, { oldDocument: true }));
+    await Promise.all([page.waitForEvent('load'), page.getByRole('button', { name: 'Try again' }).click()]);
+    expect(await page.evaluate(() => 'oldDocument' in window)).toBe(false);
     await pickFlags(page);
 
     await expect(page.getByTestId('monster-name')).toContainText(/^THE /);
