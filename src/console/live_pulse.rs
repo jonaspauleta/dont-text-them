@@ -36,6 +36,12 @@ pub async fn live_pulse(
                     "Fell behind {rate} pulses a second at pulse {seq}; the proof would not hold."
                 ))
             })??;
+        // A dispatch that was ready as the timer fired still wins the race, so check the clock as well.
+        if Instant::now() > next {
+            return Err(laravel::Error::msg(format!(
+                "Fell behind {rate} pulses a second at pulse {seq}; the proof would not hold."
+            )));
+        }
 
         task::sleep(next.saturating_duration_since(Instant::now())).await;
     }

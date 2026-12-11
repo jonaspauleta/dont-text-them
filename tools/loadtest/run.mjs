@@ -113,9 +113,13 @@ function settled(client) {
     return client.subscribedAt !== null || client.closedAt !== null;
 }
 
-// Only a connection subscribed before the window opened was under load for all of it.
+// Only a connection subscribed and still open when the window opened was under load for all of it.
 function measured(client) {
-    return client.subscribedAt !== null && client.subscribedAt <= windowStart;
+    return (
+        client.subscribedAt !== null &&
+        client.subscribedAt <= windowStart &&
+        (client.closedAt === null || client.closedAt > windowStart)
+    );
 }
 
 function handle(client, frame) {
@@ -176,7 +180,7 @@ function readOptions(args) {
     });
 
     const url = URL.canParse(values.url ?? '') ? new URL(values.url) : null;
-    if (!url || !['ws:', 'wss:'].includes(url.protocol) || url.hash || !values.key) {
+    if (!url || !['ws:', 'wss:'].includes(url.protocol) || values.url.includes('#') || !values.key) {
         throw new Error('--url (ws:// or wss://, no #fragment) and --key are required.');
     }
 
