@@ -18,16 +18,11 @@ node_modules/
 /playwright-report/
 /test-results/
 
-# Laravel Rust (from the generated skeleton)
+# Logs, local cargo overrides and tool caches
 *.log
 /.cargo/config.local.toml
 /.codex
-/.cursor/
-/.nova
 /.vite
-/.zed
-/bootstrap/ssr
 /public/build
 /public/hot
-/storage/framework/sessions/
 Thumbs.db

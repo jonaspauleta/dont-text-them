@@ -6,7 +6,7 @@ A small browser game. The server is [Laravel for Rust](https://laravel.com/rust)
 
 ## Install
 
-Requires Rust 1.100.1 (pinned in `rust-toolchain.toml`) and Node 24.
+Requires Rust 1.100.1 (pinned in `rust-toolchain.toml`) and Node 24. `npm ci` also enables the git hooks in `.githooks/`.
 
 ```sh
 npm ci
@@ -32,6 +32,9 @@ Then open http://127.0.0.1:8787. For development with hot reload, run `npm run d
 
 ## Test
 
+`npm run verify` runs every check below in order and stops at the first failure. `npm run verify -- --skip-e2e` leaves out
+the browser tests. CI runs the same commands.
+
 | Kind | Command |
 | --- | --- |
 | Rust format | `cargo fmt --check` |
@@ -42,3 +45,10 @@ Then open http://127.0.0.1:8787. For development with hot reload, run `npm run d
 | TypeScript unit tests (Vitest) | `npm test` |
 | First-load size budget (after `npm run build`) | `npm run budget` |
 | Browser tests (Playwright, after both builds) | `npm run e2e` |
+
+## More
+
+- [CONTRIBUTING.md](CONTRIBUTING.md): how to work on it, the definition of done, the content rules.
+- [docs/decisions/](docs/decisions): why it is built this way.
+- [harness/](harness): how AI agents made it, with the scripts and prompts they ran.
+- [LICENSE.md](LICENSE.md): MIT.

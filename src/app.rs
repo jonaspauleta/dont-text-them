@@ -10,7 +10,7 @@ use crate::routes;
 pub fn configure() -> ApplicationBuilder {
     Application::configure()
         .with_routing(|routing, _| {
-            routing.web(routes::web::routes).api(routes::api::routes).health("/up");
+            routing.web(routes::web::routes).health("/up");
         })
         .with_middleware(|middleware, _| {
             // The page promises zero cookies, so nothing may start a session or set a token...
