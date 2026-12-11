@@ -15,7 +15,7 @@ interface Props {
 export function FlagGrid({ picked, onPick, disabled }: Props) {
     return (
         <>
-            <div className="flex items-center justify-between px-3 pt-2 pb-1 text-[0.6875rem] font-bold tracking-widest uppercase">
+            <div className="flex items-center justify-between px-3 pt-2 pb-1 text-[0.6875rem] font-bold tracking-widest uppercase max-[20rem]:pt-1 max-[20rem]:pb-0">
                 <h2 className="m-0 text-[inherit]">Red flags</h2>
                 <div className="flex gap-1" aria-hidden="true">
                     {Array.from({ length: FLAGS_TO_PICK }, (_, n) => (
@@ -26,7 +26,7 @@ export function FlagGrid({ picked, onPick, disabled }: Props) {
                     ))}
                 </div>
             </div>
-            <ul className="m-0 grid min-h-0 flex-1 list-none grid-cols-[repeat(auto-fill,minmax(10rem,1fr))] content-start gap-x-2 gap-y-2.5 overflow-y-auto overscroll-contain p-3 pt-1 pb-4 [touch-action:pan-y]">
+            <ul className="m-0 grid min-h-0 flex-1 list-none grid-cols-[repeat(auto-fill,minmax(min(10rem,100%),1fr))] content-start gap-x-2 gap-y-2.5 overflow-y-auto overscroll-contain p-3 pt-1 pb-4 max-[20rem]:px-2 max-[20rem]:pb-2 [touch-action:pan-y]">
                 {flags.map((flag) => {
                     const order = picked.indexOf(flag.id) + 1;
 

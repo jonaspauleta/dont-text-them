@@ -28,7 +28,7 @@ export function FriendLink({ siteUrl, seedKey, onAnother, onOwn }: Props) {
     };
 
     return (
-        <div className="flex min-h-0 flex-1 flex-col gap-2 overflow-y-auto p-3">
+        <div className="flex min-h-0 flex-1 flex-col gap-2 overflow-y-auto px-3 py-2">
             <h2 className="m-0 text-[0.6875rem] font-bold tracking-widest uppercase">Your friend's ex is ready</h2>
             <input
                 ref={field}

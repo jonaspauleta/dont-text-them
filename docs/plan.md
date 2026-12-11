@@ -265,7 +265,7 @@ These bind every task.
 1. `GET /slop` renders an Inertia page. Its data comes from `slop/ledger.json`, read at compile time or at boot, plus build facts gathered by `tools/slop-stats.mjs` into `slop/build.json` (commit count, test counts by kind, first-load bytes from the budget tool, lines of Rust and TypeScript).
 2. Sections, in order: the origin story, told straight ("A bored developer had not used all of his Claude Code credits by the end of the week. He had some to spare. So here we are, building slop."); the receipts (agents, tokens, tool calls, commits, tests, human messages) with lines from `slop.lines` filled in; "The complete human contribution", every message in `ledger.human_messages.messages`, word for word, in order, numbered; "How it was made", a short technical note that reads its numbers from `slop/build.json` and `docs/stack-proof.md` facts copied into `slop/build.json`; and a note that the monsters, names and art are original and that nothing here is legal advice.
 3. Every number on the page comes from those two files. A test fails if the page shows a number that is in neither.
-4. The footer of every page shows a line from `slop.footer` and links to `/slop`.
+4. The picker, the result screen and the error page show a line from `slop.footer` that links to `/slop`. The screens of the fight leave it out.
 5. The page is static in feel, loads without the game code, and sets no cookie.
 6. Tests: a Rust feature test that `/slop` returns 200 with the origin story and the first and last human message; a unit test of the placeholder filling; a browser test that the receipts match the JSON.
 

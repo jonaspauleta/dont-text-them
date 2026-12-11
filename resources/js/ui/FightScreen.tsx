@@ -11,7 +11,7 @@ import { EnemyTag } from './EnemyTag.tsx';
 import { LiveStrip } from './LiveStrip.tsx';
 import { LoseCard } from './LoseCard.tsx';
 import { type Cue, MonsterStage, type StageHandle } from './MonsterStage.tsx';
-import { MoveChips } from './MoveChips.tsx';
+import { BlockChip, MoveChips } from './MoveChips.tsx';
 import { NameField } from './NameField.tsx';
 import { Panel } from './Panel.tsx';
 import { QuoteScreen } from './QuoteScreen.tsx';
@@ -72,6 +72,7 @@ function Arena() {
     }, [version, lastAction, twisting, own]);
 
     const move = (moveId: string) => store.dispatch({ type: 'move', moveId });
+    const fighting = phase === 'ex-fight' || phase === 'self-round' || phase === 'cookie-boss';
     const waiting = session.waitingFor === 'enemy' || phase === 'cookie-boss';
     // The twist's beat of silence: the effects stop, and come back with the first line.
     const hushed = twisting && twist.beat === 'silent';
@@ -90,9 +91,7 @@ function Arena() {
                     ghost={phase === 'countdown'}
                     dark={phase === 'reveal' && !revealed}
                 >
-                    {(phase === 'ex-fight' || phase === 'self-round' || phase === 'cookie-boss') && (
-                        <LiveStrip seedKey={seedKey!} />
-                    )}
+                    {fighting && <LiveStrip seedKey={seedKey!} />}
                     <Chaos
                         setup={setup}
                         level={hushed ? 0 : session.chaosLevel}
@@ -120,16 +119,14 @@ function Arena() {
                 </MonsterStage>
             }
             panel={
-                <Panel session={session} log={log}>
+                <Panel session={session} log={log} aside={fighting && <BlockChip onBlock={move} />}>
                     {phase === 'reveal' && revealed && (
                         <>
                             <NameField onHold={store.holdReveal} />
                             <Action label="Start" onClick={() => store.dispatch({ type: 'continue' })} />
                         </>
                     )}
-                    {(phase === 'ex-fight' || phase === 'self-round' || phase === 'cookie-boss') && (
-                        <MoveChips moves={session.moves} waiting={waiting} onMove={move} />
-                    )}
+                    {fighting && <MoveChips moves={session.moves} waiting={waiting} onMove={move} />}
                     {twisting && twist.beat === 'done' && (
                         <Action label="Face it" onClick={() => store.dispatch({ type: 'continue' })} />
                     )}

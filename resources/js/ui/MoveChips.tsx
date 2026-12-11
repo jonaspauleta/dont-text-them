@@ -13,10 +13,10 @@ interface Props {
 const typeNames = new Map(types.map((type) => [type.id, type.name]));
 const block = playerMoves.find((move) => move.disabled)!;
 
-/** The four moves on offer, and BLOCK, which is always greyed out and always says so when tapped. */
+/** The four moves on offer, two to a row, or all four in one row on a short, wide screen. */
 export function MoveChips({ moves, waiting, onMove }: Props) {
     return (
-        <div className="grid grid-cols-2 gap-x-2 gap-y-2.5 pb-1">
+        <div className="grid grid-cols-2 gap-x-2 gap-y-2 pb-1 max-[20rem]:grid-cols-1 short-wide:grid-cols-4">
             {moves.map((move) => {
                 const urge = move.urge + (move.selfDamage ?? 0);
 
@@ -29,16 +29,26 @@ export function MoveChips({ moves, waiting, onMove }: Props) {
                         aria-disabled={waiting}
                         onClick={() => !waiting && onMove(move.id)}
                     >
-                        <span>{move.name}</span>
-                        <span className="text-[0.6875rem] font-normal text-sand">
+                        <span className="text-xs">{move.name}</span>
+                        <span className="text-[0.625rem] font-normal text-sand">
                             {typeNames.get(move.type)} · urge {urge > 0 ? `+${urge}` : urge}
                         </span>
                     </button>
                 );
             })}
-            <button type="button" className="chip col-span-2" aria-disabled="true" onClick={() => onMove(block.id)}>
-                <span>{block.name}</span>
-            </button>
         </div>
+    );
+}
+
+/** BLOCK looks greyed out and always says so when tapped. It can be pressed, so it is not announced as disabled. */
+export function BlockChip({ onBlock }: { onBlock: (moveId: string) => void }) {
+    return (
+        <button
+            type="button"
+            className="chip chip-muted w-full items-center text-center"
+            onClick={() => onBlock(block.id)}
+        >
+            {block.name}
+        </button>
     );
 }

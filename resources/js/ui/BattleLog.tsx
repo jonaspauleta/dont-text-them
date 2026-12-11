@@ -4,7 +4,8 @@ export function BattleLog({ lines }: { lines: readonly string[] }) {
 
     return (
         <ol
-            className="m-0 min-h-[4.25rem] list-none space-y-1 p-0 text-xs leading-snug"
+            // Room for two lines that each wrap onto two, so the chips below do not move as the log fills.
+            className="m-0 min-h-[3.5rem] list-none space-y-0.5 p-0 text-[0.6875rem] leading-[1.2]"
             aria-live="polite"
             aria-label="Log"
         >

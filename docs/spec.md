@@ -57,7 +57,7 @@ Target length: about 3 minutes. Chaos level (section 6) is shown in brackets.
 ## 4. Game rules
 
 - **Two bars only:** the opponent's HP, and the visitor's TEXT URGE (0 to 100). Opponent moves raise the urge. Some visitor moves lower it.
-- **Moves:** four active moves per fight, drawn from a pool, shown as chips in the bottom panel. A fifth chip, BLOCK, is always greyed out ("You're not ready."). In the last scene its place is taken by PUT THE PHONE DOWN.
+- **Moves:** four active moves per fight, drawn from a pool, shown as chips in the bottom panel. A fifth chip, BLOCK, always looks greyed out and says "You're not ready." when pressed. In the last scene its place is taken by PUT THE PHONE DOWN.
 - **Types:** seven red-flag types with a type chart that is funny as one screenshot. First draft: Gaslight beats Self-Esteem, Therapy beats Gaslight, Hot beats Therapy, Self-Esteem beats Hot, Nostalgia beats Self-Esteem, Group Chat beats Nostalgia, Ambiguity beats Group Chat. The chart is data, not code.
 - **Opponent behaviour:** a 600 ms pause, then one deadpan log line per move.
 - **Readability rule:** the game never lies about the visitor's own numbers. A monster that rewrites the health bar reads as a bug.
@@ -155,7 +155,7 @@ The loudest joke for developers, and it has to be true.
 - **Receipts** read from `slop/ledger.json`, which the build keeps current: agents, tokens, tool calls, tests, commits, human messages. Planning alone used 85 agents, 4,383,250 tokens and 1,033 tool calls.
 - **"The complete human contribution":** every message the owner typed in the planning chat, word for word (approved 2026-12-11).
 - **How it was made:** a short technical note with measured numbers only: bytes shipped, time to first tap, broadcasts per second in the proof, the golden pixel test.
-- Footer on every page: "100% AI slop. Hand-prompted by João."
+- Footer on the picker, the result screen, `/slop` and the 404 page: "100% AI slop. Hand-prompted by João." The screens of the fight leave it out: their controls need the room.
 - No claim the page cannot back up.
 
 ## 12. Craft bar

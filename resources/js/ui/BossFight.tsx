@@ -58,7 +58,7 @@ export function BossFight({ live, seedKey, onLeave }: Props) {
                 </div>
             }
             panel={
-                <div className="flex min-h-0 flex-1 flex-col gap-2 overflow-y-auto p-3">
+                <div className="flex min-h-0 flex-1 flex-col gap-2 overflow-y-auto px-3 py-2">
                     <Health view={view} />
                     <p className="m-0 text-sm leading-snug font-bold" aria-live="polite">
                         {fightLine(view, seedKey)}
@@ -66,7 +66,7 @@ export function BossFight({ live, seedKey, onLeave }: Props) {
                     <div className="mt-auto flex flex-col gap-2">
                         <button
                             type="button"
-                            className="chip min-h-20 w-full items-center text-center text-xl"
+                            className="chip min-h-16 w-full items-center text-center text-xl"
                             disabled={fight === null || down}
                             onClick={() => fight?.tap()}
                         >

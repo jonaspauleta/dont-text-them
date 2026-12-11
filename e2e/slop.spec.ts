@@ -189,37 +189,6 @@ test('the game page links to the receipts with a line from the footer', async ({
     await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
 });
 
-// 320 by 568 CSS pixels at 200% zoom leaves a viewport of 160 by 284: the bottom 40% is 110 pixels, and the chips are 44 tall.
-test('at 200% zoom the line leaves the controls room for their buttons', async ({ page }) => {
-    await page.setViewportSize({ width: 160, height: 284 });
-    await openGame(page);
-    await pickFlags(page);
-    await playUntil(page, 'ex-fight', 'best');
-    const controls = page.getByLabel('Controls');
-
-    const [line, scroller] = await Promise.all([
-        controls.locator('> div').last().boundingBox(),
-        controls.locator('> div').first().boundingBox(),
-    ]);
-    expect(line!.height).toBeLessThanOrEqual(30);
-    expect(scroller!.height).toBeGreaterThanOrEqual(80);
-});
-
-// The strip is one line tall at that size, so the rest of the line is reached by scrolling it, never cut off.
-test('at 200% zoom the whole line can still be read', async ({ page }) => {
-    await page.setViewportSize({ width: 160, height: 284 });
-    await openGame(page);
-    await pickFlags(page);
-    await playUntil(page, 'ex-fight', 'best');
-    const strip = page.getByLabel('Controls').locator('> div').last();
-    const link = strip.locator('a[href="/slop"]');
-
-    await strip.evaluate((element) => element.scrollTo(0, element.scrollHeight));
-    const [stripBox, linkBox] = await Promise.all([strip.boundingBox(), link.boundingBox()]);
-    expect(linkBox!.y + linkBox!.height).toBeLessThanOrEqual(stripBox!.y + stripBox!.height);
-    expect(slop.footer.map(filled)).toContain(await link.textContent());
-});
-
 test('on a phone the whole line shows without scrolling', async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto('/');
@@ -240,49 +209,58 @@ test('the receipts page ends with a line from the footer and the way back, and n
     await expect(page).toHaveURL('/');
 });
 
-test.describe('the line that links to the receipts is on every screen of the game', () => {
+test.describe('the line that links to the receipts', () => {
+    const line = (page: Page) => page.locator('a[href="/slop"]');
     const present = async (page: Page) => {
-        const line = page.getByLabel('Controls').locator('a[href="/slop"]');
-
-        await expect(line).toBeVisible();
-        expect(slop.footer.map(filled)).toContain(await line.textContent());
+        await expect(line(page)).toBeVisible();
+        expect(slop.footer.map(filled)).toContain(await line(page).textContent());
     };
 
-    test("on the picker, and on the one that builds a friend's ex", async ({ page }) => {
+    test("is on the picker, and on the one that builds a friend's ex until its link is ready", async ({ page }) => {
         await openGame(page);
         await present(page);
         await pickFlags(page);
         await playUntil(page, 'result-win', 'best');
         await page.getByRole('button', { name: "Build your friend's ex" }).click();
+        await present(page);
         await pickFlags(page);
         await advance(page, 400);
+        // The link, its three buttons and the room they need leave none for the line.
         await expect(page.getByRole('textbox', { name: "Link to your friend's ex" })).toBeVisible();
-        await present(page);
+        await expect(line(page)).toHaveCount(0);
     });
 
-    test('on the screen for a fight that failed to download', async ({ page }) => {
+    test('is on the screen for a fight that failed to download', async ({ page }) => {
         await page.route('**/FightGame*', (route) => route.abort());
         await page.goto('/');
         await expect(page.getByRole('alert')).toBeVisible();
         await present(page);
     });
 
-    test('through the reveal and the fight', async ({ page }) => {
+    test('is not on the screens of the fight, whose panels are for their controls', async ({ page }) => {
         await openGame(page);
         await pickFlags(page);
         await landLastPart(page);
         await expect.poll(async () => (await sessionState(page)).phase).toBe('reveal');
-        await present(page);
+        await expect(line(page)).toHaveCount(0);
         await playUntil(page, 'ex-fight', 'best');
+        await expect(line(page)).toHaveCount(0);
+        await playUntil(page, 'countdown', 'best');
+        await expect(line(page)).toHaveCount(0);
+    });
+
+    test('is on the result screen', async ({ page }) => {
+        await openGame(page);
+        await pickFlags(page);
+        await playUntil(page, 'result-win', 'best');
         await present(page);
     });
 
-    test('on the error page, which leads to the receipts', async ({ page }) => {
+    test('is on the error page, which leads to the receipts', async ({ page }) => {
         await page.goto('/no-such-page');
-        const line = page.locator('a[href="/slop"]');
 
-        await expect(line).toBeVisible();
-        await line.click();
+        await expect(line(page)).toBeVisible();
+        await line(page).click();
         await expect(page).toHaveURL('/slop');
     });
 });

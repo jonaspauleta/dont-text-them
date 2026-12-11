@@ -10,8 +10,8 @@ export function NameField({ onHold }: Props) {
     const name = useVisitorName();
 
     return (
-        <label className="mb-2 flex items-center gap-2 text-xs font-bold">
-            <span className="shrink-0">Your name (optional)</span>
+        <label className="mb-2 flex flex-col gap-1 text-xs font-bold">
+            <span>Your name (optional)</span>
             <input
                 type="text"
                 value={name}
@@ -20,7 +20,7 @@ export function NameField({ onHold }: Props) {
                 autoCapitalize="words"
                 spellCheck={false}
                 enterKeyHint="done"
-                className="min-h-11 min-w-0 flex-1 border-2 border-ink bg-paper px-2 text-base font-normal"
+                className="min-h-11 w-full min-w-0 border-2 border-ink bg-paper px-2 text-base font-normal"
                 onChange={(event) => visitor.setName(event.target.value)}
                 onFocus={() => onHold(true)}
                 onBlur={() => onHold(false)}

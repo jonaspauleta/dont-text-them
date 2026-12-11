@@ -11,6 +11,9 @@
 @source not '../js/ui/slop';
 @source not '../js/pages/Slop.tsx';
 
+/* A phone held sideways: wide, and too short for the portrait column. */
+@custom-variant short-wide (@media (orientation: landscape) and (max-height: 30rem));
+
 @layer base {
     html {
         background: var(--color-ink);
@@ -67,13 +70,15 @@
             box-shadow 60ms steps(1);
     }
 
-    .chip:active:not([aria-disabled='true']) {
+    .chip:active:not([aria-disabled='true'], .chip-muted) {
         transform: translateY(0.25rem);
         box-shadow: 0 0 0 var(--color-flag-deep);
     }
 
+    /* A chip that looks switched off. BLOCK has the look and can still be pressed, so it is not aria-disabled. */
     .chip[aria-disabled='true'],
-    .chip:disabled {
+    .chip:disabled,
+    .chip-muted {
         background: #d8d2c4;
         color: var(--color-muted);
         border-color: #bdb6a6;

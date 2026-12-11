@@ -524,3 +524,23 @@ test('nothing covers the bottom 40% of the screen in a fight', async ({ page, vi
 
     expect(await coveredPoints(page, viewport!.height)).toEqual([]);
 });
+
+test('BLOCK looks switched off, can be pressed, and says it is not ready without spending the turn', async ({
+    page,
+}) => {
+    await openGame(page);
+    await pickFlags(page);
+    await playUntil(page, 'ex-fight', 'best');
+    const block = page.getByRole('button', { name: 'BLOCK', exact: true });
+    const before = (await sessionState(page)).fight!;
+
+    await expect(block).toBeEnabled();
+    await expect(block).not.toHaveAttribute('aria-disabled');
+    await expect(block).toHaveCSS('background-color', 'rgb(216, 210, 196)');
+    await block.click();
+
+    await expect(page.getByLabel('Log').getByRole('listitem').last()).toHaveText("You're not ready.");
+    const after = await sessionState(page);
+    expect(after).toMatchObject({ phase: 'ex-fight', waitingFor: 'player' });
+    expect(after.fight!.turn).toBe(before.turn);
+});

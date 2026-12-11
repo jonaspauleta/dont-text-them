@@ -8,17 +8,20 @@ const WIDTH = 'mx-auto w-full max-w-[max(20rem,calc(100dvh*0.56))]';
 interface Props {
     stage: ReactNode;
     panel: ReactNode;
+    /** The line that links to the receipts, under the panel. Only the picker has room for it: the fight needs every pixel. */
+    strip?: boolean;
 }
 
 /**
  * The game's frame: a phone-shaped column with the stage on the top 60% and the panel on the bottom 40%. Where the window
- * is wider than a phone, the column keeps a phone's shape in the middle. Under every panel sits the line that links to
- * the receipts, in the panel's own flow, so no screen of the game is without it and nothing is covered.
- * On a narrow or short window it is one line tall and scrolls, so it never takes the room the buttons need and none of its words are cut off.
+ * is wider than a phone, the column keeps a phone's shape in the middle, except on a phone held sideways, where the panel
+ * takes the width. The line to the receipts sits under the picker's panel, in its flow, and nothing is covered.
  */
-export function Shell({ stage, panel }: Props) {
+export function Shell({ stage, panel, strip = false }: Props) {
     return (
-        <main className={`${WIDTH} grid h-dvh grid-rows-[minmax(0,3fr)_minmax(0,2fr)] overflow-hidden bg-ink`}>
+        <main
+            className={`${WIDTH} grid h-dvh grid-rows-[minmax(0,3fr)_minmax(0,2fr)] overflow-hidden bg-ink short-wide:max-w-4xl`}
+        >
             <section aria-label="Stage" className="relative min-h-0 overflow-hidden">
                 {stage}
                 <StageControls />
@@ -28,9 +31,11 @@ export function Shell({ stage, panel }: Props) {
                 className="relative flex min-h-0 flex-col overflow-hidden border-t-4 border-flag bg-paper text-ink [--focus:var(--color-ink)]"
             >
                 {panel}
-                <div className="max-h-14 shrink-0 overflow-y-auto border-t border-ink/15 px-3 py-1 text-center text-[0.6875rem] text-muted max-[20rem]:max-h-[1.625rem] [@media(max-height:30rem)]:max-h-[1.625rem]">
-                    <SlopLine />
-                </div>
+                {strip && (
+                    <div className="shrink-0 border-t border-ink/15 px-3 text-center text-[0.6875rem] leading-tight text-muted max-[20rem]:px-1">
+                        <SlopLine />
+                    </div>
+                )}
             </section>
         </main>
     );

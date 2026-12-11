@@ -12,13 +12,20 @@ interface Props {
     seedKey: string;
 }
 
-/** The five seconds as a ring that empties, the seconds left in its middle, and what the game says about it. */
+/**
+ * The five seconds as a ring that empties, the seconds left in its middle, and what the game says about it. The ring and
+ * its words stand above the stage's two switches (the bottom 5rem), and the words never run under them.
+ */
 export function CountdownRing({ countdownMs, resets, seedKey }: Props) {
     const seconds = Math.ceil(countdownMs / 1000);
 
     return (
-        <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center gap-4 px-4 text-center">
-            <div className="relative size-[min(15rem,60%)]" role="timer" aria-label={`${seconds} seconds left`}>
+        <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center gap-4 px-4 pb-20 text-center">
+            <div
+                className="relative aspect-square h-[min(15rem,55%)]"
+                role="timer"
+                aria-label={`${seconds} seconds left`}
+            >
                 <svg viewBox="0 0 100 100" className="size-full -rotate-90" aria-hidden="true">
                     <circle cx="50" cy="50" r={RADIUS} fill="rgba(23,18,31,0.85)" stroke="#5a5468" strokeWidth="7" />
                     <circle

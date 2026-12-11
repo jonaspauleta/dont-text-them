@@ -92,8 +92,11 @@ function Session({ setup, entry, siteUrl }: { setup: Setup; entry: Entry; siteUr
     }
 
     let panel: ReactNode = <FlagGrid picked={picked} onPick={pick} disabled={fight === null} />;
+    // Only the picker has room for the line to the receipts: the friend's link needs the room for its four controls.
+    let strip = true;
     if (failed) panel = <FightFailed seed={picked.join('.')} onRetry={retry} />;
     else if (settled && forFriend && fight !== null) {
+        strip = false;
         panel = (
             <fight.FriendLink
                 siteUrl={siteUrl}
@@ -102,7 +105,10 @@ function Session({ setup, entry, siteUrl }: { setup: Setup; entry: Entry; siteUr
                 onOwn={() => startOver(false)}
             />
         );
-    } else if (settled) panel = null;
+    } else if (settled) {
+        panel = null;
+        strip = false;
+    }
 
     return (
         <Shell
@@ -129,6 +135,7 @@ function Session({ setup, entry, siteUrl }: { setup: Setup; entry: Entry; siteUr
                 />
             }
             panel={panel}
+            strip={strip}
         />
     );
 }
