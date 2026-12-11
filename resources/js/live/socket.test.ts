@@ -160,6 +160,42 @@ it('does not go down again, or on, after the import comes in late', async () => 
     expect(socket.downs()).toBe(1);
     expect(echo.bound()).toBe(0);
     expect(echo.listening('uup.60')).toBe(0);
+    expect(echo.disconnects).toBe(1);
+});
+
+it('leaves a late connection open when another fight is on it', async () => {
+    const { echo, connect } = fakeEcho('connected');
+    const other = open(connect, 330);
+    await settle();
+    let arrive!: () => void;
+    const late = new Promise<void>((resolve) => (arrive = resolve)).then(connect);
+    const socket = open(() => late);
+    socket.close();
+    arrive();
+    await settle();
+
+    expect(echo.disconnects).toBe(0);
+    other.close();
+    expect(echo.disconnects).toBe(1);
+});
+
+it('takes a fight that timed out off the connection once, however often it is closed after', async () => {
+    const { echo, connect } = fakeEcho('connected');
+    const other = open(connect, 330);
+    await settle();
+    echo.subscribe('uup.330');
+    const timedOut = open(connect);
+    await settle();
+
+    timedOut.clock.advance(CONNECT_MS);
+    timedOut.close();
+    timedOut.close();
+
+    expect(timedOut.downs()).toBe(1);
+    expect(echo.disconnects).toBe(0);
+    expect(echo.listening('uup.330')).toBe(1);
+    other.close();
+    expect(echo.disconnects).toBe(1);
 });
 
 it('leaves when closed, without going down, even before it has connected', async () => {
@@ -171,6 +207,7 @@ it('leaves when closed, without going down, even before it has connected', async
     expect(echo.bound()).toBe(0);
     expect(echo.listening('uup.60')).toBe(0);
     expect(socket.downs()).toBe(0);
+    expect(echo.disconnects).toBe(1);
 });
 
 it('shares the one connection between fights: each leaves its own callbacks, and the last one off closes it', async () => {

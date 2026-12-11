@@ -25,7 +25,8 @@ const fights = new WeakMap<object, number>();
 /**
  * Opens a socket to the band's channel, `uup.{offset}`, on the page's one connection. It is live once the channel is
  * subscribed, and down if that takes longer than `CONNECT_MS` from now, import and all. Returns what leaves the channel,
- * unbinds this fight's callbacks, and closes the connection when no other fight is on it.
+ * unbinds this fight's callbacks, and closes the connection when no other fight is on it. A fight leaves once, however
+ * it ends.
  */
 export function openBossSocket(
     offset: number,
@@ -37,6 +38,7 @@ export function openBossSocket(
     let leave = () => {};
 
     const close = () => {
+        if (closed) return;
         closed = true;
         clock.clearTimeout(deadline);
         leave();
@@ -50,7 +52,11 @@ export function openBossSocket(
 
     connect().then((echo) => {
         if (echo === null) return down();
-        if (closed) return;
+        // The import came after the fight ended. Opening it may have connected, and no fight is left to close that.
+        if (closed) {
+            if ((fights.get(echo) ?? 0) === 0) echo.disconnect();
+            return;
+        }
         leave = join(echo, offset, {
             onBoss,
             onLive: () => {
