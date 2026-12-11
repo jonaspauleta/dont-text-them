@@ -1,0 +1,19 @@
+# Rust
+/target/
+
+# Node
+node_modules/
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+
+# OS and editors
+.DS_Store
+.idea/
+.vscode/
+
+# Test output
+/playwright-report/
+/test-results/

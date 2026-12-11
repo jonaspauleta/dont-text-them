@@ -1,0 +1,62 @@
+{
+  "note": "Receipts for the /slop page. Planning numbers are from the workflow usage reports of 2026-12-11. The build appends its own numbers.",
+  "planning": {
+    "runs": [
+      {
+        "name": "funny-page-research",
+        "agents": 25,
+        "subagent_tokens": 1712745,
+        "tool_calls": 586
+      },
+      {
+        "name": "funny-page-tech-flex-research",
+        "agents": 8,
+        "subagent_tokens": 550678,
+        "tool_calls": 191
+      },
+      {
+        "name": "ex-monster-design-panel",
+        "agents": 16,
+        "subagent_tokens": 1013019,
+        "tool_calls": 220
+      },
+      {
+        "name": "dont-text-them-writers-room",
+        "agents": 36,
+        "subagent_tokens": 1106808,
+        "tool_calls": 36
+      }
+    ],
+    "totals": {
+      "agents": 85,
+      "subagent_tokens": 4383250,
+      "tool_calls": 1033
+    },
+    "not_counted": "tokens used by the main planning session itself"
+  },
+  "human_messages": {
+    "approved_for_publication": "2026-12-11",
+    "messages": [
+      "G, I want to build something, like a page, it got to be pretty funny for the average joe, i am not sure, I just want you to research on this\ngrill me so that we can get aligned, the goal is to share this on my personal social, it needs to be something that people would crack themselves when they see it",
+      "english g",
+      "instagram and x",
+      "that can make sense, but picture one thing g, it needs to be something visual captive and impressive, for the whole crowd, and at the same that, all the real Gs, all the nerds when they see it they should thing \"now my man João knows his shit, this ain't no avarage boy u know wha'm sayin\"",
+      "g no filters here, we can go wild, nothing to be afraid of",
+      "g, once we have theb spec defined I can let you workin on it unattendedly, you know, like we finish this brainstorm and we build the shit out of there while I doing ma stuff, i got loads of tokens to burn g",
+      "no, g, if the page goes viral, it goes viral, we just want to let people know who built that shit you know\ni am thinking this should be built under laravel rust deployed on laravel cloud and i can even buy a dead ass domain for this shit",
+      "laravel rust is a new framework from my g taylor ottwell",
+      "but g, if there is something else you suggest other than laravel rust, i am good, we can either deploy to laravel cloud or cloudflare",
+      "picture like something really, really stupid you know g, like mix should i text my ex with pokemon fights, we can have pixel art pokemon typeshit and the pokemons are a proxy for baddies, you can add a cookie banner booss fight and something crazy like making it dopamin intensive you know, so that the people will click and get feedback and make the pokemons fight, something really delusional, crazy, nonsense and messy as shit",
+      "MESSY AS SHIT IS THE KEY WHILE STILL DELIVERING A FUNNY PHILOSOFICAL MESSAGE AND BUILDING SOMETHING NERDS WILL TIP THEIR HATS OFF\nPURE CHAOS, PURE USER EXPERIENCE AND USER FEEDBACK\nOKAY WITH NO POKEMONS BUT WE NEED TO MAKE IT RESSEMBLE POKEMONS\nAND YES TO YOU G",
+      "that is it the final boss is you, you beating yourself and getting better over and over, like stoicism type of shit, \"You will lose friends, you will lose lovers, you will lose comfort, but if in losing them you find yourself, you have gained more than kings.\" there is this one but idk if it fits tho",
+      "yeh, but let's not make it a blocker, people can move forward without real name or image g",
+      "yes, @jonaspauleta for both man",
+      "yes g, and actually because the code goes public we want to make it somethign with a really high craft bar, picture laravel, either laravel php, laravel rust, whatever laravel rust build is clean, easy to read it is just that craft bar we wanna hit man",
+      "lgtm g",
+      "yes, you can generate a really big buch of jokes\nactually, one thing, that is real here, and should be the realest joke overall, specially for nerds, this whole thing is a big ai slop",
+      "ofc man",
+      "if should tell the whole story g, a bored nerd that didn't use all of it's claude code credits and had some spare by the end of the week, so here we are building slop",
+      "btw this whole thing would be like a gamified user experience right?"
+    ]
+  }
+}

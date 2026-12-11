@@ -1,0 +1,3956 @@
+{
+  "generated": "2026-12-11",
+  "scoring": "laugh and craft are 1 to 5 from two separate judges; flag names a rule the line broke",
+  "categories": [
+    {
+      "category": "red-flag-chips",
+      "judged": 2,
+      "lines": [
+        {
+          "text": "Likes your photo from 2019",
+          "note": "Sneak attack from behind. Always lands. Nobody explains why.",
+          "laugh": 4,
+          "craft": 4,
+          "flag": ""
+        },
+        {
+          "text": "\"I'm just bad at texting\"",
+          "note": "Replies every 3 days. Speed halved. Excuses doubled.",
+          "laugh": 3,
+          "craft": 3,
+          "flag": ""
+        },
+        {
+          "text": "Replies \"lol\" to your feelings",
+          "note": "Your emotional moves deal half damage. It has been ruled funny.",
+          "laugh": 4,
+          "craft": 5,
+          "flag": ""
+        },
+        {
+          "text": "Calls it a \"situationship\"",
+          "note": "Cannot be pinned down. Dodges any move containing the word \"us\".",
+          "laugh": 3,
+          "craft": 4,
+          "flag": ""
+        },
+        {
+          "text": "Leaves you on read",
+          "note": "Counters your first move with silence. You lose a turn.",
+          "laugh": 2,
+          "craft": 3,
+          "flag": ""
+        },
+        {
+          "text": "Still follows your sister",
+          "note": "Summons a relative nobody asked for. They just stand there.",
+          "laugh": 2,
+          "craft": 4,
+          "flag": ""
+        },
+        {
+          "text": "Only texts when bored",
+          "note": "Attacks only while you are idle. Boredom is its power source.",
+          "laugh": 2,
+          "craft": 3,
+          "flag": ""
+        },
+        {
+          "text": "\"Not ready for a relationship\"",
+          "note": "Shield for 2 turns. On turn 3 it gets engaged to someone else.",
+          "laugh": 4,
+          "craft": 4,
+          "flag": ""
+        },
+        {
+          "text": "Posts a gym selfie next day",
+          "note": "Raises its own attack. Looks stronger. Is not.",
+          "laugh": 2,
+          "craft": 5,
+          "flag": ""
+        },
+        {
+          "text": "\"That never happened\"",
+          "note": "You doubt your own move. 50% chance you miss with full confidence.",
+          "laugh": 3,
+          "craft": 4,
+          "flag": ""
+        },
+        {
+          "text": "Love-bombs you for 3 weeks",
+          "note": "Heals you for 3 turns, then hits for triple. Read the fine print.",
+          "laugh": 2,
+          "craft": 4,
+          "flag": ""
+        },
+        {
+          "text": "Never says your name",
+          "note": "Your targeting becomes random. Some attacks hit the furniture.",
+          "laugh": 3,
+          "craft": 4,
+          "flag": ""
+        },
+        {
+          "text": "\"We should grab coffee sometime\"",
+          "note": "Promises a big attack. It never arrives. It wastes its turn.",
+          "laugh": 3,
+          "craft": 4,
+          "flag": ""
+        },
+        {
+          "text": "Keeps your hoodie",
+          "note": "Steals your defense. Smells like you. Disturbingly effective.",
+          "laugh": 2,
+          "craft": 4,
+          "flag": ""
+        },
+        {
+          "text": "Has a \"just a friend\" who texts daily",
+          "note": "Adds a second attacker with a vague job description.",
+          "laugh": 3,
+          "craft": 4,
+          "flag": ""
+        },
+        {
+          "text": "Blames their ex for everything",
+          "note": "Reflects 20% of damage onto someone who is not even here.",
+          "laugh": 3,
+          "craft": 4,
+          "flag": ""
+        },
+        {
+          "text": "Cancels at 5:55 for a 6:00",
+          "note": "Dodges your first move every fight. Sends a sad face.",
+          "laugh": 2,
+          "craft": 4,
+          "flag": ""
+        },
+        {
+          "text": "\"You're too sensitive\"",
+          "note": "Your feelings stat is cut by 30%. Their feelings stat is infinite.",
+          "laugh": 3,
+          "craft": 4,
+          "flag": ""
+        },
+        {
+          "text": "Returns only for your birthday",
+          "note": "Revives once at 1 HP with a single \"hbd\".",
+          "laugh": 3,
+          "craft": 5,
+          "flag": ""
+        },
+        {
+          "text": "Types for 10 minutes, sends \"ok\"",
+          "note": "Long charge-up. Deals 1 damage. Both of you feel cheated.",
+          "laugh": 3,
+          "craft": 4,
+          "flag": ""
+        },
+        {
+          "text": "Proposes a \"break\"",
+          "note": "Fight pauses for one turn. Nothing improves. Nobody is on a break.",
+          "laugh": 2,
+          "craft": 4,
+          "flag": ""
+        },
+        {
+          "text": "Refuses to define anything",
+          "note": "Type chart ignored. Is all types and none, like a fog.",
+          "laugh": 2,
+          "craft": 3,
+          "flag": ""
+        },
+        {
+          "text": "Splits the bill by item",
+          "note": "Deals exactly $4.17 damage. Precision is its love language.",
+          "laugh": 4,
+          "craft": 5,
+          "flag": ""
+        },
+        {
+          "text": "Screenshots your texts to friends",
+          "note": "Your last move is shown to the group chat. Enemy gets +1 ATK.",
+          "laugh": 2,
+          "craft": 4,
+          "flag": ""
+        },
+        {
+          "text": "Says \"boundaries\" while crossing yours",
+          "note": "Gains armor. Uses the armor to walk through your armor.",
+          "laugh": 3,
+          "craft": 4,
+          "flag": ""
+        },
+        {
+          "text": "Says \"I miss you\" only on Sundays",
+          "note": "Heals on Sundays. Today is Sunday. It is always Sunday.",
+          "laugh": 3,
+          "craft": 5,
+          "flag": ""
+        },
+        {
+          "text": "Has intel from mutual friends",
+          "note": "Knows your next move. Always attacks first. Is smug about it.",
+          "laugh": 2,
+          "craft": 4,
+          "flag": ""
+        },
+        {
+          "text": "Opens with \"we need to talk\"",
+          "note": "You flinch and lose a turn. The topic is a parking ticket.",
+          "laugh": 3,
+          "craft": 5,
+          "flag": ""
+        },
+        {
+          "text": "Perfect for the first 6 weeks",
+          "note": "Starts strong. Attack drops 10% every turn. Nobody checks the label.",
+          "laugh": 3,
+          "craft": 4,
+          "flag": ""
+        },
+        {
+          "text": "Always \"5 minutes away\"",
+          "note": "Does not arrive until turn 4. Keeps sending a live location. It is the sea.",
+          "laugh": 3,
+          "craft": 5,
+          "flag": ""
+        },
+        {
+          "text": "\"Sorry you feel that way\"",
+          "note": "Fake apology heals them and damages you. Excellent value.",
+          "laugh": 2,
+          "craft": 4,
+          "flag": ""
+        },
+        {
+          "text": "Sends \"haha\" with no joke",
+          "note": "Confuses you for a turn. You scroll up looking for the joke.",
+          "laugh": 3,
+          "craft": 4,
+          "flag": ""
+        },
+        {
+          "text": "Answers with a meme",
+          "note": "Random damage from 0 to 999. The meme is not even funny.",
+          "laugh": 2,
+          "craft": 4,
+          "flag": ""
+        },
+        {
+          "text": "Thumbs-up to \"I love you\"",
+          "note": "Deals 1 damage. Critical hit on your whole evening.",
+          "laugh": 3,
+          "craft": 5,
+          "flag": ""
+        },
+        {
+          "text": "Reuses your oldest mistake",
+          "note": "Every argument starts from year one. The wound never heals.",
+          "laugh": 2,
+          "craft": 4,
+          "flag": ""
+        },
+        {
+          "text": "Locks their profile after the split",
+          "note": "Defense way up. You try to inspect it anyway. It hurts you.",
+          "laugh": 2,
+          "craft": 4,
+          "flag": ""
+        },
+        {
+          "text": "Watches your story first, always",
+          "note": "Cannot be seen, only counted. Haunting stat goes up.",
+          "laugh": 2,
+          "craft": 4,
+          "flag": ""
+        },
+        {
+          "text": "Turns every chat into a podcast",
+          "note": "Monologue move. Lasts 4 turns. You may clap, you may not leave.",
+          "laugh": 3,
+          "craft": 5,
+          "flag": ""
+        },
+        {
+          "text": "\"You're overthinking\"",
+          "note": "Cancels your next move. You will overthink the cancelling.",
+          "laugh": 3,
+          "craft": 5,
+          "flag": ""
+        },
+        {
+          "text": "Sends 4-minute voice notes",
+          "note": "You take 4 minutes of damage. No skipping. No 2x speed.",
+          "laugh": 2,
+          "craft": 4,
+          "flag": ""
+        },
+        {
+          "text": "Reappears after your glow-up",
+          "note": "Spawns when your life improves. Weak to you being busy.",
+          "laugh": 2,
+          "craft": 4,
+          "flag": ""
+        },
+        {
+          "text": "Subtweets you",
+          "note": "Area attack. Hits you and 40 strangers. Denies it. Still hits.",
+          "laugh": 4,
+          "craft": 4,
+          "flag": ""
+        },
+        {
+          "text": "Replies in 3 days, likes in 3 seconds",
+          "note": "Evades your messages while dealing damage to your other posts.",
+          "laugh": 3,
+          "craft": 5,
+          "flag": ""
+        },
+        {
+          "text": "Wants \"no labels\" but gets jealous",
+          "note": "ATK doubles whenever you smile at anyone else.",
+          "laugh": 2,
+          "craft": 4,
+          "flag": ""
+        },
+        {
+          "text": "Always \"so busy\"",
+          "note": "Dodges everything. Has 14 free hours a day. Dodges those too.",
+          "laugh": 5,
+          "craft": 5,
+          "flag": ""
+        },
+        {
+          "text": "Never posts you",
+          "note": "Invisible attacks. You find out later, in someone else's photos.",
+          "laugh": 3,
+          "craft": 4,
+          "flag": ""
+        },
+        {
+          "text": "Calls you \"buddy\" post-breakup",
+          "note": "Friend-zone armor. Resists romance, weak to disrespect.",
+          "laugh": 2,
+          "craft": 4,
+          "flag": ""
+        },
+        {
+          "text": "Says \"I'm fine\" and is not",
+          "note": "Charges for a turn. Next move deals double. Nothing is fine.",
+          "laugh": 2,
+          "craft": 4,
+          "flag": ""
+        },
+        {
+          "text": "Opens with \"hey stranger\"",
+          "note": "Heals you with false hope, then takes it back. Efficient.",
+          "laugh": 3,
+          "craft": 4,
+          "flag": ""
+        },
+        {
+          "text": "Needs space, then your space",
+          "note": "Takes up your whole screen. Move slots reduced to 3.",
+          "laugh": 2,
+          "craft": 4,
+          "flag": ""
+        },
+        {
+          "text": "\"Sorry, just seeing this\" (9 months)",
+          "note": "Rises from the dead. Was never dead. Was just rude.",
+          "laugh": 5,
+          "craft": 5,
+          "flag": ""
+        },
+        {
+          "text": "Has opinions on your friends",
+          "note": "Lowers your party morale. Your friends hit back for you. Lightly.",
+          "laugh": 2,
+          "craft": 4,
+          "flag": ""
+        },
+        {
+          "text": "Says \"it's complicated\"",
+          "note": "Hits you with a diagram nobody can read. Confusion for 2 turns.",
+          "laugh": 2,
+          "craft": 4,
+          "flag": ""
+        },
+        {
+          "text": "Won't text first. Ever.",
+          "note": "Passive. Waits for your move. Wins every standoff by existing.",
+          "laugh": 3,
+          "craft": 5,
+          "flag": ""
+        },
+        {
+          "text": "Disappears mid-argument",
+          "note": "Leaves the fight, returns healed. You are still mid-sentence.",
+          "laugh": 5,
+          "craft": 5,
+          "flag": ""
+        },
+        {
+          "text": "Says \"I love your honesty\" then sulks",
+          "note": "Reflects your truth as damage. Sulks for 3 turns.",
+          "laugh": 2,
+          "craft": 4,
+          "flag": ""
+        },
+        {
+          "text": "Gets \"closure\" by texting you",
+          "note": "Heals itself. Costs you your peace. No refunds.",
+          "laugh": 3,
+          "craft": 4,
+          "flag": ""
+        },
+        {
+          "text": "Types... stops... types...",
+          "note": "Three dots. Stall tactic. Raises your heart rate, not their level.",
+          "laugh": 2,
+          "craft": 4,
+          "flag": ""
+        },
+        {
+          "text": "Is \"definitely not seeing anyone\"",
+          "note": "Hidden second health bar. Revealed on turn 5. Your problem.",
+          "laugh": 3,
+          "craft": 5,
+          "flag": ""
+        },
+        {
+          "text": "Calls you the crazy one",
+          "note": "Reverses your debuffs onto you. Ironically calm while doing it.",
+          "laugh": 3,
+          "craft": 3,
+          "flag": ""
+        }
+      ]
+    },
+    {
+      "category": "monster-roster",
+      "judged": 2,
+      "lines": [
+        {
+          "text": "THE BREADCRUMBER, Crumb type",
+          "note": "Move: LIKE STORY (heals via 2021 photo). \"A FAMILIAR SILHOUETTE BLOCKS THE PATH. IT LIKED SOMETHING.\"",
+          "laugh": 4,
+          "craft": 1,
+          "flag": "reuses verbatim opening of a passed tone sample"
+        },
+        {
+          "text": "THE GHOSTER, Vapor type",
+          "note": "Move: SEEN 4:12 PM (you take no damage, only dread). \"The Ghoster appeared. Then did not.\"",
+          "laugh": 4,
+          "craft": 4,
+          "flag": ""
+        },
+        {
+          "text": "THE LOVEBOMBER, Gush type",
+          "note": "Move: SOULMATE BARRAGE (14 hits in 3 days). \"THE LOVEBOMBER uses words it will need back later.\"",
+          "laugh": 4,
+          "craft": 4,
+          "flag": ""
+        },
+        {
+          "text": "THE FUTURE-FAKER, Mirage type",
+          "note": "Move: SOMEDAY (promises a trip). \"They have planned a trip. The trip is not real. Neither is the date.\"",
+          "laugh": 4,
+          "craft": 4,
+          "flag": ""
+        },
+        {
+          "text": "THE MOVING GOALPOST, Slip type",
+          "note": "Move: THAT'S NOT WHAT I MEANT. \"You scored. The field has relocated.\"",
+          "laugh": 4,
+          "craft": 4,
+          "flag": ""
+        },
+        {
+          "text": "THE GASLIGHTER, Fog type",
+          "note": "Move: YOU'RE IMAGINING IT. \"THE GASLIGHTER says this battle never happened. You are in it.\"",
+          "laugh": 4,
+          "craft": 4,
+          "flag": ""
+        },
+        {
+          "text": "THE WHATABOUTER, Deflect type",
+          "note": "Move: BUT YOU ONCE... (reflects any attack). \"It was your fault. Somehow. Since 2019.\"",
+          "laugh": 4,
+          "craft": 4,
+          "flag": ""
+        },
+        {
+          "text": "THE NEW-PHONE-WHO-DIS, Static type",
+          "note": "Move: WHO IS THIS (resets the fight). \"Wild ex appeared. It claims it has never met you.\"",
+          "laugh": 4,
+          "craft": 1,
+          "flag": "Wild X appeared borrows a Pokemon catchphrase"
+        },
+        {
+          "text": "THE FRIENDS-WITH-BENEFITS-ISH, Gray type",
+          "note": "Move: LET'S NOT LABEL IT. \"THE ISH uses NO PRESSURE. You lose all of it.\"",
+          "laugh": 3,
+          "craft": 3,
+          "flag": ""
+        },
+        {
+          "text": "THE VOICE-NOTE, Drone type",
+          "note": "Move: 7-MINUTE MONOLOGUE (you cannot skip). \"A voice note approaches. It has a second part.\"",
+          "laugh": 5,
+          "craft": 4,
+          "flag": ""
+        },
+        {
+          "text": "THE SORRY-NOT-SORRY, Hollow type",
+          "note": "Move: IF YOU FELT THAT WAY. \"THE SORRY-NOT-SORRY apologizes. Nothing is restored.\"",
+          "laugh": 4,
+          "craft": 4,
+          "flag": ""
+        },
+        {
+          "text": "THE HOT-AND-COLD, Weather type",
+          "note": "Move: SUDDEN CLIMATE (alternates buff and debuff each turn). \"It is warm. Do not trust the warm.\"",
+          "laugh": 4,
+          "craft": 4,
+          "flag": ""
+        },
+        {
+          "text": "THE FINAL WARNING, Echo type",
+          "note": "Move: I'M BLOCKING YOU (does not). \"This is the last time it will say this. Again.\"",
+          "laugh": 4,
+          "craft": 4,
+          "flag": ""
+        },
+        {
+          "text": "THE EX'S-EX, Sequel type",
+          "note": "Move: TIMELINE REVEAL. \"A second monster joins. It is also yours, in a way.\"",
+          "laugh": 3,
+          "craft": 4,
+          "flag": ""
+        },
+        {
+          "text": "THE HOT TAKE, Spice type",
+          "note": "Move: ACTUALLY, (opens every sentence with it). \"THE HOT TAKE has an opinion on your breakfast.\"",
+          "laugh": 4,
+          "craft": 4,
+          "flag": ""
+        },
+        {
+          "text": "THE PARENT-PLEASER, Sunday type",
+          "note": "Move: MY MOTHER LOVES YOU. \"It brought a casserole. It is also a trap.\"",
+          "laugh": 4,
+          "craft": 4,
+          "flag": ""
+        },
+        {
+          "text": "THE ONE-WORD, Dry type",
+          "note": "Move: K. \"THE ONE-WORD uses K. You wrote four paragraphs. It was not effective.\"",
+          "laugh": 5,
+          "craft": 3,
+          "flag": ""
+        },
+        {
+          "text": "THE MEMORY MERCHANT, Nostalgia type",
+          "note": "Move: REMEMBER WHEN (selectively edited footage). \"It remembers the good parts. Only those.\"",
+          "laugh": 3,
+          "craft": 4,
+          "flag": ""
+        },
+        {
+          "text": "THE LOOPHOLE, Fine Print type",
+          "note": "Move: TECHNICALLY. \"THE LOOPHOLE says it never lied. It just omitted. Heavily.\"",
+          "laugh": 4,
+          "craft": 4,
+          "flag": ""
+        },
+        {
+          "text": "THE GROUP-CHAT SPY, Lurk type",
+          "note": "Move: VIEWED BY. \"THE SPY has seen your story. All of it. Four times.\"",
+          "laugh": 5,
+          "craft": 4,
+          "flag": ""
+        },
+        {
+          "text": "THE CLOSURE SALESMAN, Pitch type",
+          "note": "Move: ONE LAST COFFEE. \"It offers closure. The closure is a coffee. There is no closure.\"",
+          "laugh": 4,
+          "craft": 4,
+          "flag": ""
+        },
+        {
+          "text": "THE SELF-IMPROVER, Gym type",
+          "note": "Move: I'M A NEW PERSON (the old one is still inside). \"IT HAS CHANGED. IT HAS A PODCAST NOW.\"",
+          "laugh": 4,
+          "craft": 3,
+          "flag": ""
+        },
+        {
+          "text": "THE TIMEZONE, Lag type",
+          "note": "Move: SORRY, ASLEEP (replies 19 hours late). \"THE TIMEZONE lives in the same city as you.\"",
+          "laugh": 4,
+          "craft": 4,
+          "flag": ""
+        },
+        {
+          "text": "THE EMOTIONAL TOURIST, Postcard type",
+          "note": "Move: JUST VISITING. \"It will leave a feeling and take a souvenir. Mostly your Tuesday.\"",
+          "laugh": 5,
+          "craft": 4,
+          "flag": ""
+        },
+        {
+          "text": "THE SPEEDRUNNER, Blur type",
+          "note": "Move: ENGAGED IN 6 WEEKS. \"THE SPEEDRUNNER has a new partner. Splits are strong.\"",
+          "laugh": 3,
+          "craft": 3,
+          "flag": ""
+        },
+        {
+          "text": "THE MIND-READER, Telepath type",
+          "note": "Move: YOU SHOULD KNOW. \"It wants you to guess what is wrong. The answer is always everything.\"",
+          "laugh": 4,
+          "craft": 4,
+          "flag": ""
+        },
+        {
+          "text": "THE WIKIPEDIA THERAPIST, Diagnose type",
+          "note": "Move: THAT'S YOUR ATTACHMENT STYLE. \"It read one article and now holds credentials.\"",
+          "laugh": 4,
+          "craft": 1,
+          "flag": "names real brand Wikipedia"
+        },
+        {
+          "text": "THE BAND-AID, Rebound type",
+          "note": "Move: NOT SERIOUS. \"It is now someone else's emergency. Congratulations to them.\"",
+          "laugh": 4,
+          "craft": 1,
+          "flag": "names real brand Band-Aid"
+        },
+        {
+          "text": "THE DRAFT FOLDER, Unsent type",
+          "note": "Move: TYPING... (appears, vanishes, repeats). \"THE DRAFT FOLDER is typing. It has been typing since March.\"",
+          "laugh": 4,
+          "craft": 4,
+          "flag": ""
+        },
+        {
+          "text": "THE LAST ONE, Bad Idea type",
+          "note": "Move: HEY STRANGER. \"This monster is made of your own thumbs. It is the only fair fight.\"",
+          "laugh": 5,
+          "craft": 4,
+          "flag": ""
+        }
+      ]
+    },
+    {
+      "category": "enemy-battle-lines",
+      "judged": 2,
+      "lines": [
+        {
+          "text": "THE BREADCRUMBER used SEEN AT 2:14 PM. You wonder for 40 minutes. It was very effective.",
+          "note": "",
+          "laugh": 4,
+          "craft": 4,
+          "flag": ""
+        },
+        {
+          "text": "THE GHOST used VANISH. It came back 6 weeks later with \"hey!!\" You lost 12 HP.",
+          "note": "",
+          "laugh": 4,
+          "craft": 3,
+          "flag": ""
+        },
+        {
+          "text": "THE LOVEBOMBER used 9 HEART EMOJIS. Your guard dropped. Nobody asked it to.",
+          "note": "",
+          "laugh": 4,
+          "craft": 4,
+          "flag": ""
+        },
+        {
+          "text": "THE REWRITER used \"THAT'S NOT WHAT HAPPENED.\" The past is now a draft.",
+          "note": "",
+          "laugh": 4,
+          "craft": 4,
+          "flag": ""
+        },
+        {
+          "text": "THE COLLECTOR used OLD PHOTO. It was from a trip you both pretend was fine. Nostalgia rose.",
+          "note": "",
+          "laugh": 3,
+          "craft": 3,
+          "flag": ""
+        },
+        {
+          "text": "THE CHAMELEON used NEW PERSONALITY. It now loves whatever their new partner loves.",
+          "note": "",
+          "laugh": 4,
+          "craft": 4,
+          "flag": ""
+        },
+        {
+          "text": "THE MARTYR used \"NO, IT'S FINE.\" It was not fine. Guilt rose sharply.",
+          "note": "",
+          "laugh": 3,
+          "craft": 2,
+          "flag": ""
+        },
+        {
+          "text": "THE DEFLECTOR used \"YOU'RE BEING DRAMATIC.\" Your point bounced off. You are now dramatic.",
+          "note": "",
+          "laugh": 4,
+          "craft": 4,
+          "flag": ""
+        },
+        {
+          "text": "THE BREADCRUMBER healed 3 HP by watching your story twice.",
+          "note": "",
+          "laugh": 3,
+          "craft": 2,
+          "flag": ""
+        },
+        {
+          "text": "THE HOT-AND-COLD used WARMTH. Then used COLD. Your HP is now a weather report.",
+          "note": "",
+          "laugh": 4,
+          "craft": 4,
+          "flag": ""
+        },
+        {
+          "text": "THE PHILOSOPHER used \"I JUST THINK LABELS ARE LIMITING.\" Commitment fell to zero.",
+          "note": "",
+          "laugh": 4,
+          "craft": 4,
+          "flag": ""
+        },
+        {
+          "text": "THE CRITIC used A HELPFUL SUGGESTION. It was about your whole personality. Ouch.",
+          "note": "",
+          "laugh": 3,
+          "craft": 3,
+          "flag": ""
+        },
+        {
+          "text": "THE TIME TRAVELER used \"IT'S BEEN A WHILE.\" It has been 14 months. It did not apologize.",
+          "note": "",
+          "laugh": 4,
+          "craft": 4,
+          "flag": ""
+        },
+        {
+          "text": "THE LAWYER used A SMALL TECHNICALITY. You are technically wrong about everything.",
+          "note": "",
+          "laugh": 3,
+          "craft": 3,
+          "flag": ""
+        },
+        {
+          "text": "THE HOST used \"WE SHOULD GET COFFEE.\" No date was set. It never will be. Your hope grew.",
+          "note": "",
+          "laugh": 4,
+          "craft": 4,
+          "flag": ""
+        },
+        {
+          "text": "THE EX is charging up. It is typing. It stopped typing. It is typing again.",
+          "note": "",
+          "laugh": 4,
+          "craft": 2,
+          "flag": ""
+        },
+        {
+          "text": "THE EX used ONE-WORD REPLY. The word was \"ok.\" You took 41 damage.",
+          "note": "",
+          "laugh": 4,
+          "craft": 4,
+          "flag": ""
+        },
+        {
+          "text": "THE SHAPESHIFTER used GROWTH. It posted a quote about growth. It has not grown.",
+          "note": "",
+          "laugh": 4,
+          "craft": 4,
+          "flag": ""
+        },
+        {
+          "text": "THE VICTIM used \"EVERYONE LEAVES ME.\" It is a coincidence. It is not a coincidence.",
+          "note": "",
+          "laugh": 4,
+          "craft": 3,
+          "flag": ""
+        },
+        {
+          "text": "THE GASLIGHTER used \"I NEVER SAID THAT.\" You have the screenshot. It said it was edited.",
+          "note": "",
+          "laugh": 5,
+          "craft": 4,
+          "flag": ""
+        },
+        {
+          "text": "THE NOSTALGIC used OUR SONG. It played in a grocery store. You stood in aisle 4 for ten minutes.",
+          "note": "",
+          "laugh": 4,
+          "craft": 4,
+          "flag": ""
+        },
+        {
+          "text": "THE COLLECTOR healed 5 HP by keeping your hoodie.",
+          "note": "",
+          "laugh": 3,
+          "craft": 3,
+          "flag": ""
+        },
+        {
+          "text": "THE STORYTELLER used A LIE WITH PLOT. It had a twist. You believed the twist.",
+          "note": "",
+          "laugh": 4,
+          "craft": 4,
+          "flag": ""
+        },
+        {
+          "text": "THE SELF-IMPROVER used \"I'M IN A DIFFERENT PLACE NOW.\" The place is the same bar.",
+          "note": "",
+          "laugh": 5,
+          "craft": 4,
+          "flag": ""
+        },
+        {
+          "text": "THE BREADCRUMBER used \"THINKING OF YOU.\" It was sent to 11 people. You were number 7.",
+          "note": "",
+          "laugh": 5,
+          "craft": 4,
+          "flag": ""
+        },
+        {
+          "text": "THE AUDITOR used LIST OF YOUR MISTAKES. It has been keeping it since 2022. It is laminated.",
+          "note": "",
+          "laugh": 5,
+          "craft": 4,
+          "flag": ""
+        },
+        {
+          "text": "THE ORACLE used \"I KNEW YOU'D TEXT.\" You had not texted. You are now less sure.",
+          "note": "",
+          "laugh": 4,
+          "craft": 4,
+          "flag": ""
+        },
+        {
+          "text": "THE MAYBE used \"MAYBE.\" Everything is now maybe. Your turn was skipped.",
+          "note": "",
+          "laugh": 3,
+          "craft": 3,
+          "flag": ""
+        },
+        {
+          "text": "THE ALMOST used \"I WAS GOING TO CALL.\" It was not going to call. Confusion rose.",
+          "note": "",
+          "laugh": 3,
+          "craft": 3,
+          "flag": ""
+        },
+        {
+          "text": "THE ARTIST used A POEM ABOUT YOU. It was not flattering. It rhymed anyway. Critical hit.",
+          "note": "",
+          "laugh": 4,
+          "craft": 4,
+          "flag": ""
+        },
+        {
+          "text": "THE PEACEMAKER used \"LET'S JUST BE FRIENDS.\" Both of you know how this ends. Defense fell.",
+          "note": "",
+          "laugh": 3,
+          "craft": 3,
+          "flag": ""
+        },
+        {
+          "text": "THE EX is now Smug. Its attack rose. Its self-awareness did not.",
+          "note": "",
+          "laugh": 4,
+          "craft": 3,
+          "flag": ""
+        },
+        {
+          "text": "THE EX used CONFIDENT TONE. It does not have a point. Your accuracy fell.",
+          "note": "",
+          "laugh": 3,
+          "craft": 3,
+          "flag": ""
+        },
+        {
+          "text": "THE ENTHUSIAST used 4,000 WORDS OF CONFIDENT NONSENSE. A language model would be proud.",
+          "note": "",
+          "laugh": 4,
+          "craft": 4,
+          "flag": ""
+        },
+        {
+          "text": "THE LOOPER used THE SAME FIGHT AGAIN. It has new dates but the same ending. You took 20 damage.",
+          "note": "",
+          "laugh": 4,
+          "craft": 1,
+          "flag": "borrows the film title Looper"
+        },
+        {
+          "text": "THE SOFT LAUNCH used A BLURRY ARM. It might be someone. It might be a coat rack.",
+          "note": "",
+          "laugh": 4,
+          "craft": 4,
+          "flag": ""
+        },
+        {
+          "text": "THE BREADCRUMBER used \"WYD.\" Two letters. A lot of damage.",
+          "note": "",
+          "laugh": 4,
+          "craft": 4,
+          "flag": ""
+        },
+        {
+          "text": "THE PROJECTOR used \"YOU'RE THE ONE WHO'S ANGRY.\" It is shouting. The room agrees with it.",
+          "note": "",
+          "laugh": 4,
+          "craft": 4,
+          "flag": ""
+        },
+        {
+          "text": "THE WIZARD used A SUDDEN APOLOGY. It was not an apology. It was a sentence with \"but\" in it.",
+          "note": "",
+          "laugh": 5,
+          "craft": 4,
+          "flag": ""
+        },
+        {
+          "text": "THE EX used A VOICE NOTE. It was 7 minutes long. Nothing in it was an answer.",
+          "note": "",
+          "laugh": 4,
+          "craft": 4,
+          "flag": ""
+        },
+        {
+          "text": "THE EX healed 8 HP by hearing you are not okay. It will not admit it.",
+          "note": "",
+          "laugh": 3,
+          "craft": 3,
+          "flag": ""
+        },
+        {
+          "text": "THE SCORE-KEEPER used \"AFTER EVERYTHING I DID.\" What it did was once. It was a ride.",
+          "note": "",
+          "laugh": 3,
+          "craft": 2,
+          "flag": ""
+        },
+        {
+          "text": "THE MIRROR used \"I'VE BEEN THINKING.\" It has not been thinking. It has been lonely at 11 PM.",
+          "note": "",
+          "laugh": 4,
+          "craft": 4,
+          "flag": ""
+        },
+        {
+          "text": "THE BYSTANDER used LIKING A MEME. The meme was about you. It was a coincidence. It was not.",
+          "note": "",
+          "laugh": 4,
+          "craft": 3,
+          "flag": ""
+        },
+        {
+          "text": "THE EX used FAKE CHILL. It was not chill. The typing dots lasted 3 minutes.",
+          "note": "",
+          "laugh": 4,
+          "craft": 4,
+          "flag": ""
+        },
+        {
+          "text": "THE RECRUITER used \"YOU LOOK GOOD IN THE PHOTO.\" It was a trap. You are the trap.",
+          "note": "",
+          "laugh": 4,
+          "craft": 4,
+          "flag": ""
+        },
+        {
+          "text": "THE EX used \"WE SHOULD TALK.\" Nobody has ever won after this. Your HP dropped to half out of habit.",
+          "note": "",
+          "laugh": 4,
+          "craft": 4,
+          "flag": ""
+        },
+        {
+          "text": "THE FORGETTER used \"WHAT DID I DO?\" It knows. It is asking for a small, useful audience.",
+          "note": "",
+          "laugh": 4,
+          "craft": 4,
+          "flag": ""
+        },
+        {
+          "text": "THE EX is tired. It is still on its feet. So is your phone, and it is in your hand.",
+          "note": "",
+          "laugh": 3,
+          "craft": 3,
+          "flag": ""
+        },
+        {
+          "text": "THE EX used SILENCE. It was very effective. You checked your phone 30 times.",
+          "note": "",
+          "laugh": 3,
+          "craft": 3,
+          "flag": ""
+        },
+        {
+          "text": "THE EX used 2 AM. It is not a move. It is a time. It hit anyway.",
+          "note": "",
+          "laugh": 5,
+          "craft": 4,
+          "flag": ""
+        }
+      ]
+    },
+    {
+      "category": "player-moves",
+      "judged": 2,
+      "lines": [
+        {
+          "text": "You used PARAGRAPH. It was 900 words. It was not effective.",
+          "note": "PARAGRAPH",
+          "laugh": 3,
+          "craft": 1,
+          "flag": "copies a tone sample verbatim"
+        },
+        {
+          "text": "You used BLOCK. The block lasted 4 minutes. Then you unblocked.",
+          "note": "BLOCK",
+          "laugh": 4,
+          "craft": 3,
+          "flag": ""
+        },
+        {
+          "text": "You used OLD PHOTO. It reminded you of the good times. The monster is now stronger.",
+          "note": "OLD PHOTO",
+          "laugh": 3,
+          "craft": 3,
+          "flag": ""
+        },
+        {
+          "text": "You used LEAVE ON READ. The monster stared at the screen. It took 6 damage.",
+          "note": "LEAVE ON READ",
+          "laugh": 3,
+          "craft": 3,
+          "flag": ""
+        },
+        {
+          "text": "You used GREY ROCK. You became boring. It was super effective.",
+          "note": "GREY ROCK",
+          "laugh": 4,
+          "craft": 4,
+          "flag": ""
+        },
+        {
+          "text": "You used 'WE NEED TO TALK'. The monster was already typing. Both of you took damage.",
+          "note": "WE NEED TO TALK",
+          "laugh": 4,
+          "craft": 4,
+          "flag": ""
+        },
+        {
+          "text": "You used SCREENSHOT. You showed it to 4 friends. Nothing happened to the monster. Friends are tired.",
+          "note": "SCREENSHOT",
+          "laugh": 4,
+          "craft": 3,
+          "flag": ""
+        },
+        {
+          "text": "You used MUTE. The silence hit for 22. You can feel your thumb twitching.",
+          "note": "MUTE",
+          "laugh": 3,
+          "craft": 3,
+          "flag": ""
+        },
+        {
+          "text": "You used DRUNK DRAFT. Your aim was poor. You hit yourself for 15.",
+          "note": "DRUNK DRAFT",
+          "laugh": 4,
+          "craft": 3,
+          "flag": ""
+        },
+        {
+          "text": "You used 'K.' One letter, one period. The monster took 31. Critical hit.",
+          "note": "K.",
+          "laugh": 5,
+          "craft": 4,
+          "flag": ""
+        },
+        {
+          "text": "You used WALK AROUND THE BLOCK. You came back. The monster did not move. Neither did the problem.",
+          "note": "WALK AROUND THE BLOCK",
+          "laugh": 4,
+          "craft": 4,
+          "flag": ""
+        },
+        {
+          "text": "You used SOCIAL MEDIA STALK. You learned things. None of them helped. You lost 10 HP.",
+          "note": "SOCIAL MEDIA STALK",
+          "laugh": 4,
+          "craft": 3,
+          "flag": ""
+        },
+        {
+          "text": "You used NEW HAIRCUT. The monster did not notice. Nobody did. It was still a good haircut.",
+          "note": "NEW HAIRCUT",
+          "laugh": 3,
+          "craft": 3,
+          "flag": ""
+        },
+        {
+          "text": "You used 'I'M FINE'. The monster believed you. You did not. Net damage: zero.",
+          "note": "I'M FINE",
+          "laugh": 4,
+          "craft": 4,
+          "flag": ""
+        },
+        {
+          "text": "You used COLD SHOWER. You feel clear. The urge to text is down 12 percent.",
+          "note": "COLD SHOWER",
+          "laugh": 4,
+          "craft": 4,
+          "flag": ""
+        },
+        {
+          "text": "You used ONE MORE SONG. It was a sad song. The monster gained a power-up.",
+          "note": "ONE MORE SONG",
+          "laugh": 3,
+          "craft": 3,
+          "flag": ""
+        },
+        {
+          "text": "You used DELETE NUMBER. You know it by heart. The move failed.",
+          "note": "DELETE NUMBER",
+          "laugh": 5,
+          "craft": 4,
+          "flag": ""
+        },
+        {
+          "text": "You used MOVE ON. The monster is waiting where you left it. It was not effective.",
+          "note": "MOVE ON",
+          "laugh": 4,
+          "craft": 4,
+          "flag": ""
+        },
+        {
+          "text": "You used 'HOPE YOU'RE WELL'. The monster smelled the lie. It took 28 damage.",
+          "note": "HOPE YOU'RE WELL",
+          "laugh": 4,
+          "craft": 3,
+          "flag": ""
+        },
+        {
+          "text": "You used CALL A FRIEND. They said 'again?' You took 9 damage. It was fair.",
+          "note": "CALL A FRIEND",
+          "laugh": 4,
+          "craft": 4,
+          "flag": ""
+        },
+        {
+          "text": "You used GYM. The monster does not care. But your arms look great.",
+          "note": "GYM",
+          "laugh": 2,
+          "craft": 2,
+          "flag": ""
+        },
+        {
+          "text": "You used 'WHO WAS RIGHT?' The monster gave a speech. The speech is still going.",
+          "note": "WHO WAS RIGHT?",
+          "laugh": 4,
+          "craft": 4,
+          "flag": ""
+        },
+        {
+          "text": "You used SELF-RESPECT. It is rarely used. It hit for 40.",
+          "note": "SELF-RESPECT",
+          "laugh": 4,
+          "craft": 4,
+          "flag": ""
+        },
+        {
+          "text": "You used REREAD OLD CHATS. You found the exact moment it went wrong. It was you. 18 damage to self.",
+          "note": "REREAD OLD CHATS",
+          "laugh": 5,
+          "craft": 4,
+          "flag": ""
+        },
+        {
+          "text": "You used LIKE THEIR POST. A heart appeared. It cannot be taken back. You lost 20 HP and a small piece of dignity.",
+          "note": "LIKE THEIR POST",
+          "laugh": 4,
+          "craft": 1,
+          "flag": "too long, about 113 chars"
+        },
+        {
+          "text": "You used UNFOLLOW. The monster felt nothing. You felt a lot. Even.",
+          "note": "UNFOLLOW",
+          "laugh": 4,
+          "craft": 4,
+          "flag": ""
+        },
+        {
+          "text": "You used 'NO CLOSURE NEEDED'. You needed closure. Your voice cracked. It was not effective.",
+          "note": "NO CLOSURE NEEDED",
+          "laugh": 4,
+          "craft": 4,
+          "flag": ""
+        },
+        {
+          "text": "You used TYPING... The bubble appeared and vanished 11 times. The monster is confused. So are you.",
+          "note": "TYPING...",
+          "laugh": 4,
+          "craft": 4,
+          "flag": ""
+        },
+        {
+          "text": "You used SLEEP. 8 hours restored 30 HP. This is the best move in the game. Nobody picks it.",
+          "note": "SLEEP",
+          "laugh": 5,
+          "craft": 4,
+          "flag": ""
+        },
+        {
+          "text": "You used 'IT'S NOT YOU'. It was them. It was also you. The move hit both of you.",
+          "note": "IT'S NOT YOU",
+          "laugh": 4,
+          "craft": 4,
+          "flag": ""
+        },
+        {
+          "text": "You used PROOF OF LIFE. You posted a sunset. The monster saw it. The sunset did the damage, not you.",
+          "note": "PROOF OF LIFE",
+          "laugh": 4,
+          "craft": 4,
+          "flag": ""
+        },
+        {
+          "text": "You used INNER PEACE. Your phone buzzed. Inner peace was cancelled.",
+          "note": "INNER PEACE",
+          "laugh": 4,
+          "craft": 4,
+          "flag": ""
+        },
+        {
+          "text": "You used SMALL TALK. Nobody said anything real. The monster took 3 damage from boredom.",
+          "note": "SMALL TALK",
+          "laugh": 2,
+          "craft": 3,
+          "flag": ""
+        },
+        {
+          "text": "You used 'SORRY.' It was a real one. The monster did not know what to do. Super effective.",
+          "note": "SORRY",
+          "laugh": 4,
+          "craft": 4,
+          "flag": ""
+        },
+        {
+          "text": "You used AI-WRITTEN TEXT. It sounded great. It sounded like nobody. It sounded like a hostage.",
+          "note": "AI-WRITTEN TEXT",
+          "laugh": 5,
+          "craft": 4,
+          "flag": ""
+        },
+        {
+          "text": "You used TEXT YOUR FRIEND INSTEAD. The friend is now the monster. It was not effective.",
+          "note": "TEXT YOUR FRIEND INSTEAD",
+          "laugh": 3,
+          "craft": 4,
+          "flag": ""
+        },
+        {
+          "text": "You used DEEP BREATH. 4 seconds in, 4 seconds out. The monster waited. Rude of it, but fair.",
+          "note": "DEEP BREATH",
+          "laugh": 3,
+          "craft": 4,
+          "flag": ""
+        },
+        {
+          "text": "You used THERAPY. It costs money. It works slowly. It hit for 35 and keeps hitting.",
+          "note": "THERAPY",
+          "laugh": 4,
+          "craft": 3,
+          "flag": ""
+        },
+        {
+          "text": "You used SEND MEME. The monster laughed. You regret everything. Both took 8.",
+          "note": "SEND MEME",
+          "laugh": 3,
+          "craft": 3,
+          "flag": ""
+        },
+        {
+          "text": "You used 'WE WERE ON A BREAK'. Nobody asked. The crowd groaned. You lost 14 HP.",
+          "note": "WE WERE ON A BREAK",
+          "laugh": 4,
+          "craft": 3,
+          "flag": ""
+        },
+        {
+          "text": "You used SPREADSHEET OF GRIEVANCES. It had 4 tabs. The monster has no tabs. It was not effective.",
+          "note": "SPREADSHEET OF GRIEVANCES",
+          "laugh": 5,
+          "craft": 4,
+          "flag": ""
+        },
+        {
+          "text": "You used NOTIFICATION OFF. The phone is silent. Your heart is not. 17 damage.",
+          "note": "NOTIFICATIONS OFF",
+          "laugh": 3,
+          "craft": 3,
+          "flag": ""
+        },
+        {
+          "text": "You used HEALTHY BOUNDARY. The monster respected it. This is very rare. Please enjoy it.",
+          "note": "HEALTHY BOUNDARY",
+          "laugh": 4,
+          "craft": 4,
+          "flag": ""
+        },
+        {
+          "text": "You used SPIN THE WHEEL FOR DAMAGE. The wheel landed on 0. The wheel is fair.",
+          "note": "SPIN THE WHEEL",
+          "laugh": 4,
+          "craft": 4,
+          "flag": ""
+        },
+        {
+          "text": "You used OPEN THE APP FOR NO REASON. You closed it. You opened it again. 6 damage, to your thumb.",
+          "note": "OPEN THE APP",
+          "laugh": 4,
+          "craft": 4,
+          "flag": ""
+        }
+      ]
+    },
+    {
+      "category": "type-chart",
+      "judged": 2,
+      "lines": [
+        {
+          "text": "Ghosting is super effective against Closure",
+          "note": "It never calls back. Neither do you.",
+          "laugh": 4,
+          "craft": 4,
+          "flag": ""
+        },
+        {
+          "text": "Paragraph is not very effective against Left on Read",
+          "note": "900 words, one blue tick",
+          "laugh": 4,
+          "craft": 1,
+          "flag": "echoes tone sample: 900 words"
+        },
+        {
+          "text": "Apology beats Silence",
+          "note": "Only when it is not an apology for the apology",
+          "laugh": 3,
+          "craft": 3,
+          "flag": ""
+        },
+        {
+          "text": "Nostalgia beats Common Sense",
+          "note": "2019 had good lighting",
+          "laugh": 4,
+          "craft": 4,
+          "flag": ""
+        },
+        {
+          "text": "Common Sense is not very effective against 2am",
+          "note": "2am does not read the room",
+          "laugh": 3,
+          "craft": 4,
+          "flag": ""
+        },
+        {
+          "text": "Reply Guy beats Dignity",
+          "note": "Instantly",
+          "laugh": 4,
+          "craft": 4,
+          "flag": ""
+        },
+        {
+          "text": "Dignity is not very effective against Typing...",
+          "note": "Three dots, no message, total control",
+          "laugh": 4,
+          "craft": 5,
+          "flag": ""
+        },
+        {
+          "text": "Block beats Everything",
+          "note": "Then you unblock to check. Draw.",
+          "laugh": 4,
+          "craft": 5,
+          "flag": ""
+        },
+        {
+          "text": "Unblock is super effective against Block",
+          "note": "Self-inflicted",
+          "laugh": 3,
+          "craft": 4,
+          "flag": ""
+        },
+        {
+          "text": "Delete Number is not very effective against Memorized Number",
+          "note": "You know it by heart. Embarrassing.",
+          "laugh": 4,
+          "craft": 4,
+          "flag": ""
+        },
+        {
+          "text": "Gym Selfie beats Apathy",
+          "note": "Nobody is fooled",
+          "laugh": 3,
+          "craft": 3,
+          "flag": ""
+        },
+        {
+          "text": "Apathy is not very effective against Story Views",
+          "note": "You counted them. Twice.",
+          "laugh": 4,
+          "craft": 5,
+          "flag": ""
+        },
+        {
+          "text": "Story Views beat Self-Respect",
+          "note": "Your name was in the list",
+          "laugh": 4,
+          "craft": 4,
+          "flag": ""
+        },
+        {
+          "text": "Therapy beats Overthinking",
+          "note": "Booking it is the hard part",
+          "laugh": 4,
+          "craft": 4,
+          "flag": ""
+        },
+        {
+          "text": "Overthinking is not very effective against Booking It",
+          "note": "Seven years undefeated",
+          "laugh": 4,
+          "craft": 3,
+          "flag": ""
+        },
+        {
+          "text": "Wine beats Boundaries",
+          "note": "Wine always opens first",
+          "laugh": 4,
+          "craft": 3,
+          "flag": ""
+        },
+        {
+          "text": "Water is not very effective against Wine",
+          "note": "Water has no plan",
+          "laugh": 3,
+          "craft": 4,
+          "flag": ""
+        },
+        {
+          "text": "Closure Coins are not very effective against Anything",
+          "note": "Exchange rate: zero",
+          "laugh": 3,
+          "craft": 1,
+          "flag": "reuses tone sample phrase: Exchange rate: zero"
+        },
+        {
+          "text": "Meme beats Awkward Silence",
+          "note": "Seen. No reply. Fine.",
+          "laugh": 4,
+          "craft": 4,
+          "flag": ""
+        },
+        {
+          "text": "Awkward Silence is super effective against Meme",
+          "note": "Seen at 3:12pm",
+          "laugh": 4,
+          "craft": 4,
+          "flag": ""
+        },
+        {
+          "text": "New Haircut beats Moving On",
+          "note": "Moving on was not consulted",
+          "laugh": 4,
+          "craft": 4,
+          "flag": ""
+        },
+        {
+          "text": "Moving On is not very effective against Their Mutual Friend",
+          "note": "Spies in every group chat",
+          "laugh": 4,
+          "craft": 4,
+          "flag": ""
+        },
+        {
+          "text": "Mutual Friend beats Privacy",
+          "note": "Gossip has a lot of range",
+          "laugh": 4,
+          "craft": 4,
+          "flag": ""
+        },
+        {
+          "text": "Cold Shoulder beats Warm Memory",
+          "note": "Until the song comes on",
+          "laugh": 5,
+          "craft": 5,
+          "flag": ""
+        },
+        {
+          "text": "Sad Playlist is super effective against You",
+          "note": "It knows your weakness. It made the playlist.",
+          "laugh": 5,
+          "craft": 4,
+          "flag": ""
+        },
+        {
+          "text": "Podcast is not very effective against Rumination",
+          "note": "You heard none of it",
+          "laugh": 4,
+          "craft": 4,
+          "flag": ""
+        },
+        {
+          "text": "Closure beats Nothing",
+          "note": "Nothing is undefeated",
+          "laugh": 3,
+          "craft": 3,
+          "flag": ""
+        },
+        {
+          "text": "Cookie Banner beats Everyone",
+          "note": "Reject All is hiding",
+          "laugh": 4,
+          "craft": 5,
+          "flag": ""
+        },
+        {
+          "text": "Reject All is not very effective against Cookie Banner",
+          "note": "It asked again",
+          "laugh": 4,
+          "craft": 5,
+          "flag": ""
+        },
+        {
+          "text": "Screenshot beats Memory",
+          "note": "Evidence for a trial that never happens",
+          "laugh": 4,
+          "craft": 4,
+          "flag": ""
+        },
+        {
+          "text": "Draft Folder beats Courage",
+          "note": "Forty-one unsent drafts, all brave",
+          "laugh": 5,
+          "craft": 5,
+          "flag": ""
+        },
+        {
+          "text": "Courage is super effective against Draft Folder",
+          "note": "Rarely observed in the wild",
+          "laugh": 3,
+          "craft": 4,
+          "flag": ""
+        },
+        {
+          "text": "Airplane Mode beats Impulse",
+          "note": "Seven seconds before you turn it off",
+          "laugh": 4,
+          "craft": 4,
+          "flag": ""
+        },
+        {
+          "text": "Impulse is super effective against Airplane Mode",
+          "note": "Your thumb has no ethics",
+          "laugh": 4,
+          "craft": 4,
+          "flag": ""
+        },
+        {
+          "text": "Touch Grass beats Doomscroll",
+          "note": "Grass is not on a feed",
+          "laugh": 4,
+          "craft": 4,
+          "flag": ""
+        },
+        {
+          "text": "Doomscroll is not very effective against Boredom",
+          "note": "It makes more of it",
+          "laugh": 4,
+          "craft": 5,
+          "flag": ""
+        },
+        {
+          "text": "Fresh Start beats Old Habits",
+          "note": "Until Tuesday",
+          "laugh": 4,
+          "craft": 4,
+          "flag": ""
+        },
+        {
+          "text": "Old Habits are super effective against Fresh Start",
+          "note": "Reliable. Punctual.",
+          "laugh": 4,
+          "craft": 4,
+          "flag": ""
+        },
+        {
+          "text": "Phone Down beats Everything above",
+          "note": "Still undefeated. Nobody uses it.",
+          "laugh": 5,
+          "craft": 4,
+          "flag": ""
+        },
+        {
+          "text": "Sleep beats the entire chart",
+          "note": "Go to bed",
+          "laugh": 3,
+          "craft": 3,
+          "flag": ""
+        }
+      ]
+    },
+    {
+      "category": "cookie-boss",
+      "judged": 2,
+      "lines": [
+        {
+          "text": "A COOKIE CONSENT BANNER APPEARS. IT HAS QUESTIONS. YOU HAVE NOT BEEN ASKED ANYTHING YET.",
+          "note": "",
+          "laugh": 3,
+          "craft": 4,
+          "flag": ""
+        },
+        {
+          "text": "THE BANNER SLIDES UP FROM THE BOTTOM. IT COVERS THE PART OF THE SCREEN YOU WERE USING.",
+          "note": "",
+          "laugh": 3,
+          "craft": 3,
+          "flag": ""
+        },
+        {
+          "text": "A BANNER APPROACHES. IT WANTS YOUR CHOICES. IT WILL NOT ACCEPT 'NO' AS A CHOICE.",
+          "note": "",
+          "laugh": 4,
+          "craft": 3,
+          "flag": ""
+        },
+        {
+          "text": "THE COOKIE BANNER HAS ENTERED THE CHAT. NOBODY INVITED IT. IT LOGGED THE ATTENDANCE ANYWAY.",
+          "note": "",
+          "laugh": 4,
+          "craft": 4,
+          "flag": ""
+        },
+        {
+          "text": "WE VALUE YOUR PRIVACY. WE VALUE IT AT 1,247 PARTNERS' WORTH.",
+          "note": "",
+          "laugh": 4,
+          "craft": 3,
+          "flag": ""
+        },
+        {
+          "text": "We care about your privacy. We care about it in 1,247 different ways.",
+          "note": "",
+          "laugh": 3,
+          "craft": 2,
+          "flag": ""
+        },
+        {
+          "text": "This site uses 0 cookies. The banner uses 0 cookies. The banner is just here to watch you decline.",
+          "note": "",
+          "laugh": 4,
+          "craft": 3,
+          "flag": ""
+        },
+        {
+          "text": "We set zero cookies. We still need you to agree to something. It's about the principle.",
+          "note": "",
+          "laugh": 3,
+          "craft": 3,
+          "flag": ""
+        },
+        {
+          "text": "Cookies set: 0. Cookies discussed: 11,400. Cookies tasted: also 0.",
+          "note": "",
+          "laugh": 4,
+          "craft": 4,
+          "flag": ""
+        },
+        {
+          "text": "Partners: 1,247. Partners who exist: 0. Partners who are upset about it: all of them.",
+          "note": "",
+          "laugh": 4,
+          "craft": 4,
+          "flag": ""
+        },
+        {
+          "text": "We and our 1,247 partners value your privacy. The partners are imaginary. The valuing is not.",
+          "note": "",
+          "laugh": 4,
+          "craft": 4,
+          "flag": ""
+        },
+        {
+          "text": "Legitimate Interest: ON. It has been on since 2018. Nobody remembers turning it on.",
+          "note": "",
+          "laugh": 3,
+          "craft": 4,
+          "flag": ""
+        },
+        {
+          "text": "Toggle: Essential Cookies. Locked ON. Cookies in use: 0. Locked anyway.",
+          "note": "",
+          "laugh": 3,
+          "craft": 4,
+          "flag": ""
+        },
+        {
+          "text": "Toggle: Personalised Ads. Ads on this page: 0. Personalised to: nobody.",
+          "note": "",
+          "laugh": 3,
+          "craft": 4,
+          "flag": ""
+        },
+        {
+          "text": "Toggle: Measure Your Heartbreak. Status: ON. You can't turn it off. Neither could you before.",
+          "note": "",
+          "laugh": 5,
+          "craft": 5,
+          "flag": ""
+        },
+        {
+          "text": "Toggle: Share Data With Your Ex. Defaults to ON. Reads like a plot twist.",
+          "note": "",
+          "laugh": 5,
+          "craft": 4,
+          "flag": ""
+        },
+        {
+          "text": "Toggle: Remember This For Next Time. Next time is also a banner.",
+          "note": "",
+          "laugh": 4,
+          "craft": 4,
+          "flag": ""
+        },
+        {
+          "text": "Toggle: Necessary (Not Necessary). Locked ON.",
+          "note": "",
+          "laugh": 2,
+          "craft": 3,
+          "flag": ""
+        },
+        {
+          "text": "Toggle: Marketing. Marketing what? Marketing the toggle.",
+          "note": "",
+          "laugh": 3,
+          "craft": 4,
+          "flag": ""
+        },
+        {
+          "text": "There are 47 toggles. Each one controls a thing that does not exist. All are on.",
+          "note": "",
+          "laugh": 4,
+          "craft": 4,
+          "flag": ""
+        },
+        {
+          "text": "Under Manage Preferences: Manage Preferences. Under that: Manage Those Too.",
+          "note": "",
+          "laugh": 4,
+          "craft": 4,
+          "flag": ""
+        },
+        {
+          "text": "The reject button is 4 pixels tall. It is the colour of the background. It is trying its best.",
+          "note": "",
+          "laugh": 5,
+          "craft": 4,
+          "flag": ""
+        },
+        {
+          "text": "The banner used COOKIE WALL. It was a very tall wall. It was a banner. It was effective on your thumb.",
+          "note": "",
+          "laugh": 3,
+          "craft": 3,
+          "flag": ""
+        },
+        {
+          "text": "The banner used ACCEPT ALL. You didn't tap it. Your thumb did. Different thing.",
+          "note": "",
+          "laugh": 4,
+          "craft": 4,
+          "flag": ""
+        },
+        {
+          "text": "The banner used MISCLICK. It moved the button 6 pixels just as you tapped. It was very effective.",
+          "note": "",
+          "laugh": 4,
+          "craft": 4,
+          "flag": ""
+        },
+        {
+          "text": "The banner used FINE PRINT. It was 8,000 words. You scrolled to the end. It was not effective, and neither were you.",
+          "note": "",
+          "laugh": 4,
+          "craft": 1,
+          "flag": "over 110 characters"
+        },
+        {
+          "text": "The banner used DARK PATTERN. It was just a pattern. It was dark. It was extremely effective.",
+          "note": "",
+          "laugh": 3,
+          "craft": 3,
+          "flag": ""
+        },
+        {
+          "text": "The banner reopens itself after you close it. It says this is a new session. It is the same session.",
+          "note": "",
+          "laugh": 4,
+          "craft": 4,
+          "flag": ""
+        },
+        {
+          "text": "THE BANNER HEALED 40 HP BY ASKING AGAIN.",
+          "note": "",
+          "laugh": 4,
+          "craft": 3,
+          "flag": ""
+        },
+        {
+          "text": "The banner shrank to a corner. It left a smaller banner. The smaller banner is also a banner.",
+          "note": "",
+          "laugh": 4,
+          "craft": 4,
+          "flag": ""
+        },
+        {
+          "text": "Button: ACCEPT ALL (Recommended)",
+          "note": "",
+          "laugh": 3,
+          "craft": 3,
+          "flag": ""
+        },
+        {
+          "text": "Button: Accept All and Be Happy",
+          "note": "",
+          "laugh": 3,
+          "craft": 3,
+          "flag": ""
+        },
+        {
+          "text": "Button: Reject All (Takes 11 Steps)",
+          "note": "",
+          "laugh": 4,
+          "craft": 4,
+          "flag": ""
+        },
+        {
+          "text": "Button: Accept Some (Same As All)",
+          "note": "",
+          "laugh": 4,
+          "craft": 4,
+          "flag": ""
+        },
+        {
+          "text": "Button: Maybe Later (Never)",
+          "note": "",
+          "laugh": 4,
+          "craft": 4,
+          "flag": ""
+        },
+        {
+          "text": "Button: I Have Read Nothing",
+          "note": "",
+          "laugh": 4,
+          "craft": 3,
+          "flag": ""
+        },
+        {
+          "text": "Button: Fine. Whatever.",
+          "note": "",
+          "laugh": 3,
+          "craft": 3,
+          "flag": ""
+        },
+        {
+          "text": "Button: Save My Choices (There Were None)",
+          "note": "",
+          "laugh": 4,
+          "craft": 4,
+          "flag": ""
+        },
+        {
+          "text": "Button: Reject (Rejected)",
+          "note": "",
+          "laugh": 3,
+          "craft": 3,
+          "flag": ""
+        },
+        {
+          "text": "Button: Understood. Proceed Anyway.",
+          "note": "",
+          "laugh": 3,
+          "craft": 3,
+          "flag": ""
+        },
+        {
+          "text": "The banner admits it: 'I am the only thing here that sets nothing. I just like being asked.'",
+          "note": "",
+          "laugh": 4,
+          "craft": 5,
+          "flag": ""
+        },
+        {
+          "text": "You rejected the banner. It was not offended. It was relieved. It had no cookies to hide.",
+          "note": "",
+          "laugh": 3,
+          "craft": 4,
+          "flag": ""
+        },
+        {
+          "text": "THE BANNER COLLAPSES. IT SETS ZERO COOKIES ON THE WAY OUT. IT NEVER HAD ANY.",
+          "note": "",
+          "laugh": 3,
+          "craft": 3,
+          "flag": ""
+        },
+        {
+          "text": "Banner defeated. Rejected cookies: 1,247. Cookies that existed: 0. Closure: 100%.",
+          "note": "",
+          "laugh": 3,
+          "craft": 4,
+          "flag": ""
+        },
+        {
+          "text": "The banner fades. Last words: 'You can change your mind later.' You can't. It's gone.",
+          "note": "",
+          "laugh": 4,
+          "craft": 4,
+          "flag": ""
+        },
+        {
+          "text": "Your choice was saved. It was saved nowhere. That is the entire privacy policy.",
+          "note": "",
+          "laugh": 5,
+          "craft": 5,
+          "flag": ""
+        }
+      ]
+    },
+    {
+      "category": "dopamine-layer",
+      "judged": 2,
+      "lines": [
+        {
+          "text": "Closure Coins +1,000. Closure not included.",
+          "note": "currency",
+          "laugh": 4,
+          "craft": 4,
+          "flag": ""
+        },
+        {
+          "text": "+50 Ego Dust",
+          "note": "coin pickup",
+          "laugh": 2,
+          "craft": 2,
+          "flag": ""
+        },
+        {
+          "text": "+12 Pride Points (non-refundable)",
+          "note": "coin pickup",
+          "laugh": 3,
+          "craft": 3,
+          "flag": ""
+        },
+        {
+          "text": "+3 Tiny Victories. Do not spend them all on one text.",
+          "note": "coin pickup",
+          "laugh": 4,
+          "craft": 4,
+          "flag": ""
+        },
+        {
+          "text": "Gold Star. It's just a star. We don't have gold.",
+          "note": "coin pickup",
+          "laugh": 3,
+          "craft": 4,
+          "flag": ""
+        },
+        {
+          "text": "Dignity Gems: 0. Please keep tapping.",
+          "note": "currency",
+          "laugh": 3,
+          "craft": 3,
+          "flag": ""
+        },
+        {
+          "text": "Sleep Tokens: 0. They expire at 3am anyway.",
+          "note": "currency",
+          "laugh": 4,
+          "craft": 1,
+          "flag": "real band name (Sleep Token)"
+        },
+        {
+          "text": "Regret Points +7. Redeemable never.",
+          "note": "currency",
+          "laugh": 4,
+          "craft": 4,
+          "flag": ""
+        },
+        {
+          "text": "Your balance: 9,999 Maybe Bucks. Worth exactly maybe.",
+          "note": "currency",
+          "laugh": 4,
+          "craft": 4,
+          "flag": ""
+        },
+        {
+          "text": "Self-Respect: loading. Estimated time: unknown.",
+          "note": "currency",
+          "laugh": 4,
+          "craft": 4,
+          "flag": ""
+        },
+        {
+          "text": "COMBO x2! You hit the same button twice. Impressive.",
+          "note": "combo",
+          "laugh": 3,
+          "craft": 3,
+          "flag": ""
+        },
+        {
+          "text": "COMBO x5! Five taps. Zero progress.",
+          "note": "combo",
+          "laugh": 4,
+          "craft": 4,
+          "flag": ""
+        },
+        {
+          "text": "COMBO x9! Your thumb is winning. You are not.",
+          "note": "combo",
+          "laugh": 5,
+          "craft": 4,
+          "flag": ""
+        },
+        {
+          "text": "MEGA COMBO! A computer made that word up.",
+          "note": "combo",
+          "laugh": 3,
+          "craft": 3,
+          "flag": ""
+        },
+        {
+          "text": "COMBO BROKEN. You looked at the phone.",
+          "note": "combo",
+          "laugh": 4,
+          "craft": 4,
+          "flag": ""
+        },
+        {
+          "text": "Perfect timing! Nothing was timed.",
+          "note": "combo",
+          "laugh": 3,
+          "craft": 4,
+          "flag": ""
+        },
+        {
+          "text": "CRITICAL HIT! The number went up. That's the whole feature.",
+          "note": "combo",
+          "laugh": 4,
+          "craft": 4,
+          "flag": ""
+        },
+        {
+          "text": "ACHIEVEMENT UNLOCKED: Opened the app.",
+          "note": "achievement",
+          "laugh": 3,
+          "craft": 3,
+          "flag": ""
+        },
+        {
+          "text": "ACHIEVEMENT UNLOCKED: Blinked.",
+          "note": "achievement",
+          "laugh": 3,
+          "craft": 3,
+          "flag": ""
+        },
+        {
+          "text": "ACHIEVEMENT: Read this achievement. Rare. Mostly because nobody reads.",
+          "note": "achievement",
+          "laugh": 3,
+          "craft": 4,
+          "flag": ""
+        },
+        {
+          "text": "ACHIEVEMENT: Didn't text them for 40 seconds.",
+          "note": "achievement",
+          "laugh": 2,
+          "craft": 3,
+          "flag": ""
+        },
+        {
+          "text": "ACHIEVEMENT: Took a screenshot of the achievement.",
+          "note": "achievement",
+          "laugh": 2,
+          "craft": 3,
+          "flag": ""
+        },
+        {
+          "text": "Trophy earned: Participation. Frame it.",
+          "note": "achievement",
+          "laugh": 3,
+          "craft": 4,
+          "flag": ""
+        },
+        {
+          "text": "ACHIEVEMENT: Lost to a pixel. Shared with 94% of players.",
+          "note": "achievement",
+          "laugh": 5,
+          "craft": 4,
+          "flag": ""
+        },
+        {
+          "text": "LEVEL UP! You are now Level 2 Overthinker.",
+          "note": "level-up",
+          "laugh": 3,
+          "craft": 3,
+          "flag": ""
+        },
+        {
+          "text": "LEVEL UP! New title: Certified Spiral.",
+          "note": "level-up",
+          "laugh": 3,
+          "craft": 3,
+          "flag": ""
+        },
+        {
+          "text": "LEVEL UP! Stats unchanged. Confidence unearned.",
+          "note": "level-up",
+          "laugh": 5,
+          "craft": 4,
+          "flag": ""
+        },
+        {
+          "text": "LEVEL 12 REACHED. You've grown. In the app only.",
+          "note": "level-up",
+          "laugh": 4,
+          "craft": 4,
+          "flag": ""
+        },
+        {
+          "text": "New rank: Sensible Adult (Trial). Trial ends at midnight.",
+          "note": "level-up",
+          "laugh": 5,
+          "craft": 4,
+          "flag": ""
+        },
+        {
+          "text": "SLOT SPIN: Heart, Heart, Phone. You lose. You always lose on phone.",
+          "note": "slot",
+          "laugh": 4,
+          "craft": 4,
+          "flag": ""
+        },
+        {
+          "text": "SLOT SPIN: Cherry, Cherry, Their Name. Jackpot of nothing.",
+          "note": "slot",
+          "laugh": 4,
+          "craft": 4,
+          "flag": ""
+        },
+        {
+          "text": "SLOT SPIN: Three crying faces. Payout: 3 crying faces.",
+          "note": "slot",
+          "laugh": 3,
+          "craft": 4,
+          "flag": ""
+        },
+        {
+          "text": "SLOT SPIN: Bell, Bell, Voicemail. Nobody wins.",
+          "note": "slot",
+          "laugh": 3,
+          "craft": 4,
+          "flag": ""
+        },
+        {
+          "text": "Near miss! Two matches. Same as your last relationship.",
+          "note": "slot",
+          "laugh": 4,
+          "craft": 3,
+          "flag": ""
+        },
+        {
+          "text": "JACKPOT! You win a 4% discount on a feeling.",
+          "note": "slot",
+          "laugh": 4,
+          "craft": 5,
+          "flag": ""
+        },
+        {
+          "text": "Free spin! Cost: your attention. Same as every spin.",
+          "note": "slot",
+          "laugh": 4,
+          "craft": 4,
+          "flag": ""
+        },
+        {
+          "text": "Day 3 streak. Your ex has not noticed. We have.",
+          "note": "streak",
+          "laugh": 4,
+          "craft": 4,
+          "flag": ""
+        },
+        {
+          "text": "Day 7 streak! Skip tomorrow and a pixel cries. Be a monster.",
+          "note": "streak",
+          "laugh": 3,
+          "craft": 3,
+          "flag": ""
+        },
+        {
+          "text": "Your streak is dying. So is the mood in this thread.",
+          "note": "streak",
+          "laugh": 4,
+          "craft": 4,
+          "flag": ""
+        },
+        {
+          "text": "You missed yesterday. Nobody cared. Come back anyway.",
+          "note": "streak",
+          "laugh": 3,
+          "craft": 3,
+          "flag": ""
+        },
+        {
+          "text": "Streak lost. Please enjoy a normal evening.",
+          "note": "streak",
+          "laugh": 4,
+          "craft": 4,
+          "flag": ""
+        },
+        {
+          "text": "Come back tomorrow. We'll pretend we missed you.",
+          "note": "streak",
+          "laugh": 4,
+          "craft": 4,
+          "flag": ""
+        },
+        {
+          "text": "BREAKING: Local player taps button. Sources confirm: button.",
+          "note": "ticker",
+          "laugh": 4,
+          "craft": 5,
+          "flag": ""
+        },
+        {
+          "text": "BREAKING: Player is fine. Player insists. Markets unconvinced.",
+          "note": "ticker",
+          "laugh": 4,
+          "craft": 4,
+          "flag": ""
+        },
+        {
+          "text": "LIVE: 4,812 people almost texted. Thoughts and prayers.",
+          "note": "ticker",
+          "laugh": 4,
+          "craft": 3,
+          "flag": ""
+        },
+        {
+          "text": "MARKETS: Closure down 40%. Delusion at all-time high.",
+          "note": "ticker",
+          "laugh": 4,
+          "craft": 4,
+          "flag": ""
+        },
+        {
+          "text": "ALERT: Someone you know is typing. It is not them. It is you.",
+          "note": "ticker",
+          "laugh": 5,
+          "craft": 5,
+          "flag": ""
+        },
+        {
+          "text": "UPDATE: The fight has lasted 2 minutes. You've been sad for 2 years.",
+          "note": "ticker",
+          "laugh": 5,
+          "craft": 4,
+          "flag": ""
+        },
+        {
+          "text": "Reward claimed: 1 confetti. Cleanup not included.",
+          "note": "fake reward",
+          "laugh": 3,
+          "craft": 4,
+          "flag": ""
+        },
+        {
+          "text": "Daily bonus: nothing. Same as every day, plus confetti.",
+          "note": "fake reward",
+          "laugh": 3,
+          "craft": 3,
+          "flag": ""
+        },
+        {
+          "text": "This reward was written by a machine that wants you to feel good. Sincerely.",
+          "note": "slop wink, no code knowledge needed",
+          "laugh": 5,
+          "craft": 4,
+          "flag": ""
+        },
+        {
+          "text": "This dopamine was built by 212 robots. Nobody asked a human. The human typed yes.",
+          "note": "slop wink, plain-language receipt",
+          "laugh": 5,
+          "craft": 5,
+          "flag": ""
+        }
+      ]
+    },
+    {
+      "category": "final-boss-is-you",
+      "judged": 2,
+      "lines": [
+        {
+          "text": "THE FINAL BOSS HAS ARRIVED. IT IS A MIRROR. IT IS NOT FLATTERING.",
+          "note": "reveal",
+          "laugh": 4,
+          "craft": 1,
+          "flag": "mocks player's looks (not flattering)"
+        },
+        {
+          "text": "Those were yours.",
+          "note": "reveal",
+          "laugh": 4,
+          "craft": 5,
+          "flag": ""
+        },
+        {
+          "text": "You checked the three red flags. You never checked the sender.",
+          "note": "reveal",
+          "laugh": 5,
+          "craft": 4,
+          "flag": ""
+        },
+        {
+          "text": "THE NARRATOR REGRETS TO INFORM YOU: THE CALL IS COMING FROM INSIDE THE CHAT.",
+          "note": "reveal",
+          "laugh": 4,
+          "craft": 1,
+          "flag": "borrows 'call is coming from inside the house' film line"
+        },
+        {
+          "text": "Your ex is defeated. A new challenger appears. It has your profile picture.",
+          "note": "reveal",
+          "laugh": 5,
+          "craft": 4,
+          "flag": ""
+        },
+        {
+          "text": "Same three red flags. Different thumbs. Same typing indicator.",
+          "note": "reveal",
+          "laugh": 4,
+          "craft": 4,
+          "flag": ""
+        },
+        {
+          "text": "The ex was the warm-up. The ex was always the warm-up.",
+          "note": "reveal",
+          "laugh": 3,
+          "craft": 3,
+          "flag": ""
+        },
+        {
+          "text": "Plot twist: you were the one who needed a health bar.",
+          "note": "reveal",
+          "laugh": 3,
+          "craft": 3,
+          "flag": ""
+        },
+        {
+          "text": "THE SHADOW RISES. IT HAS BEEN WATCHING YOUR STORIES SINCE 2021.",
+          "note": "reveal",
+          "laugh": 4,
+          "craft": 3,
+          "flag": ""
+        },
+        {
+          "text": "You only spotted those flags so fast because you know where they are kept.",
+          "note": "reveal",
+          "laugh": 5,
+          "craft": 4,
+          "flag": ""
+        },
+        {
+          "text": "YOU, AFTER A WALK",
+          "note": "improved name",
+          "laugh": 2,
+          "craft": 2,
+          "flag": ""
+        },
+        {
+          "text": "YOU, WITH A SLEEP SCHEDULE",
+          "note": "improved name",
+          "laugh": 3,
+          "craft": 4,
+          "flag": ""
+        },
+        {
+          "text": "YOU, BUT YOU ANSWERED THE DOOR",
+          "note": "improved name",
+          "laugh": 3,
+          "craft": 4,
+          "flag": ""
+        },
+        {
+          "text": "YOU 2.0 (NO NEW FEATURES)",
+          "note": "improved name",
+          "laugh": 4,
+          "craft": 4,
+          "flag": ""
+        },
+        {
+          "text": "YOU, ONE HONEST NAP LATER",
+          "note": "improved name",
+          "laugh": 3,
+          "craft": 4,
+          "flag": ""
+        },
+        {
+          "text": "YOU, BUT OFFLINE",
+          "note": "improved name",
+          "laugh": 3,
+          "craft": 4,
+          "flag": ""
+        },
+        {
+          "text": "YOU, FRESHLY UNSUBSCRIBED",
+          "note": "improved name",
+          "laugh": 3,
+          "craft": 4,
+          "flag": ""
+        },
+        {
+          "text": "YOU, ONE APOLOGY LATER",
+          "note": "improved name",
+          "laugh": 3,
+          "craft": 4,
+          "flag": ""
+        },
+        {
+          "text": "YOU, WHO ATE A VEGETABLE",
+          "note": "improved name",
+          "laugh": 3,
+          "craft": 4,
+          "flag": ""
+        },
+        {
+          "text": "YOU, AT 9 AM ON A TUESDAY",
+          "note": "improved name",
+          "laugh": 3,
+          "craft": 3,
+          "flag": ""
+        },
+        {
+          "text": "YOU, BUT BORED",
+          "note": "improved name",
+          "laugh": 2,
+          "craft": 3,
+          "flag": ""
+        },
+        {
+          "text": "YOU, MINUS THE SCREENSHOTS",
+          "note": "improved name",
+          "laugh": 4,
+          "craft": 4,
+          "flag": ""
+        },
+        {
+          "text": "You shed a red flag. It lands softly. It was heavier than it looked.",
+          "note": "shed",
+          "laugh": 3,
+          "craft": 4,
+          "flag": ""
+        },
+        {
+          "text": "One flag gone. You feel lighter. Your phone feels exactly the same.",
+          "note": "shed",
+          "laugh": 4,
+          "craft": 4,
+          "flag": ""
+        },
+        {
+          "text": "You put a flag down. Nobody applauded. That is how you know it counted.",
+          "note": "shed",
+          "laugh": 3,
+          "craft": 4,
+          "flag": ""
+        },
+        {
+          "text": "The flag leaves quietly. It had been hoping you would ask it to.",
+          "note": "shed",
+          "laugh": 3,
+          "craft": 4,
+          "flag": ""
+        },
+        {
+          "text": "Flag shed. The coins did not notice. The coins were never involved.",
+          "note": "shed",
+          "laugh": 4,
+          "craft": 4,
+          "flag": ""
+        },
+        {
+          "text": "You admit it out loud. The monster loses 40 HP. The narrator loses composure.",
+          "note": "shed",
+          "laugh": 3,
+          "craft": 4,
+          "flag": ""
+        },
+        {
+          "text": "You stopped defending the flag. It fell over. You were the only thing holding it up.",
+          "note": "shed",
+          "laugh": 4,
+          "craft": 4,
+          "flag": ""
+        },
+        {
+          "text": "Two flags left. You are now a manageable person.",
+          "note": "shed",
+          "laugh": 3,
+          "craft": 4,
+          "flag": ""
+        },
+        {
+          "text": "The last flag is gone. What remains is you. Please do not go looking for more.",
+          "note": "shed",
+          "laugh": 5,
+          "craft": 5,
+          "flag": ""
+        },
+        {
+          "text": "Red flag removed. Visible improvement: unclear. Self-reported improvement: sure.",
+          "note": "shed",
+          "laugh": 4,
+          "craft": 4,
+          "flag": ""
+        },
+        {
+          "text": "The slot machine stops spinning. Nobody told it to. It just got tired.",
+          "note": "noise fade",
+          "laugh": 3,
+          "craft": 4,
+          "flag": ""
+        },
+        {
+          "text": "The combo counter drops to 0. You were never in a combo.",
+          "note": "noise fade",
+          "laugh": 4,
+          "craft": 4,
+          "flag": ""
+        },
+        {
+          "text": "Screen shake: off. Your hands are doing it now, for free.",
+          "note": "noise fade",
+          "laugh": 4,
+          "craft": 3,
+          "flag": ""
+        },
+        {
+          "text": "Closure Coins: 12. The coins fall quieter. Nobody is counting.",
+          "note": "noise fade",
+          "laugh": 3,
+          "craft": 4,
+          "flag": ""
+        },
+        {
+          "text": "THE MUSIC LOWERS. THE NARRATOR CLEARS THEIR THROAT.",
+          "note": "noise fade",
+          "laugh": 3,
+          "craft": 4,
+          "flag": ""
+        },
+        {
+          "text": "The cookie banner closes itself. It has seen what you are about to do.",
+          "note": "noise fade",
+          "laugh": 4,
+          "craft": 4,
+          "flag": ""
+        },
+        {
+          "text": "Notifications: none. The silence is not a bug.",
+          "note": "noise fade",
+          "laugh": 4,
+          "craft": 4,
+          "flag": ""
+        },
+        {
+          "text": "The health bars fade. Some things cannot be measured.",
+          "note": "noise fade",
+          "laugh": 3,
+          "craft": 4,
+          "flag": ""
+        },
+        {
+          "text": "The chat thread goes grey. Nobody is typing. Including you.",
+          "note": "noise fade",
+          "laugh": 4,
+          "craft": 4,
+          "flag": ""
+        },
+        {
+          "text": "The confetti runs out. The narrator offers you a chair.",
+          "note": "noise fade",
+          "laugh": 4,
+          "craft": 4,
+          "flag": ""
+        },
+        {
+          "text": "The sound effects are whispered now. They are embarrassed.",
+          "note": "noise fade",
+          "laugh": 3,
+          "craft": 4,
+          "flag": ""
+        },
+        {
+          "text": "One last ding. It is the sound of nothing arriving.",
+          "note": "noise fade",
+          "laugh": 3,
+          "craft": 4,
+          "flag": ""
+        },
+        {
+          "text": "The rewards stop. You are still here. This is the part they never tell you about.",
+          "note": "noise fade",
+          "laugh": 3,
+          "craft": 4,
+          "flag": ""
+        }
+      ]
+    },
+    {
+      "category": "endings",
+      "judged": 2,
+      "lines": [
+        {
+          "text": "PUT THE PHONE DOWN",
+          "note": "main button label",
+          "laugh": 1,
+          "craft": 3,
+          "flag": ""
+        },
+        {
+          "text": "5... Your thumb is doing the thing. Stop it.",
+          "note": "countdown",
+          "laugh": 3,
+          "craft": 4,
+          "flag": ""
+        },
+        {
+          "text": "4... The phone is not a person. It is a rectangle.",
+          "note": "countdown",
+          "laugh": 3,
+          "craft": 4,
+          "flag": ""
+        },
+        {
+          "text": "3... They are not typing. They have never been typing.",
+          "note": "countdown",
+          "laugh": 4,
+          "craft": 4,
+          "flag": ""
+        },
+        {
+          "text": "2... Whatever you were going to say, it was a paragraph.",
+          "note": "countdown",
+          "laugh": 3,
+          "craft": 4,
+          "flag": ""
+        },
+        {
+          "text": "1... Release the rectangle.",
+          "note": "countdown",
+          "laugh": 2,
+          "craft": 4,
+          "flag": ""
+        },
+        {
+          "text": "0. Done. Nothing happened. That was the point.",
+          "note": "countdown end",
+          "laugh": 3,
+          "craft": 4,
+          "flag": ""
+        },
+        {
+          "text": "Hold to confirm. Letting go counts as texting.",
+          "note": "button hint",
+          "laugh": 4,
+          "craft": 4,
+          "flag": ""
+        },
+        {
+          "text": "Countdown paused. Your thumb hovered. We saw.",
+          "note": "if they hesitate",
+          "laugh": 4,
+          "craft": 4,
+          "flag": ""
+        },
+        {
+          "text": "[ silence ]",
+          "note": "the silence screen",
+          "laugh": 2,
+          "craft": 3,
+          "flag": ""
+        },
+        {
+          "text": "No coins. No combo. No screen shake. Just a room.",
+          "note": "the silence",
+          "laugh": 3,
+          "craft": 5,
+          "flag": ""
+        },
+        {
+          "text": "The noise stopped. Notice how little it was holding up.",
+          "note": "silence",
+          "laugh": 3,
+          "craft": 4,
+          "flag": ""
+        },
+        {
+          "text": "Silence. 4 seconds of it. A personal best.",
+          "note": "silence",
+          "laugh": 3,
+          "craft": 4,
+          "flag": ""
+        },
+        {
+          "text": "You cannot hear the notification sound. That is because there isn't one.",
+          "note": "silence",
+          "laugh": 3,
+          "craft": 4,
+          "flag": ""
+        },
+        {
+          "text": "\"You have power over your mind, not outside events.\" Marcus Aurelius, probably.",
+          "note": "fake stoic quote",
+          "laugh": 3,
+          "craft": 3,
+          "flag": ""
+        },
+        {
+          "text": "\"Do not text what you can simply not text.\" Seneca, allegedly.",
+          "note": "fake stoic quote",
+          "laugh": 3,
+          "craft": 4,
+          "flag": ""
+        },
+        {
+          "text": "\"The obstacle is the group chat.\" Epictetus, if he had Wi-Fi.",
+          "note": "fake stoic quote",
+          "laugh": 4,
+          "craft": 5,
+          "flag": ""
+        },
+        {
+          "text": "\"Waste no more time arguing what a good person is. Put the phone down.\" Marcus Aurelius, loosely.",
+          "note": "fake stoic quote",
+          "laugh": 3,
+          "craft": 3,
+          "flag": ""
+        },
+        {
+          "text": "\"He who texts at 2am suffers twice.\" Seneca, we think, or a mug.",
+          "note": "fake stoic quote",
+          "laugh": 4,
+          "craft": 1,
+          "flag": "generic 'he' for the reader"
+        },
+        {
+          "text": "\"Be like the rock that the waves keep crashing over. Do not reply to waves.\" Someone Roman.",
+          "note": "fake stoic quote",
+          "laugh": 4,
+          "craft": 5,
+          "flag": ""
+        },
+        {
+          "text": "\"We suffer more in imagination than in reality.\" Seneca, verified. The rest of this page is not.",
+          "note": "fake stoic quote",
+          "laugh": 4,
+          "craft": 5,
+          "flag": ""
+        },
+        {
+          "text": "\"The best revenge is to be unlike them.\" Marcus Aurelius. Confidence: medium.",
+          "note": "fake stoic quote",
+          "laugh": 3,
+          "craft": 4,
+          "flag": ""
+        },
+        {
+          "text": "\"A smooth sea never made a skilled sailor, or a good ex.\" Plato's cousin, we were told.",
+          "note": "fake stoic quote",
+          "laugh": 3,
+          "craft": 4,
+          "flag": ""
+        },
+        {
+          "text": "\"Peace comes from within.\" A tea bag, citing Epictetus.",
+          "note": "fake stoic quote",
+          "laugh": 4,
+          "craft": 4,
+          "flag": ""
+        },
+        {
+          "text": "\"You could leave life right now. Let that determine what you send.\" Marcus Aurelius, abridged to nothing.",
+          "note": "fake stoic quote",
+          "laugh": 2,
+          "craft": 1,
+          "flag": "suicide-adjacent wording in a breakup game"
+        },
+        {
+          "text": "\"Silence is a true friend who never betrays.\" Confucius, per a poster in a dentist's office.",
+          "note": "fake stoic quote",
+          "laugh": 5,
+          "craft": 4,
+          "flag": ""
+        },
+        {
+          "text": "\"It is not what happens to you, it is what you type.\" A stoic. Maybe a podcast.",
+          "note": "fake stoic quote",
+          "laugh": 4,
+          "craft": 5,
+          "flag": ""
+        },
+        {
+          "text": "You are free now. Anyway, drink some water.",
+          "note": "sincere then deadpan",
+          "laugh": 4,
+          "craft": 4,
+          "flag": ""
+        },
+        {
+          "text": "You did the hard thing. Your thumbs are proud. Your thumbs are not a person.",
+          "note": "sincere then deadpan",
+          "laugh": 4,
+          "craft": 4,
+          "flag": ""
+        },
+        {
+          "text": "Peace is not the absence of them. It is the presence of you. Also, you have not eaten.",
+          "note": "sincere then deadpan",
+          "laugh": 3,
+          "craft": 4,
+          "flag": ""
+        },
+        {
+          "text": "You owe them nothing. This is wisdom. We also owe a tax form.",
+          "note": "sincere then deadpan",
+          "laugh": 4,
+          "craft": 4,
+          "flag": ""
+        },
+        {
+          "text": "You are enough. Statistically, so was the pizza.",
+          "note": "sincere then deadpan",
+          "laugh": 3,
+          "craft": 4,
+          "flag": ""
+        },
+        {
+          "text": "Healing is not linear. Neither is this ending.",
+          "note": "sincere then deadpan",
+          "laugh": 4,
+          "craft": 5,
+          "flag": ""
+        },
+        {
+          "text": "You are the calm after the storm. The storm was a notification.",
+          "note": "sincere then deadpan",
+          "laugh": 4,
+          "craft": 5,
+          "flag": ""
+        },
+        {
+          "text": "Let it go. They already did. Years ago. During a weekend.",
+          "note": "sincere then deadpan",
+          "laugh": 5,
+          "craft": 5,
+          "flag": ""
+        },
+        {
+          "text": "Be proud. You just beat yourself in a chat window.",
+          "note": "sincere then deadpan",
+          "laugh": 3,
+          "craft": 4,
+          "flag": ""
+        },
+        {
+          "text": "Draft saved to nowhere. Nobody will ever read it. Rest well.",
+          "note": "sincere then deadpan",
+          "laugh": 3,
+          "craft": 4,
+          "flag": ""
+        },
+        {
+          "text": "Drafting: \"hey stranger\"",
+          "note": "lose ending",
+          "laugh": 3,
+          "craft": 3,
+          "flag": ""
+        },
+        {
+          "text": "\"hey stranger\" Sent. Delivered. Read. Regret.",
+          "note": "lose ending, fake send",
+          "laugh": 4,
+          "craft": 4,
+          "flag": ""
+        },
+        {
+          "text": "Just kidding. Nothing was sent. You are still the one who wanted to.",
+          "note": "lose ending, admits fake",
+          "laugh": 4,
+          "craft": 5,
+          "flag": ""
+        },
+        {
+          "text": "We did not send it. We were never connected to anything. Please sit down.",
+          "note": "lose ending",
+          "laugh": 3,
+          "craft": 4,
+          "flag": ""
+        },
+        {
+          "text": "Typing... Typing... Typing... That was you. You are the typing indicator.",
+          "note": "lose ending",
+          "laugh": 4,
+          "craft": 4,
+          "flag": ""
+        },
+        {
+          "text": "Message unsent. Dignity restored. Warranty void.",
+          "note": "lose ending",
+          "laugh": 4,
+          "craft": 4,
+          "flag": ""
+        },
+        {
+          "text": "\"hey stranger\" was drafted in 0.4 seconds. You had been rehearsing for months.",
+          "note": "lose ending",
+          "laugh": 5,
+          "craft": 5,
+          "flag": ""
+        },
+        {
+          "text": "Try again? The monster will be exactly as you left it. Like your ex's opinions.",
+          "note": "replay prompt",
+          "laugh": 4,
+          "craft": 4,
+          "flag": ""
+        },
+        {
+          "text": "Play again. Same ex. Same flags. Better thumbs.",
+          "note": "replay prompt",
+          "laugh": 3,
+          "craft": 4,
+          "flag": ""
+        },
+        {
+          "text": "Fight them again, or go outside. Both are on the menu.",
+          "note": "replay prompt",
+          "laugh": 3,
+          "craft": 4,
+          "flag": ""
+        }
+      ]
+    },
+    {
+      "category": "ai-slop-receipts",
+      "judged": 2,
+      "lines": [
+        {
+          "text": "Built by {agents} AI agents. Reviewed by {agents} other AI agents. Approved by one human typing \"yes\".",
+          "note": "",
+          "laugh": 4,
+          "craft": 4,
+          "flag": ""
+        },
+        {
+          "text": "Human messages sent during development: {human_messages}. Most of them were \"yes\".",
+          "note": "",
+          "laugh": 3,
+          "craft": 3,
+          "flag": ""
+        },
+        {
+          "text": "{tokens} tokens were burned so you could fight a pixel monster made of your own bad decisions.",
+          "note": "",
+          "laugh": 3,
+          "craft": 3,
+          "flag": ""
+        },
+        {
+          "text": "Commits: {commits}. Tests: {tests}. Human-written lines of code: 0. Human-typed words: \"yes\", mostly.",
+          "note": "",
+          "laugh": 3,
+          "craft": 3,
+          "flag": ""
+        },
+        {
+          "text": "This page is AI slop. It has {tests} passing tests. Your ex has none.",
+          "note": "",
+          "laugh": 4,
+          "craft": 4,
+          "flag": ""
+        },
+        {
+          "text": "Code quality: immaculate. Purpose: indefensible.",
+          "note": "",
+          "laugh": 4,
+          "craft": 5,
+          "flag": ""
+        },
+        {
+          "text": "Loading... asking an agent to ask another agent to ask a third agent if you should really do this.",
+          "note": "",
+          "laugh": 4,
+          "craft": 4,
+          "flag": ""
+        },
+        {
+          "text": "Loading... {agents} agents are in a meeting about your ex. Nobody invited you.",
+          "note": "",
+          "laugh": 4,
+          "craft": 4,
+          "flag": ""
+        },
+        {
+          "text": "Loading... reticulating splines. Also your self-respect. Mostly the splines.",
+          "note": "",
+          "laugh": 3,
+          "craft": 1,
+          "flag": "borrows from an existing game: 'reticulating splines' is a loading line from Spore/SimCity"
+        },
+        {
+          "text": "Loading... compiling feelings. 0 errors, 0 warnings, 14 red flags.",
+          "note": "",
+          "laugh": 4,
+          "craft": 4,
+          "flag": ""
+        },
+        {
+          "text": "Loading... a human is being asked to approve something. Waiting for the word \"yes\".",
+          "note": "",
+          "laugh": 4,
+          "craft": 3,
+          "flag": ""
+        },
+        {
+          "text": "Loading... the type checker passed. Your love life has not been checked.",
+          "note": "",
+          "laugh": 4,
+          "craft": 4,
+          "flag": ""
+        },
+        {
+          "text": "README.md: Run `npm start`. Do not run `text.exe`.",
+          "note": "",
+          "laugh": 3,
+          "craft": 4,
+          "flag": ""
+        },
+        {
+          "text": "README.md: Contributions welcome. Agents preferred. Humans may type \"yes\".",
+          "note": "",
+          "laugh": 4,
+          "craft": 4,
+          "flag": ""
+        },
+        {
+          "text": "README.md: Known issues: your ex. Won't fix.",
+          "note": "",
+          "laugh": 4,
+          "craft": 5,
+          "flag": ""
+        },
+        {
+          "text": "README.md: Strict mode is on. Unfortunately, so is your phone.",
+          "note": "",
+          "laugh": 3,
+          "craft": 4,
+          "flag": ""
+        },
+        {
+          "text": "README.md: 100% test coverage. 0% coverage of the part where you stay strong.",
+          "note": "",
+          "laugh": 4,
+          "craft": 5,
+          "flag": ""
+        },
+        {
+          "text": "README.md: Zero dependencies on your ex. Several on a mass of semicolons.",
+          "note": "",
+          "laugh": 2,
+          "craft": 4,
+          "flag": ""
+        },
+        {
+          "text": "LICENSE: MIT. Use freely. Do not text them.",
+          "note": "",
+          "laugh": 4,
+          "craft": 3,
+          "flag": ""
+        },
+        {
+          "text": "Footer: Made with love, lint rules, and {tokens} tokens. The love was a hallucination.",
+          "note": "",
+          "laugh": 4,
+          "craft": 4,
+          "flag": ""
+        },
+        {
+          "text": "Footer: No humans were harmed in the writing of this code. One typed \"yes\" repeatedly.",
+          "note": "",
+          "laugh": 4,
+          "craft": 4,
+          "flag": ""
+        },
+        {
+          "text": "Footer: Every line reviewed by an AI. The only human review was \"looks good, yes\".",
+          "note": "",
+          "laugh": 4,
+          "craft": 4,
+          "flag": ""
+        },
+        {
+          "text": "Footer: Open source, strictly typed, fully linted, completely unnecessary.",
+          "note": "",
+          "laugh": 3,
+          "craft": 3,
+          "flag": ""
+        },
+        {
+          "text": "Footer: The architecture is clean. The feelings are not.",
+          "note": "",
+          "laugh": 3,
+          "craft": 4,
+          "flag": ""
+        },
+        {
+          "text": "Credits: Research by an agent. Design by an agent. Code by an agent. Vibes by an agent. \"Yes\" by a human.",
+          "note": "",
+          "laugh": 4,
+          "craft": 5,
+          "flag": ""
+        },
+        {
+          "text": "Credits: Executive producer: a person who typed \"yes\" {human_messages} times.",
+          "note": "",
+          "laugh": 4,
+          "craft": 4,
+          "flag": ""
+        },
+        {
+          "text": "Credits: Quality assurance: {tests} tests, zero hesitations, one hallucinated library, since removed.",
+          "note": "",
+          "laugh": 5,
+          "craft": 4,
+          "flag": ""
+        },
+        {
+          "text": "Credits: Special thanks to the context window, which forgot everything twice.",
+          "note": "",
+          "laugh": 4,
+          "craft": 4,
+          "flag": ""
+        },
+        {
+          "text": "Credits: Lead architect: an agent. Lead stakeholder: \"yes\".",
+          "note": "",
+          "laugh": 4,
+          "craft": 4,
+          "flag": ""
+        },
+        {
+          "text": "How this was made: Step 1, a human said \"make a game\". Step 2, a human said \"yes\". Step 3 through {commits}, see Step 2.",
+          "note": "",
+          "laugh": 5,
+          "craft": 5,
+          "flag": ""
+        },
+        {
+          "text": "How this was made: {agents} agents researched heartbreak. None have felt it. All wrote a changelog.",
+          "note": "",
+          "laugh": 5,
+          "craft": 5,
+          "flag": ""
+        },
+        {
+          "text": "How this was made: We asked an AI to write a joke about AI slop. It wrote this page. Yes.",
+          "note": "",
+          "laugh": 4,
+          "craft": 4,
+          "flag": ""
+        },
+        {
+          "text": "How this was made: Agent A wrote it. Agent B said it was fine. Agent C said it was great. Human said \"yes\".",
+          "note": "",
+          "laugh": 4,
+          "craft": 4,
+          "flag": ""
+        },
+        {
+          "text": "How this was made: {tokens} tokens, {agents} agents, one \"yes\", zero regrets, a few warnings.",
+          "note": "",
+          "laugh": 3,
+          "craft": 3,
+          "flag": ""
+        },
+        {
+          "text": "commit: feat: add heartbreak (the agent was very confident)",
+          "note": "",
+          "laugh": 4,
+          "craft": 4,
+          "flag": ""
+        },
+        {
+          "text": "commit: fix: remove the bug that made your ex feel nice",
+          "note": "",
+          "laugh": 4,
+          "craft": 4,
+          "flag": ""
+        },
+        {
+          "text": "commit: refactor: extract closure into a pure function, closure still not found",
+          "note": "",
+          "laugh": 5,
+          "craft": 4,
+          "flag": ""
+        },
+        {
+          "text": "commit: chore: bump the boss's HP, we have {tests} tests and no friends",
+          "note": "",
+          "laugh": 4,
+          "craft": 4,
+          "flag": ""
+        },
+        {
+          "text": "commit: fix: cookie banner is now a boss. Issue closed. Issue reopened. Issue is a boss.",
+          "note": "",
+          "laugh": 4,
+          "craft": 4,
+          "flag": ""
+        },
+        {
+          "text": "commit: docs: explain the joke. Revert: explain the joke.",
+          "note": "",
+          "laugh": 4,
+          "craft": 5,
+          "flag": ""
+        },
+        {
+          "text": "commit: feat: add stoic wisdom (generated, 0 lived experience)",
+          "note": "",
+          "laugh": 4,
+          "craft": 4,
+          "flag": ""
+        },
+        {
+          "text": "commit: test: ensure the phone is put down. Test passed. Phone was not.",
+          "note": "",
+          "laugh": 5,
+          "craft": 5,
+          "flag": ""
+        },
+        {
+          "text": "commit {commits}: \"yes\" (human)",
+          "note": "",
+          "laugh": 3,
+          "craft": 3,
+          "flag": ""
+        },
+        {
+          "text": "commit: perf: reduce time to regret from 3 seconds to 1",
+          "note": "",
+          "laugh": 4,
+          "craft": 4,
+          "flag": ""
+        },
+        {
+          "text": "commit: fix: off-by-one in the number of red flags. It was always one more.",
+          "note": "",
+          "laugh": 4,
+          "craft": 4,
+          "flag": ""
+        },
+        {
+          "text": "Pull request #1: Adds a pixel monster. Reviewer comment: \"yes\". Merged.",
+          "note": "",
+          "laugh": 4,
+          "craft": 4,
+          "flag": ""
+        },
+        {
+          "text": "Console: warning, this page contains {tokens} tokens of unsolicited advice.",
+          "note": "",
+          "laugh": 4,
+          "craft": 4,
+          "flag": ""
+        },
+        {
+          "text": "Console: error 404, closure not found. Retrying with more confidence.",
+          "note": "",
+          "laugh": 5,
+          "craft": 5,
+          "flag": ""
+        },
+        {
+          "text": "Console: all {tests} tests green. The player is not.",
+          "note": "",
+          "laugh": 4,
+          "craft": 4,
+          "flag": ""
+        },
+        {
+          "text": "Source code is public. You can read how little we understand you.",
+          "note": "",
+          "laugh": 3,
+          "craft": 4,
+          "flag": ""
+        },
+        {
+          "text": "This page contains no cookies, no tracking and no human judgment. It does contain a boss named Cookie.",
+          "note": "",
+          "laugh": 4,
+          "craft": 3,
+          "flag": ""
+        },
+        {
+          "text": "Peer review: the agents said the code was elegant. The agents wrote the code. Check.",
+          "note": "",
+          "laugh": 4,
+          "craft": 5,
+          "flag": ""
+        }
+      ]
+    },
+    {
+      "category": "share-and-live",
+      "judged": 2,
+      "lines": [
+        {
+          "text": "I beat my ex in 14 turns. Then I beat me. Then I put the phone down.",
+          "note": "share caption",
+          "laugh": 4,
+          "craft": 4,
+          "flag": ""
+        },
+        {
+          "text": "Longest streak without texting: 11 minutes. Seeking sponsors.",
+          "note": "share caption",
+          "laugh": 4,
+          "craft": 4,
+          "flag": ""
+        },
+        {
+          "text": "I fought my ex as a pixel monster and the monster was more mature.",
+          "note": "share caption",
+          "laugh": 3,
+          "craft": 3,
+          "flag": ""
+        },
+        {
+          "text": "Won the fight. Lost the argument. Still did not text.",
+          "note": "share caption",
+          "laugh": 4,
+          "craft": 4,
+          "flag": ""
+        },
+        {
+          "text": "Damage dealt to ex: 412. Damage dealt to me: 413. Fair.",
+          "note": "headline stat",
+          "laugh": 4,
+          "craft": 4,
+          "flag": ""
+        },
+        {
+          "text": "My red flags were level 40. Theirs were level 3. We do not discuss this.",
+          "note": "share caption",
+          "laugh": 5,
+          "craft": 4,
+          "flag": ""
+        },
+        {
+          "text": "RANK: Almost Texted. Ex status: Still Not Replying.",
+          "note": "headline stat",
+          "laugh": 3,
+          "craft": 4,
+          "flag": ""
+        },
+        {
+          "text": "Final boss was me. Won on points.",
+          "note": "share caption",
+          "laugh": 4,
+          "craft": 4,
+          "flag": ""
+        },
+        {
+          "text": "Screen time says 6 minutes not texting. Screen time is proud of me.",
+          "note": "share caption",
+          "laugh": 4,
+          "craft": 4,
+          "flag": ""
+        },
+        {
+          "text": "I lost and the game wrote 'hey stranger' for me. Then it said it was kidding. Growth.",
+          "note": "share caption",
+          "laugh": 4,
+          "craft": 4,
+          "flag": ""
+        },
+        {
+          "text": "Times I nearly typed 'hey': 9. Times I did: 0. Times I thought about it just now: 10.",
+          "note": "headline stat",
+          "laugh": 4,
+          "craft": 4,
+          "flag": ""
+        },
+        {
+          "text": "Built by 212 AI agents. The owner typed 'yes' 340 times.",
+          "note": "receipt / share caption",
+          "laugh": 4,
+          "craft": 4,
+          "flag": ""
+        },
+        {
+          "text": "Tokens burned: 41,000,000. Sentences written by a human: 3.",
+          "note": "receipt",
+          "laugh": 3,
+          "craft": 4,
+          "flag": ""
+        },
+        {
+          "text": "Researched by robots. Designed by robots. Heartbreak supplied by you.",
+          "note": "receipt",
+          "laugh": 4,
+          "craft": 4,
+          "flag": ""
+        },
+        {
+          "text": "I lost to a game made by 212 robots and one person saying 'yes'.",
+          "note": "share caption",
+          "laugh": 4,
+          "craft": 4,
+          "flag": ""
+        },
+        {
+          "text": "100% AI slop. The code is public and spotless. Judge us.",
+          "note": "receipt / dev-adjacent",
+          "laugh": 3,
+          "craft": 4,
+          "flag": ""
+        },
+        {
+          "text": "Hand-crafted by no one. Artisanal tokens only.",
+          "note": "receipt",
+          "laugh": 3,
+          "craft": 4,
+          "flag": ""
+        },
+        {
+          "text": "Human contribution to this game: the word 'yes'. Repeated.",
+          "note": "receipt",
+          "laugh": 4,
+          "craft": 4,
+          "flag": ""
+        },
+        {
+          "text": "Receipts: 212 agents, 41M tokens, 1 human, 340 yeses.",
+          "note": "footer, the realest joke",
+          "laugh": 5,
+          "craft": 5,
+          "flag": ""
+        },
+        {
+          "text": "Is this slop? Yes. Did it still make you put the phone down? Also yes.",
+          "note": "receipt, deadpan",
+          "laugh": 4,
+          "craft": 5,
+          "flag": ""
+        },
+        {
+          "text": "DON'T TEXT THEM",
+          "note": "link-preview title",
+          "laugh": 3,
+          "craft": 3,
+          "flag": ""
+        },
+        {
+          "text": "Your ex is a pixel monster.",
+          "note": "link-preview title",
+          "laugh": 2,
+          "craft": 3,
+          "flag": ""
+        },
+        {
+          "text": "Beat your ex. Then beat yourself.",
+          "note": "link-preview title",
+          "laugh": 3,
+          "craft": 4,
+          "flag": ""
+        },
+        {
+          "text": "A game about the text you won't send",
+          "note": "link-preview title",
+          "laugh": 3,
+          "craft": 3,
+          "flag": ""
+        },
+        {
+          "text": "Built by robots. Played by you. Texted by nobody.",
+          "note": "link-preview title",
+          "laugh": 4,
+          "craft": 4,
+          "flag": ""
+        },
+        {
+          "text": "Free. No ads. Slightly accusatory.",
+          "note": "link-preview title",
+          "laugh": 4,
+          "craft": 4,
+          "flag": ""
+        },
+        {
+          "text": "Made by 212 AI agents and one 'yes'",
+          "note": "link-preview title",
+          "laugh": 3,
+          "craft": 4,
+          "flag": ""
+        },
+        {
+          "text": "{n} people are awake and not texting. You are one. For now.",
+          "note": "live counter",
+          "laugh": 4,
+          "craft": 4,
+          "flag": ""
+        },
+        {
+          "text": "{n} others are staring at the same name right now.",
+          "note": "live counter",
+          "laugh": 3,
+          "craft": 3,
+          "flag": ""
+        },
+        {
+          "text": "{n} awake. 0 replies sent. A strong night for restraint.",
+          "note": "live counter",
+          "laugh": 4,
+          "craft": 4,
+          "flag": ""
+        },
+        {
+          "text": "Live: {n} thumbs hovering. Most of them will do nothing. That is the goal.",
+          "note": "live counter",
+          "laugh": 4,
+          "craft": 4,
+          "flag": ""
+        },
+        {
+          "text": "The counter just went up by one. Someone chose peace. Or fell asleep.",
+          "note": "live counter",
+          "laugh": 4,
+          "craft": 4,
+          "flag": ""
+        },
+        {
+          "text": "The counter just dropped by one. We do not name them.",
+          "note": "live counter",
+          "laugh": 3,
+          "craft": 4,
+          "flag": ""
+        },
+        {
+          "text": "You are one of {n}. Be a good number.",
+          "note": "live counter",
+          "laugh": 3,
+          "craft": 3,
+          "flag": ""
+        },
+        {
+          "text": "Online now: 3. All of them are you at different ages.",
+          "note": "quiet hours",
+          "laugh": 5,
+          "craft": 4,
+          "flag": ""
+        },
+        {
+          "text": "Very few people are awake. All of them are making choices.",
+          "note": "quiet hours",
+          "laugh": 3,
+          "craft": 3,
+          "flag": ""
+        },
+        {
+          "text": "Nobody is here. Not even your ex. Especially not your ex.",
+          "note": "quiet hours",
+          "laugh": 4,
+          "craft": 4,
+          "flag": ""
+        },
+        {
+          "text": "Quiet hours. The monster is asleep. Be like the monster.",
+          "note": "quiet hours",
+          "laugh": 4,
+          "craft": 4,
+          "flag": ""
+        },
+        {
+          "text": "Online now: 1. This is not a leaderboard. It is a wellness check.",
+          "note": "quiet hours",
+          "laugh": 5,
+          "craft": 4,
+          "flag": ""
+        },
+        {
+          "text": "A WILD 'U UP?' APPEARS. IT HAS WAITED ALL DAY FOR YOUR WORST HOUR.",
+          "note": "2am boss spawn",
+          "laugh": 4,
+          "craft": 1,
+          "flag": "borrows Pokemon catchphrase 'A wild ... appears'"
+        },
+        {
+          "text": "WORLD BOSS: U UP?",
+          "note": "2am boss label",
+          "laugh": 3,
+          "craft": 3,
+          "flag": ""
+        },
+        {
+          "text": "U UP? used 2AM. Your judgment fell sharply.",
+          "note": "2am boss move",
+          "laugh": 4,
+          "craft": 4,
+          "flag": ""
+        },
+        {
+          "text": "U UP? is only strong from 2:00 to 2:59. Like most bad ideas.",
+          "note": "2am boss",
+          "laugh": 4,
+          "craft": 4,
+          "flag": ""
+        },
+        {
+          "text": "U UP? asks for nothing. It just stands there, typing.",
+          "note": "2am boss",
+          "laugh": 4,
+          "craft": 4,
+          "flag": ""
+        },
+        {
+          "text": "Defeat U UP? and sleep. Lose, and wake up to a 'lol'.",
+          "note": "2am boss stakes",
+          "laugh": 5,
+          "craft": 4,
+          "flag": ""
+        }
+      ]
+    },
+    {
+      "category": "system-messages",
+      "judged": 2,
+      "lines": [
+        {
+          "text": "Loading. Please hold. Your ex is being assembled from your own bad decisions.",
+          "note": "",
+          "laugh": 4,
+          "craft": 4,
+          "flag": ""
+        },
+        {
+          "text": "Loading... 12%. 13%. Still faster than their reply time.",
+          "note": "",
+          "laugh": 5,
+          "craft": 5,
+          "flag": ""
+        },
+        {
+          "text": "Generating monster. Estimated time: one red flag per regret.",
+          "note": "",
+          "laugh": 4,
+          "craft": 4,
+          "flag": ""
+        },
+        {
+          "text": "Loading... Do not refresh. Refreshing is just texting with extra steps.",
+          "note": "",
+          "laugh": 4,
+          "craft": 4,
+          "flag": ""
+        },
+        {
+          "text": "Please wait. The game is pretending to work hard.",
+          "note": "",
+          "laugh": 3,
+          "craft": 4,
+          "flag": ""
+        },
+        {
+          "text": "404. This page does not exist. Neither does closure.",
+          "note": "",
+          "laugh": 4,
+          "craft": 4,
+          "flag": ""
+        },
+        {
+          "text": "404. We looked everywhere. Same place you looked for answers: nowhere.",
+          "note": "",
+          "laugh": 4,
+          "craft": 4,
+          "flag": ""
+        },
+        {
+          "text": "404. Wrong turn. A familiar mistake, for you.",
+          "note": "",
+          "laugh": 3,
+          "craft": 3,
+          "flag": ""
+        },
+        {
+          "text": "404. The page left you on read.",
+          "note": "",
+          "laugh": 4,
+          "craft": 5,
+          "flag": ""
+        },
+        {
+          "text": "Too many taps. You are rate limited. Their inbox is safe. So are you.",
+          "note": "",
+          "laugh": 4,
+          "craft": 4,
+          "flag": ""
+        },
+        {
+          "text": "Rate limit reached. Please wait 60 seconds. Use them to do nothing.",
+          "note": "",
+          "laugh": 3,
+          "craft": 4,
+          "flag": ""
+        },
+        {
+          "text": "You are going too fast. This is also how the last thing went wrong.",
+          "note": "",
+          "laugh": 4,
+          "craft": 4,
+          "flag": ""
+        },
+        {
+          "text": "Slow down. The servers are tired. The servers have also been in this relationship.",
+          "note": "",
+          "laugh": 5,
+          "craft": 4,
+          "flag": ""
+        },
+        {
+          "text": "You are offline. Finally, a healthy boundary.",
+          "note": "",
+          "laugh": 4,
+          "craft": 4,
+          "flag": ""
+        },
+        {
+          "text": "No connection. Nothing can be sent. Please enjoy this accidental victory.",
+          "note": "",
+          "laugh": 4,
+          "craft": 4,
+          "flag": ""
+        },
+        {
+          "text": "Offline. The monster is waiting. It is good at waiting. It is the only thing it does well.",
+          "note": "",
+          "laugh": 4,
+          "craft": 3,
+          "flag": ""
+        },
+        {
+          "text": "Reconnecting... Reconnecting... Do not take this personally. It is Wi-Fi.",
+          "note": "",
+          "laugh": 3,
+          "craft": 4,
+          "flag": ""
+        },
+        {
+          "text": "Connection restored. You may resume avoiding your problems.",
+          "note": "",
+          "laugh": 3,
+          "craft": 4,
+          "flag": ""
+        },
+        {
+          "text": "Signal lost. Somewhere, a stranger is typing 'hey' and failing too.",
+          "note": "",
+          "laugh": 4,
+          "craft": 4,
+          "flag": ""
+        },
+        {
+          "text": "Mute",
+          "note": "",
+          "laugh": 1,
+          "craft": 2,
+          "flag": ""
+        },
+        {
+          "text": "Mute (the monster, not you)",
+          "note": "",
+          "laugh": 3,
+          "craft": 4,
+          "flag": ""
+        },
+        {
+          "text": "Sound: ON. The screaming is part of the design.",
+          "note": "",
+          "laugh": 3,
+          "craft": 4,
+          "flag": ""
+        },
+        {
+          "text": "Sound: OFF. Peace has been enabled. Suspicious.",
+          "note": "",
+          "laugh": 3,
+          "craft": 4,
+          "flag": ""
+        },
+        {
+          "text": "Calm mode: OFF. Currently experiencing everything.",
+          "note": "",
+          "laugh": 4,
+          "craft": 4,
+          "flag": ""
+        },
+        {
+          "text": "Calm mode: ON. Fewer coins. Fewer sparks. Same you.",
+          "note": "",
+          "laugh": 4,
+          "craft": 4,
+          "flag": ""
+        },
+        {
+          "text": "Calm mode removes the screen shake. It does not remove the reason for it.",
+          "note": "",
+          "laugh": 4,
+          "craft": 4,
+          "flag": ""
+        },
+        {
+          "text": "Reduce chaos. Not available in your personal life.",
+          "note": "",
+          "laugh": 4,
+          "craft": 4,
+          "flag": ""
+        },
+        {
+          "text": "Privacy: Nothing is stored. Your ex's name never leaves your phone.",
+          "note": "",
+          "laugh": 2,
+          "craft": 3,
+          "flag": ""
+        },
+        {
+          "text": "We do not save your ex's name. We have our own problems.",
+          "note": "",
+          "laugh": 3,
+          "craft": 4,
+          "flag": ""
+        },
+        {
+          "text": "Your data stays on this device. Unlike your ex, it does not come back.",
+          "note": "",
+          "laugh": 4,
+          "craft": 4,
+          "flag": ""
+        },
+        {
+          "text": "No account. No login. No sign-up. Finally, something commitment-free.",
+          "note": "",
+          "laugh": 4,
+          "craft": 4,
+          "flag": ""
+        },
+        {
+          "text": "We collect nothing. Not even a hint about why you are here.",
+          "note": "",
+          "laugh": 3,
+          "craft": 4,
+          "flag": ""
+        },
+        {
+          "text": "Footer: Not therapy. Not legal advice. Barely a game.",
+          "note": "",
+          "laugh": 3,
+          "craft": 3,
+          "flag": ""
+        },
+        {
+          "text": "Footer: Any resemblance to your ex is your fault, entirely.",
+          "note": "",
+          "laugh": 4,
+          "craft": 4,
+          "flag": ""
+        },
+        {
+          "text": "Footer: No exes were harmed. Several were typed about.",
+          "note": "",
+          "laugh": 4,
+          "craft": 5,
+          "flag": ""
+        },
+        {
+          "text": "Footer: Results may vary. Feelings will not.",
+          "note": "",
+          "laugh": 3,
+          "craft": 4,
+          "flag": ""
+        },
+        {
+          "text": "Footer: This site is not liable for any texts you send anyway.",
+          "note": "",
+          "laugh": 4,
+          "craft": 4,
+          "flag": ""
+        },
+        {
+          "text": "Footer: Made with care. And with a lot of agents. Mostly agents.",
+          "note": "",
+          "laugh": 4,
+          "craft": 4,
+          "flag": ""
+        },
+        {
+          "text": "Footer: Built by AI agents. Approved by a human who typed 'yes'.",
+          "note": "",
+          "laugh": 5,
+          "craft": 5,
+          "flag": ""
+        },
+        {
+          "text": "Footer: 100% AI slop. Receipts available. Code is public. Beautifully typed, shamelessly generated.",
+          "note": "",
+          "laugh": 4,
+          "craft": 3,
+          "flag": ""
+        },
+        {
+          "text": "Nothing is saved. You can leave. Many people do. They usually come back.",
+          "note": "",
+          "laugh": 4,
+          "craft": 4,
+          "flag": ""
+        }
+      ]
+    }
+  ]
+}

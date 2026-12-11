@@ -1,0 +1,628 @@
+{
+  "angles": [
+    {
+      "angle": "two-layer-hits",
+      "findings": [
+        {
+          "claim": "One Million Checkboxes (June 2024) was a shared page of one million checkboxes where every visitor saw the same state. Its creator built it in two days and expected only a few hundred users.",
+          "evidence": "The postmortem says the author expected 'a few hundred users, max.' Over 650 million boxes were checked before the site closed about two weeks after launch, at a total cost of roughly $850.",
+          "source_url": "https://eieio.games/blog/scaling-one-million-checkboxes/",
+          "confidence": "high",
+          "verdict": "confirmed",
+          "verdict_note": "Postmortem says 'a few hundred users, max', passed 650 million checks, cost about $850, built in 2 days, launched June 26 2024 and sunset two weeks later."
+        },
+        {
+          "claim": "The engineering behind One Million Checkboxes was simple: a 1M-bit bitset (about 125KB) in Redis, WebSocket updates, and react-window so the browser rendered only visible boxes. Later the backend was rewritten in Go, and a Lua script in Redis atomically froze stale boxes.",
+          "evidence": "Postmortem: 'The state was a one-million-bit bitset (125KB) on the server, stored in Redis.' It also describes the Go rewrite that sharply cut CPU, and the Lua script for sunsetting boxes.",
+          "source_url": "https://eieio.games/blog/scaling-one-million-checkboxes/",
+          "confidence": "high",
+          "verdict": "confirmed",
+          "verdict_note": "Postmortem confirms the 1M-bit (125KB) Redis bitset, websocket updates, react-window, the Go rewrite, and the atomic Lua script that froze boxes."
+        },
+        {
+          "claim": "Developers responded to the postmortem with praise and a debate about simplicity. Commenters said one process with a memory-mapped bitset would have sufficed, and the author defended the Redis design.",
+          "evidence": "The HN thread for the postmortem had 237 points and 51 comments. One commenter called it 'a fantastic writeup!!!' and said it was the author's best achievement; others offered an RWMutex bool array or quadtree summaries.",
+          "source_url": "https://news.ycombinator.com/item?id=41079814",
+          "confidence": "high",
+          "verdict": "partly",
+          "verdict_note": "237 points, 51 comments, 'fantastic writeup', mmap, RWMutex, quadtree and the author's Redis defence all check out. No comment calls it the author's 'best achievement'; that detail is unsupported."
+        },
+        {
+          "claim": "The grid layout depended on window width, so a drawing or message was visible only at one exact width. The author did this on purpose to discourage offensive drawings.",
+          "evidence": "The author's follow-up says 'EXAMPLE' appeared only at one exact window width, and that the design discouraged offensive drawings an unrestricted canvas tends to attract.",
+          "source_url": "https://eieio.substack.com/p/the-secret-inside-one-million-checkboxes",
+          "confidence": "high",
+          "verdict": "confirmed",
+          "verdict_note": "The follow-up says 'EXAMPLE' shows only at the exact right window width, and that the constraint was intentional to deter unrestricted-canvas drawings."
+        },
+        {
+          "claim": "Players used bots, and one hidden binary-encoded message in the grid recruited a botting Discord. The creator treated bots as a central, damaging part of the experience.",
+          "evidence": "The author read corrupted-looking checkbox patterns as bytes, which revealed a message pointing to a 'Checking Boxes' Discord. The most popular tweet about OMCB complained about bots.",
+          "source_url": "https://eieio.substack.com/p/the-secret-inside-one-million-checkboxes",
+          "confidence": "high",
+          "verdict": "partly",
+          "verdict_note": "Binary message and 'Checking Boxes' Discord confirmed, and bots drew many complaints. But the author praised the Discord, called only some botting antisocial, and never called botting harmful."
+        },
+        {
+          "claim": "Every UUID (everyuuid.com) lists all 2^122 version-4 UUIDs without storing any of them. Each row is computed when shown, via a reversible Feistel cipher, and scroll position is tracked with a BigInt.",
+          "evidence": "The article says 'Nothing is stored.' Each UUID is computed from its row position, and a reversible Feistel cipher maps row numbers to exactly one UUID and back. Virtual scroll uses a JavaScript BigInt.",
+          "source_url": "https://boringwebsites.blog/posts/every-uuid-the-website-that-lists-all-5-3-undecillion-uuids",
+          "confidence": "high",
+          "verdict": "confirmed",
+          "verdict_note": "Article says 'Nothing is stored', two to the power of 122 values, a reversible Feistel cipher, and a BigInt scroll position. The 'version 4' wording was not checked."
+        },
+        {
+          "claim": "Every UUID reached the top of Hacker News on 6 December 2024 with over 1,400 points and a long technical comment thread. Simon Willison and Andy Baio then wrote it up.",
+          "evidence": "The article reports the HN front page on 6 December 2024, with over 1,400 points, followed by write-ups from Simon Willison and Andy Baio at Waxy.",
+          "source_url": "https://boringwebsites.blog/posts/every-uuid-the-website-that-lists-all-5-3-undecillion-uuids",
+          "confidence": "high",
+          "verdict": "confirmed",
+          "verdict_note": "Article reports the HN front page on 6 Dec 2024 with over 1,400 points, and write-ups by Simon Willison and Andy Baio at Waxy. The 'long technical comment thread' detail is not in it."
+        },
+        {
+          "claim": "Bruno Simon's 2019 portfolio lets visitors drive a toy car around a 3D world, and projects and contact details sit at the map's landmarks. It was built to show his students how a portfolio could work, and it won Awwwards Site of the Month in November 2019.",
+          "evidence": "Awwwards: 'Simon built it to inspire his students.' The page is built in Blender 2.8, exported as glTF with Draco compression, with under 2 MB of models. It uses Three.js and Cannon.js physics, with a simplified primitive for each object.",
+          "source_url": "https://www.awwwards.com/bruno-simon-portfolio-wins-site-of-the-month-november.html",
+          "confidence": "high",
+          "verdict": "confirmed",
+          "verdict_note": "Awwwards supports Site of the Month November, the student purpose, Blender 2.8, Draco glTF under 2MB, and Three.js with Cannon.js primitives. Car and landmark details were not in this source."
+        },
+        {
+          "claim": "The 2025 rebuild of Bruno Simon's portfolio drew a large developer thread. Praise centred on polish, easter eggs and smooth performance. Criticism focused on slow loading with no progress indicator, high CPU and GPU use, and browser freezes.",
+          "evidence": "The HN thread had 777 points and 188 comments. Commenters praised its easter eggs and polish, and one M3 MacBook user saw near-100% CPU. Another complained the site 'has no load progress indicator.'",
+          "source_url": "https://news.ycombinator.com/item?id=46206531",
+          "confidence": "medium",
+          "verdict": "confirmed",
+          "verdict_note": "HN thread shows 777 points and 188 comments, praise for easter eggs and polish, and criticism of loading, no progress indicator, CPU/GPU use and freezes. A search result dates the rebuild to early Dec 2025."
+        },
+        {
+          "claim": "The Password Game (June 2023) is a single-page joke about password policies. It has 35 rules that appear one at a time and often conflict, and it reached over 10 million visits by October 2023.",
+          "evidence": "Wikipedia: 'The game had over 10 million visits by October 2023' and 'Players create a password that must satisfy 35 rules.' Rules include multiplying Roman numerals and naming a country from Street View imagery.",
+          "source_url": "https://en.wikipedia.org/wiki/The_Password_Game",
+          "confidence": "medium",
+          "verdict": "confirmed",
+          "verdict_note": "Wikipedia confirms the June 2023 release, 35 rules that appear one at a time and can conflict, over 10 million visits by October 2023, and the Roman numeral and Street View rules."
+        },
+        {
+          "claim": "Mainstream outlets reacted to One Million Checkboxes with amusement and an odd kind of praise. The Washington Post called it 'the most pointless website on the planet' and compared its appeal to clicker games.",
+          "evidence": "Washington Post columnist Shira Ovide called it 'fantastic' and 'the most pointless website on the planet'; the article compares it to Cookie Clicker and Universal Paperclips, where making a number go up is satisfying.",
+          "source_url": "https://www.spokesman.com/stories/2024/jul/02/this-is-the-most-pointless-website-on-the-planet-i/",
+          "confidence": "high",
+          "verdict": "confirmed",
+          "verdict_note": "Headline 'the most pointless website on the planet' and 'It's fantastic' appear, with Cookie Clicker and Universal Paperclips cited. The page credits Shira Ovide but does not call her a columnist."
+        },
+        {
+          "claim": "Developers criticised a sequel's accessibility flaw: the site set font sizes with calc(1.5vw + 1.5vh), which locks text to the viewport and breaks browser zoom. The commenters called it 'a very bad idea'.",
+          "evidence": "The HN comment says the site sets most font sizes with calc(1.5vw + 1.5vh), and one commenter called the zoom-breaking CSS 'a very bad idea'. The author said they would change it.",
+          "source_url": "https://news.ycombinator.com/item?id=44456379",
+          "confidence": "medium",
+          "verdict": "partly",
+          "verdict_note": "The calc(1.5vw + 1.5vh) CSS, the zoom problem and the author's fix reply are supported. But the thread is about ednamode.xyz, a Jake Gyllenhaal checkbox page not identified as a sequel. Only one commenter said 'a very bad idea'."
+        },
+        {
+          "claim": "One Million Checkboxes showed a 'Chill LOL' alert when users clicked too fast, and it became a running joke among players and developers writing bots. The alert was part of the gag and part of the anti-abuse design.",
+          "evidence": "The HN discussion says the site showed a 'Chill LOL' alert for rapid clicking. Many people wrote scripts to check or uncheck boxes automatically, and one user said their 'HELLO' was erased before they finished the H.",
+          "source_url": "https://news.ycombinator.com/item?id=40800869",
+          "confidence": "medium",
+          "verdict": "partly",
+          "verdict_note": "The 'CHILL LOL' rapid-click alert and bot scripts are confirmed on HN. The gag and anti-abuse intent is unsupported: the postmortem does not mention the alert, and the thread gives no design purpose."
+        },
+        {
+          "claim": "The One Million Checkboxes sequel, One Million Chessboards, reportedly drew more than 150,000 players making over 15 million moves in its first 10 days. This is reported by Wikipedia, not confirmed from the creator's own data.",
+          "evidence": "Wikipedia: the 2025 sequel 'reportedly drew more than 150,000 players making over 15 million moves in its first 10 days.'",
+          "source_url": "https://en.wikipedia.org/wiki/One_Million_Checkboxes",
+          "confidence": "low",
+          "verdict": "partly",
+          "verdict_note": "Figures confirmed: over 150,000 players, over 15 million moves, first 10 days. But Wikipedia attributes them to creator Royalty's estimate, which conflicts with 'not from the creator's data'. 'Reportedly' wording not found."
+        }
+      ],
+      "examples": [
+        {
+          "name": "One Million Checkboxes",
+          "mechanic": "A million shared checkboxes; any change shows for every visitor, and players scripted bots and drew pixel art with the grid.",
+          "reach": "About 650M checks in roughly two weeks; WaPo and NYT coverage; reached #1 on Hacker News.",
+          "why_it_spread": "A joke anyone could explain in one sentence, plus visible chaos (bots, griefing, hidden messages) that people argued about and shared.",
+          "url": "https://eieio.games/blog/scaling-one-million-checkboxes/",
+          "year": "2024"
+        },
+        {
+          "name": "Every UUID",
+          "mechanic": "A single scrollable page of all 2^122 version-4 UUIDs, presented with deadpan seriousness.",
+          "reach": "Top of Hacker News on 6 Dec 2024, over 1,400 points.",
+          "why_it_spread": "The joke is instantly understood by developers, and the engineering (nothing stored, Feistel-cipher row mapping) gives them something to admire.",
+          "url": "https://boringwebsites.blog/posts/every-uuid-the-website-that-lists-all-5-3-undecillion-uuids",
+          "year": "2024"
+        },
+        {
+          "name": "Bruno Simon portfolio",
+          "mechanic": "A portfolio you drive a toy car around in a 3D world. Projects and contact details are landmarks to bump into.",
+          "reach": "Awwwards Site of the Month (Nov 2019) and Site of the Year (2020); the 2025 rebuild had 777 points on Hacker News.",
+          "why_it_spread": "Fun for anyone to play, with three.js, physics and tight asset budgets that developers study and discuss.",
+          "url": "https://www.awwwards.com/bruno-simon-portfolio-wins-site-of-the-month-november.html",
+          "year": "2019 and 2025"
+        },
+        {
+          "name": "The Password Game",
+          "mechanic": "A password form with 35 conflicting rules that appear one at a time, including Roman numeral maths and a feed-the-egg rule.",
+          "reach": "Over 10 million visits by October 2023, and press coverage from Engadget and PC Gamer.",
+          "why_it_spread": "People share screenshots of their frustration, and the escalating absurdity makes the puzzle easy to explain in one line.",
+          "url": "https://en.wikipedia.org/wiki/The_Password_Game",
+          "year": "2023"
+        },
+        {
+          "name": "One Million Chessboards (sequel)",
+          "mechanic": "A sequel to the checkbox grid, built around chess moves on a shared board.",
+          "reach": "Reportedly over 150,000 players making more than 15 million moves in 10 days (secondary source, not verified by the creator).",
+          "why_it_spread": "It carries the original's shared-chaos joke into a new format that people could quickly grasp.",
+          "url": "https://en.wikipedia.org/wiki/One_Million_Checkboxes",
+          "year": "2025"
+        },
+        {
+          "name": "Encoding Jake Gyllenhaal into One Million Checkboxes",
+          "mechanic": "A fan build that toggled a grid of boxes in a script to encode a video of an actor's face.",
+          "reach": "Hacker News thread with 64 points and 19 comments.",
+          "why_it_spread": "Developers admired the pixel-art engineering and picked apart the CSS, which shows how much technical scrutiny a clever build invites.",
+          "url": "https://news.ycombinator.com/item?id=44456379",
+          "year": "2025"
+        }
+      ],
+      "takeaways": [
+        "Pick one hook a non-technical person can repeat in a sentence, such as a shared grid that everyone changes, a car you can drive, or a list of every UUID. The joke is the surface; the engineering is what developers talk about.",
+        "Make the technical trick visible and easy to explain, such as a bitset in 125KB, a row-to-UUID cipher or a computed-not-stored list. Then write it up as a short postmortem, since the writeups drove the developer discussion.",
+        "Plan for abuse from day one. Bots and griefing defined One Million Checkboxes' reception, so add a rate limit with a funny message, and a reason to persist, such as a hidden message or easter egg.",
+        "Keep the page light. The Bruno Simon 2025 thread criticised slow load, no progress indicator and heavy CPU and GPU use, so show a loading state and test on a laptop.",
+        "Keep text zoomable and readable. A developer criticised viewport-locked font sizes that break browser zoom; use relative units and keep the page usable with screen readers."
+      ],
+      "verified": true
+    },
+    {
+      "angle": "dev-respect",
+      "findings": [
+        {
+          "claim": "HN praise goes to web builds that make a hard browser problem look simple or run smoothly on standard web tech; skeptics attack claims that a project is a full product when it is only a basic version (\"we're very far from a browser here\").",
+          "evidence": "Show HN One Human + One Agent browser thread: commenter fabrice_d wrote \"we're very far from a browser here, so that's not that impressive\"; others said it fails on basic HTML. Simonw praised the readable code as a better demo than a rival project.",
+          "source_url": "https://news.ycombinator.com/item?id=46779522",
+          "confidence": "high",
+          "verdict": "confirmed",
+          "verdict_note": "fabrice_d: \"we're very far from a browser here\". Dave3of5: fails to render basic HTML. simonw: \"a notably better demonstration\" than Cursor's FastRender, and praises readable code. One Jan 2026 thread; the wider pattern is inferred."
+        },
+        {
+          "claim": "Bruno Simon's portfolio, a resume rendered as a Three.js 3D world with Cannon.js physics and open-source code, drew HN praise for performance on low-end phones and for concept plus execution; the same thread criticized lag in Firefox and gimmicky navigation.",
+          "evidence": "HN 21362200 thread: \"The performance on my low spec Android phone is amazing\"; \"This is the best thing I've seen in a long time.\" Criticism: \"Having to drive a car just to open a link is too much work!\" A #debug URL panel and open GitHub source were noted.",
+          "source_url": "https://news.ycombinator.com/item?id=21362200",
+          "confidence": "high",
+          "verdict": "partly",
+          "verdict_note": "HN quotes, Firefox lag, #debug panel, GitHub source and gimmick complaint confirmed (Oct 2019 thread). Cannon.js and Three.js are not in the thread; the 2026 write-up credits Rapier. Physics claim unverified."
+        },
+        {
+          "claim": "The 2026-era Bruno Simon write-up says the site uses matcaps instead of real-time lighting and has quality settings for modest devices, so it runs on phones.",
+          "evidence": "Boring Websites write-up: Three.js rendering, Rapier physics, Howler.js audio, matcaps instead of costly real-time lighting, quality settings for modest devices, MIT-licensed GitHub source. Awwwards Site of the Month and Site of the Year in 2020 (per the write-up).",
+          "source_url": "https://boringwebsites.blog/posts/bruno-simon-the-portfolio-you-drive-a-car-around",
+          "confidence": "medium",
+          "verdict": "partly",
+          "verdict_note": "Three.js, Rapier, Howler.js, MIT source and Awwwards confirmed (article dated 1 Oct 2026). Matcaps are described as a baked lit look, not explicitly \"instead of real-time lighting\". \"For modest devices\" is inferred from a heading."
+        },
+        {
+          "claim": "A 2D WebGL fluid simulation impressed HN readers by staying smooth with multitouch on phones and tablets; commenters noted cost scales with grid resolution, not touch count.",
+          "evidence": "HN 19963640: \"everything was super-smooth\" on a phone; commenters described the Navier-Stokes projection method with Jacobi iterations and noted the link to Stam's stable fluids. A CFD commenter said results are inaccurate for large gradients but fine for visuals.",
+          "source_url": "https://news.ycombinator.com/item?id=19963640",
+          "confidence": "high",
+          "verdict": "confirmed",
+          "verdict_note": "xyproto: \"everything was super-smooth\"; several phone and iPad comments. petschge: \"horribly inaccurate ... large gradients in flow speed\"; alkonaut: cost scales with resolution. Jacobi and Stam named (May 2019)."
+        },
+        {
+          "claim": "A WebGPU renderer demo of the Sponza scene with 400+ dynamic lights, Hi-Z reflections, and cascaded shadows drew praise, but commenters noted it works mainly in Chrome and needs flags elsewhere.",
+          "evidence": "HN 42463525: \"This is really cool.\" Criticism: \"Only works in Chrome, probably.\" The demo also disables effects when frame rate drops below 60fps.",
+          "source_url": "https://news.ycombinator.com/item?id=42463525",
+          "confidence": "high",
+          "verdict": "partly",
+          "verdict_note": "Dec 2024 quotes, Sponza features and 60fps cutoff confirmed. \"Needs flags elsewhere\" is stale: Safari 26 ships WebGPU by default; Firefox has it on Windows (141+) and macOS (147+). Linux and Android still limited."
+        },
+        {
+          "claim": "A multiplayer Joust clone on a $5 server was loved for fun, but developers criticized the networking: about 1KB per frame, and advice to send only inputs with periodic resyncs and to render with transforms instead of top/left.",
+          "evidence": "HN 27301879: \"This is superb, addicting as hell\"; \"Most fun i've had in a long time.\" Commenters suggested sending inputs with periodic full resyncs and using canvas or transform rendering instead of top/left positioning. Criticism: \"unplayable on a 1366x768 screen.\"",
+          "source_url": "https://news.ycombinator.com/item?id=27301879",
+          "confidence": "high",
+          "verdict": "confirmed",
+          "verdict_note": "yoz, gkilmain and Narishma quotes confirmed (May 2021). Scaevolus: \"~1KB/frame\"; input-based sync with periodic resyncs, transform/canvas rendering advice and the $5 server all present."
+        },
+        {
+          "claim": "A browser Game Boy emulator shared between many players was praised for well-organized code. The author explained the switch from WebSockets to WebRTC peer-to-peer streaming to cut cost and chattiness, which readers received well.",
+          "evidence": "HN 36875962: \"Code was super well organized.\" Author: AWS API Gateway would make streaming data \"very chatty\" and costly, so WebRTC was used with WebSockets kept for signalling. One commenter criticized the framing: \"I was expecting a hardware article, not a GitHub repo.\"",
+          "source_url": "https://news.ycombinator.com/item?id=36875962",
+          "confidence": "high",
+          "verdict": "partly",
+          "verdict_note": "\"Code was super well organized\" is tholm, the author, praising the upstream emulator they forked, not readers praising the project. The WebRTC explanation drew no praise, only a neutral question. jader201's framing criticism is real."
+        },
+        {
+          "claim": "Puter, a browser desktop OS, earned praise that it runs smoothly on desktop and mobile. Commenters noted the impressive part is getting simple concepts to work well with standard browser features; some pushed back that the kernel is closed.",
+          "evidence": "HN 39597030: \"Honestly blown away by this. Graphics, audio, everything just works (tm).\" The frontend is open source under AGPL, but the backend kernel is closed. Skeptic: \"I still don't get the appeal.\"",
+          "source_url": "https://news.ycombinator.com/item?id=39597030",
+          "confidence": "medium",
+          "verdict": "partly",
+          "verdict_note": "Quotes (LeonM, eisbaw), the simple-concept/browser-features framing and closed-kernel pushback are confirmed. Mobile praise is contested: 1attice says \"no mobile story\"; the maintainer says a proper mobile UI is still planned."
+        },
+        {
+          "claim": "Low-end device performance is a real credibility test: a three.js site cut its WebGL backdrop on phones and raised Lighthouse mobile from 65 to 98, while noting it had no low-end device to test on.",
+          "evidence": "dark-moon.org write-up: fallback to a static WebP poster when WebGL is unavailable; pixel ratio adapts to frame timing; Lighthouse mobile 65 to 98; the authors state \"no physical low-end device\" for testing.",
+          "source_url": "https://dark-moon.org/blog/webgl-performance-low-end-devices/",
+          "confidence": "high",
+          "verdict": "partly",
+          "verdict_note": "Poster fallback applies only without WebGL; phones get lighter settings and a still only with reduced motion. Lighthouse 65 to 98 was emulated on one laptop; \"no physical low-end device\" is confirmed. Pixel-ratio adaptation is superseded."
+        },
+        {
+          "claim": "Developers mock 'thin wrapper' AI products, calling them a thin layer over OpenAI or Claude that competitors can copy and that promise grand AI claims while forwarding prompts.",
+          "evidence": "HN 45939148: critics call the term \"dismissive and arrogant\" and say \"there's really no moat\"; a 2024 HN comment objected to apps where the backend just forwards prompts to GPT and returns the result (item 41382564, from search excerpt only).",
+          "source_url": "https://news.ycombinator.com/item?id=45939148",
+          "confidence": "medium",
+          "verdict": "partly",
+          "verdict_note": "The 2024 comment (item 41382564, JohnMakin) confirms \"thin wrapper around GPT that just sends the prompt and returns the result\". \"Dismissive and arrogant\" targets the \"little effort\" argument, from a wrapper defender. \"No moat\" confirmed."
+        },
+        {
+          "claim": "Template or cookie-cutter sites draw dismissive HN comments, for example a paid site called 'a cookie cutter template' and a roast where the creator admitted 'we did use a template'.",
+          "evidence": "HN search results on 'cookie cutter template' threads (item 2180363 and item 40566550 surfaced in search excerpts only, not opened). Treat as low confidence.",
+          "source_url": "https://news.ycombinator.com/item?id=2180363",
+          "confidence": "low",
+          "verdict": "partly",
+          "verdict_note": "\"We did use a template\" is real, but from a June 2024 roast thread (item 40566550), not cited item 2180363. Item 2180363 (2011) says \"looks like a cookie cutter template\" about a crowdSPRING design, not a site named that."
+        },
+        {
+          "claim": "A technical writeup on the build (stack, tradeoffs, and numbers) is what turns a demo into a respected one: the WebRTC and Joust threads show readers engage with architecture decisions and cost.",
+          "evidence": "The Game Boy author's WebRTC cost explanation and the Joust commenters' bandwidth critique (about 1KB per frame) both show developers judging the design from the writeup. Concrete numbers and tradeoffs drew the most technical discussion.",
+          "source_url": "https://news.ycombinator.com/item?id=27301879",
+          "confidence": "medium",
+          "verdict": "partly",
+          "verdict_note": "Engagement with ~1KB/frame, resyncs and transport confirmed; WebRTC thread discusses cost. The Joust post is no writeup, and its 700 B and 24 kbps figures don't reconcile (~168 kbps at 30 Hz). \"Respected\" claim unsupported."
+        }
+      ],
+      "examples": [
+        {
+          "name": "Bruno Simon portfolio (folio-2019)",
+          "mechanic": "Resume as a drivable Three.js 3D world with Cannon.js physics, hidden #debug panel, open GitHub source",
+          "why_it_spread": "Concept plus execution; praised for low-end phone performance; HN thread on 2019 submission",
+          "year": "2019",
+          "url": "https://news.ycombinator.com/item?id=21362200"
+        },
+        {
+          "name": "Show HN WebGPU Sponza renderer",
+          "mechanic": "Deferred rendering with 400+ dynamic lights, Hi-Z SSR, cascaded shadows, TAA, frame-budget adaptive effects",
+          "why_it_spread": "Hard rendering feat in the browser; praised as very good stuff; criticized for Chrome-only support",
+          "year": "2024",
+          "url": "https://news.ycombinator.com/item?id=42463525"
+        },
+        {
+          "name": "WebGL fluid simulation (Show HN)",
+          "mechanic": "2D GPU Navier-Stokes solver from a 2004 GPU Gems chapter with multitouch",
+          "why_it_spread": "Smooth on phones and tablets; devs appreciated the classic technique",
+          "year": "2019",
+          "url": "https://news.ycombinator.com/item?id=19963640"
+        },
+        {
+          "name": "Puter (Internet OS)",
+          "mechanic": "Browser desktop with windows, terminal and virtual filesystem; apps in iframes; AGPL frontend",
+          "why_it_spread": "Commenters said windows run smoothly on desktop and mobile; closed backend drew pushback",
+          "year": "2024",
+          "url": "https://news.ycombinator.com/item?id=39597030"
+        },
+        {
+          "name": "Multiplayer Game Boy (multiboy)",
+          "mechanic": "Shared-control Game Boy emulator with WebRTC peer-to-peer streaming, WebSockets for signalling",
+          "why_it_spread": "Clear cost and latency reasoning in the author's comments; praised for well-organized code",
+          "year": "2023",
+          "url": "https://news.ycombinator.com/item?id=36875962"
+        },
+        {
+          "name": "Multiplayer Joust clone on a $5 server",
+          "mechanic": "Socket.io multiplayer, 1998 DIV/Layer code updated; about 1KB per frame",
+          "why_it_spread": "Addictive fun praised; devs critiqued bandwidth and DOM rendering, showing they read the code",
+          "year": "2021",
+          "url": "https://news.ycombinator.com/item?id=27301879"
+        },
+        {
+          "name": "Low-end WebGL backdrop fallback (dark-moon.org)",
+          "mechanic": "three.js backdrop with static WebP fallback and frame-timing-adaptive pixel ratio",
+          "why_it_spread": "Shows a concrete mobile performance fix (Lighthouse 65 to 98) that devs can copy",
+          "year": "2026",
+          "url": "https://dark-moon.org/blog/webgl-performance-low-end-devices/"
+        },
+        {
+          "name": "One Human + One Agent browser (Rust, 20K LOC)",
+          "mechanic": "Browser built in about three days with no third-party crates and no JS engine",
+          "why_it_spread": "Split reception: impressive speed, but critics said it is far from a real browser",
+          "year": "2026",
+          "url": "https://news.ycombinator.com/item?id=46779522"
+        }
+      ],
+      "takeaways": [
+        "Make one hard, visible feat the centre of the page (3D, physics, shader, or a real-time effect) and keep it running smoothly on a phone; developers test performance first.",
+        "Ship a short technical note with the build: stack, one tradeoff, and a real number (frame rate, bytes, Lighthouse score). Threads reward that reasoning more than the demo alone.",
+        "Keep the source visible and clean (open repo, readable code), and add a hidden debug or tuning panel, such as a #debug URL. Both were praised in the HN threads.",
+        "Give every feature a graceful fallback (static image when WebGL is absent, a quality setting for modest devices). Developers respect this more than the effect itself.",
+        "Avoid a thin wrapper or a template look: developers call these out. Do not claim more than the page does (no 'browser' or 'OS' for a demo), since skeptics attack overstatement first.",
+        "Mind browser support: state which browsers the page needs (for example WebGPU, Chrome-only cases), so visitors on other browsers do not read it as a broken build."
+      ],
+      "verified": true
+    },
+    {
+      "angle": "browser-wow-2026",
+      "findings": [
+        {
+          "claim": "WebGPU is on by default in Safari 26 on iOS, iPadOS, macOS and visionOS. On iPhone every browser uses WebKit, so Chrome and Firefox on iOS get it too, but only on iOS 26 or later.",
+          "evidence": "The gpuweb implementation-status table lists Safari with iOS/iPadOS 26 as supported and enabled by default. WebKit's Safari 26.0 feature post says WebGPU is shipping on iOS and that Three.js and Babylon.js work in it.",
+          "source_url": "https://github.com/gpuweb/gpuweb/wiki/Implementation-Status",
+          "confidence": "high",
+          "verdict": "partly",
+          "verdict_note": "Safari 26 default-on on iOS, iPadOS, macOS, visionOS confirmed by gpuweb quote. Chrome/Firefox-on-iOS inference is not on the cited page (only secondary blogs), and the WebKit post was not found."
+        },
+        {
+          "claim": "WebGPU on Android Chrome started in Chrome 121 and covers Android 12+ devices with Qualcomm or ARM GPUs. Imagination GPUs on Android 16+ have it from Chrome 139. Samsung Xclipse GPUs are still TBD.",
+          "evidence": "The Chrome WebGPU overview says Android support came in Chrome 121 on Android 12+ with Qualcomm and ARM GPUs. The gpuweb status page adds the Imagination (Android 16+, Chrome 139) row and marks Samsung Xclipse as TBD.",
+          "source_url": "https://developer.chrome.com/docs/web-platform/webgpu/overview",
+          "confidence": "high",
+          "verdict": "confirmed",
+          "verdict_note": "gpuweb lists ARM/Qualcomm Android 12+ at Chrome 121, Imagination Android 16+ at 139, Samsung Xclipse TBD. Chrome overview confirms 121 and Qualcomm/ARM only. Wiki edited Oct 2, 2026."
+        },
+        {
+          "claim": "WebGPU is only available in secure contexts (HTTPS or localhost). navigator.gpu is absent otherwise, so the feature check must fall back to WebGL.",
+          "evidence": "MDN says the whole WebGPU API is available only in a secure context and gives a requestAdapter feature-detection pattern with a fallback path.",
+          "source_url": "https://developer.mozilla.org/en-US/docs/Web/API/WebGPU_API",
+          "confidence": "high",
+          "verdict": "partly",
+          "verdict_note": "Secure-context-only API and the navigator.gpu check are confirmed by MDN. MDN's example throws an error rather than falling back to WebGL; the WebGL fallback is advice, not sourced."
+        },
+        {
+          "claim": "The Chrome built-in Prompt API (on-device Gemini Nano) is desktop only. It does not run in Chrome for Android or iOS, and Android WebView is unsupported. It needs about 22 GB free disk and a GPU with more than 4 GB VRAM or 16 GB RAM.",
+          "evidence": "Chrome's Prompt API page lists platform requirements (Windows, macOS 13+, Linux, Chromebook Plus), says it is desktop only, and says the Language Detector and Translator APIs work on Android Chrome from versions 157 and 161.",
+          "source_url": "https://developer.chrome.com/docs/ai/prompt-api",
+          "confidence": "high",
+          "verdict": "partly",
+          "verdict_note": "Platform list, Android/iOS not supported, 22 GB, more than 4 GB VRAM, and 16 GB RAM with 4 cores are confirmed (updated Oct 21, 2026). The WebView exclusion is stated for Translator/Language Detector, not the Prompt API."
+        },
+        {
+          "claim": "DeviceMotionEvent.requestPermission() exists for iOS motion access. It must be called directly inside a click or tap handler, the page must be HTTPS, and a call without user activation rejects with NotAllowedError.",
+          "evidence": "MDN lists three requirements: a user gesture (transient activation), a secure context, and limited availability. It warns that calls after an unrelated await or from a timer can lose the gesture, and that the devicemotion listener should be added only after 'granted'.",
+          "source_url": "https://developer.mozilla.org/en-US/docs/Web/API/DeviceMotionEvent/requestPermission_static",
+          "confidence": "high",
+          "verdict": "partly",
+          "verdict_note": "HTTPS and transient-activation requirements confirmed. NotAllowedError applies only when permission state is prompt. The await/timer warning is not on the MDN page."
+        },
+        {
+          "claim": "navigator.vibrate() needs sticky user activation. MDN does not confirm iOS support, and a note on its page says iOS Safari does not implement the Vibration API, so plan visual or audio feedback for iPhone.",
+          "evidence": "The MDN vibrate page documents the sticky-activation requirement and the silent/DND behavior. Its iOS-unsupported remark comes from the page's own example comment and general knowledge, not from a compatibility table.",
+          "source_url": "https://developer.mozilla.org/en-US/docs/Web/API/Navigator/vibrate",
+          "confidence": "low",
+          "verdict": "partly",
+          "verdict_note": "Sticky activation and silent/DND behaviour confirmed. The MDN page has no iOS note at all. caniuse confirms iOS Safari unsupported through 27.2, but the MDN attribution is wrong."
+        },
+        {
+          "claim": "getUserMedia (camera and mic) always requires a permission prompt the first time. It needs a secure context and rejects with NotAllowedError when denied. The promise can also hang if the user ignores the prompt.",
+          "evidence": "MDN says browsers must ask at least the first time, that the promise can neither resolve nor reject if the prompt is ignored, and that navigator.mediaDevices is undefined in insecure contexts. It recommends calling from a click handler.",
+          "source_url": "https://developer.mozilla.org/en-US/docs/Web/API/MediaDevices/getUserMedia",
+          "confidence": "high",
+          "verdict": "partly",
+          "verdict_note": "First-use prompt, NotAllowedError on denial, secure-context requirement and hanging promise on ignored prompt are confirmed. The MDN page has no click-handler recommendation."
+        },
+        {
+          "claim": "Three.js latest stable is r187, published 30 October. r186 (24 September) added compileComputeAsync and DirectRenderPipeline; r185 (1 July) added WebXR and texture-array rendering on WebGPU.",
+          "evidence": "The three.js GitHub releases page lists r187 as the latest release with WebGPU changes, and dates r186 to 24 September and r185 to 1 July. The page omits the year, so the 2026 date comes from context.",
+          "source_url": "https://github.com/mrdoob/three.js/releases",
+          "confidence": "high",
+          "verdict": "partly",
+          "verdict_note": "r187 dated 30 Oct and r186/r185 features confirmed; npm confirms 2026. npm publish times are 8 Sep for 0.186.0 and 25 Jun for 0.185.0, conflicting with the 24 Sep and 1 Jul dates."
+        },
+        {
+          "claim": "WebGPU compute particles are very cheap on desktop. Three.js rendered 1M compute particles in about 7.4 ms on an Apple M1 Pro. No phone was tested, so this does not show mid-range phone performance.",
+          "evidence": "The endel/webgpu-webgl-benchmarks README reports K7 compute with 1M particles at 7.4 ms for three.js, 7.2 ms for PlayCanvas and 7.2 ms for Babylon.js. It says the reference runs are on an Apple M1 Pro under macOS 26, and that no mobile device is included.",
+          "source_url": "https://github.com/endel/webgpu-webgl-benchmarks",
+          "confidence": "medium",
+          "verdict": "confirmed",
+          "verdict_note": "Benchmark README gives three.js 7.4 ms for K7 compute with 1M particles on Apple M1 Pro, macOS 26, Chrome WebGPU. No mobile device is included. No date on the page."
+        },
+        {
+          "claim": "MediaPipe Face Landmarker (web package @mediapipe/tasks-vision) supports live camera streams (LIVE_STREAM mode) and a GPU delegate for WebGL/WebGPU. The default is CPU, and the page was updated 2026-12-03.",
+          "evidence": "The Face Landmarker docs give the npm install, a GPU delegate example and a LIVE_STREAM running mode. The setup guide says the delegate is GPU (WebGL/WebGPU) or CPU (WebAssembly), defaulting to CPU. No mobile latency figures were found.",
+          "source_url": "https://developers.google.com/edge/mediapipe/solutions/vision/face_landmarker",
+          "confidence": "medium",
+          "verdict": "partly",
+          "verdict_note": "Live camera works via VIDEO mode; LIVE_STREAM is not a Web running mode. GPU delegate (WebGL/WebGPU) and CPU default are confirmed on the setup_web page. The 2026-12-03 update date appears on neither page."
+        },
+        {
+          "claim": "In-browser LLMs are slow and memory-hungry. A 2026 arXiv benchmark on a desktop found Transformers.js memory climbing to 10 GB on Safari before the tab was killed. No mobile WebLLM or Transformers.js figures were found in the sources reached.",
+          "evidence": "The arXiv paper 2605.20706 (Llamas on the Web) reports memory and decode results on an Apple M4 Pro and a Safari memory leak for Transformers.js. The authors' dataset is the only one with mobile devices, but the abstract excerpt gave no mobile LLM numbers.",
+          "source_url": "https://arxiv.org/html/2605.20706v1",
+          "confidence": "medium",
+          "verdict": "partly",
+          "verdict_note": "The 10 GB Transformers.js Safari figure on an M4 Pro is confirmed. The paper does report mobile results (4-17 tok/s on low-end iPhone/Android devices, iOS Safari tab cap under 500 MB), though not WebLLM or Transformers.js figures."
+        },
+        {
+          "claim": "Large WebGPU scenes can cut JavaScript cost with render bundles (replayed with one executeBundles call) and GPU-side culling with compute shaders and indirect draws. Chrome says the actual savings depend on scene and device, so measure frame times.",
+          "evidence": "Chrome's large-scene rendering guide describes GPURenderBundle replay and compute-based culling with drawIndexedIndirect. It says savings depend on the scene, browser and device and advises measuring.",
+          "source_url": "https://developer.chrome.com/docs/modern-web-guidance/guides/performance/large-scene-rendering",
+          "confidence": "medium",
+          "verdict": "confirmed",
+          "verdict_note": "Chrome page quotes single executeBundles replay, drawIndexedIndirect, compute frustum culling, and that savings depend on scene, browser and device, so measure frame times. No date on the page."
+        },
+        {
+          "claim": "Safari 26 WebGPU, Chrome Android WebGPU and the Prompt API are all gated by OS and GPU. Chrome Android needs Android 12+ and Qualcomm or ARM, so a Samsung Xclipse phone may get no WebGPU and must use WebGL.",
+          "evidence": "Combines the gpuweb status table (Samsung Xclipse TBD) with the Chrome overview (Qualcomm and ARM only) and the MDN WebGPU fallback advice.",
+          "source_url": "https://github.com/gpuweb/gpuweb/wiki/Implementation-Status",
+          "confidence": "medium",
+          "verdict": "partly",
+          "verdict_note": "Samsung Xclipse TBD and Chrome Android limited to Qualcomm/ARM are confirmed. The 'must use WebGL' conclusion is inference; MDN gives no WebGL fallback. Safari GPU gating is not stated."
+        }
+      ],
+      "examples": [
+        {
+          "name": "Three.js WebGPU compute particles example",
+          "mechanic": "GPU compute shaders drive a large particle field, run through the three.js WebGPU renderer",
+          "why_it_spread": "Named in Chrome's WebGPU docs as the reference for compute particles. A single-library switch gives the look without custom GPU code.",
+          "url": "https://developer.chrome.com/docs/web-platform/webgpu/overview",
+          "year": "2026"
+        },
+        {
+          "name": "WebGPU vs WebGL benchmark suite (endel)",
+          "mechanic": "Side-by-side benchmark of three.js, PlayCanvas, Babylon.js and PixiJS, including a 1M-particle compute test at about 7 ms on a desktop",
+          "why_it_spread": "Gives developers reproducible numbers to cite, which shows technical depth. Desktop-only, so it does not show phone limits.",
+          "url": "https://github.com/endel/webgpu-webgl-benchmarks",
+          "year": "2026"
+        },
+        {
+          "name": "MediaPipe Face Landmarker web demo",
+          "mechanic": "On-device face landmarks and blendshapes from a live webcam stream, with GPU or CPU delegate",
+          "why_it_spread": "Camera-driven effects feel personal to non-technical viewers, and Google hosts a public demo, so it is easy to show.",
+          "url": "https://developers.google.com/edge/mediapipe/solutions/vision/face_landmarker",
+          "year": "2026"
+        },
+        {
+          "name": "Chrome built-in Prompt API (desktop)",
+          "mechanic": "Gemini Nano runs locally in the browser through a JavaScript API, with no server call",
+          "why_it_spread": "Shows an on-device LLM with no API key, but it is desktop only, so a phone visitor cannot run it.",
+          "url": "https://developer.chrome.com/docs/ai/prompt-api",
+          "year": "2026"
+        }
+      ],
+      "takeaways": [
+        "Build WebGPU-first with a WebGL2 fallback that feature-detects navigator.gpu. Expect it on iOS 26+ and Android Chrome 121+ on Qualcomm/ARM, not on older iOS or Samsung Xclipse phones.",
+        "Put every permission behind a visible tap: camera (getUserMedia) and iOS motion (DeviceMotionEvent.requestPermission) must run inside a click handler. Serve over HTTPS and build a visual-only fallback.",
+        "Do not depend on navigator.vibrate on iPhone. Use a visual or audio reaction for the 'haptic' moment instead.",
+        "Skip the in-browser LLM and Chrome Prompt API for a phone-facing page: the Prompt API is desktop only, and in-browser LLMs are heavy on memory. A GPU particle or shader scene is the safer wow.",
+        "Gap: I found no mobile benchmark for WebGPU particles, MediaPipe or physics on a mid-range phone, and no physics-engine source. The WebSearch budget ran out after six searches. Test the page on a real mid-range Android phone and an iPhone before posting.",
+        "Ship the visual with a time-based cap on the particle count and a frame-rate check. Desktop numbers (for example 7 ms for 1M particles on an M1 Pro) do not transfer to phones."
+      ],
+      "verified": true
+    },
+    {
+      "angle": "in-app-browsers",
+      "findings": [
+        {
+          "claim": "DeviceMotionEvent.requestPermission() is only available in secure contexts (HTTPS) and needs transient activation, so it must be called from a tap or click handler. Without that it rejects with NotAllowedError.",
+          "evidence": "MDN: 'This method requires transient activation, meaning that it must be triggered by a UI event such as a button click.' Also 'available only in secure contexts (HTTPS).' The page does not cover in-app browsers.",
+          "source_url": "https://developer.mozilla.org/en-US/docs/Web/API/DeviceMotionEvent/requestPermission_static",
+          "confidence": "high",
+          "verdict": "confirmed",
+          "verdict_note": "MDN confirms transient activation (button click), HTTPS-only secure context, and NotAllowedError when permission is 'prompt' without activation. Page modified Aug 4, 2026."
+        },
+        {
+          "claim": "In a plain WKWebView, device motion permission may never show a prompt. The same site asks for it correctly in Safari. Moving the call into an onclick handler made the dialog appear.",
+          "evidence": "Apple Developer Forums thread (2019 to 2022 posts): 'no dialog appears and no error is thrown' in WKWebView; a reply says moving the call into onclick made the dialog appear. No official Apple response appears in the thread. Not verified for 2025-2026 iOS.",
+          "source_url": "https://developer.apple.com/forums/thread/125490",
+          "confidence": "medium",
+          "verdict": "confirmed",
+          "verdict_note": "Thread shows 'no dialog appears, no error' (Nov 2019) and an onclick fix reply (poster hedged). Posts run to 2021. No Apple staff reply. Evidence is 2019-2021, not current iOS."
+        },
+        {
+          "claim": "navigator.share() needs transient activation and a secure context, and is gated by the web-share Permissions Policy. navigator.canShare() returns false when the policy is supported but not granted, so it is the right check before showing a share button.",
+          "evidence": "MDN Web Share API: navigator.share() 'requires transient activation'; 'If the policy is supported but has not been granted, both methods will indicate that the data is not shareable.' MDN canShare: returns false when permission is not granted.",
+          "source_url": "https://developer.mozilla.org/en-US/docs/Web/API/Web_Share_API",
+          "confidence": "high",
+          "verdict": "confirmed",
+          "verdict_note": "MDN confirms secure context, transient activation, and web-share Permissions Policy gating; when not granted, both share and canShare report data not shareable. Pages dated 2025 and Jul 2026."
+        },
+        {
+          "claim": "On iOS 16.4.1, the Web Share sheet offered Save to Files but not Save to Photos for JPEG or SVG images. Video worked, and iOS 15.7 worked for images. WebKit bug 231995 was linked; the only workaround was tap and hold to save.",
+          "evidence": "Apple Developer Forums report: 'Safari on iOS 16 (tested on 16.4.1) lacks Save to Photos in the Web Share sheet for images (image/jpeg and image/svg+xml). Video works, and iOS 15.7 worked for images.' A fix in WebKit PR 13111 was reported as pending an iOS update. Current status is unverified.",
+          "source_url": "https://developer.apple.com/forums/thread/729782",
+          "confidence": "medium",
+          "verdict": "confirmed",
+          "verdict_note": "May 2023 thread matches: iOS 16.4.1 shows Save to Files only, video works, 15.7 worked, bug 231995 linked, tap-and-hold workaround. Bug 231995 is now RESOLVED FIXED; no comment names the iOS release. Historical."
+        },
+        {
+          "claim": "Autoplay with sound needs a user interaction, and play() rejects with NotAllowedError without one. Muted video is allowed to autoplay. Safari needs the playsinline attribute for autoplay.",
+          "evidence": "MDN Autoplay guide: 'Audible media generally autoplays only after user interaction'; 'Autoplay is allowed if audio is muted'; example '<video autoplay playsinline muted>'; 'playsinline is required for autoplay in Safari.'",
+          "source_url": "https://developer.mozilla.org/en-US/docs/Web/Media/Guides/Autoplay",
+          "confidence": "high",
+          "verdict": "confirmed",
+          "verdict_note": "MDN guide supports the points: audible media blocked without interaction unless muted; playsinline required for Safari autoplay; play() rejects with NotAllowedError. Quoted wording is paraphrased, not verbatim."
+        },
+        {
+          "claim": "getUserMedia works only in secure contexts. The call fails from blob: or data: URLs without an origin, and from sandboxed or srcdoc iframes unless allow-same-origin is set. Iframes need an allow attribute for camera and microphone.",
+          "evidence": "MDN getUserMedia: 'available only in secure contexts (HTTPS)'; 'navigator.mediaDevices is undefined' outside them; 'Sandboxed iframes, data:/blob: URLs without an origin, and srcdoc frames cannot call it'; delegation via allow='camera; microphone'.",
+          "source_url": "https://developer.mozilla.org/en-US/docs/Web/API/MediaDevices/getUserMedia",
+          "confidence": "high",
+          "verdict": "confirmed",
+          "verdict_note": "MDN getUserMedia confirms the secure-context rule, mediaDevices undefined, sandbox allow-same-origin rule, data:/blob: and srcdoc limits, and allow='camera; microphone'. Page also counts localhost and file: as secure."
+        },
+        {
+          "claim": "WebGPU ships on iOS and iPadOS in Safari 26.0 and is on by default. Support therefore depends on the OS version, and every iOS browser uses WebKit.",
+          "evidence": "WebKit Safari 26.0 notes: 'WebGPU arrives on macOS, iOS, iPadOS, and visionOS.' Caniuse lists Safari on iOS as supported from 26.0 and Chrome for Android from 158, with desktop Safari only partial.",
+          "source_url": "https://webkit.org/blog/17333/webkit-features-in-safari-26-0/",
+          "confidence": "high",
+          "verdict": "partly",
+          "verdict_note": "Source confirms WebGPU 'now shipping' in Safari 26.0 on iOS (Sep 2025), not explicitly on by default. Caniuse and WebKit-only iOS browsers are not in the source. MDN data shows Chrome Android 121, not 158 as claimed."
+        },
+        {
+          "claim": "Links opened from Instagram and Facebook on iOS load in a restricted WKWebView. window.open() can produce a blank white screen, hidden anchor clicks are ignored, and location.href redirects are blocked unless tied to a user gesture.",
+          "evidence": "dev.to article: 'Links in Instagram or Facebook open in a restricted WKWebView instead of Safari'; 'window.open() can cause a blank white screen'; 'hidden <a> clicks are ignored'; redirects 'blocked unless tied to a user gesture'. Single third-party article, undated.",
+          "source_url": "https://dev.to/jplogix/escaping-instagrams-in-app-browser-on-ios-and-why-its-so-hard-58om",
+          "confidence": "medium",
+          "verdict": "confirmed",
+          "verdict_note": "dev.to post supports all four points: restricted WKWebView, window.open blank screen, hidden anchor clicks ignored, location.href blocked without gesture. Single third-party post dated 'Apr 30', no year. Facebook not seen in excerpts."
+        },
+        {
+          "claim": "X's login page can refuse embedded webviews with a 'browser no longer supported' message. Forem reproduced this on iOS and Android with a ForemWebView user agent. The cause is unconfirmed, and the issue was closed as not planned in February 2026.",
+          "evidence": "GitHub issue: 'Tapping Continue with X ... opens an in-app browser that shows X's This browser is no longer supported error.' The reporter suspects X blocks unrecognized embedded browsers; unconfirmed.",
+          "source_url": "https://github.com/forem/forem/issues/22032",
+          "confidence": "medium",
+          "verdict": "partly",
+          "verdict_note": "Issue confirms the 'no longer supported' message, ForemWebView/1 UA, unconfirmed cause, and Feb 19, 2026 'not planned' close. But the reporter, not Forem maintainers, tested iOS and Android, and a bot closed it."
+        },
+        {
+          "claim": "Writeups say Android WebView, including in-app browsers, lacks navigator.share, so a fallback is needed. Only search excerpts were read, not the pages, so treat this as unverified.",
+          "evidence": "Search excerpt from a write-up: 'Firefox desktop, Chrome on Linux and Android WebView (including in-app browsers) don't have it, so you need a fallback.' Not confirmed against a primary source.",
+          "source_url": "https://blog.logrocket.com/how-to-improve-social-engagement-with-the-web-share-api/",
+          "confidence": "low",
+          "verdict": "partly",
+          "verdict_note": "Cited LogRocket page (Oct 2019) lacks these sentences and does not say these browsers lack navigator.share. Neil Lin's blog (Nov 2026) says MDN lists Android WebView unsupported; in-app WebViews most likely lack it, untested."
+        }
+      ],
+      "examples": [
+        {
+          "name": "X login in an embedded webview (Forem)",
+          "mechanic": "X's login page shows a 'browser no longer supported' message when opened from an embedded WebView, even though the same flow works on desktop.",
+          "why_it_spread": "Shows that a third-party sign-in or intent link can break inside in-app browsers, so a page should not depend on one.",
+          "year": "2025-2026",
+          "url": "https://github.com/forem/forem/issues/22032"
+        },
+        {
+          "name": "Device motion permission silently ignored in WKWebView",
+          "mechanic": "A requestPermission call made outside a tap handler shows no prompt and throws no error in WKWebView. Moving it into an onclick handler fixes it.",
+          "why_it_spread": "A common pattern for motion-based web effects that fails silently in embedded browsers.",
+          "year": "2019-2022 reports",
+          "url": "https://developer.apple.com/forums/thread/125490"
+        },
+        {
+          "name": "iOS 16 share sheet missing Save to Photos",
+          "mechanic": "Web Share offered Save to Files for JPEG and SVG images but not Save to Photos. Video saving still worked.",
+          "forwarding": "Users had to long-press to save images.",
+          "why_it_spread": "Shows that a share-based save route for generated images is not reliable across iOS versions.",
+          "year": "2023",
+          "url": "https://developer.apple.com/forums/thread/729782"
+        },
+        {
+          "name": "Instagram and Facebook iOS in-app browser (WKWebView)",
+          "mechanic": "Links open in a restricted WKWebView. window.open can give a blank screen, hidden anchor clicks are ignored, and some tricks to escape to Safari are blocked.",
+          "why_it_spread": "Explains why builders add a 'Open in Safari' fallback for links from social posts.",
+          "year": "2025-2026",
+          "url": "https://dev.to/jplogix/escaping-instagrams-in-app-browser-on-ios-and-why-its-so-hard-58om"
+        },
+        {
+          "name": "WebGPU shipping in Safari 26",
+          "mechanic": "WebGPU is enabled by default in Safari 26.0 on iOS, so an iPhone on iOS 26 can run it without a flag.",
+          "why_it_spread": "Makes WebGPU a realistic option for visuals on recent iPhones, but only where the OS is current.",
+          "year": "2025",
+          "url": "https://webkit.org/blog/17333/webkit-features-in-safari-26-0/"
+        }
+      ],
+      "takeaways": [
+        "Start every permission or share call from a direct tap handler: device motion, navigator.share and camera all need a user gesture, and in-app browsers may not show a prompt at all.",
+        "Check navigator.canShare() before showing a share button, not typeof navigator.share, and show an 'Open in Safari' fallback when sharing or camera access fails.",
+        "Use muted, playsinline video for background motion and start any sound only after a tap, because Safari and in-app browsers block audible autoplay.",
+        "Serve the page over HTTPS and avoid sandboxed iframes and blob-only origins, since getUserMedia and motion events fail there. Use feature detection with a WebGL2 or 2D canvas fallback in case WebGPU is missing on older iOS.",
+        "Saving images from inside in-app browsers is not confirmed by any source read here. Plan for long-press to save an ordinary img tag, and test on a real iPhone and Android phone opened from a story link sticker, bio link and X post.",
+        "WebGL status inside Instagram's own in-app browser was not confirmed by any source read here, so test it on a device before relying on it for the main visual."
+      ],
+      "verified": true
+    }
+  ],
+  "failed": []
+}

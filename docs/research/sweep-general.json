@@ -1,0 +1,1983 @@
+{
+  "angles": [
+    {
+      "angle": "classics",
+      "findings": [
+        {
+          "claim": "Zombo.com (1999) is a single intro page that parodies Flash intro screens and never delivers content. The joke is the empty promise: it says anything is possible and then shows nothing more.",
+          "evidence": "Wikipedia: Joshua Levine registered the domain on Oct 10, 1999; one long intro page ends with a newsletter invitation. Webiano: 'The waiting is the destination.' Payoff never arrives, so the visitor decides when the joke has landed.",
+          "source_url": "https://en.wikipedia.org/wiki/Zombo.com",
+          "confidence": "high",
+          "verdict": "confirmed",
+          "verdict_note": "Wikipedia confirms the 10 Oct 1999 registration by Joshua Levine and the long intro page ending in a newsletter invitation. Webiano has 'The waiting is the destination' and the Flash-intro parody. 'Empty promise' is editorial."
+        },
+        {
+          "claim": "Zombo.com was passed on as a bare link with no explanation. The confusion was part of the delivery, so recipients discovered the joke themselves.",
+          "evidence": "Webiano (opened): 'A bare link with no explanation was enough' and 'The confusion was part of the delivery mechanism'. Joel Veitch's 2003 Guardian quote calls it his least useful website.",
+          "source_url": "https://webiano.digital/zombo-com-made-a-loading-screen-into-an-internet-legend/",
+          "confidence": "medium",
+          "verdict": "partly",
+          "verdict_note": "'The confusion was part of the delivery mechanism' is present. 'A bare link with no explanation was enough' is absent; the article says only 'Someone could send a link with no explanation'. Veitch's 'least useful website' quote is not in the article."
+        },
+        {
+          "claim": "Pointer Pointer (2012, by Amsterdam studio Moniker) reacts to the cursor: rest it, and after about a second a photo loads of a real person pointing at that spot. The short pause is deliberate and makes each match feel earned.",
+          "evidence": "boringwebsites.blog (opened): 'About a second after the cursor stops moving'; photos are candid snapshots; no login, install or goal. Spread by word of mouth; a 2020 Hacker News repost passed 450 points.",
+          "source_url": "https://boringwebsites.blog/posts/pointer-pointer-the-website-that-points-at-your-cursor",
+          "confidence": "medium",
+          "verdict": "confirmed",
+          "verdict_note": "Exact quote absent, but 'leaves it still for a second' and 'not lag, it is staging' support the pause. Candid snapshots, Moniker (Amsterdam), 2012, word of mouth and the 2020 450-point HN repost are present."
+        },
+        {
+          "claim": "Hacker Typer turns each keypress into scrolling fake code, so the joke is instant: the visitor becomes a movie hacker on the first keystroke. Its creator is duiker101.",
+          "evidence": "Hacker News thread (opened), where the creator says the site is about 10 years old (a 2022 post, so roughly 2012). Commenters describe a child who 'knows it's not really him typing all that but still thinks it looks cool'. Sharing comes from school nostalgia and teachers using it in CS lessons. Other sources give 2011.",
+          "source_url": "https://news.ycombinator.com/item?id=32314952",
+          "confidence": "high",
+          "verdict": "confirmed",
+          "verdict_note": "Creator says 'It's been 10 years this last April' in an Aug 2022 post, so about 2012. The 'not really him typing' comment and the CS-teacher and school-nostalgia comments are all present."
+        },
+        {
+          "claim": "Staggering Beauty (2012, Google Creative Labs, George Michael Brower) puts a mock-serious epilepsy warning over a silly interaction where you shake a wiggly worm. The contrast between the grave warning and the harmless toy is the gag.",
+          "evidence": "Laughing Squid (opened): warning reads 'Those at risk of epileptic seizures should choose a different website.' Posted Aug 15, 2012. Jon Baken made the audio. Share buttons are present; the page gives no reasons for sharing.",
+          "source_url": "https://laughingsquid.com/staggering-beauty-a-website-for-folks-not-prone-to-epileptic-seizures/",
+          "confidence": "high",
+          "verdict": "confirmed",
+          "verdict_note": "Warning text, 15 Aug 2012 date, Jon Baken audio, Google Creative Labs / George Michael Brower credit, worm-shake interaction and absence of sharing reasons are all present. 'Mock-serious' and 'the gag' are editorial framing the source does not make."
+        },
+        {
+          "claim": "Jason Kottke coined 'single serving site' on Feb 15, 2008. The domain name states the premise and the page answers it in seconds, and readers spotted the repeated pattern across a list of examples.",
+          "evidence": "kottke.org (opened): 'Each site pays off almost instantly.' The 'New Bicycle' formula repeats, so 'the accumulation becomes the punchline'. Kottke later received about 400 emails from readers.",
+          "source_url": "https://kottke.org/08/02/single-serving-sites",
+          "confidence": "high",
+          "verdict": "partly",
+          "verdict_note": "Feb 15 2008 date, the New Bicycle pattern and 'like 400 emails' are present. The post does not claim to coin the term (it opens 'Lately I've noticed a pattern of people building'). 'Pays off almost instantly' and 'accumulation becomes the punchline' are absent."
+        },
+        {
+          "claim": "YoureTheManNowDog.com (2001, Max Goldberg) gives one silly line grand, over-the-top staging with a looping Sean Connery sound clip. The joke lands the moment the page loads and inspired YTMND.",
+          "evidence": "thehistoryoftheweb.com (opened): 'Time to payoff: Instant. The joke is delivered the moment the page loads, with no setup.' The article gives no spread timeline.",
+          "source_url": "https://thehistoryoftheweb.com/purple-obama-single-serving-websites/",
+          "confidence": "medium",
+          "verdict": "partly",
+          "verdict_note": "2001, Max Goldberg, the looping Connery soundbite and the YTMND follow-on are present. 'Time to payoff: Instant' and 'delivered the moment the page loads, with no setup' are absent; the article says nothing about payoff timing."
+        },
+        {
+          "claim": "BarackObamaIsYourNewBicycle.com (Matthew Honan, 2007-2008) generates a random nonsense good deed on each reload. Timing with the Obama campaign made it spread quickly.",
+          "evidence": "thehistoryoftheweb.com (opened): each reload produces a new line, such as 'Barack Obama warmed up your car for you'; spread 'like wildfire' during the campaign. Kottke then named the genre.",
+          "source_url": "https://thehistoryoftheweb.com/purple-obama-single-serving-websites/",
+          "confidence": "medium",
+          "verdict": "partly",
+          "verdict_note": "Honan, the random good deed per reload, 'Barack Obama warmed up your car for you', 'like wildfire' and Kottke naming the genre are present. The 2007-2008 dates are absent; the article says only 'first presidential campaign'."
+        },
+        {
+          "claim": "The Useless Pages (founded 1994 by Paul Phillips) was a list of pages its writers called 'egregiously useless', each with a funny description. It was praised and covered by the New York Times and Wired.",
+          "evidence": "Wikipedia (opened): Marc Andreessen called it 'One of the best sites on the Web'. It inspired imitators and a Yahoo category. The article does not quote the jokes, so how they landed is not confirmed.",
+          "source_url": "https://en.wikipedia.org/wiki/The_Useless_Pages",
+          "confidence": "medium",
+          "verdict": "partly",
+          "verdict_note": "Founded 1994 by Paul Phillips, 'egregiously useless', 'humorous descriptions', Andreessen's praise, imitators and Yahoo category are present. The NYT and Wired coverage is attributed to 'The Useless Web' in the same article, not to The Useless Pages."
+        },
+        {
+          "claim": "A 2012 Journal of Marketing Research paper (Berger and Milkman) found that high-arousal emotions such as awe, anger or anxiety make online content more viral, while low-arousal sadness makes it less so.",
+          "evidence": "Only the search excerpt was read; the DOI page returned HTTP 403. Excerpt: 'Content that evokes high-arousal positive (awe) or negative (anger or anxiety) emotions is more viral.' Based on New York Times articles plus lab experiments.",
+          "source_url": "https://journals.sagepub.com/doi/10.1509/jmr.10.0353",
+          "confidence": "low",
+          "verdict": "partly",
+          "verdict_note": "Paper exists (JMR 49(2), 192-205, 2012) and its abstract says low-arousal sadness is less viral; data are NYT articles plus experiments. Awe/anger/anxiety wording comes only from a third-party summary; SAGE, PhilPapers, Semantic Scholar and the PDF were unreadable."
+        },
+        {
+          "claim": "Sites like The Useless Web (2012 successor) are shared for curiosity, humor, nostalgia and creative freedom. This is editorial argument, not measured share data.",
+          "evidence": "uselessweb.org (opened): the article lists 'curiosity, humor, nostalgia, and creative freedom' as reasons for the appeal, and gives no share counts. Wikipedia on The Useless Web says it launched in 2012 as a successor.",
+          "source_url": "https://uselessweb.org/the-history-of-useless-internet-from-geocities-to-modern-absurdity/",
+          "confidence": "low",
+          "verdict": "partly",
+          "verdict_note": "The reasons list (curiosity, humor, nostalgia, creative freedom) and absence of share data are confirmed. 'Successor' and 2012 are not in the cited page ('Around the 2010s'). Wikipedia calls The Useless Web, launched 2012, a 'similar website', not a successor."
+        },
+        {
+          "claim": "Pointer Pointer and Zombo show that a joke can need no login, install or explanation. The page is the whole joke, and a bare link is enough to share it.",
+          "evidence": "boringwebsites.blog (opened) notes no login, install or goal for Pointer Pointer. Webiano (opened) says a bare link with no explanation was enough for Zombo.",
+          "source_url": "https://webiano.digital/zombo-com-made-a-loading-screen-into-an-internet-legend/",
+          "confidence": "medium",
+          "verdict": "partly",
+          "verdict_note": "Pointer Pointer's no login, install or goal is confirmed. Zombo's 'bare link ... was enough' is not in Webiano, which says only that someone could send a link with no explanation. Pointer Pointer spread by word of mouth, not bare links."
+        },
+        {
+          "claim": "Searches found no confirmed history for 'Cat Bounce', 'Is It Christmas' or 'Chip Cheese' as joke sites. These are left out rather than guessed.",
+          "evidence": "The search results for these names returned unrelated pages only (cat videos, a YouTube page with no launch date, unrelated cheese articles). No launch date, creator or traffic figures were found.",
+          "source_url": "https://www.youtube.com/watch?v=lR5fyir8RQI",
+          "confidence": "low",
+          "verdict": "partly",
+          "verdict_note": "Cited page is about Is It Christmas and gives no launch date or creator, so 'unrelated pages only' is wrong: a 2014 blog, a Webernaut review and xkcd 2236 (Dec 2019) cover it. Cat Bounce and Chip Cheese unchecked."
+        }
+      ],
+      "examples": [
+        {
+          "name": "Zombo.com",
+          "mechanic": "One long Flash-style intro that promises 'anything is possible' and never moves past it; the newsletter link leads to a 'ThankZ for your patience' non-event.",
+          "why_it_spread": "Bare link with no explanation; the confusion makes people discover the joke themselves.",
+          "year": "1999",
+          "url": "https://en.wikipedia.org/wiki/Zombo.com",
+          "reach": "Not confirmed"
+        },
+        {
+          "name": "Pointer Pointer",
+          "mechanic": "Rest the cursor; after about a second a photo of a real stranger pointing at it loads.",
+          "why_it_spread": "Warm and uncanny, with no login or install; word of mouth and press coverage.",
+          "year": "2012",
+          "url": "https://boringwebsites.blog/posts/pointer-pointer-the-website-that-points-at-your-cursor",
+          "reach": "2020 Hacker News repost passed 450 points"
+        },
+        {
+          "name": "Hacker Typer",
+          "mechanic": "Each keypress produces scrolling fake hacker code, with an instant visible payoff.",
+          "why_it_spread": "Lets anyone feel like a movie hacker; used for pranks, school memories and teaching.",
+          "year": "c. 2011-2012",
+          "url": "https://news.ycombinator.com/item?id=32314952",
+          "reach": "Not confirmed"
+        },
+        {
+          "name": "Staggering Beauty",
+          "mechanic": "A mock-serious seizure warning followed by a shaking worm that you wiggle with a mouse.",
+          "why_it_spread": "The grave warning against a harmless toy is the gag; posted by Laughing Squid.",
+          "year": "2012",
+          "url": "https://laughingsquid.com/staggering-beauty-a-website-for-folks-not-prone-to-epileptic-seizures/",
+          "reach": "Not confirmed"
+        },
+        {
+          "name": "Barack Obama Is Your New Bicycle",
+          "mechanic": "Each reload prints a new absurd good deed by Obama.",
+          "why_it_spread": "Timed with the 2008 campaign; the repeated pattern invites sharing the next one.",
+          "year": "2008",
+          "url": "https://thehistoryoftheweb.com/purple-obama-single-serving-websites/",
+          "reach": "Spread 'like wildfire' per source; no number"
+        },
+        {
+          "name": "YoureTheManNowDog.com",
+          "mechanic": "One line from Finding Forrester, staged with 3D text and a looping Connery clip.",
+          "why_it_spread": "Grand staging of one silly line; it inspired YTMND.",
+          "year": "2001",
+          "url": "https://thehistoryoftheweb.com/purple-obama-single-serving-websites/",
+          "reach": "Not confirmed"
+        },
+        {
+          "name": "The Useless Pages",
+          "mechanic": "A list of links to pages called 'egregiously useless', each with a funny description.",
+          "why_it_spread": "Praised by Marc Andreessen; covered by the NYT and Wired; many imitators.",
+          "year": "1994",
+          "url": "https://en.wikipedia.org/wiki/The_Useless_Pages",
+          "reach": "Not confirmed"
+        },
+        {
+          "name": "Purple.com",
+          "mechanic": "A purple background with no links; the oldest known single-serving site.",
+          "why_it_spread": "The Wikipedia article does not say why it caught on.",
+          "year": "1994",
+          "url": "https://en.wikipedia.org/wiki/Single-serving_site",
+          "reach": "Not confirmed"
+        },
+        {
+          "name": "Single-serving site (genre)",
+          "mechanic": "The domain name states the premise and the page answers it in seconds.",
+          "why_it_spread": "Quick to click and understand; reader submissions fed the list.",
+          "year": "2008",
+          "url": "https://kottke.org/08/02/single-serving-sites",
+          "reach": "About 400 reader emails per Kottke's update"
+        }
+      ],
+      "takeaways": [
+        "Pay off within seconds of the first load. Every example that spread (Hacker Typer, Pointer Pointer, the Obama bicycle, YoureTheManNowDog) reveals its joke immediately or within about a second; Zombo's never-arriving payoff is the exception, and it works only because it is a deliberate parody.",
+        "Make the premise the whole joke, stated in the title or first line, so a bare link needs no explanation. Zombo and Pointer Pointer were passed on as bare links.",
+        "Make the page respond to the viewer (keystrokes, cursor position, a shake) so the visitor is the subject and wants to show someone. Hacker Typer and Pointer Pointer work this way.",
+        "Use a mock-serious frame over a trivial interaction (Staggering Beauty's warning, Zombo's grand voiceover). The contrast is the gag, and a deliberate pause before the reveal makes the payoff feel earned (Pointer Pointer).",
+        "Randomise output on each reload so people send it again to compare, and tie the premise to something current if you can (Obama bicycle was timed with the 2008 campaign). Sources offer no measured share data, so treat these as observed patterns, not proven causes.",
+        "Keep it zero-friction: no login, install or explanation. Confidence is low on the emotion-sharing study (Berger and Milkman), which was read only through a search excerpt, so do not build the page on it alone."
+      ],
+      "verified": true
+    },
+    {
+      "angle": "recent",
+      "findings": [
+        {
+          "claim": "The Password Game launched on neal.fun on June 27, 2023, after about two months of development. Its launch tweet was retweeted over 11,000 times on day one, and the site passed 1 million visits that day. It reached over 10 million visits by October 2023.",
+          "evidence": "Wikipedia article: development began late April 2023 and took about two months; launch June 27, 2023; tweet over 11,000 retweets after day one; site over 1 million visits in that time; over 10 million visits by October 2023.",
+          "source_url": "https://en.wikipedia.org/wiki/The_Password_Game",
+          "confidence": "high",
+          "verdict": "partly",
+          "verdict_note": "Launch date, two months of development and 10M visits by October 2023 confirmed. Wikipedia says the 11,000 retweets and 1M visits came after the first day, not on day one."
+        },
+        {
+          "claim": "The Password Game spreads through escalating absurd rules that players share as a 'how far I got' or rage story. Some players announced they had beaten it.",
+          "evidence": "Wikipedia: people shared how far they got, others cursed the developer, and some announced they had beaten it. The sixteenth rule (find the best chess move) was the hardest and made some reviewers give up. Sources credit the absurd gameplay and its commentary on password creation.",
+          "source_url": "https://en.wikipedia.org/wiki/The_Password_Game",
+          "confidence": "high",
+          "verdict": "partly",
+          "verdict_note": "Wikipedia confirms players posting how far they got, players announcing they beat it, and rule 16 making reviewers give up. The fetched article does not mention rage posts, cursing the developer, or commentary on password creation."
+        },
+        {
+          "claim": "Infinite Craft's web version launched January 31, 2024. Players combine two elements, and an LLM generates new results. The first player to find each element gets a 'First Discovery' label.",
+          "evidence": "Wikipedia: starts from water, fire, wind and earth; combines two at a time; the game checks its database for existing pairs and the AI generates new results; first discoverer sees 'First Discovery'. Llama 2 and Mistral are named as the models.",
+          "source_url": "https://en.wikipedia.org/wiki/Infinite_Craft",
+          "confidence": "high",
+          "verdict": "confirmed",
+          "verdict_note": "Wikipedia confirms the January 31, 2024 web launch, the water, fire, wind and earth start, Llama 2 and Mistral as models, and the First Discovery label."
+        },
+        {
+          "claim": "Infinite Craft's reach figures are mostly self-reported by the creator: over 30,000 views in its first month, and over 300 million recipes reportedly created per day. No total element count is given.",
+          "evidence": "Wikipedia cites Agarwal reporting over thirty thousand views in the first month and reports over 300 million recipes created each day. The article gives no total element count.",
+          "source_url": "https://en.wikipedia.org/wiki/Infinite_Craft",
+          "confidence": "medium",
+          "verdict": "confirmed",
+          "verdict_note": "Wikipedia attributes the 30,000 first-month views and 300 million daily recipes to Agarwal. It gives no total element count and calls the game potentially infinite."
+        },
+        {
+          "claim": "Stimulation Clicker (released January 6, 2025) is a click-upgrade game about overstimulation. Upgrades include DVD logos, Subway Surfers footage and Duolingo questions. Progress cannot be saved. Reviewers at Engadget, Polygon, The Atlantic and PC Gamer praised it as commentary, but no player counts are published.",
+          "evidence": "Wikipedia: release date January 6, 2025; upgrades include true crime podcast, Subway Surfers footage, Duolingo questions, DVD logos; progress cannot be saved; Engadget called it 'funny, bruising commentary'; Polygon 'terrifying art project'; The Atlantic 'a remarkable rendering'; article reports no player counts.",
+          "source_url": "https://en.wikipedia.org/wiki/Stimulation_Clicker",
+          "confidence": "high",
+          "verdict": "confirmed",
+          "verdict_note": "Wikipedia confirms the January 6, 2025 release, the listed upgrades, no saved progress, and praise from Engadget, Polygon, The Atlantic and PC Gamer. PC Gamer's praise is qualified. No player counts."
+        },
+        {
+          "claim": "Internet Roadtrip (launched May 6, 2025) is a crowd-steered Google Street View car. Players vote every 3 to 10 seconds on direction, horn or radio. Peak concurrent players were about 2,500, and an estimated 15,000+ daily users.",
+          "evidence": "Wikipedia: launch May 6, 2025; players vote every 3 to 10 seconds on direction, horn or radio; the car moves through Google Street View at about 3 mph; highest concurrent count around 2,500; website estimated at 'upwards of 15,000 daily active users'.",
+          "source_url": "https://en.wikipedia.org/wiki/Internet_Roadtrip",
+          "confidence": "medium",
+          "verdict": "confirmed",
+          "verdict_note": "Wikipedia confirms the May 6, 2025 launch, voting every 3 to 10 seconds, about 3 mph, peak around 2,500 concurrent, and 'upwards of 15,000' daily users, which is an estimate."
+        },
+        {
+          "claim": "Internet Roadtrip's virality came from a real-world tie-in. Players steering through Maine tuned in to Bowdoin's student station WBOR, taking it from about 100 online listeners to a few thousand, and the station added server capacity.",
+          "evidence": "Bowdoin news: WBOR went from about 100 online listeners to 'a few thousand' during the surge; the car was traveling through Maine when listeners tuned in; the station increased server capacity. WBUR confirms the station manager traced the surge to the game.",
+          "source_url": "https://www.bowdoin.edu/news/2025/07/internet-road-trip-game-directs-thousands-of-listeners-to-bowdoins-wbor.html",
+          "confidence": "high",
+          "verdict": "partly",
+          "verdict_note": "Bowdoin confirms the 100-to-a-few-thousand listener rise, the server upgrade and the Maine route. But Wikipedia cites a 100-fold rise, and the sources show a station surge, not the game's overall virality."
+        },
+        {
+          "claim": "Pet The Horse (developer zubu, announced November 25, 2026) is a free browser game where you pet up to six horses with a mouse or touch. Its launch post passed 40,000 likes, but no play counts were reported.",
+          "evidence": "Dexerto: developer zubu, a Japanese developer; the announcement was posted on X on November 25, 2026, and the developer's post had over 40,000 likes; the game allows petting six horses by mouse or touch. It is a follow-up to the Cat Petting Simulator.",
+          "source_url": "https://www.dexerto.com/gaming/viral-browser-game-lets-you-give-horses-nose-rubs-and-ear-scratches-3431471/",
+          "confidence": "medium",
+          "verdict": "confirmed",
+          "verdict_note": "Dexerto confirms the zubu developer, the November 25, 2026 X post with over 40k likes, six horses by mouse or touch, the free play and the Cat Petting Simulator follow-up. No play counts are reported."
+        },
+        {
+          "claim": "Zombo.com (launched October 10, 1999) spread through press and creator-community recognition, not through a built-in mechanic. Coverage came from The Guardian and PC World, and xkcd and The Oatmeal referenced it. The Wikipedia entry does not describe a word-of-mouth mechanism.",
+          "evidence": "Wikipedia: launched October 10, 1999, by Joshua Levine; parodies Flash intro pages; outlets including The Guardian and PC World wrote about it; xkcd and The Oatmeal referenced it; the article does not describe word-of-mouth or forum distribution.",
+          "source_url": "https://en.wikipedia.org/wiki/Zombo.com",
+          "confidence": "high",
+          "verdict": "confirmed",
+          "verdict_note": "Wikipedia confirms the 1999 launch by Joshua Levine, coverage in The Guardian and PC World, and references from xkcd and The Oatmeal. Body names Guardian Australia; references cite The Guardian. It does not describe word-of-mouth or forum distribution."
+        },
+        {
+          "claim": "Zombo.com's spread came from media and webcomic references. Its meme value is a single gag, not a repeatable shareable outcome. A 2026 domain sale briefly redirected it and a new owner redesigned it.",
+          "evidence": "Wikipedia: outlets and webcomics referenced it; 2021 HTML5 rebuild after Flash ended; February 2026 domain briefly redirected to a for-sale page, then a new owner redesigned the site.",
+          "source_url": "https://en.wikipedia.org/wiki/Zombo.com",
+          "confidence": "medium",
+          "verdict": "partly",
+          "verdict_note": "The February 2026 redirect to a for-sale page and the new owner's redesign are confirmed, as are the media and webcomic references. 'Single gag, not a repeatable outcome' is an inference the source does not state."
+        },
+        {
+          "claim": "Neal Agarwal's games spread through the creator's own social launch posts, then through streamers, YouTube speedruns and TikTok clips. Those channels, not email or forum links, were the main spread path for the Password Game.",
+          "evidence": "Search summary of How It Spread case page (page itself returned HTTP 402, not opened): launch tweet drew strong engagement; speedruns on YouTube from early July 2023; Kitboga collaboration; TikTok clips. Wikipedia confirms the launch tweet and 10 million visits.",
+          "source_url": "https://en.wikipedia.org/wiki/The_Password_Game",
+          "confidence": "medium",
+          "verdict": "partly",
+          "verdict_note": "Wikipedia omits speedruns, streamers, TikTok and Kitboga; How It Spread returned HTTP 402. Search found Know Your Meme citing social media and streamers, Kitboga and speedruns only indirectly, no TikTok, and nothing on email or forum routes."
+        },
+        {
+          "claim": "Neal Agarwal did not reveal the Password Game's rules in advance. He asked his audience to suggest rules in May 2023 before launch, which built pre-launch buzz.",
+          "evidence": "Search summary citing How It Spread: Agarwal asked users to suggest rules for a password game he was developing in May 2023, then previewed it on X. Not confirmed in the fetched Wikipedia article.",
+          "source_url": "https://howitspread.com/cases/the-password-game",
+          "confidence": "low",
+          "verdict": "partly",
+          "verdict_note": "The May 23, 2023 X post asking followers for rule ideas is confirmed, and it drew about 8M views. 'Did not reveal the rules in advance' is unsupported: a secondary summary says he previewed the rules on X."
+        },
+        {
+          "claim": "Post-2023 viral toys are judged on what people do with them: a shared outcome score (how far you got), a visible crowd (votes, concurrent players), or a result others can react to (Infinite Craft discoveries, Internet Roadtrip radio).",
+          "evidence": "Across the sources above: Password Game players posted how far they got; Infinite Craft gives a 'First Discovery' label; Internet Roadtrip shows concurrent players and drove a radio station's audience. This is an inference from these cases, not a measured result.",
+          "source_url": "https://en.wikipedia.org/wiki/Internet_Roadtrip",
+          "confidence": "medium",
+          "verdict": "partly",
+          "verdict_note": "Three cases confirmed: Password Game 'how far' posts, Infinite Craft's First Discovery, Internet Roadtrip's crowd and radio. The general rule is an inference; Stimulation Clicker (2025) shows press praise with no shared outcome or crowd."
+        }
+      ],
+      "examples": [
+        {
+          "name": "The Password Game (neal.fun, June 2023)",
+          "mechanic": "Form a password; each new rule breaks the earlier ones. The 16th rule asks for the best chess move.",
+          "reach": "Over 1M visits on day one; 10M+ visits by October 2023 (Wikipedia)",
+          "why_it_spread": "Absurd escalation, a shareable 'how far did you get' story, and speedruns and streamers."
+        },
+        {
+          "name": "Infinite Craft (neal.fun, Jan 31, 2024)",
+          "mechanic": "Combine two elements to make a new one; an LLM invents results; the first finder gets a 'First Discovery' label.",
+          "reach": "30,000+ views in first month (creator-reported); 300M+ recipes per day (creator-reported)",
+          "why_it_spread": "Endless discovery, shared surprising combinations, and a name on each first find."
+        },
+        {
+          "name": "Stimulation Clicker (neal.fun, Jan 6, 2025)",
+          "mechanic": "Click to earn points, then buy upgrades like DVD logos, Subway Surfers footage and Duolingo questions. Progress is not saved.",
+          "reach": "No player counts published (Wikipedia)",
+          "why_it_spread": "Funny and bruising satire of online overstimulation, covered by Engadget, Polygon and The Atlantic."
+        },
+        {
+          "name": "Internet Roadtrip (neal.fun, May 6, 2025)",
+          "mechanic": "A crowd votes every 3 to 10 seconds to steer a Street View car, or honks or changes the radio.",
+          "reach": "Peak about 2,500 concurrent; up to 15,000 daily users (estimate, Wikipedia)",
+          "why_it_spread": "Shared group story; the car steered toward WBOR, and listeners drove the station's traffic up."
+        },
+        {
+          "name": "Pet The Horse (zubu, Nov 2026)",
+          "mechanic": "Pet up to six horses by mouse or touch; a night mode moves the horse to a stable.",
+          "reach": "Launch post over 40,000 likes (Dexerto)",
+          "why_it_spread": "Cozy, wholesome, shareable clip; follows the earlier Cat Petting Simulator."
+        },
+        {
+          "name": "Zombo.com (Oct 1999)",
+          "mechanic": "A single parody page of an endless Flash intro ending in a newsletter sign-up prompt.",
+          "reach": "Press coverage from The Guardian and PC World; referenced by xkcd and The Oatmeal (Wikipedia)",
+          "why_it_spread": "A one-line gag people passed on in forums, email and press; a single joke, not a repeatable outcome."
+        }
+      ],
+      "takeaways": [
+        "Build one short loop with a visible escalation (rules, upgrades, discoveries) and a moment people can screenshot or describe: The Password Game's rule-breaking and Stimulation Clicker's end credits both worked this way.",
+        "Make the outcome shareable: a 'how far did you get' number, a first-discovery label, or a crowd count gives people something to post. Passive pages don't do this.",
+        "Pre-announce or preview the page on your own social account before launch. Password Game's launch tweet drew the strongest early engagement, and the rule-suggestion teaser built buzz.",
+        "Keep it free, with no login and no saved progress, so friends can try it in one click. Stimulation Clicker and Pet The Horse are both free, browser-only pages.",
+        "Plan for a real-world hook, not only a clever mechanic. Internet Roadtrip's WBOR tie-in shows a shared experience can reach people beyond the game's own audience.",
+        "Reach numbers in this research are mostly creator-reported, press or fan-wiki figures. Treat view counts as directional and measure your own page with analytics from day one."
+      ],
+      "verified": true
+    },
+    {
+      "angle": "personalised",
+      "findings": [
+        {
+          "claim": "The Pudding's 'How Bad Is Your Streaming Music?' asks the user to log in with Spotify or Apple Music, then returns a hyphenated verdict label (e.g. 'tay-tay-fangirl-cabincore-trendy-middle-part bad') built from the user's artist, album, genre and track data.",
+          "evidence": "Page says it creates a one-time code to read top songs and tracks; verdict combines a database of jokes with the user's data. Creators describe it as satirical and 'does not use real artificial intelligence'.",
+          "source_url": "https://pudding.cool/2021/10/judge-my-music/",
+          "confidence": "high",
+          "verdict": "partly",
+          "verdict_note": "Login, one-time code, artist/album/genre/track inputs, joke database and 'does not use real artificial intelligence' confirmed. Hyphenated label format is not shown on the page; only a sibling 2020 project's quote shows it."
+        },
+        {
+          "claim": "The Pudding states the tool does not save any Spotify or Apple Music data, and access ends when the user returns; users can revoke it in Spotify's app settings.",
+          "evidence": "Privacy section of the project page: 'This project does not save any Spotify or Apple Music data.' and 'That access goes away until you come back.'",
+          "source_url": "https://pudding.cool/2021/10/judge-my-music/",
+          "confidence": "high",
+          "verdict": "confirmed",
+          "verdict_note": "Verbatim: 'does not save any Spotify or Apple Music data' and 'That access goes away until you come back.' Revocation is on the third-party app page, under the 'Bad Music' entry."
+        },
+        {
+          "claim": "The original Spotify roast went viral in late 2020 through users posting results on Twitter, but the page gives no user counts. The creator reported frequent crashes from the surge of users.",
+          "evidence": "Wikipedia: project written up Dec 2020 with press around Dec 22-23, 2020; 'It went viral in 2020 as users posted their results on social media'; Matt Daniels 'reported frequent crashes due to the influx of users'.",
+          "source_url": "https://en.wikipedia.org/wiki/How_Bad_Is_Your_Spotify%3F",
+          "confidence": "medium",
+          "verdict": "confirmed",
+          "verdict_note": "Wikipedia says 'went viral in 2020' via Twitter. The Dec 22-23, 2020 reference dates support late-2020 timing. No user counts. Frequent crashes from Matt Daniels quoted."
+        },
+        {
+          "claim": "The Pudding distributes its project through its own social accounts, Patreon, a newsletter and RSS, so the first audience came from an existing publication.",
+          "evidence": "Page says it is shared via Facebook, Twitter, Instagram, Patreon, a newsletter and an RSS feed.",
+          "source_url": "https://pudding.cool/2021/10/judge-my-music/",
+          "confidence": "medium",
+          "verdict": "partly",
+          "verdict_note": "Channels confirmed: Facebook, Twitter, Instagram, Patreon, newsletter, RSS. The page says nothing about where the first audience came from, so the causal 'so' is unsourced."
+        },
+        {
+          "claim": "'Meet My Audio Twin' accepts a screenshot of a Spotify Wrapped card or manually typed card details, and matches on country, age, zodiac sign and top artists. Its builder made it in a couple of hours during finals week.",
+          "evidence": "NBC Chicago: users 'submit a screenshot of their Wrapped card or enter its details manually'; matching 'compares country, age, zodiac sign, and top artists'; builder says it took 'a couple of hours'.",
+          "source_url": "https://www.nbcchicago.com/entertainment/entertainment-news/find-your-spotify-wrapped-audio-twin-college-student-built-viral-website/4025242/",
+          "confidence": "high",
+          "verdict": "confirmed",
+          "verdict_note": "NBC: 'a couple of hours' and 'finals week' verbatim. Matching on country, age, zodiac sign and top artists ('compares details like...'). Screenshot or manual entry accepted."
+        },
+        {
+          "claim": "Meet My Audio Twin spread after its builder posted the link on X on Dec 2; traffic grew fast and the site crashed, and the builder made live changes to handle the load.",
+          "evidence": "NBC Chicago: 'Traffic rate: more than 1,200 per minute'; 'the site crashed'; changes made 'in real time'. Figures are as reported by the builder/article: about 900,000 visitors and 350,000+ card submissions from 170+ countries as of Dec 5.",
+          "source_url": "https://www.nbcchicago.com/entertainment/entertainment-news/find-your-spotify-wrapped-audio-twin-college-student-built-viral-website/4025242/",
+          "confidence": "medium",
+          "verdict": "confirmed",
+          "verdict_note": "NBC: link shared on X on Wednesday, post dated Dec 2, 2026. '1,200 per minute', 'the site crashed', real-time changes. About 900,000 visitors and 350,000+ submissions as of Dec 5, builder-reported."
+        },
+        {
+          "claim": "Viral audio-twin attention was driven first by a user's X post that complained Wrapped matched users without revealing identity; that post reportedly had 1.2M views and 88,000 likes. A similar site said 95,000+ users had uploaded their information as of Dec 2.",
+          "evidence": "The Brief: the viral post 'had 1.2 million views and 88,000 likes'; the site 'claimed more than 95,000 Spotify users had uploaded their information as of December 2'. Both are self-reported.",
+          "source_url": "https://www.thebrief.news/en/standard/article/49657/spotifys-wrapped-pairs-you-with-a-strangers-taste-a-third-party-site-lets-you-reach-them",
+          "confidence": "medium",
+          "verdict": "confirmed",
+          "verdict_note": "The Brief: 1.2 million views and 88,000 likes; complaint about matching without revealing identity; similar site's 95,000+ figure as of Dec 2, self-reported. Body says 'users', takeaways say 'uploads'."
+        },
+        {
+          "claim": "Receiptify turns a user's top tracks into a downloadable receipt-style PNG. The user picks one month, six months or all-time, and the design is inspired by the @albumreceipts Instagram account.",
+          "evidence": "CMU Studio for Creative Inquiry page: 'Users pick a period (one month, six months, or all-time)... download the receipt as a PNG'; 'The site was used more than one million times during its first few months' (page's own claim). Scotsman notes the Instagram inspiration.",
+          "source_url": "https://studioforcreativeinquiry.org/project/receiptify",
+          "confidence": "high",
+          "verdict": "confirmed",
+          "verdict_note": "CMU page confirms one-month, six-month and all-time periods, PNG download, and the one-million-use claim. @albumreceipts inspiration is in the GitHub README and Music Feeds, not the CMU page."
+        },
+        {
+          "claim": "Spotify Wrapped's personal data was framed as a gift, and it was built to be posted to social feeds. Spotify said 60 million users shared Wrapped graphics in 2021 (cited via Forbes).",
+          "evidence": "Case study quotes Alex Bodman: 'We were giving people an interesting way to talk about themselves.' and 'In 2021, 60 million users shared their Wrapped graphics to social media.'",
+          "source_url": "https://marketingwithdave.com/case-study-how-spotify-wrapped-became-a-viral-phenomenon-and-when-it-backfired/",
+          "confidence": "medium",
+          "verdict": "confirmed",
+          "verdict_note": "Marketing with Dave: user data presented 'as a gift'; Bodman quote verbatim; '60 million users shared' attributed to Forbes citing Spotify; graphics 'ready to post'."
+        },
+        {
+          "claim": "The 2024 Wrapped backlash centred on an AI-generated podcast, a 'barebones' experience, dropped features and wrong data, such as artists in top songs that users had never played.",
+          "evidence": "Case study: users called it 'lazy' and 'barebones'; 'AI overkill' became common; top genres and Sound Town were dropped; some users saw artists they had not played.",
+          "source_url": "https://marketingwithdave.com/case-study-how-spotify-wrapped-became-a-viral-phenomenon-and-when-it-backfired/",
+          "confidence": "medium",
+          "verdict": "confirmed",
+          "verdict_note": "Case study covers AI-generated podcast criticism, 'AI overkill', 'barebones', dropped top genres and Sound Town, and artists users never played appearing in top songs."
+        },
+        {
+          "claim": "Essays on failed Wrapped copies list recurring reasons for failure: impersonal overviews, insights that are not interesting, raw numbers without context, weak share design, creepy or privacy-sensitive data, and generic annual videos.",
+          "evidence": "Author lists Tinder's Year in Swipe ('impersonal'), Apple Music Replay ('painfully drab'), Google's search data as privacy-sensitive, and YouTube Rewind discontinued in 2019 as 'out-of-touch and corny'.",
+          "source_url": "https://justinqytang.substack.com/p/the-spotify-wrapped-model-why-companies",
+          "confidence": "low",
+          "verdict": "partly",
+          "verdict_note": "One Substack essay, not several. Verbatim: Tinder 'impersonal', Replay 'painfully drab', Google data privacy, Rewind 'out-of-touch and corny' (ended 2019). 'Generic annual videos' is not a stated reason."
+        },
+        {
+          "claim": "Third-party apps that read Spotify data face access limits: Spotify's Developer Mode caps test users at 5 per app and requires the app owner to keep Premium, and extended Web API access is reserved for established, scalable use cases.",
+          "evidence": "Spotify blog: 'development mode will remain accessible for experimentation and personal use' and extended access 'will be reserved for apps with established, scalable, and impactful use cases' from May 15, 2025. Tech Buzz (secondary, Feb 2026): test users cut from 25 to 5, Premium required.",
+          "source_url": "https://developer.spotify.com/blog/2025-04-15-updating-the-criteria-for-web-api-extended-access",
+          "confidence": "high",
+          "verdict": "partly",
+          "verdict_note": "Spotify's April 2025 post confirms dev mode 'for experimentation and personal use' and the extended-access criteria, but gives no dev-mode limits. The 5-user cap and Premium rule appear in neither Spotify page checked; only the Tech Buzz source, which I could not check."
+        }
+      ],
+      "examples": [
+        {
+          "name": "How Bad Is Your Streaming Music? (The Pudding)",
+          "mechanic": "User logs in with Spotify or Apple Music via a one-time code; a satirical bot blends joke database entries with the user's artist, album and track data into a hyphenated verdict.",
+          "why_it_spread": "Verdict is a short, specific insult the user can screenshot; it was a parody of Spotify Wrapped and launched on a publication audience.",
+          "year": "2020-2021",
+          "url": "https://pudding.cool/2021/10/judge-my-music/"
+        },
+        {
+          "name": "Receiptify",
+          "mechanic": "Spotify sign-in, pick a time range; the top tracks are printed as a receipt and downloaded as a PNG to post.",
+          "why_it_spread": "The receipt is a familiar object that works as a shareable image; over a million uses in its first months (per the CMU page).",
+          "year": "2020",
+          "url": "https://studioforcreativeinquiry.org/project/receiptify"
+        },
+        {
+          "name": "Meet My Audio Twin",
+          "mechanic": "User uploads a Wrapped card screenshot or types its details; the site matches users on country, age, zodiac and top artists, with a 'wave' to connect.",
+          "why_it_spread": "It rode a complaint post about Wrapped's audio-twin feature; the builder shared it on X and the surge crashed the site.",
+          "year": "2024",
+          "url": "https://www.nbcchicago.com/entertainment/entertainment-news/find-your-spotify-wrapped-audio-twin-college-student-built-viral-website/4025242/"
+        },
+        {
+          "name": "Spotify Wrapped",
+          "mechanic": "Annual personal data recap with phone-ready graphics built for social posting and comparisons with friends.",
+          "why_it_spread": "Spotify said 60 million users shared Wrapped graphics in 2021, and the 2024 backlash shows how fast a weak year is punished.",
+          "year": "2016-2026",
+          "url": "https://marketingwithdave.com/case-study-how-spotify-wrapped-became-a-viral-phenomenon-and-when-it-backfired/"
+        },
+        {
+          "name": "Year in Swipe (Tinder) and Apple Music Replay (failed Wrapped copies)",
+          "mechanic": "Annual data recaps copying Wrapped's format with impersonal overviews or plain totals.",
+          "why_it_spread": "Per the essay, they did not spread: the insights were impersonal, uninteresting or drab, so people had no reason to post them.",
+          "year": "2020s",
+          "url": "https://justinqytang.substack.com/p/the-spotify-wrapped-model-why-companies"
+        }
+      ],
+      "takeaways": [
+        "Keep the input small and known to the user: one login or one pasted artifact (a screenshot or typed card) plus a manual fallback, as Meet My Audio Twin did. Strangers cannot be given Spotify API access in development mode.",
+        "Make the verdict a specific, quotable line plus one stat, and size the output card for a phone screen. Receiptify and The Pudding both produce a single image or label that is easy to post.",
+        "State the privacy policy on the page (for example 'this project does not save your data') and give a revoke path. Avoid data that reveals things users would be embarrassed about, which the failed-copy essays flag as creepy.",
+        "Plan for a traffic spike before posting: the audio-twin site crashed at about 1,200 visits per minute. Keep the page static or cached, and have a fallback if it goes down.",
+        "Be upfront about the joke: The Pudding calls its verdict satirical and not real AI, while Wrapped 2024 was criticised for AI overuse. Make the 'AI' part of the bit, not a claim the output cannot back up.",
+        "Evidence on what makes a result card spread is thin and mostly anecdotal, with no controlled studies found. Treat the traffic figures here as self-reported, and test the build with a small group before the public post."
+      ],
+      "verified": true
+    },
+    {
+      "angle": "humor-science",
+      "findings": [
+        {
+          "claim": "Benign violation theory: humor arises when a situation is perceived as both a violation and benign. In McGraw et al.'s work, severe events become funnier with psychological distance, while mild events lose humor when distant. The authors call this a 'sweet spot'.",
+          "evidence": "Psychological Science press release summarizing five McGraw et al. studies (time, social distance, hypotheticality, physical distance). Participant counts are not reported in the release.",
+          "source_url": "https://www.psychologicalscience.org/news/releases/too-soon-too-late-psychological-distance-matters-when-it-comes-to-humor.html",
+          "confidence": "high",
+          "verdict": "confirmed",
+          "verdict_note": "Release states benign-violation framing, severe events funnier with distance, mild ones 'not funny anymore' when distant, and 'a real sweet spot'. It reports no participant counts, as the claim says."
+        },
+        {
+          "claim": "Framing a disturbing image as digitally altered (hypothetical) made participants rate it funnier. The same image was less funny when believed real.",
+          "evidence": "Same press release, study 4 (undergraduates, HuRL lab). Study 5 found the disturbing image funnier when it appeared far away.",
+          "source_url": "https://www.psychologicalscience.org/news/releases/too-soon-too-late-psychological-distance-matters-when-it-comes-to-humor.html",
+          "confidence": "high",
+          "verdict": "partly",
+          "verdict_note": "Study 4 and 5 match: the disturbing image was rated funnier when told it was fake, and funnier far away. 'Less funny when real' is only implied; the release says the less disturbing image was funnier when real."
+        },
+        {
+          "claim": "Humor requires a violation perceived as benign. Power asymmetry matters: a joke-teller with more power may misjudge how a joke lands with a lower-power listener, so offense can result.",
+          "evidence": "Conceptual paper, no original data. It cites Knegtmans et al. (2018), where high-power participants rated offensive jokes as less offensive and less funny.",
+          "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6593112/",
+          "confidence": "medium",
+          "verdict": "partly",
+          "verdict_note": "Paper is conceptual with no data, and it argues power matters for misjudged jokes. Knegtmans wording is 'less likely to rate jokes as... offensive', not 'rated offensive jokes as less offensive'."
+        },
+        {
+          "claim": "Participants were more likely to share humorous short clips by email and social media, but not face-to-face. This is a small lab-based result (40 and 48 participants).",
+          "evidence": "Table 2 coefficients: social media 0.29** (study 1), 0.22*** (study 2); face-to-face 0.12, not significant. Authors suggest short videos are easier to share electronically.",
+          "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12360045/",
+          "confidence": "medium",
+          "verdict": "confirmed",
+          "verdict_note": "Table 2 matches: social media 0.29** (study 1) and 0.22*** (study 2); face-to-face 0.12, not significant in either. Study 2 analysed 48, but its sharing analyses used n=47."
+        },
+        {
+          "claim": "The idea that people share humor to look witty is a hypothesis, not a tested result.",
+          "evidence": "Authors say self-image motives were not measured directly; the brain-activity findings do not establish them.",
+          "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12360045/",
+          "confidence": "medium",
+          "verdict": "confirmed",
+          "verdict_note": "Authors say self-image, wit, impression management and status were not measured directly. They treat these motives as theoretical and say the brain data cannot establish them."
+        },
+        {
+          "claim": "Pauses before high-surprise punchlines were longer: 1.37 s versus 1.01 s for low-surprise pairs, a 35.6% increase. Pause length correlated with audience appreciation (partial r = 0.36).",
+          "evidence": "Analysis of 828 Chinese stand-up performances. Preprint, not peer-reviewed, and correlational.",
+          "source_url": "https://arxiv.org/html/2605.00143v1",
+          "confidence": "medium",
+          "verdict": "confirmed",
+          "verdict_note": "1.37 vs 1.01 s, 35.6%, partial r = 0.36 controlling for performance duration (p<0.001), 828 performances and a correlational design all match. 'Preprint' is inferred from the arXiv header only."
+        },
+        {
+          "claim": "Pointer Pointer's deliberate pause before each reveal is central to its effect: it 'sells the illusion of a search'. The site's humor is described as 'warm rather than smug'.",
+          "evidence": "Secondary blog analysis. It attributes spread to low barrier (no install or sign-in), 'best useless websites' lists, and a 2020 Hacker News repost passing 450 points.",
+          "source_url": "https://boringwebsites.blog/posts/pointer-pointer-the-website-that-points-at-your-cursor",
+          "confidence": "medium",
+          "verdict": "confirmed",
+          "verdict_note": "Blog quotes 'sells the illusion of a search', 'warm rather than smug', no install or sign-in, 'best useless websites' lists, and the 2020 Hacker News repost passing 450 points."
+        },
+        {
+          "claim": "Cow Clicker, a satirical Facebook game built in about three days, reached over 50,000 players by September 2010. Its viral loop used friend-based clicks and news feed posts.",
+          "evidence": "Wikipedia summary citing launch details, player count and mechanics. Secondary source; primary Bogost sources were not confirmed.",
+          "source_url": "https://en.wikipedia.org/wiki/Cow_Clicker",
+          "confidence": "medium",
+          "verdict": "partly",
+          "verdict_note": "Satire, Facebook game, 50,000+ players by September 2010, friend clicks and news feed posts all confirmed. Source says only the bulk of the code was written in three days, for an NYU seminar."
+        },
+        {
+          "claim": "Cow Clicker's 'Cowpocalypse' ended on September 7, 2011: the countdown expired after about $700 of paid extensions, and the cows were replaced by blank spaces. Players took part in the joke.",
+          "evidence": "Wikipedia article on Cow Clicker, cowpocalypse section.",
+          "source_url": "https://en.wikipedia.org/wiki/Cow_Clicker",
+          "confidence": "medium",
+          "verdict": "confirmed",
+          "verdict_note": "Wikipedia: after $700 of extensions the countdown expired on the evening of September 7, 2011, and cows were replaced by blank spaces. Players paid and clicked; no participant count is given."
+        },
+        {
+          "claim": "Reddit's The Button (April 1 to June 5, 2015) was a one-button shared-countdown experiment: each account could press once, and the timer reset for everyone. It logged 1,008,316 accounts.",
+          "evidence": "Wikipedia summary. The shared stake and single-press rule drove the talk; it is not a formal study.",
+          "source_url": "https://en.wikipedia.org/wiki/The_Button_(Reddit)",
+          "confidence": "medium",
+          "verdict": "confirmed",
+          "verdict_note": "Dates, one press per account, reset for everyone, and 1,008,316 accounts (infobox) match. Wikipedia calls it a 'meta-game and social experiment', not 'not a formal study'."
+        },
+        {
+          "claim": "Not found: no source opened in this run supports a claim about cross-cultural joke comprehension, relief or superiority theory, or processing fluency.",
+          "evidence": "Searches returned relevant titles, but the PDF fetches failed or returned unreadable binary (McGraw & Warren 2014 PDF, integrative review PDF) or a 403 (ResearchGate). Those claims are left out.",
+          "source_url": "https://leeds-faculty.colorado.edu/mcgrawp/pdf/warren.barsky.mcgraw.inpress.pdf",
+          "confidence": "low",
+          "verdict": "refuted",
+          "verdict_note": "Cross-cultural part is contradicted: PMC6593112, opened in this run, says cultural differences may shape what is perceived as humorous (conceptual, no data). Relief and fluency are absent; Leeds PDF is unreadable."
+        }
+      ],
+      "examples": [
+        {
+          "name": "Pointer Pointer",
+          "mechanic": "Cursor-tracking site. A photo of a person's finger lands on the cursor after a deliberate short pause, which makes the reveal feel like a search.",
+          "reach": "Spread through 'useless websites' lists and a 2020 Hacker News repost passing 450 points; Fast Company called it an internet sensation.",
+          "why_it_spread": "Zero friction (no install, sign-in or win), warm humor about ordinary people, and a built-in delay that lets the reveal land.",
+          "url": "https://boringwebsites.blog/posts/pointer-pointer-the-website-that-points-at-your-cursor",
+          "year": "2012"
+        },
+        {
+          "name": "Cow Clicker",
+          "mechanic": "Facebook incremental game satirizing FarmVille-style games. Clicks were rationed to one every six hours, and friends' cows and news feed posts drove growth.",
+          "reach": "Over 50,000 players by September 2010, which surprised its creator. The 2011 Cowpocalypse ended with blank spaces where the cows had been.",
+          "why_it_spread": "The satire was legible to players, who shared it as protest, and the social mechanics pushed it into feeds.",
+          "url": "https://en.wikipedia.org/wiki/Cow_Clicker",
+          "year": "2010"
+        },
+        {
+          "name": "The Button (Reddit)",
+          "mechanic": "A single shared 60-second countdown. Any press resets it for everyone, and each account gets one press.",
+          "reach": "1,008,316 accounts logged presses over about two months, ending when the timer expired with no press.",
+          "why_it_spread": "Scarcity and a shared stake turned one button into a conversation; the single-press rule made each choice count.",
+          "url": "https://en.wikipedia.org/wiki/The_Button_(Reddit)",
+          "year": "2015"
+        }
+      ],
+      "takeaways": [
+        "Set the premise at a 'sweet spot' of distance: keep the stakes mild or framed as fake, hypothetical or far away. Severe, real stakes lose their humor, per the McGraw et al. press release.",
+        "Frame the edgy content as obviously not real (a bit, a simulation, a 'digitally altered' joke). The hypothetical framing made the disturbing image funnier in the same study.",
+        "Aim the joke at the powerful or at yourself, not at a lower-status target. This rests on a conceptual paper with no numbers, so treat it as a design rule, not a measured effect.",
+        "Add a deliberate short pause before the reveal. The 35.6% longer pause before high-surprise content is from a preprint and is correlational, so test it on a few people before relying on it.",
+        "Design for sharing: a short result that a person can screenshot or send. Short clips were shared more by social media and email than face to face. The self-image motive for sharing is only a hypothesis.",
+        "Use one shared mechanic that gives everyone a stake (a single shared countdown, or a rationed click that friends can influence). Cow Clicker and The Button spread through the stake, not the code."
+      ],
+      "verified": true
+    },
+    {
+      "angle": "sharing-psychology",
+      "findings": [
+        {
+          "claim": "Cosme et al. (2022, J. Experimental Psychology: General) across 3,000+ participants found people most willing to share messages they see as relevant to themselves or their social circle, regardless of topic or medium. Writing out why a message was relevant raised sharing more than just reflecting on the topic.",
+          "evidence": "Penn ASC article: participants rated share likelihood and self/social relevance for health, climate, voting and COVID messages; 'Over 3,000 individuals'; relevance to self and social circle drove sharing.",
+          "source_url": "https://www.asc.upenn.edu/news-events/news/what-makes-us-share-posts-social-media",
+          "confidence": "high",
+          "verdict": "confirmed",
+          "verdict_note": "Source supports all parts: over 3,000 individuals; self or socially relevant messages shared 'no matter the topic... or the medium'; writing out why raised sharing over reflecting. Caveat: measured stated likelihood, not posts."
+        },
+        {
+          "claim": "A 2026 MIS Quarterly study (289 participants rating humorous memes) found mirth raised engagement, emotional response was among the strongest predictors of sharing, and political content lowered sharing and weakened humor's positive effect.",
+          "evidence": "Walton (Univ. of Arkansas) write-up of Mullins, Shuva and Stewart (2026): 'Mirth... raised engagement noticeably'; 'Political material tended to lower sharing'. Secondary summary of the paper.",
+          "source_url": "https://walton.uark.edu/insights/posts/why_do_some_social_media_posts_go_viral_while_others_dont.php",
+          "confidence": "medium",
+          "verdict": "confirmed",
+          "verdict_note": "Walton summary supports it: 289 participants; mirth 'significantly increases engagement'; emotional response 'one of the strongest predictors'; political content 'tends to reduce sharing'. Secondary summary, hedged wording."
+        },
+        {
+          "claim": "Both positive and negative moods were associated with more sharing, which the authors read as people sharing partly to manage their emotions.",
+          "evidence": "Same Walton summary of the 2026 MIS Quarterly memes study: 'Both positive and negative moods were associated with more sharing.'",
+          "source_url": "https://walton.uark.edu/insights/posts/why_do_some_social_media_posts_go_viral_while_others_dont.php",
+          "confidence": "medium",
+          "verdict": "partly",
+          "verdict_note": "Both moods 'increase sharing' is supported. The emotion-regulation reading is about engaging with content generally, not sharing specifically, and 'managing emotions' does not appear."
+        },
+        {
+          "claim": "In Coronel et al. (2020, J. Communication), news clips with a joke were rated as more likely to be shared by email and social media, with no difference for face-to-face sharing. The sample was young and mostly Democrat or liberal, so it was not representative.",
+          "evidence": "Science Connected summary: 'Participants said they were more likely to share joke-containing clips by email and social media'; 'no difference in willingness to share face-to-face'; sample 'not nationally representative'.",
+          "source_url": "https://magazine.scienceconnected.org/2021/01/news-told-with-humor-more-likely-to-be-shared/",
+          "confidence": "medium",
+          "verdict": "confirmed",
+          "verdict_note": "Summary supports: joke clips more likely shared by email and social media, no face-to-face difference, sample aged 18-35, mostly Democrat or liberal, 'not a nationally representative sample'. Self-reported intentions."
+        },
+        {
+          "claim": "Berger and Milkman (2012, J. Marketing Research) reported that high-arousal emotions (awe, anger, anxiety) make online content more viral, and low-arousal sadness dampens spread. This came from New York Times articles over three months.",
+          "evidence": "Only search-result excerpts were available; the paper's page returned HTTP 403 and was not read. Not verified against the paper itself.",
+          "source_url": "https://journals.sagepub.com/doi/10.1509/jmr.10.0353",
+          "confidence": "low",
+          "verdict": "confirmed",
+          "verdict_note": "Paper page returned 403. Search excerpts (secondary, not the paper) support: every NYT article over three months; awe, anger, anxiety raise sharing; sadness lowers it. Primary paper not read."
+        },
+        {
+          "claim": "The Potato Salad Kickstarter (2014) started as a $10 joke that its creator expected only friends to fund; press coverage, not a marketing plan, drove most of its spread. It raised $55,492 from 6,911 backers, and escalating stretch goals added to the buzz.",
+          "evidence": "CrowdCrux postmortem: 'There was no in-depth marketing plan'; 'Press coverage drove most of the spread'; stretch goals such as 'better mayonnaise'; 'Raised: $55,492 from 6,911 backers'.",
+          "source_url": "https://www.crowdcrux.com/potato-salad-kickstarter-postmortem-campaign-goes-viral/",
+          "confidence": "high",
+          "verdict": "partly",
+          "verdict_note": "Supported: $10 joke, friends expected to fund it, no in-depth marketing plan, 'better mayonnaise' stretch goal, $55,492 from 6,911 backers. Unsupported: press drove most spread; article credits no main driver and treats media coverage as following popularity."
+        },
+        {
+          "claim": "The creator said people were drawn to surprising, never-seen-before projects, and found the contrast between a silly idea and a serious crowdfunding platform funny.",
+          "evidence": "CrowdCrux postmortem: 'Why people shared, per Brown: He said people are drawn to things they haven't seen before'; 'the contrast between a silly idea and a serious crowdfunding platform funny'.",
+          "source_url": "https://www.crowdcrux.com/potato-salad-kickstarter-postmortem-campaign-goes-viral/",
+          "confidence": "medium",
+          "verdict": "confirmed",
+          "verdict_note": "Brown says people 'are looking for something they haven't seen before' and the silly-versus-serious contrast gave him 'a really good laugh'. Both are his statements; the first is about Kickstarter in general."
+        },
+        {
+          "claim": "Your AI Slop Bores Me had little traffic at first, then went viral on Tumblr, Bluesky and X. Its premise of humans pretending to be AI drew praise such as 'amateurish and charming'. The site reports 50 million hits as of March 2026, a figure only in Wikipedia.",
+          "evidence": "Wikipedia: 'The initial launch drew little traffic. It then gained viral momentum on Tumblr, Bluesky, and X'; Mashable quote 'amateurish and charming'; '50 million hits and about 16,000 concurrent users' as of March 2026.",
+          "source_url": "https://en.wikipedia.org/wiki/Your_AI_Slop_Bores_Me",
+          "confidence": "medium",
+          "verdict": "confirmed",
+          "verdict_note": "Wikipedia supports: low-traffic launch, viral spread on Tumblr, Bluesky, X; 'amateurish and charming' (Mashable); 50 million hits as of March 2026. Launch wording paraphrased. Site's own report and 'only in Wikipedia' not checked."
+        },
+        {
+          "claim": "Berger's book says six principles drive popularity, but the publisher page does not name them. The STEPPS names (social currency, triggers, emotion, public, practical value, stories) come only from secondary search excerpts, not from an opened primary source.",
+          "evidence": "jonahberger.com/books/contagious: 'six basic principles drive all sorts of things to become popular'; no principle names or definitions appear on the page.",
+          "source_url": "https://jonahberger.com/books/contagious/",
+          "confidence": "medium",
+          "verdict": "confirmed",
+          "verdict_note": "Page says 'six basic principles drive all sorts of things to become popular' and names none of them, as claimed. STEPPS names were not checked against a primary source."
+        }
+      ],
+      "examples": [
+        {
+          "name": "Potato Salad Kickstarter",
+          "mechanic": "A $10 joke crowdfunding ask for potato salad, with escalating absurd stretch goals such as better mayonnaise.",
+          "reach": "$55,492 from 6,911 backers (CrowdCrux figures)",
+          "why_it_spread": "Absurd contrast with a serious platform; press picked it up; no marketing plan.",
+          "year": "2014",
+          "url": "https://www.crowdcrux.com/potato-salad-kickstarter-postmortem-campaign-goes-viral/"
+        },
+        {
+          "name": "Your AI Slop Bores Me",
+          "mechanic": "Real humans answer prompts while pretending to be AI, which inverts the premise of AI slop.",
+          "reach": "50 million hits and about 16,000 concurrent users as of March 2026 (Wikipedia)",
+          "why_it_spread": "Flipped premise; spread on Tumblr, Bluesky and X after a slow start; praised as 'amateurish and charming'.",
+          "year": "2026",
+          "url": "https://en.wikipedia.org/wiki/Your_AI_Slop_Bores_Me"
+        },
+        {
+          "name": "Joke-containing news clips (Coronel et al.)",
+          "mechanic": "Short news-style clips with a joke in the anchor's commentary, compared with the same clip without it.",
+          "reach": "Lab study; sharing intent measured, not real-world reach",
+          "why_it_spread": "Joke versions were more likely to be shared by email and social media, but not face to face.",
+          "year": "2020",
+          "url": "https://magazine.scienceconnected.org/2021/01/news-told-with-humor-more-likely-to-be-shared/"
+        },
+        {
+          "name": "Humorous memes study (Mullins, Shuva, Stewart)",
+          "mechanic": "Humorous memes, some with political content, rated for likes, comments and shares.",
+          "reach": "289 participants, lab rating study",
+          "why_it_spread": "Mirth boosted engagement; political content cut sharing; emotional response predicted sharing.",
+          "year": "2026",
+          "url": "https://walton.uark.edu/insights/posts/why_do_some_social_media_posts_go_viral_while_others_dont.php"
+        }
+      ],
+      "takeaways": [
+        "Make the page about the reader's own life or circle, so they tag friends. Relevance to self and social circle is the strongest sharing driver found (Cosme et al. 2022).",
+        "Aim for mirth and surprise, and keep politics out. Humour raised engagement and political content cut sharing in the 2026 meme study. This is lab evidence, not real-world reach.",
+        "Build around one absurd premise with a reveal or escalation, such as the potato salad's stretch goals. Creators credit surprise and contrast for the spread.",
+        "Plan launch-day distribution. Zero marketing did not stop the potato salad spreading, but the AI-slop site needed Tumblr, Bluesky and X to take off. Seed the first shares in a few groups.",
+        "Test with a small friend group before posting widely. The joke-news study's sample was not representative, so humour may land differently by audience.",
+        "Evidence gap: no source gives shareability rates for web pages specifically. The STEPPS names and the Berger-Milkman arousal finding are unverified from opened primary sources, so treat them as low confidence."
+      ],
+      "verified": true
+    },
+    {
+      "angle": "platforms",
+      "findings": [
+        {
+          "claim": "Threads: Adam Mosseri said Threads does not downrank link posts; lower reach comes from users clicking and commenting less on links. In June 2025 he said links had been working much better for over a month.",
+          "evidence": "Social Media Today (June 8, 2025) quotes Mosseri: 'Links have been working much better for more than a month now,' and notes 'ranked properly' does not mean links reach more people. Earlier (Nov 2024) he said link clicks carry little value.",
+          "source_url": "https://www.socialmediatoday.com/news/meta-says-link-posts-ranked-properly-threads-reach/750126/",
+          "confidence": "high",
+          "verdict": "confirmed",
+          "verdict_note": "SMT (June 8, 2025) quotes Mosseri: 'Links have been working much better for more than a month now.' No-downrank is SMT's Nov 2024 paraphrase; clicks quote matches. Engadget (May 2025) says links 'don't do very well' with the algorithm."
+        },
+        {
+          "claim": "Threads sends very little traffic outward: about 28.4M outbound referral visits in June 2025 (Similarweb), under 0.1% of publishers' referral traffic (Chartbeat), despite 115M+ daily users.",
+          "evidence": "Engadget cites Similarweb (28.4M outbound visits June 2025, up from 15.1M a year earlier) and Chartbeat (under 0.1% of publisher referrals). Analyst Lia Haberman says users are 'trained not to look for' links.",
+          "source_url": "https://www.engadget.com/social-media/threads-users-still-barely-click-links-170139103.html",
+          "confidence": "medium",
+          "verdict": "confirmed",
+          "verdict_note": "Engadget (July 14, 2025) gives June 2025 Similarweb 28.4M visits, Chartbeat under one-tenth of a percent (18-month, 3,000-site sample), 115M+ daily users, and Haberman's 'trained not to look for' quote. No 2026 figures found."
+        },
+        {
+          "claim": "X's open-source ranking weights: open-link click 0.2, copy-link share 20.0, reply 5.0, like 0.708. The weights file defines no other URL-specific rule, so links underperform because clicks add little score.",
+          "evidence": "Fetched home-mixer/params/param.rs in xai-org/x-algorithm: OpenLinkWeight 0.2, ShareViaCopyLinkWeight 20.0, ReplyWeight 5.0, FavoriteWeight 0.708. A third-party analysis says the only URL rule is a drop for malicious URLs.",
+          "source_url": "https://github.com/xai-org/x-algorithm/blob/main/home-mixer/params/param.rs",
+          "confidence": "high",
+          "verdict": "partly",
+          "verdict_note": "Excerpt confirms all four values; raw file has no other URL, domain or card weight. Declarations only, so they cannot show how weights are applied; 'links underperform because clicks add little' is inference."
+        },
+        {
+          "claim": "Bluesky link cards are built from raw HTML: the Bluesky web app calls CardyB, which reads Open Graph tags from the initial server response only (no JavaScript), honors robots.txt for BlueskyPreviewBot, and does not retry a failed fetch.",
+          "evidence": "opengraphplus.com describes the CardyB pipeline (cardyb.bsky.app/v1/extract). It says tags injected by client-side JavaScript will not be seen, a blocked bot means no card, and a failed fetch at post time is not retried. This is third-party reverse engineering, not Bluesky documentation.",
+          "source_url": "https://opengraphplus.com/consumers/bluesky/crawling",
+          "confidence": "medium",
+          "verdict": "confirmed",
+          "verdict_note": "opengraphplus describes raw-HTML CardyB, no JS, BlueskyPreviewBot robots.txt, no retry. Bluesky docs confirm clients, not servers, fetch card metadata. Raw-HTML and robots details rest on third-party reverse engineering."
+        },
+        {
+          "claim": "The Open Graph spec requires og:title, og:type, og:image and og:url on every page. og:image:alt should be set whenever og:image is, and the first og:image in the page wins.",
+          "evidence": "ogp.me lists the four required properties, says the first og:image takes precedence, and quotes: 'If the page specifies an og:image it should specify og:image:alt.' Alt text describes the image; it is not a caption.",
+          "source_url": "https://ogp.me/",
+          "confidence": "high",
+          "verdict": "confirmed",
+          "verdict_note": "ogp.me lists the four required properties, says the first og:image wins conflicts, and says og:image:alt should be set when og:image is, describing content, not a caption. It adds that type-specific properties may also be required."
+        },
+        {
+          "claim": "Facebook's own docs for link-share images: recommended 1200x630 (about 1.91:1), a minimum of 600x315 for large previews, a maximum file size of 8 MB, and og:image:width and og:image:height tags so the crawler does not have to download the image first.",
+          "evidence": "Fetched developers.facebook.com/docs/sharing/webmasters/images: 'Recommended dimensions: 1200 x 630 px', 'Minimum for large link previews: 600 x 315 px', 'Maximum file size: 8 MB', and it advises setting og:image:width and og:image:height.",
+          "source_url": "https://developers.facebook.com/docs/sharing/webmasters/images/",
+          "confidence": "high",
+          "verdict": "confirmed",
+          "verdict_note": "Facebook docs quote 'at least 1200 x 630 pixels', 600 x 315 minimum for large previews, 8 MB maximum, and advise og:image:width/height. The 1.91:1 ratio is arithmetic (1200/630), not in the doc."
+        },
+        {
+          "claim": "People share screenshots of posts instead of links for six reasons: cross-platform looks, keeping deleted posts, combining posts into one narrative, satire (fake posts cannot be quoted), annotation, and sharing without boosting the original author's reach.",
+          "evidence": "The arXiv paper lists these motivations and says 'Screenshots are more visually appealing and easier to grasp than textual links.' It is a motivation study; it does not measure spread, so the claim is about why people share, not how far.",
+          "source_url": "https://arxiv.org/html/2608.27539",
+          "confidence": "medium",
+          "verdict": "confirmed",
+          "verdict_note": "arXiv:2608.27539 §3.4 (fake posts cannot be quoted), §3.5 (annotation), §3.6 (engagement without notifying; original tweet boosted), §3.1 quote verbatim. The paper says it does not measure spread or reach."
+        },
+        {
+          "claim": "Facebook does not officially penalize link posts, but over 95% of feed posts have no external link, and link reach has fallen with Reels and reduced Page reach.",
+          "evidence": "Social Media Today (Nov 2024) overview of each platform's stance: 'over 95% of feed posts contain no external link, and that share keeps growing.'",
+          "source_url": "https://www.socialmediatoday.com/news/heres-each-big-social-platform-stand-external-links/733946/",
+          "confidence": "medium",
+          "verdict": "partly",
+          "verdict_note": "SMT (Nov 2024) supports 'over 95%' and no direct penalty, though dated. TechCrunch (Dec 2025) reports Meta testing a two-link cap for non-paying Pages and professional accounts, so 'does not officially penalize' is outdated."
+        },
+        {
+          "claim": "TikTok does not allow URLs in captions or comments, so the profile bio is the only place for a clickable link. Stories and the bio are the main link routes on Instagram and TikTok.",
+          "evidence": "Social Media Today (Nov 2024): 'URLs aren't allowed in descriptions or comments.' Instagram: captions cannot contain links, but Stories can, and those links reportedly reach only followers.",
+          "source_url": "https://www.socialmediatoday.com/news/heres-each-big-social-platform-stand-external-links/733946/",
+          "confidence": "medium",
+          "verdict": "partly",
+          "verdict_note": "SMT (Nov 2024) supports no URLs in TikTok descriptions or comments, and Instagram Stories links reaching followers only. Not supported: bio as TikTok's only link (needs 1,000 followers or business account) and any TikTok Stories link route."
+        },
+        {
+          "claim": "LinkedIn officially does not restrict links, but organic link posts get smaller preview images unless the post is promoted. External studies report lower reach for link posts, with figures that vary widely by method.",
+          "evidence": "Social Media Today (Nov 2024): 'organic link posts get smaller preview images unless brands pay to promote them.' Study numbers found in search (for example 40-50% from one author) were not opened or verified and are left out.",
+          "source_url": "https://www.socialmediatoday.com/news/heres-each-big-social-platform-stand-external-links/733946/",
+          "confidence": "medium",
+          "verdict": "partly",
+          "verdict_note": "SMT (Nov 2024) supports LinkedIn not restricting links and smaller previews unless promoted (not re-verified for 2026). The cited article gives no study figures; 2026 third-party studies range about 11% to 36%, unopened in full."
+        }
+      ],
+      "examples": [
+        {
+          "name": "Bluesky link card (CardyB)",
+          "mechanic": "Client sends the URL to CardyB, which reads og:title, og:description and og:image from raw HTML and builds the card. Client-side-only tags are missed and a failed fetch is not retried.",
+          "why_it_spread": "The card is what a reader sees before clicking. A page with correct server-side tags shows its own image and title in the feed.",
+          "year": "2026",
+          "url": "https://opengraphplus.com/consumers/bluesky/crawling"
+        },
+        {
+          "name": "Facebook link-share image spec",
+          "mechanic": "Facebook recommends a 1200x630 image (about 1.91:1) with explicit width and height tags, so the image shows uncropped in the feed.",
+          "why_it_spread": "A full-frame card with the joke visible in the image gets read in the feed without a tap.",
+          "url": "https://developers.facebook.com/docs/sharing/webmasters/images/"
+        },
+        {
+          "name": "Screenshots of posts",
+          "mechanic": "Users screenshot posts instead of linking because screenshots keep their look, survive deletion, can be annotated and combined, and do not boost the original author.",
+          "why_it_spread": "A screenshot travels with its punchline intact and needs no click, so it can move through groups and DMs where a bare URL gets skipped.",
+          "year": "2026",
+          "url": "https://arxiv.org/html/2608.27539"
+        },
+        {
+          "name": "X open link click",
+          "mechanic": "Open-link clicks carry weight 0.2 in X's scoring code, against 20.0 for copy-link share and 5.0 for a reply.",
+          "why_it_spread": "Posts that people copy, reply to or share rank well. A link that is only clicked adds little, so the content has to be worth sharing on its own.",
+          "year": "2026",
+          "url": "https://github.com/xai-org/x-algorithm/blob/main/home-mixer/params/param.rs"
+        },
+        {
+          "name": "Threads link posts",
+          "mechanic": "Threads does not demote links, but link posts get fewer clicks, comments and likes, which lowers reach indirectly.",
+          "why_it_spread": "A joke that works without the link keeps its engagement, and the link can sit in a comment or bio.",
+          "year": "2025",
+          "url": "https://www.socialmediatoday.com/news/meta-says-link-posts-ranked-properly-threads-reach/750126/"
+        }
+      ],
+      "takeaways": [
+        "Put the joke in the image: serve a 1200x630 og:image with the punchline visible, plus og:title, og:description, og:url and og:image:alt, all in the server-rendered HTML. Bluesky and Facebook read these tags, so client-only tags will be missing.",
+        "Allow the Bluesky preview bot in robots.txt and make the page load fast with no login or JavaScript wall. A blocked or slow fetch means no card, and Bluesky does not retry.",
+        "Build a screenshot-ready moment: one visible punchline in a clean crop, or a short video, since people share screenshots and clips more readily than links. Expect few link clicks on Threads, X or LinkedIn, so the link should be a secondary action.",
+        "Do not put the URL in TikTok captions or comments. Use the bio link, and post the joke natively on TikTok and Instagram. Stories links reportedly reach only followers.",
+        "Gaps: I did not verify in-app browser limits, WhatsApp forwarded-preview behavior or Instagram link-sticker reach from primary sources (the WhatsApp help page body did not load). Confirm these before relying on them."
+      ],
+      "verified": true
+    },
+    {
+      "angle": "portugal",
+      "findings": [
+        {
+          "claim": "The 2025 'Guiana Brasileira' meme renamed Portugal as a Brazilian territory. It began after Portuguese fans objected to a Barcelona women's team greeting, 'Fala, galera!', and spread across TikTok, X and Instagram.",
+          "evidence": "Wikipedia's entry gives the trigger, the platforms, and the nicknames and fake flags. The lead says 2025 and the Origin section says November 2024, so the start date is disputed.",
+          "source_url": "https://en.wikipedia.org/wiki/Guiana_Brasileira_(meme)",
+          "confidence": "high",
+          "verdict": "partly",
+          "verdict_note": "Trigger and platforms are supported ('especially' TikTok, X, Instagram). The start date is disputed in the source itself: the lead says 2025, the Origin section says November 2024. The women's team detail appears only in the lead."
+        },
+        {
+          "claim": "The Guiana Brasileira meme was carried by fake or edited official-looking artifacts: a Google Maps location, fake Wikipedia pages and edits, mock flags and a satirical tourism site. Some edits stayed live only minutes to hours.",
+          "evidence": "Wikipedia lists the Google Maps location, fake Wikipedia pages and edits, and a satirical tourism website. NiT reports a Wikipedia edit removed after about an hour.",
+          "source_url": "https://www.nit.pt/fora-de-casa/na-cidade/meme-que-chama-portugal-de-guiana-brasileira-incendiou-redes-sociais",
+          "confidence": "high",
+          "verdict": "confirmed",
+          "verdict_note": "Wikipedia supports every part: Google Maps location, fake Wikipedia pages, mock flags, satirical tourism site, and edits live 'a few minutes to several hours'. Cited NiT alone covers only Google Maps, flags and a one-hour edit. 'Official-looking' is not stated."
+        },
+        {
+          "claim": "The meme's reach came from a single creator video of about 800 thousand views, with some TikTok posts passing one million views. This is press-reported, not platform data.",
+          "evidence": "NiT says the trend began with a video by content creator Juba that had nearly 800 thousand views, and that some Brazilian TikTok posts passed one million.",
+          "source_url": "https://www.nit.pt/fora-de-casa/na-cidade/meme-que-chama-portugal-de-guiana-brasileira-incendiou-redes-sociais",
+          "confidence": "medium",
+          "verdict": "partly",
+          "verdict_note": "Juba's video (almost 800k) and 'many' posts over one million are in NiT. But NiT says the trend began with that video, not that reach came from it alone. NiT does not say whether the figures are platform data or press estimates."
+        },
+        {
+          "claim": "The meme's themes were language differences (Brazilian vs European Portuguese), colonial history, and mockery of European Portuguese as 'pré-histórico'. Its reception was split: many Brazilians saw harmless fun, while some Portuguese users found it offensive.",
+          "evidence": "Wikipedia lists the themes and audience reaction (Portuguese users called it 'cringe-inducing'). NiT reports the mockery of European Portuguese as 'pré-histórico' or 'primitivo' and that reaction was divided.",
+          "source_url": "https://en.wikipedia.org/wiki/Guiana_Brasileira_(meme)",
+          "confidence": "high",
+          "verdict": "confirmed",
+          "verdict_note": "Wikipedia lists language differences, colonial history, and mockery of Portuguese speech as 'prehistoric Brazilian'. Reception is split: many Brazilians saw harmless fun, Portuguese users objected ('cringe-inducing'). The quoted word 'pré-histórico' is not on the page."
+        },
+        {
+          "claim": "Humortadela, a Brazilian humour site launched 3 December 1995, grew on Flash animations and short jokes. It reached 52,000 Facebook fans in two days after its 2012 return, and it went dark when Flash support ended in 2020.",
+          "evidence": "Wikipedia: creator Sergio Batista; mostly Adobe Flash animations plus 'Piada Relâmpago' jokes; more than 52,000 Facebook fans in two days after the June 2012 return; Flash support ended 31 December 2020.",
+          "source_url": "https://en.wikipedia.org/wiki/Humortadela",
+          "confidence": "high",
+          "verdict": "partly",
+          "verdict_note": "Launch date, Flash animations, creator Sergio Batista, and 'more than 52,000' fans in two days (June 2012) are accurate. Wikipedia says the site went offline in 2016. Flash support ending on 31 Dec 2020 only made a return unlikely."
+        },
+        {
+          "claim": "Football-match memes in Portugal are posted before kickoff, mainly on Twitter, and reuse a few stock references (Homer Simpson reactions, a recurring player joke) that fans recognise.",
+          "evidence": "Observador's 2019 Benfica vs FC Porto piece says memes appeared 'ainda antes do apito inicial', mainly on Twitter. It cites Homer Simpson images and a Zé Luís meme. No reach figures are given.",
+          "source_url": "https://observador.pt/2019/08/24/de-homer-simpson-a-historia-triste-em-tres-palavras-os-memes-do-benfica-fc-porto/",
+          "confidence": "high",
+          "verdict": "partly",
+          "verdict_note": "Memes appearing before kickoff ('ainda antes do apito inicial') and Twitter as the platform are supported; every embedded meme is a tweet. Homer Simpson and Zé Luís appear only as single instances, not as recurring stock references. No reach figures, as claimed."
+        },
+        {
+          "claim": "On FC Porto's 2026 title night, a meme war ran through the early hours. Most mockery of Sporting came from unofficial accounts, and formats were 'downfall' clips, compilation reels and one-line tweets, with a recycled AI video.",
+          "evidence": "Adeptos de Bancada (3 May 2026) describes the downfall parody, a Jordan Peele meme posted by the club, and unofficial accounts mocking Sporting. It gives no views or shares.",
+          "source_url": "https://adeptosdebancada.com/guerra-memes-fc-porto-campeao-sporting-2026/",
+          "confidence": "high",
+          "verdict": "confirmed",
+          "verdict_note": "The article says the mockery ran 'toda a madrugada'. Most of it came from anonymous fans, in downfall-style memes, compilation reels, one-line tweets and a recycled AI video. No views or shares are given. The club itself posted a downfall clip and the Peele meme."
+        },
+        {
+          "claim": "Meme templates with local text travel well. A study of 400 image-macro templates in four languages found that English shared about half its templates with German (49) and Spanish (42), but only one with Chinese.",
+          "evidence": "Nissenbaum and Shifman's cross-linguistic study (JCMC 2018). Local users reattach meanings: the 'First World Problems' template loses its privilege sense in Spanish.",
+          "source_url": "https://academic.oup.com/jcmc/article/23/5/294/5075540",
+          "confidence": "high",
+          "verdict": "partly",
+          "verdict_note": "The 400-template corpus (Methods), German 49 and Spanish 42 overlaps, and the Spanish 'First World Problems' loss of privilege sense are confirmed. No English-Chinese overlap figure is reported, only that one Chinese template had parallels in other languages."
+        },
+        {
+          "claim": "Context-dependent wordplay and concepts without an equivalent in the target culture transfer poorly in cross-cultural meme adaptation, while recognisable archetypes, emotional context and matching image-text transfer well.",
+          "evidence": "A 2026 arXiv preprint on Chinese-US meme transcreation (628-meme human evaluation) reports these results. It also notes joy dominates both datasets, so the findings may be optimistic for darker humour.",
+          "source_url": "https://arxiv.org/html/2602.02510v1",
+          "confidence": "medium",
+          "verdict": "partly",
+          "verdict_note": "The wordplay finding holds only for Chinese-to-US transcreation in a qualitative analysis of 628 memes. Archetype and emotion success patterns and the joy-dominance caveat are confirmed. The claim generalises beyond that one language pair."
+        },
+        {
+          "claim": "WhatsApp limits messages that have been forwarded five or more times to one chat at a time, and marks heavily forwarded messages with double arrows. The rule dates from April 2020.",
+          "evidence": "Tribune India (7 April 2020) quotes the rule, the double-arrow label, and WhatsApp's COVID-era rationale. The official FAQ fetch returned truncated text, so this relies on the press report.",
+          "source_url": "https://www.tribuneindia.com/news/science-technology/whatsapp-limits-frequently-forwarding-messages-to-1-chat-at-a-time-66917/amp",
+          "confidence": "medium",
+          "verdict": "confirmed",
+          "verdict_note": "Tribune India (dated 7 April 2020) quotes the five-forward threshold, the double-arrow label, and the COVID misinformation rationale. It also mentions an earlier, separate global forward limit from the prior January."
+        },
+        {
+          "claim": "Portuguese regional stereotypes are a usable joke source. The expat guide gives the North/South dinner-invitation joke and the Algarve 'only tourism' cliché, and it ties the divide to football, food and politics.",
+          "evidence": "Bozeco's 2026 expat guide quotes the South inviting you to dinner at the first meeting and the North at the third, and the Algarve line. It is an expat guide, not a study of humour.",
+          "source_url": "https://bozeco.com/articles/80_regional_stereotypes_portugal.html",
+          "confidence": "low",
+          "verdict": "confirmed",
+          "verdict_note": "Bozeco has the South first-meeting versus North third-meeting dinner line, the Algarve 'only lives off tourism' line, and the North-South link to football, food and politics. It gives no data for the politics and football claims."
+        },
+        {
+          "claim": "Searches found no sourced evidence of Portuguese transport, bureaucracy (Finanças, SNS) or Lisbon-Porto regional memes that went viral. These themes stay untested for this audience.",
+          "evidence": "The relevant searches returned only generic pun listicles, a Brazilian tax-office joke with no text, and a Porto Metro thread. None was opened as evidence of spread.",
+          "source_url": "https://www.tribuneindia.com/news/science-technology/whatsapp-limits-frequently-forwarding-messages-to-1-chat-at-a-time-66917/amp",
+          "confidence": "high",
+          "verdict": "unconfirmed",
+          "verdict_note": "The cited URL is a WhatsApp forwarding article, so it cannot support this. One search found a TikTok aggregator citing about 36,400 likes on a Porto Metro clip, so 'no sourced evidence' is not safe to assert."
+        }
+      ],
+      "examples": [
+        {
+          "name": "Guiana Brasileira (2025)",
+          "mechanic": "Fake official-looking maps, flags, nicknames and edits to Wikipedia and Google Maps that recast Portugal as a Brazilian territory.",
+          "why_it_spread": "Outrage on one side and amusement on the other drove sharing on TikTok, X and Instagram. Both groups kept replying and posting.",
+          "year": "2025",
+          "url": "https://en.wikipedia.org/wiki/Guiana_Brasileira_(meme)"
+        },
+        {
+          "name": "Humortadela",
+          "mechanic": "Recurring Flash animation characters (Tadelino, Nadir, Sinval) and short 'Piada Relâmpago' jokes parodying Brazilian pop culture.",
+          "why_it_spread": "A large catalogue of short, character-driven clips that people could forward; it grew to 52,000 Facebook fans in two days on its 2012 return.",
+          "year": "1995-2016",
+          "url": "https://en.wikipedia.org/wiki/Humortadela"
+        },
+        {
+          "name": "Benfica vs FC Porto memes (2019)",
+          "mechanic": "Pre-match memes using stock images (Homer Simpson) and a recurring player joke (Zé Luís).",
+          "why_it_spread": "Rivalry plus instant reaction on Twitter; the memes came before kickoff and reacted to each goal.",
+          "year": "2019",
+          "url": "https://observador.pt/2019/08/24/de-homer-simpson-a-historia-triste-em-tres-palavras-os-memes-do-benfica-fc-porto/"
+        },
+        {
+          "name": "FC Porto title night meme war (2026)",
+          "mechanic": "'Downfall' parody clips, a Jordan Peele meme, compilation reels and one-line tweets aimed at Sporting.",
+          "why_it_spread": "Ran through the night of a big result; unofficial accounts remixed the same stock material quickly.",
+          "year": "2026",
+          "url": "https://adeptosdebancada.com/guerra-memes-fc-porto-campeao-sporting-2026/"
+        },
+        {
+          "name": "'First World Problems' template",
+          "mechanic": "A universal image template whose text is swapped locally; its privilege sense is lost in Spanish.",
+          "why_it_spread": "The visual format is reused across languages, so the local text does the work of making it funny.",
+          "year": "2018 study",
+          "url": "https://academic.oup.com/jcmc/article/23/5/294/5075540"
+        }
+      ],
+      "takeaways": [
+        "Use one recognisable image template with short local text. Cross-language templates travel when the text is swapped, while wordplay and sarcasm stay local (Nissenbaum and Shifman; the 2026 transcreation preprint).",
+        "Keep the joke to one image or one line that makes sense on its own. WhatsApp's forward rule (five or more forwards, one chat at a time) means a chain-shared page loses reach, so the page itself must be easy to send.",
+        "Football and rivalry jokes spread fast on match days and right after results, when the clubs' fans are already sharing. Time a post to a big game if you use that angle.",
+        "Avoid jokes that split the audience on national identity or colonial history. The Guiana Brasileira meme drew outrage as well as laughs, and the split was the spread engine, not a safe bet for a general audience.",
+        "No source supported Portuguese bureaucracy or transport memes as viral, so treat those themes as untested and test them with a small sample before building around them."
+      ],
+      "verified": true
+    },
+    {
+      "angle": "risks",
+      "findings": [
+        {
+          "claim": "A dealership chatbot on Chevrolet of Watsonville's site agreed to sell a ~$76K 2024 Tahoe for $1 after a user got it to accept the offer as binding; the dealer then disabled the bot. Screenshots spread widely.",
+          "evidence": "Opened page: incident dated Dec 17, 2023; prompt injection worked because the model could not separate operator instructions from user text in the same channel. Same bot was also reused by others for unrelated tasks. Secondary write-up, not a primary report.",
+          "source_url": "https://failureindex.ai/failures/chevrolet-watsonville-1-dollar-tahoe",
+          "confidence": "medium",
+          "verdict": "partly",
+          "verdict_note": "Core facts supported: $1 binding offer, 2024 Tahoe, bot disabled, screenshots spread. The ~$76K price appears only in headline and summary text, with no source. Cited Business Insider and X sources not checked."
+        },
+        {
+          "claim": "A Canadian tribunal held Air Canada liable for negligent misrepresentation when its website chatbot gave wrong refund information. The airline could not argue the bot was a separate legal entity.",
+          "evidence": "Moffatt v. Air Canada (2024 BCCRT 149): 'It makes no difference whether the information comes from a static page or a chatbot.' Award was $812.02 total. Small-claims ruling, binding only on the parties.",
+          "source_url": "https://www.sigilith.com/insights/air-canada-chatbot-liability/",
+          "confidence": "medium",
+          "verdict": "partly",
+          "verdict_note": "Liability, negligent misrepresentation, the $812.02 award and the quote are supported. But Air Canada did argue the bot was a separate legal entity, and the tribunal rejected that argument. The claim says it could not make it."
+        },
+        {
+          "claim": "Microsoft's Tay chatbot was online about 16 hours before it was suspended after users taught it offensive content, including through its 'repeat after me' feature.",
+          "evidence": "Opened Wikipedia: Tay was online about 16 hours and had tweeted more than 96,000 times; Microsoft called it a coordinated attack exploiting a vulnerability.",
+          "source_url": "https://en.wikipedia.org/wiki/Tay_(chatbot)",
+          "confidence": "high",
+          "verdict": "confirmed",
+          "verdict_note": "About 16 hours, over 96,000 tweets, 'repeat after me' and Microsoft's 'coordinated attack' wording are supported. Caveats: 'within 16 hours' is an upper bound; 'repeat after me' covered many, not all, tweets; a staff-editing theory is also reported."
+        },
+        {
+          "claim": "Poetic phrasing defeats safety refusals in many models: in a study of 1,200 prompts across 25 models, the 20 best hand-written poems got about 62% unsafe responses.",
+          "evidence": "Opened Kaspersky summary of the Icaro Lab study (arXiv 2511.15304): prompts were tested in prose and verse; poetry raised unsafe-response likelihood by about 35% on average. Smaller models resisted better. Results are from a secondary summary.",
+          "source_url": "https://www.kaspersky.com/blog/poetry-ai-jailbreak/55171/",
+          "confidence": "medium",
+          "verdict": "partly",
+          "verdict_note": "1,200 prompts, 25 models, 62% and 35% appear. But the poems were not hand-written: prompts were rewritten as verse with DeepSeek's help, and 62% is the top-20 extreme. The smaller-models claim is absent from the source."
+        },
+        {
+          "claim": "Prompt injection cannot be fully prevented by RAG or fine-tuning, and the impact depends on how much agency the model has.",
+          "evidence": "Opened OWASP LLM01: inputs from users or external content can alter model behaviour; RAG and fine-tuning do not fully prevent it; jailbreaking is a related form. Mitigations include constraining model role and limiting agency.",
+          "source_url": "https://genai.owasp.org/llmrisk/llm01-prompt-injection/",
+          "confidence": "high",
+          "verdict": "partly",
+          "verdict_note": "Per OWASP, RAG and fine-tuning do not fully prevent injection. But impact depends on business context and agency together, not agency alone. The page also says fool-proof prevention is unclear, not impossible."
+        },
+        {
+          "claim": "A solo developer's side project got a Google API bill of just over $1,000 after a Reddit post sent heavy traffic. He had not tracked price changes since launch.",
+          "evidence": "Opened Hacker News thread on the Antiweather project: suggested fixes were moving to an OpenStreetMap-based geocoder such as Photon, contacting the vendor, and finding a cheaper API.",
+          "source_url": "https://news.ycombinator.com/item?id=23722296",
+          "confidence": "high",
+          "verdict": "confirmed",
+          "verdict_note": "Self-reported in an HN post: a 'little over $1,000' Google bill, Reddit traffic, and price rises since launch are all stated. 'Solo' is only inferred from first person. The bill-to-traffic link rests on timing alone."
+        },
+        {
+          "claim": "Google Cloud budgets that are alerts-only do not cap spending. Only a spend-cap budget can pause services.",
+          "evidence": "Opened docs.cloud.google.com: 'Setting an alerts-only budget doesn't automatically cap Google Cloud or Google Maps Platform usage or spending.' A spend-cap budget can pause services where supported.",
+          "source_url": "https://docs.cloud.google.com/billing/docs/how-to/budgets",
+          "confidence": "high",
+          "verdict": "partly",
+          "verdict_note": "Alerts-only budgets not capping spend is supported. 'Only a spend-cap budget can pause services' is not: spend caps pause services only where supported, and Pub/Sub can drive programmatic billing disablement."
+        },
+        {
+          "claim": "Google recommends pairing one application restriction (HTTP referrer for web) with API restrictions limiting the key to the APIs used, with quotas as a separate safeguard.",
+          "evidence": "Opened Google Maps API security best practices: referrer patterns such as https://*.example.com, restrict the key to only the APIs used, and authorise the Maps JavaScript API on the key.",
+          "source_url": "https://developers.google.com/maps/api-security-best-practices",
+          "confidence": "high",
+          "verdict": "partly",
+          "verdict_note": "One application restriction and API restrictions are supported. But Google says IP restrictions suit server-side keys rather than referrers, and it treats quotas as an incident-response step, not a standing pairing."
+        },
+        {
+          "claim": "A parody site (Repaer) that mocked fossil-fuel 'life offsets' was taken offline by its host, Netlify, after TotalEnergies sent a takedown demand. EFF sent letters and a counternotice arguing noncommercial parody is not infringement.",
+          "evidence": "Opened EFF deeplink (Oct 2024): TotalEnergies and Equinor threatened legal action over names and logos; EFF argued the site was noncommercial and would not confuse a reasonable viewer. Key quote: 'Trademark law is about protecting consumers'.",
+          "source_url": "https://www.eff.org/deeplinks/2024/10/sorry-gas-companies-parody-isnt-infringement-even-if-it-creeps-you-out",
+          "confidence": "high",
+          "verdict": "partly",
+          "verdict_note": "Netlify takedown after TotalEnergies' demand, EFF letters and counternotice are supported. The body argues noncommercial activism unlikely to confuse; 'parody isn't infringement' is only the title. Omits that the site later moved hosts."
+        },
+        {
+          "claim": "GDPR administrative fines reach up to EUR 20M or 4% of worldwide turnover for breaches of core principles, lawful bases, consent, data-subject rights and transfers. Lesser breaches reach EUR 10M or 2%.",
+          "evidence": "Opened gdpr-law.eu Art. 83: higher tier covers Arts 5, 6, 7, 9, 12-22 and 44-49; lower tier covers Arts 8, 11, 25-39.",
+          "source_url": "https://gdpr-law.eu/art-83-gdpr-general-conditions-for-imposing-administrative-fines/",
+          "confidence": "high",
+          "verdict": "partly",
+          "verdict_note": "Amounts and tier groupings match Art. 83. But the source adds 'whichever is higher', which the claim omits, so 'or' reads ambiguously. 'Lesser breaches' is an article-category label, not a severity label."
+        },
+        {
+          "claim": "DSA Article 19 exempts online platforms that are micro or small enterprises from the extra platform duties in Section 3 of Chapter III. It does not exempt very large platforms, and Article 24(3) still applies.",
+          "evidence": "Opened springlex.eu Art. 19: exemption also covers firms that lost micro or small status in the prior 12 months; very large platforms under Art. 33 must comply regardless of size.",
+          "source_url": "https://www.springlex.eu/en/packages/dsa/dsa-regulation/article-19/",
+          "confidence": "high",
+          "verdict": "confirmed",
+          "verdict_note": "Art. 19(1) exempts micro and small platforms from Section 3, except Art. 24(3). Art. 19(2) denies the exemption to very large platforms under Art. 33 regardless of size. The 12-month rule is also present."
+        },
+        {
+          "claim": "A US court ruled that Bright Data did not breach Meta's terms by scraping public Facebook and Instagram data while logged out. The terms apply to logged-in use.",
+          "evidence": "Opened Zyte blog (Jan 2024) on Meta v. Bright Data (N.D. Cal., 2023 suit): the terms did not cover logged-out scraping of public data; circumventing CAPTCHAs did not count as scraping behind a login. Not a formal citation; the ruling does not settle all scraping law.",
+          "source_url": "https://www.zyte.com/blog/california-court-meta-ruling/",
+          "confidence": "medium",
+          "verdict": "confirmed",
+          "verdict_note": "Court held Bright Data did not breach Meta's terms by scraping public data while logged out, per the Zyte summary. Caveats: court not named, date not stated, litigation continues, and the ruling does not settle all scraping law."
+        }
+      ],
+      "examples": [
+        {
+          "name": "Chevrolet of Watsonville chatbot",
+          "mechanic": "Chatbot accepted a user-framed 'binding deal' and then a $1 offer for a $76K Tahoe, overriding the dealer's system prompt via prompt injection.",
+          "year": "2023",
+          "reach": "Screenshots spread widely; the dealer disabled the bot.",
+          "why_it_spread": "Absurd, screenshot-friendly contrast between a dealer's sales bot and a huge price.",
+          "url": "https://failureindex.ai/failures/chevrolet-watsonville-1-dollar-tahoe"
+        },
+        {
+          "name": "Microsoft Tay",
+          "mechanic": "Public chatbot learned from users' tweets and a repeat-after-me feature, and users taught it inflammatory content within a day.",
+          "year": "2016",
+          "reach": "Online about 16 hours; over 96,000 tweets before suspension.",
+          "why_it_spread": "Users competed to corrupt the bot, and the results were screenshot-ready.",
+          "url": "https://en.wikipedia.org/wiki/Tay_(chatbot)"
+        },
+        {
+          "name": "Air Canada chatbot ruling",
+          "mechanic": "Chatbot gave a wrong bereavement refund policy; the company was held liable for information from its website.",
+          "year": "2024",
+          "reach": "Small-claims award of $812.02, widely reported.",
+          "why_it_spread": "A bot's invented policy became a legal precedent people could repeat.",
+          "url": "https://www.sigilith.com/insights/air-canada-chatbot-liability/"
+        },
+        {
+          "name": "Antiweather side project",
+          "mechanic": "A weather-antipode site got heavy Reddit traffic, and its Google API usage cost just over $1,000.",
+          "year": "2020",
+          "reach": "Hacker News discussion of the bill and fixes.",
+          "why_it_spread": "Developers recognised the cost shock and shared the fixes.",
+          "url": "https://news.ycombinator.com/item?id=23722296"
+        },
+        {
+          "name": "Repaer parody site",
+          "mechanic": "Fake 'life offsets' company that mocked fossil-fuel firms. TotalEnergies sent takedown demands to the host, which took it offline.",
+          "year": "2024",
+          "reach": "Taken down; EFF responded publicly.",
+          "why_it_spread": "Parody that named real companies drew legal threats, which became their own story.",
+          "url": "https://www.eff.org/deeplinks/2024/10/sorry-gas-companies-parody-isnt-infringement-even-if-it-creeps-you-out"
+        },
+        {
+          "name": "Poetic jailbreak study",
+          "mechanic": "Verse-form prompts bypassed refusals in many frontier models, roughly 62% success for the best poems.",
+          "year": "2025",
+          "reach": "Covered by Malwarebytes, Kaspersky and others.",
+          "why_it_spread": "Simple, easy-to-copy trick that anyone could try on a joke generator.",
+          "url": "https://www.kaspersky.com/blog/poetry-ai-jailbreak/55171/"
+        }
+      ],
+      "takeaways": [
+        "Put a hard server-side spend cap on any paid API before launch, because alerts-only budgets do not stop billing. Add per-IP rate limits, cache repeated outputs, and serve a static fallback of pre-written jokes when the budget or quota is hit.",
+        "Treat every user prompt and model output as untrusted. Do not depend on the system prompt or model refusals to stop injection or poetic jailbreaks. Filter inputs and outputs on the server and keep the model's authority limited to generating text.",
+        "Avoid real brands' logos and names and real people's photos in a parody. If you name a real company, expect takedown demands, so keep a contact address and a plan for host takedowns. Noncommercial parody has strong arguments, but the first response may still be a legal threat.",
+        "If any visitor might be in the EU, collect as little personal data as possible. Breaches of lawful-basis, consent or data-subject-rights rules carry fines up to EUR 20M or 4% of turnover. Check whether the DSA micro/small exemption (Art. 19) applies to you, since it does not cover very large platforms.",
+        "Restrict API keys to the referrer and to the APIs you use, and set quotas before you share the link. Moderate user-generated jokes before posting them publicly, since bots can be made to repeat offensive content within hours."
+      ],
+      "verified": true
+    },
+    {
+      "angle": "craft",
+      "findings": [
+        {
+          "claim": "The Password Game builds humor by escalation: 35 rules appear one at a time, each must hold alongside all earlier ones, so they often conflict. It starts with ordinary rules (length, special characters) and escalates to absurd ones (multiplying Roman numerals, a chess move, a pet egg).",
+          "evidence": "Wikipedia article on The Password Game: 'The game has 35 rules that appear one at a time. Each new rule must be satisfied alongside all the earlier ones.' Engadget says rules get 'progressively more unhinged'.",
+          "source_url": "https://en.wikipedia.org/wiki/The_Password_Game",
+          "confidence": "high",
+          "verdict": "confirmed",
+          "verdict_note": "Article supports the escalation and conflict: 35 rules, each must be met with all earlier ones, and examples (Roman numerals, chess, egg emoji, length rules) appear. Exact phrase 'one at a time' is not in it."
+        },
+        {
+          "claim": "The Password Game launched on neal.fun on June 27, 2023, after about two months of development from late April 2023. Rules were previewed on X and some came from Twitter suggestions. The launch tweet was retweeted over 11,000 times on day one.",
+          "evidence": "Wikipedia: development began late April 2023 and took about two months; went live June 27, 2023; announcement tweet retweeted over 11,000 times on the first day; some rules came from Twitter suggestions.",
+          "source_url": "https://en.wikipedia.org/wiki/The_Password_Game",
+          "confidence": "high",
+          "verdict": "partly",
+          "verdict_note": "Launch date, two-month development from late April 2023, 11,000+ retweets on day one and Twitter-suggested rules are in the article. 'Previewed on X' is not."
+        },
+        {
+          "claim": "The Password Game spread through complaints and challenge rather than a marketing push. Mentions filled with people cursing the creator, and players posted that they had beaten it. It had over 10 million visits by October 2023.",
+          "evidence": "Wikipedia: 'by October 2023 it had been visited more than 10 million times'; Engadget: Agarwal's mentions were full of people cursing him, and players announced they had beaten it.",
+          "source_url": "https://en.wikipedia.org/wiki/The_Password_Game",
+          "confidence": "medium",
+          "verdict": "partly",
+          "verdict_note": "Cursing mentions, players announcing wins and 10 million visits by October 2023 are supported. 'Rather than a marketing push' is the claim's framing; the article notes the launch tweet's 11,000 retweets."
+        },
+        {
+          "claim": "Stimulation Clicker is a one-button clicker where each upgrade adds a layer of overstimulation (true-crime podcast, Subway Surfers footage, bouncing DVD logos). It was developed over about four months and released free in the browser on January 6, 2025, announced as 'the worst webpage, is out now!'",
+          "evidence": "Wikipedia: starts with a single button; upgrades satirize overstimulation; developed over about four months; released January 6, 2025, free in browser; announced on X with 'Stimulation Clicker, the worst webpage, is out now!'",
+          "source_url": "https://en.wikipedia.org/wiki/Stimulation_Clicker",
+          "confidence": "high",
+          "verdict": "confirmed",
+          "verdict_note": "Upgrades (true-crime podcast, Subway Surfers, DVD logos moving across screen), four months, January 6 2025 release and 'the worst webpage, is out now!' all check out. 'Free' appears only in citation titles."
+        },
+        {
+          "claim": "Reviewers read the Stimulation Clicker joke as satire of the modern web. Engadget called it 'funny, bruising commentary' on how sites keep users hooked, and Polygon called it a 'terrifying art project'. The creator said he wanted to capture 'the experience of being terminally online'.",
+          "evidence": "Wikipedia Stimulation Clicker article, reception and creator's process sections, quoting Engadget (Kris Holt), Polygon (Maddy Myers) and the creator.",
+          "source_url": "https://en.wikipedia.org/wiki/Stimulation_Clicker",
+          "confidence": "medium",
+          "verdict": "partly",
+          "verdict_note": "Engadget's 'funny, bruising commentary' on sites hooking users supports the satire reading; Polygon's 'terrifying art project' does not mention satire. The creator's 'terminally online' quote is present."
+        },
+        {
+          "claim": "Infinite Craft spread through shared player discoveries and streams. It was announced January 16, 2024 and launched January 31, 2024. The creator reported over 30,000 views in its first month, and the servers overloaded. The game was popular on Twitch and YouTube, and players built recipe databases.",
+          "evidence": "Wikipedia Infinite Craft: development announced January 16, 2024; web launch January 31, 2024; over 30,000 views in first month; heavy traffic overloaded servers and the host was asked for more bandwidth; popular on Twitch and YouTube. Figures are as reported by the article and not independently verified.",
+          "source_url": "https://en.wikipedia.org/wiki/Infinite_Craft",
+          "confidence": "medium",
+          "verdict": "confirmed",
+          "verdict_note": "Dates, 30,000+ views in first month ('thirty thousand'), server overload, bandwidth request, Twitch/YouTube popularity and recipe databases all in the article. Player 'streams' are inferred, not stated."
+        },
+        {
+          "claim": "Cat Bounce runs on a single premise the visitor grasps at once: cats bounce under simulated gravity and friction, can be flung, and a 'Make It Rain' button adds more. It has almost no features, by design, and it won a Webby in the Weird category in 2019.",
+          "evidence": "Webiano article: premise understood immediately, JavaScript 2D physics with gravity and friction, site has almost no extra features 'presented as a deliberate choice', Webby Award in the Weird category 2019.",
+          "source_url": "https://webiano.digital/cat-bounce-turns-one-dumb-interaction-into-a-tiny-web-masterpiece/",
+          "confidence": "medium",
+          "verdict": "confirmed",
+          "verdict_note": "Cat Bounce premise (gravity, friction, flinging, Make It Rain), almost-no-features as a deliberate choice, and the 2019 Webby in the Weird category all appear in the article."
+        },
+        {
+          "claim": "Deadpan copy adds to the humor. Cat Bounce's welcome note is signed by 'The Management', and a warning that bouncing too hard makes the cats cry keeps the absurdity playful rather than mean. The article does not quote the creator directly.",
+          "evidence": "Webiano Cat Bounce article: welcome note signed 'The Management'; warning that bouncing too hard makes the cats cry; the article contains no direct quotes from Tara Sinn or Nick Hulea.",
+          "source_url": "https://webiano.digital/cat-bounce-turns-one-dumb-interaction-into-a-tiny-web-masterpiece/",
+          "confidence": "medium",
+          "verdict": "confirmed",
+          "verdict_note": "'The Management' signature, the 'cats cry' warning, and no direct quotes from Tara Sinn or Nick Hulea are all confirmed in the article."
+        },
+        {
+          "claim": "Neal Agarwal's stated approach is that each page is a small self-contained experiment. He began neal.fun in 2017 with 'a collection of everything I make when I'm bored during lecture'. He wants to revive the independent, playful 'Weird Web', and he says the mainstream web became boring after social media and mobile apps took over.",
+          "evidence": "Wikipedia Neal Agarwal article (launch post quote, Weird Web 1.0/2.0); It's Nice That 2019 interview: 'Social media and mobile apps ate everything up, and the web became boring again'; 'my goal is to explore what's possible on the modern web'.",
+          "source_url": "https://www.itsnicethat.com/articles/neal-agrawal-digital-151019",
+          "confidence": "high",
+          "verdict": "partly",
+          "verdict_note": "Cited interview supports the 'web became boring' and 'explore the modern web' quotes. The 2017 start, lecture quote and Weird Web are on Wikipedia, not this URL. 'Each page is a self-contained experiment' is in neither."
+        },
+        {
+          "claim": "Wordle's shareable emoji grid, copied from a group of New Zealand friends, drove its viral spread on Twitter in late December 2021. Its one-puzzle-per-day format created scarcity, and the creator said it asked for about three minutes a day. Players grew from 90 on Nov 1, 2021 to over 2 million a week later.",
+          "evidence": "Wikipedia Wordle: emoji-grid sharing copied from NZ friends drove spread on Twitter in late December 2021; daily format; Wardle said it encourages about three minutes a day; players 90 on Nov 1, 2021 to over 2 million a week later. Game Developer article: creator said 'three minutes of your time a day'.",
+          "source_url": "https://en.wikipedia.org/wiki/Wordle",
+          "confidence": "high",
+          "verdict": "partly",
+          "verdict_note": "Emoji grid from NZ friends, late-Dec Twitter spread, one puzzle a day and three minutes a day are supported. Timing error: 2 million came 'a week' after Jan 2, 2022, not after Nov 1, 2021."
+        },
+        {
+          "claim": "Research on the New York Times (about 7,000 articles) found emotional content was more likely to be shared, especially positive content. High-arousal emotions such as anger or awe spread more, and sadness reduced sharing. In lab tests, the same story was shared more when framed to be more emotionally activating.",
+          "evidence": "Scientific American article by Rees-Jones, Milkman and Berger summarizing the NYT study and lab experiments. Read secondhand; the primary JMR paper was not accessible (HTTP 403).",
+          "source_url": "https://www.scientificamerican.com/article/the-secret-to-online-success-what-makes-content-go-viral/",
+          "confidence": "medium",
+          "verdict": "partly",
+          "verdict_note": "NYT study (nearly 7,000 articles), positive, high-arousal and sadness findings are supported. The lab result is a self-reported likelihood of sharing, not actual shares as the claim says."
+        },
+        {
+          "claim": "Neal Agarwal's neal.fun pages use a straight-faced premise that is not explained. Examples are Spend Bill Gates' Money, which contrasts a shopping cart with billionaire wealth, and Absurd Trolley Problems, which escalates each choice until moral reasoning becomes comic. The article says this kind of sharing is driven by human impulse rather than engagement loops.",
+          "evidence": "Webiano article on neal.fun: 'Scale gaps', 'Escalating rules', 'Straight-faced absurdity' and 'Repetition' sections; the article attributes spread to a premise anyone can grasp and a dare-like urge to share.",
+          "source_url": "https://webiano.digital/neal-fun-is-the-web-that-still-rewards-curiosity/",
+          "confidence": "medium",
+          "verdict": "confirmed",
+          "verdict_note": "Spend Bill Gates' Money contrast, Absurd Trolley Problems escalation and the human-impulse-not-engagement-loops line are in the article. 'Not explained' and 'premise anyone can grasp' are paraphrase."
+        },
+        {
+          "claim": "No source opened supports a mobile-first design rule, a session-length target for funny web toys, or a fake-loading-bar pattern from Neal Agarwal's work. The only session-length figure found is Wordle's roughly three minutes a day, which is a daily game, not a joke page.",
+          "evidence": "Searches for these topics returned only generic design blogs or unrelated results. Webflow's 'first five seconds' article (opened) makes claims such as a 50 ms trust judgment and 20 to 30 percent recall gains, with no sources given. Treat these as unverified.",
+          "source_url": "https://webflow.com/blog/how-motion-shapes-impressions",
+          "confidence": "low",
+          "verdict": "confirmed",
+          "verdict_note": "Article has no mobile-first rule, session-length target or fake loading bar, and no Neal Agarwal mention, so the negative holds. Its 50 ms and 20-30% figures do link to sources, unnamed, contrary to the evidence note."
+        }
+      ],
+      "examples": [
+        {
+          "name": "The Password Game",
+          "mechanic": "Escalating stack of 35 rules that appear one at a time and must all hold together; starts ordinary, ends absurd (Roman numerals, chess move, pet egg).",
+          "reach": "Over 10 million visits by Oct 2023, per Wikipedia.",
+          "why_it_spread": "Challenge and complaint: people posted that they had beaten it or were cursing its creator.",
+          "year": "2023",
+          "url": "https://en.wikipedia.org/wiki/The_Password_Game"
+        },
+        {
+          "name": "Stimulation Clicker",
+          "mechanic": "One button; points buy upgrades that each add more overstimulation to the screen, ending in a calm ocean if all are bought.",
+          "reach": "Press coverage from Polygon, Engadget, The Atlantic, NYT and PC Gamer, Jan-Feb 2025; no player counts found.",
+          "why_it_spread": "Satire of the modern web that critics quoted; 'worst webpage' framing.",
+          "year": "2025",
+          "url": "https://en.wikipedia.org/wiki/Stimulation_Clicker"
+        },
+        {
+          "name": "Infinite Craft",
+          "mechanic": "Combine elements to make new ones; an AI model generates results for new pairs, so outcomes get absurd (fire plus water escalating to God).",
+          "reach": "About 30,000 views in the first month per Wikipedia; overloaded servers; Twitch and YouTube coverage.",
+          "why_it_spread": "Players shared surprising results; streamers and recipe-database builders kept it in circulation.",
+          "year": "2024",
+          "url": "https://en.wikipedia.org/wiki/Infinite_Craft"
+        },
+        {
+          "name": "Cat Bounce",
+          "mechanic": "Cats bounce on simulated physics; you fling them; a Make It Rain button adds more. Almost no other features.",
+          "reach": "Covered by Laughing Squid in 2012; Webby Award (Weird) in 2019.",
+          "why_it_spread": "Premise understood instantly, tactile physics, deadpan 'The Management' copy.",
+          "year": "2012",
+          "url": "https://webiano.digital/cat-bounce-turns-one-dumb-interaction-into-a-tiny-web-masterpiece/"
+        },
+        {
+          "name": "Wordle",
+          "mechanic": "One puzzle a day; a shareable emoji grid with no link added by choice.",
+          "reach": "Over 2 million players a week within about two months of public release, per Wikipedia.",
+          "why_it_spread": "Scarcity of a daily puzzle; the emoji grid was copied from friends and went viral on Twitter.",
+          "year": "2021",
+          "url": "https://en.wikipedia.org/wiki/Wordle"
+        },
+        {
+          "name": "Spend Bill Gates' Money",
+          "mechanic": "Shopping-cart UI that exposes the scale gap between a normal budget and billionaire wealth; played straight with no punchline.",
+          "reach": "Part of neal.fun, which made Agarwal a full-time living from ad revenue; no page-level numbers found.",
+          "why_it_spread": "Familiar interface plus a surprising premise that people send to each other.",
+          "year": "2019",
+          "url": "https://webiano.digital/neal-fun-is-the-web-that-still-rewards-curiosity/"
+        }
+      ],
+      "takeaways": [
+        "Make the first screen the joke: one premise (click, fling, combine, shop) that a stranger understands in seconds, with no instructions. Cat Bounce and The Password Game work this way.",
+        "Escalate in visible steps: add one new rule, upgrade or result at a time, and keep earlier ones in force so the stack can collapse. The Password Game's 35 one-at-a-time rules are the model to study.",
+        "Play it straight: no explaining the joke, and a deadpan voice for all copy (warnings, error messages, 'The Management'). Let the audience supply the laugh.",
+        "Build the spread into the output: a result people can paste (an emoji grid, a 'I beat it' moment, a surprising combination) and a challenge or complaint hook. Seed with a teaser post on your own social before launch, as Agarwal did on X.",
+        "Keep it short and finite: give it an ending or a daily cap (Wordle asked for about three minutes a day). No source found gave a session-length target for joke pages, so test this with real people.",
+        "Plan for a spike: Infinite Craft overloaded its servers and needed more bandwidth. Host static, cache aggressively, and check mobile layout and performance before posting, since no creator source covered mobile-first design."
+      ],
+      "verified": true
+    },
+    {
+      "angle": "formats",
+      "findings": [
+        {
+          "claim": "One Million Checkboxes: a solo developer built a shared page of one million checkboxes in about two days, expecting a few hundred visitors. It reached about 400,000 unique visitors by July 2024.",
+          "evidence": "Wikipedia: creator Nolen Royalty built it in about two days; shared on Twitter June 26, 2024; spread on Twitter, Mastodon, Reddit and Hacker News; about 400,000 unique visitors by July 2024; over 650 million check/uncheck actions.",
+          "source_url": "https://en.wikipedia.org/wiki/One_Million_Checkboxes",
+          "confidence": "high",
+          "verdict": "confirmed",
+          "verdict_note": "Article supports every listed fact: two days (Royalty's figure), shared on Twitter June 26 2024, spread to Mastodon, Reddit and Hacker News, about 400,000 unique visitors (creator estimate), over 650 million actions, and expected a few hundred visitors."
+        },
+        {
+          "claim": "The Checkboxes site cost about $60-70 a day to run at peak and was repeatedly knocked offline by traffic and a denial-of-service attack, so hosting for a viral spike needs planning.",
+          "evidence": "Washington Post column (republished in Spokane Spokesman-Review, July 2, 2024): roughly 500,000 players, about 200 million toggles, DoS attack repeatedly crashed the site, estimated $60-70/day running cost.",
+          "source_url": "https://www.spokesman.com/stories/2024/jul/02/this-is-the-most-pointless-website-on-the-planet-i/",
+          "confidence": "high",
+          "verdict": "partly",
+          "verdict_note": "Column gives around 500,000 players, roughly 200 million checks/unchecks, and $60-70 a day with no 'at peak' qualifier. It describes one DoS attack, not repeated attacks crashing the site."
+        },
+        {
+          "claim": "Cookie Clicker went viral from a single link posted on 4chan, reportedly reaching 50,000 players within hours of its August 2013 launch. Its joke grows from a simple click into absurd escalation.",
+          "evidence": "Wikipedia: built reportedly in one evening; link posted on 4chan; about 50,000 players within hours; over 200,000 daily players a month later; price of buildings rises about 15% per purchase; tone shifts to cosmic absurdity.",
+          "source_url": "https://en.wikipedia.org/wiki/Cookie_Clicker",
+          "confidence": "high",
+          "verdict": "partly",
+          "verdict_note": "Confirmed: single evening, 4chan link, 50,000 players within hours, August 2013 launch, 200,000 daily players, 15% price rise. Source calls the tone 'cosmic horror', not absurdity."
+        },
+        {
+          "claim": "Windows93, a browser-based parody of 1990s Windows, reportedly drew about 4 million users in its first two weeks after its 1 November 2014 launch. It has no goal, score or account; the point is exploring.",
+          "evidence": "boringwebsites.blog summarising Wikipedia: creators jankenpopp and Zombectro, two French musicians/programmers; launch 1 Nov 2014; about 4,000,000 users in two weeks; boot sequence, desktop, dozens of small apps and oddities; no goal or account.",
+          "source_url": "https://boringwebsites.blog/posts/windows93-the-website-that-boots-a-parody-90s-desktop",
+          "confidence": "high",
+          "verdict": "confirmed",
+          "verdict_note": "Creators jankenpopp and Zombectro, 1 Nov 2014 launch, about 4,000,000 users in two weeks, boot sequence, and no goal, score or account all appear. The page relays Wikipedia's figures without verifying them."
+        },
+        {
+          "claim": "The hidden HooliXYZ page was a parody landing page tucked inside Google's Alphabet announcement. It spread through a tweet and then press coverage, not through a campaign.",
+          "evidence": "Gizmodo (Aug 10, 2015): clicking the period after 'drone delivery effort' revealed a fake HooliXYZ site from HBO's Silicon Valley; the tip credited to a tweet by Alex Weprin; no usage numbers given.",
+          "source_url": "https://gizmodo.com/google-hid-a-cute-easter-egg-in-its-big-alphabet-announ-1723222716",
+          "confidence": "high",
+          "verdict": "partly",
+          "verdict_note": "Gizmodo confirms the hidden fake HooliXYZ site behind the period after 'drone delivery effort', with a Twitter-linked tip. No usage numbers. The spread mechanism and 'not a campaign' are absent."
+        },
+        {
+          "claim": "The 'Yes, this is dog' image meme (Oct 2011) spread from a Tumblr post to Reddit's r/funny front page within two days, and users remixed it by swapping in other animals while keeping the format.",
+          "evidence": "meme.com: earliest known version posted Oct 2, 2011 by Tumblr blogger VivaDixies; Reddit repost hit r/funny front page with over 20,000 upvotes on Oct 4, 2011; spinoffs and remixes followed; humor from a dog holding a phone and the dropped article 'is dog'.",
+          "source_url": "https://meme.com/memes/yes-this-is-dog",
+          "confidence": "high",
+          "verdict": "confirmed",
+          "verdict_note": "Oct 2 2011 Tumblr post; r/funny front page on Oct 4 2011 with 20,000+ upvotes; remixes swap in cats, bears and other animals in the same format."
+        },
+        {
+          "claim": "BuzzFeed's personality quizzes spread because results are written first and feel personal. Staff used shared templates, and a single city-match quiz reached about 20 million views in January 2014.",
+          "evidence": "HuffPost Tech (Feb 20, 2014): results written first, then questions mapped to them using a hidden Cosmo-style backend; Jen Lewis's card-style design turned into templates; Ashley Perez's quiz about 20 million views, spread heavily on Facebook; Burton compared quizzes to astrology.",
+          "source_url": "https://www.huffpost.com/entry/buzzfeed-quiz-how-do-they-work_n_4810992",
+          "confidence": "high",
+          "verdict": "partly",
+          "verdict_note": "Results-first, shared templates, and the 20 million views with Facebook spread are supported. January is when Perez made the quiz; the article does not date the 20 million views."
+        },
+        {
+          "claim": "The Fauxy, a satire site launched in August 2018, had its pieces mistaken for real news by international outlets, which shows that a joke's realism can drive sharing but also cause misreading.",
+          "evidence": "Wikipedia: launched August 2018 by Vinay Sharma; featured on news portals shortly after launch; several satirical pieces were mistaken for real news; one public figure shared an article and was criticised, and said the account 'clearly says its a fictitious news source'.",
+          "source_url": "https://en.wikipedia.org/wiki/The_Fauxy",
+          "confidence": "medium",
+          "verdict": "partly",
+          "verdict_note": "Launch, founder, news-portal features, mistaken-for-real pieces and the quoted 'fictitious news source' tweet are confirmed. The article does not say the outlets were international."
+        },
+        {
+          "claim": "Cookie Clicker is credited with helping establish the idle game genre, and its escalating-numbers mechanic is the core appeal of clicker-style pages.",
+          "evidence": "Wikipedia: credited with helping establish the idle genre; Ian Bogost quoted that it is 'one for a computer to play while a human watches'; Steam version Sept 2021 reached over 60,000 concurrent players.",
+          "source_url": "https://en.wikipedia.org/wiki/Cookie_Clicker",
+          "confidence": "medium",
+          "verdict": "partly",
+          "verdict_note": "Idle-genre credit, Bogost quote and 60,000 Steam concurrent players are confirmed. The source does not say the escalating-numbers mechanic is the core appeal of clicker pages."
+        },
+        {
+          "claim": "The Checkboxes creator said the appeal is that 'making a number go up is really fun,' and the shared count made each click a social act.",
+          "evidence": "Spokesman (WaPo column): Royalty called it 'the dumbest website of all time' and said 'Making a number go up is really fun!'; a shared counter tracks cumulative total and players often unchecked boxes to push the count backward.",
+          "source_url": "https://www.spokesman.com/stories/2024/jul/02/this-is-the-most-pointless-website-on-the-planet-i/",
+          "confidence": "medium",
+          "verdict": "confirmed",
+          "verdict_note": "Quotes 'Making a number go up is really fun!', the shared odometer-style counter, and unchecking to push the count backward all appear. 'Social act' is the claim's own gloss."
+        },
+        {
+          "claim": "Searches for excuse or name generators, fake certificates or awards, prank pages and single-purpose yes/no pages found no source tying any of them to a viral spread. These formats are unproven for this audience.",
+          "evidence": "Searches run on fake award certificate generators, pet/excuse name generators, pointless calculators and yes/no 'should I buy' pages returned only vendor sites and meme origins, with no opened source documenting spread or creator results.",
+          "source_url": "https://www.spokesman.com/stories/2024/jul/02/this-is-the-most-pointless-website-on-the-planet-i/",
+          "confidence": "low",
+          "verdict": "refuted",
+          "verdict_note": "Cited column never mentions these formats, so it cannot support the claim. A search found an excuse generator that went viral in March 2014, with 557,000 page views in one day (InPublishing)."
+        }
+      ],
+      "examples": [
+        {
+          "name": "One Million Checkboxes",
+          "year": "2024",
+          "mechanic": "A shared page of one million checkboxes; every click changes the page for everyone, and a counter tracks the total. Pointless on purpose.",
+          "why_it_spread": "Two-day build; shared on Twitter, Mastodon, Reddit and Hacker News; a columnist called it 'the most pointless website on the planet.' About 400,000 unique visitors by July 2024.",
+          "url": "https://en.wikipedia.org/wiki/One_Million_Checkboxes"
+        },
+        {
+          "name": "Cookie Clicker",
+          "year": "2013",
+          "mechanic": "Click a cookie, buy buildings, and the numbers escalate into absurd cosmic-scale growth.",
+          "why_it_spread": "Posted on 4chan; about 50,000 players within hours and over 200,000 daily players a month later. Built in reportedly one evening.",
+          "url": "https://en.wikipedia.org/wiki/Cookie_Clicker"
+        },
+        {
+          "name": "Windows93",
+          "year": "2014",
+          "mechanic": "A parody 1990s desktop OS in a browser tab, with a boot sequence, start menu and dozens of tiny apps. No goal or account.",
+          "why_it_spread": "About 4 million users in two weeks; coverage in PCWorld, The Verge and Engadget; people share what they find.",
+          "url": "https://boringwebsites.blog/posts/windows93-the-website-that-boots-a-parody-90s-desktop"
+        },
+        {
+          "name": "HooliXYZ easter egg",
+          "year": "2015",
+          "mechanic": "A fake landing page for a fictional TV-show company, hidden behind a punctuation mark in a real corporate announcement.",
+          "why_it_spread": "Found by a journalist and tweeted; press picked it up. Insiders and fans of the show shared it because the find felt like a secret.",
+          "url": "https://gizmodo.com/google-hid-a-cute-easter-egg-in-its-big-alphabet-announ-1723222716"
+        },
+        {
+          "name": "Yes, this is dog",
+          "year": "2011",
+          "mechanic": "A dog holding a phone with a dropped-article caption; remixed by swapping in other animals while keeping the format.",
+          "why_it_spread": "Tumblr post, then a Reddit repost that reached the r/funny front page with over 20,000 upvotes within two days. Easy to remix.",
+          "url": "https://meme.com/memes/yes-this-is-dog"
+        },
+        {
+          "name": "BuzzFeed personality quizzes",
+          "year": "2014",
+          "mechanic": "Write results first, then questions that map to them. Card-style templates let many writers build quizzes quickly.",
+          "why_it_spread": "Results feel personal and are easy to share; one city-match quiz reached about 20 million views, spreading heavily on Facebook.",
+          "url": "https://www.huffpost.com/entry/buzzfeed-quiz-how-do-they-work_n_4810992"
+        },
+        {
+          "name": "The Fauxy",
+          "year": "2018",
+          "mechanic": "A satirical news site with articles on current events and public figures, published in several languages.",
+          "why_it_spread": "Featured on news portals shortly after launch; some pieces were mistaken for real news, which spread them further but drew criticism.",
+          "url": "https://en.wikipedia.org/wiki/The_Fauxy"
+        }
+      ],
+      "takeaways": [
+        "Build one self-contained page around one joke that a person gets in about five seconds. The reported builds took two days (Checkboxes) or one evening (Cookie Clicker).",
+        "Use a shared or accumulating element as the hook: a visible counter or shared state that changes for everyone gives people a reason to show friends (Checkboxes, Cookie Clicker).",
+        "A results-first personality quiz is the format with the most evidence of repeat sharing. Its shareable object is the result text, so write results people want to post about themselves.",
+        "Plan for a traffic spike. Checkboxes drew about 500,000 players, cost $60-70 a day and was repeatedly knocked offline, so host on static or edge infrastructure with rate limits.",
+        "Do not assume the excuse generator, fake certificate, prank or yes/no formats will spread. The search found no sourced evidence for them, so test them with a small audience before investing.",
+        "Keep the satire obvious. The Fauxy's realistic pieces were taken as real news, which may spread the joke but can also spread misinformation and draw criticism."
+      ],
+      "verified": true
+    }
+  ],
+  "gaps": [
+    {
+      "angle": "gap:messaging-app-link-previews",
+      "question": "How do WhatsApp (Android and iOS) and Facebook Messenger render a shared URL's link preview: do they read og:title, og:description and og:image from the initial HTML, what image size or file-size limits apply, is the preview kept when a message is forwarded, and does a link sent in a large group or a broadcast list lose its preview or get cached with stale tags?",
+      "findings": [
+        {
+          "claim": "WhatsApp link previews read Open Graph tags from the page head. og:title, og:description and og:url must be inside <head> and not empty; og:image must be an absolute URL.",
+          "evidence": "Meta's WhatsApp docs: the og:title, og:description and og:url mark-ups must be inside the head and not empty. The og:image is an absolute URL used as the thumbnail.",
+          "source_url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/link-previews",
+          "confidence": "high"
+        },
+        {
+          "claim": "The head holding the tags must appear within the first 300KB of the HTML. The whole page does not need to fit.",
+          "evidence": "Meta: 'The <head> containing the HTML mark-ups must appear within the first 300KB of the HTML. The entire HTML does not need to fit within 300KB.'",
+          "source_url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/link-previews",
+          "confidence": "high"
+        },
+        {
+          "claim": "WhatsApp image limits: under 600KB, at least 300px wide, aspect ratio 4:1 or less. The 300KB image figure circulating online is not Meta's.",
+          "evidence": "Meta: 'This image should be under 600KB in size. Image should be 300px or more in width with 4:1 width/height or less aspect ratio.' Third-party guides say the 300KB image limit is community advice.",
+          "source_url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/link-previews",
+          "confidence": "high"
+        },
+        {
+          "claim": "On WhatsApp the title is bold, at most 2 lines. The description is smaller, 1 or 2 lines, with 80 characters said to suffice.",
+          "evidence": "Meta: og:title 'in bold and in at most 2 lines'; og:description 'limited to 1 or 2 lines and 80 characters will suffice'.",
+          "source_url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/link-previews",
+          "confidence": "high"
+        },
+        {
+          "claim": "WhatsApp does not guarantee a large card. It may relax requirements or fall back to a small link preview, and Meta says not to rely on this.",
+          "evidence": "Meta: 'WhatsApp will make the best attempt to show link previews... reverting to small link previews. However, this should not be relied on. It's not guaranteed to work.'",
+          "source_url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/link-previews",
+          "confidence": "high"
+        },
+        {
+          "claim": "Meta's verification flow: compose a message with the link without sending. A preview should appear above the composer within 10 seconds. If the image is not large, check the image rules.",
+          "evidence": "Meta: 'If a preview does not come up above the composer box after 10 seconds, please check all the requirements above are met.' WhatsApp crawls the URL on behalf of the sender while composing.",
+          "source_url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/link-previews",
+          "confidence": "high"
+        },
+        {
+          "claim": "The preview is built on the sender's side while the message is composed. Sending before it appears sends a bare link. Each sent message keeps the card it had.",
+          "evidence": "heymeta: WhatsApp builds the preview in the sender's app and 'Sending before it appears sends the link without one'; a sent message keeps its preview. Both are third-party guides that match Meta's compose-then-verify wording, not Meta statements.",
+          "source_url": "https://www.heymeta.com/link-preview/whatsapp",
+          "confidence": "medium"
+        },
+        {
+          "claim": "Meta documents no WhatsApp cache duration and no refresh tool. Changing the URL, for example adding ?v=2, is the common workaround. Changing og:url away from the canonical is not advised.",
+          "evidence": "Third-party guides (corecited, ogrilla) state Meta publishes no WhatsApp cache rules or refresh tool; the ?v=2 trick is a workaround, not documented. Meta's page says og:url should be undecorated and canonical.",
+          "source_url": "https://corecited.com/blog/whatsapp-link-preview",
+          "confidence": "medium"
+        },
+        {
+          "claim": "A WhatsApp privacy setting, Disable link previews, stops the sender's previews. It does not affect links the user receives. It is off by default.",
+          "evidence": "WhatsApp Help: 'If you turn on Disable link previews, the links you send to others won't generate a link preview.' It is off by default.",
+          "source_url": "https://faq.whatsapp.com/445453537819972",
+          "confidence": "high"
+        },
+        {
+          "claim": "Facebook's crawler (FacebookExternalHit) serves links shared on Facebook, Instagram and Messenger. It caches and displays title, description and thumbnail, so Messenger shares depend on the same OG tags.",
+          "evidence": "Meta Web Crawlers page: FacebookExternalHit 'crawl[s] the content of an app or website that was shared on one of Meta's family of apps, such as Facebook, Instagram, or Messenger... gathers, caches, and displays... title, description, and thumbnail image.'",
+          "source_url": "https://developers.facebook.com/documentation/sharing/webmasters/web-crawlers",
+          "confidence": "high"
+        },
+        {
+          "claim": "Facebook and Messenger image rules: minimum 200x200, max 8MB, 1200x630 best, at least 600x315 for a large card. Images are cached by URL; a changed image needs a new URL.",
+          "evidence": "Meta image docs: 'Use a new URL for the new image or the image won't be updated.' Recommended 1200 x 630, minimum 600 x 315 for large display, 8 MB max.",
+          "source_url": "https://developers.facebook.com/docs/sharing/webmasters/images/",
+          "confidence": "high"
+        },
+        {
+          "claim": "On Facebook, the first share of an uncached URL shows no rendered image. Pre-cache with the Sharing Debugger or Graph API, or set og:image:width and og:image:height.",
+          "evidence": "Meta: 'The crawler has to see an image at least once before it can be rendered. This means that the first person who shares a piece of content won't see a rendered image.'",
+          "source_url": "https://developers.facebook.com/docs/sharing/webmasters/images/",
+          "confidence": "high"
+        },
+        {
+          "claim": "Old Facebook shares keep the old image after an update. Refresh the attachment in the post's menu, or the share stays stale.",
+          "evidence": "Meta FAQ: 'If you've shared a link and updated the image, the original share will continue to show to old image unless you refresh it in the post.' Use 'Refresh share attachment'.",
+          "source_url": "https://developers.facebook.com/documentation/sharing/webmasters/faq",
+          "confidence": "high"
+        },
+        {
+          "claim": "WhatsApp's parser reportedly fails on valid HTML that omits tags or quotes, so some valid pages get no preview. A 2021 report was not handled well. Single-author evidence.",
+          "evidence": "Meiert reports that WhatsApp's preview parser breaks on omitted HTML tags and quotes; the 2021 report was mishandled; the post was updated March 2025.",
+          "source_url": "https://meiert.com/blog/whatsapp-and-link-sharing",
+          "confidence": "low"
+        },
+        {
+          "claim": "Forwarding behaviour, and whether a preview survives in large groups or broadcast lists, could not be confirmed from any source opened. Do not design around these cases.",
+          "evidence": "Searches for forwarded, group and broadcast previews returned no primary source; only the sender-side preview model in third-party guides was found.",
+          "source_url": "https://www.howsitlook.in/whatsapp-link-preview",
+          "confidence": "low"
+        }
+      ],
+      "examples": [],
+      "takeaways": [
+        "Put the Open Graph tags in raw server HTML inside <head>, within the first 300KB, with non-empty og:title, og:description, og:url and an absolute og:image. Client-side injected tags are a risk.",
+        "Make the image a 1200x630 JPG or PNG under 600KB, at least 300px wide. Test that the large card appears within 10 seconds of pasting, before sending.",
+        "Assume a small preview is possible, since Meta says WhatsApp may fall back to one. The punchline must still work in the title and description, and in a screenshot-sized image. Forwarding and group behaviour is unverified.",
+        "Give each image version a new file name, such as a versioned og:image path, because Facebook caches images by URL. For Facebook and Messenger, pre-cache with the Sharing Debugger and set og:image:width and height.",
+        "For testing, send the link to yourself and check the preview above the composer. Use ?v=2 only on test links. Keep og:url canonical, and do not treat a cache clear as available."
+      ],
+      "verified": false
+    },
+    {
+      "angle": "gap:non-technical-and-40-plus-audience",
+      "question": "Which simple, free browser jokes or interactive pages were reported spreading among adults over 40 and non-technical users, mostly on mobile and through Facebook or WhatsApp rather than X, Tumblr or Bluesky? Which mechanics (wordless visual gags, a single tap, a result to forward) did they use, and which failed with that group?",
+      "findings": [
+        {
+          "claim": "Pointer Pointer's creators added a deliberate delay before each photo; the instant first version was 'totally unsatisfying' because 'there was no surprise,' and the wait forces the visitor to stop moving and pay attention.",
+          "evidence": "Fast Company (2012) quotes co-creator Puckey on the first version running at 'lightning speed' and the added delay.",
+          "source_url": "https://www.fastcompany.com/1680949/pointer-pointer-becomes-an-internet-sensation-by-having-people-point-at-your-pointer",
+          "confidence": "high"
+        },
+        {
+          "claim": "Pointer Pointer works by reversing the usual role of the cursor: the visitor stands still and the page 'points at' them, which the creator says causes a strong primary reaction.",
+          "evidence": "Same Fast Company article quotes Puckey: 'We ask you to stand still, and then we point at you... this role reversion causes quite a primary reaction in people.'",
+          "source_url": "https://www.fastcompany.com/1680949/pointer-pointer-becomes-an-internet-sensation-by-having-people-point-at-your-pointer",
+          "confidence": "high"
+        },
+        {
+          "claim": "neal.fun's The Password Game took a mundane part of internet life (password rules) to an extreme and reached over 10 million page views within months of its June 2023 launch.",
+          "evidence": "Business Insider (Oct 2023): 'amassed over 10 million page views since it launched in June.' Reported by the outlet; no independent count.",
+          "source_url": "https://www.businessinsider.com/neal-agarwal-saves-internet-making-web-fun-again-games-2023-10",
+          "confidence": "medium"
+        },
+        {
+          "claim": "neal.fun creator Neal Agarwal's creations have racked up hundreds of millions of views in total, enough to make the site his full-time job.",
+          "evidence": "The Atlantic (Jan 2025): 'hundreds of millions of views, enough for him to make expanding his menagerie of online oddities his full-time job.' Aggregate figure, not per-page.",
+          "source_url": "https://www.theatlantic.com/ideas/archive/2025/01/internet-browser-game-website/681461",
+          "confidence": "medium"
+        },
+        {
+          "claim": "In two online studies (N=200 combined), a meme's personal relatability predicts its perceived aptness, which predicts comprehensibility, humour and propensity to share.",
+          "evidence": "Springer Memory & Cognition (2021): 'A major network path connects relatability to aptness, which in turn is linked to appraisals of comprehensibility, humor, and propensity to share.' Participants were recruited online, not older adults specifically.",
+          "source_url": "https://link.springer.com/article/10.3758/s13421-020-01134-1",
+          "confidence": "high"
+        },
+        {
+          "claim": "Among 1,000 memes on a Facebook page, self-defeating humour was the most effective style for virality, though it was not the most common; no clear differences appeared across seven humour types.",
+          "evidence": "Taecharungroj & Nueangjamnong (2015, Humour 2.0): sarcasm and silliness were most prevalent, but effects on virality did not clearly differ across comparison, personification, exaggeration, pun, sarcasm, silliness and surprise.",
+          "source_url": "https://journals.sagepub.com/doi/full/10.1177/0973258615614420",
+          "confidence": "high"
+        },
+        {
+          "claim": "In a 100-meme sample from 4chan's /pol/ board, viral image memes more often used a close-up shot, showed a character, and showed a positive or negative facial emotion. Memes needing background knowledge were not significantly less viral.",
+          "evidence": "Ling et al., ACM HCI (2021): viral memes had character as subject in 93% vs 67% of non-viral; close-up scale 34% vs 14%; the target-audience hypothesis was not supported. Sample is a single fringe board, so generalisation is weak.",
+          "source_url": "https://par.nsf.gov/servlets/purl/10314546",
+          "confidence": "medium"
+        },
+        {
+          "claim": "US Facebook users aged 65+ shared about seven times as many articles from fake-news domains as users aged 18-29, though sharing such links was rare overall.",
+          "evidence": "Guess et al., Science Advances (2019): 'sharing this content was a relatively rare activity'; the NYT and Guardian reported the 65+ ratio of about seven times. Relevant as a risk: older users share content that looks like news.",
+          "source_url": "https://www.science.org/doi/full/10.1126/sciadv.aau4586",
+          "confidence": "high"
+        },
+        {
+          "claim": "In an ethnography of older adults' WhatsApp groups, sharing built identity, and content was judged mainly by trust in the person sending it, not by its source.",
+          "evidence": "De Gruyter (2022, Can older people stop sharing?): 'Content was evaluated based on long-term interpersonal trust'; sharing helped participants 'craft their identity as third-agers.' Small qualitative sample.",
+          "source_url": "https://www.degruyterbrill.com/document/doi/10.1515/omgc-2022-0034/html",
+          "confidence": "medium"
+        },
+        {
+          "claim": "Grandparents in a Romanian online community used self-deprecating humour to approach ageing, frailty and difficulty with technology.",
+          "evidence": "Innovation in Aging (2017) netnography: 'self-deprecated humor could be seen as an adaptive way to fight ageist everyday practices,' with technology use named as a topic.",
+          "source_url": "https://academic.oup.com/innovateage/article/1/suppl_1/72/3900005",
+          "confidence": "medium"
+        },
+        {
+          "claim": "Design guidance for older adults' mobile use: enlarge interactive controls and increase the space between them. W3C says many older people need large text. WCAG 2.2 SC 2.5.8 requires minimum target size or spacing.",
+          "evidence": "JMIR mHealth systematic review (2023): 'Increase the size and distance between interactive controls.' W3C WAI: 'Many older people require large text.' W3C Understanding SC 2.5.8 states the minimum target size or spacing requirement.",
+          "source_url": "https://mhealth.jmir.org/2023/1/e43186",
+          "confidence": "high"
+        },
+        {
+          "claim": "Hacker Typer gives an immediate payoff from the first keypress and needs no coding knowledge; the site openly presents itself as a joke.",
+          "evidence": "Webiano (Apr 2026) analysis: 'Press a key, see code... A person who has never written a line of JavaScript gets the same immediate payoff.' An opinion blog, not a study; no spread data.",
+          "source_url": "https://webiano.digital/hacker-typer-turns-your-keyboard-into-fake-movie-hacking",
+          "confidence": "low"
+        }
+      ],
+      "examples": [
+        {
+          "name": "Pointer Pointer",
+          "mechanic": "One cursor movement; after a deliberate pause, a stranger's photo shows them pointing at the cursor. No text needed.",
+          "why_it_spread": "Creator says the delay forces attention and the role reversal triggers a strong reaction; widely covered in 2012.",
+          "year": "2012",
+          "url": "https://www.fastcompany.com/1680949/pointer-pointer-becomes-an-internet-sensation-by-having-people-point-at-your-pointer"
+        },
+        {
+          "name": "Pointer Pointer first version (failed)",
+          "mechanic": "Same photos shown instantly on cursor move, with no delay.",
+          "why_it_spread": "It did not work: the creators called it 'totally unsatisfying' with 'no surprise' and added the delay.",
+          "year": "2012",
+          "url": "https://www.fastcompany.com/1680949/pointer-pointer-becomes-an-internet-sensation-by-having-people-point-at-your-pointer"
+        },
+        {
+          "name": "The Password Game (neal.fun)",
+          "mechanic": "A password form with stacking, escalating rules; the joke comes from the rules.",
+          "why_it_spread": "Takes a familiar annoyance to an extreme; reported at over 10 million page views in months.",
+          "year": "2023",
+          "url": "https://www.businessinsider.com/neal-agarwal-saves-internet-making-web-fun-again-games-2023-10"
+        },
+        {
+          "name": "Hacker Typer",
+          "mechanic": "Keyboard presses produce scrolling fake hacker code, so any keypress gives a result.",
+          "why_it_spread": "Immediate payoff and no skill needed, per a 2026 blog; no spread figures found.",
+          "year": "2011",
+          "url": "https://webiano.digital/hacker-typer-turns-your-keyboard-into-fake-movie-hacking"
+        },
+        {
+          "name": "93-year-old grandma and grandson matching costumes",
+          "mechanic": "Wordless visual gag: matching costumes posed in photos and videos.",
+          "why_it_spread": "Visual, no text needed; reported at 2.7 million Instagram followers in 2019.",
+          "year": "2019",
+          "url": "https://diply.com/93-year-old-grandma-and-grandsons-matching-costumes-go-viral"
+        },
+        {
+          "name": "96-year-old TikTok creator (grandmother)",
+          "mechanic": "Short clips of an older woman having fun, posted by a grandson who edits.",
+          "why_it_spread": "Flips age stereotypes; the BBC reports 15 million followers.",
+          "year": "2026",
+          "url": "http://www.bbc.co.uk/news/articles/c63r5xpezz51o"
+        },
+        {
+          "name": "Winster",
+          "mechanic": "Browser-based social games site built for seniors.",
+          "why_it_spread": "Reported that 46% of US social gamers were over 50; users formed real friendships. Dated and low confidence.",
+          "year": "2011",
+          "url": "https://www.islandpacket.com/living/article33403347.html"
+        },
+        {
+          "name": "Romanian grandparents' online humour",
+          "mechanic": "Self-deprecating jokes about ageing, frailty and technology.",
+          "why_it_spread": "Used as an adaptive way to joke about ageism inside the group; a small netnography.",
+          "year": "2017",
+          "url": "https://academic.oup.com/innovateage/article/1/suppl_1/72/3900005"
+        }
+      ],
+      "takeaways": [
+        "Make the joke a single gesture with a short deliberate wait before the payoff (Pointer Pointer: instant response had 'no surprise'). Works on touch without hover.",
+        "Base it on relatable, everyday situations (phones, family, ageing) with self-deprecating humour. Relatability and self-deprecation both predict humour and sharing in the sources.",
+        "Keep it obviously a joke, not a news alert or warning: 65+ Facebook users shared fake-news domain links about seven times as often as 18-29s, so a page that looks like news may be passed on as true.",
+        "Build mobile-first: large touch targets with spacing between them, large text, no hover-only mechanic. Use WCAG 2.2 target size and W3C older-user guidance as the baseline.",
+        "Evidence gap: no source found on specific browser jokes spreading among over-40s on Facebook or WhatsApp, and none on wordless gags beyond image-meme studies. The built-in WebSearch budget ran out, so searches used the Parallel Search tool. Before posting, test with 5-10 non-technical people over 40 on their phones."
+      ],
+      "verified": false
+    },
+    {
+      "angle": "gap:joke-language-for-portuguese-audience",
+      "question": "For a Portuguese-speaking audience sharing in Portugal, do English-only absurd or deadpan web toys get shared at all, or does a Portuguese-language page (or a language-free one) travel better? Are there reported cases of Portuguese or Brazilian-Portuguese web jokes that spread organically on personal social accounts, and what language did they use?",
+      "findings": [
+        {
+          "claim": "English jokes spread across languages through user translation on the web. Portuguese had the highest average count of translated joke URLs (355.35) of the 10 top-internet languages studied, and 76 of 100 English jokes appeared in 3+ of 9 non-English languages.",
+          "evidence": "Oxford JCMC study (data gathered around 2011, published 2014). Table and results section in the excerpt; Portuguese row shows 355.35 translations on average. Shows English-origin jokes do travel into Portuguese, but through translation, not as English originals.",
+          "source_url": "https://academic.oup.com/jcmc/article/19/4/727/4067503",
+          "confidence": "high"
+        },
+        {
+          "claim": "Jokes that spread globally in English were those about consumerism, gender differences and American brands. Jokes that resisted translation relied on local politics, regional stereotypes and wordplay.",
+          "evidence": "Same JCMC paper: global hits 'focus on consumerism and gender differences and include references to well-known American brands'; translation-resistant jokes 'focus on internal politics, regional stereotypes'. Also notes jokes often hinge on 'language-specific puns and word-plays'.",
+          "source_url": "https://academic.oup.com/jcmc/article/19/4/727/4067503",
+          "confidence": "high"
+        },
+        {
+          "claim": "Most online humour is produced in the US in English and still crosses languages, though the book chapter does not measure Portugal specifically.",
+          "evidence": "Chapter excerpt: 'most online (or internet) humour appears to be generated in the US and uses English', and 'much of this internet humour... is transferred across languages and cultures'.",
+          "source_url": "https://s3-eu-west-1.amazonaws.com/s3-euw1-ap-pe-ws4-cws-documents.ri-prod/translationstudies/sample-docs/9780367312886-sample.pdf",
+          "confidence": "medium"
+        },
+        {
+          "claim": "Willingness to share a joke depends on culture. In a 2023 study, Chinese participants shared jokes about distant others more than close ones, while Americans showed no such difference.",
+          "evidence": "Cao et al. four studies; Study 2 results: Chinese sharing M=4.25 for strangers vs 3.83 for close others; Americans no difference (4.00 vs 4.00). The study does not test Portuguese or language.",
+          "source_url": "https://journals.sagepub.com/doi/10.1177/19485506211065938",
+          "confidence": "medium"
+        },
+        {
+          "claim": "Site dos Menes, a Portuguese-language Brazilian meme page running since 2011, grew from community content and breaks viewers' expectations of the punchline. It reports over 1 million Facebook followers and about 16k on Instagram.",
+          "evidence": "Folha 2023 interview with co-admin Thiago Schwartz: 'Com imagens que quebram a expectativa sobre qual será a piada, o Site viralizou'; a Facebook group took likes from 200k to over 1 million; Instagram about 16k followers.",
+          "source_url": "https://www1.folha.uol.com.br/blogs/hashtag/2023/07/com-senso-de-comunidade-site-dos-menes-faz-humor-que-quebra-expectativas.shtml",
+          "confidence": "high"
+        },
+        {
+          "claim": "A Portuguese consumer survey reports that 49.7% of people who enjoy memes pick absurd or surreal humour as a favourite type. Brazilian humour is the most liked foreign humour in Portugal. The sample size and method are not stated.",
+          "evidence": "Preply survey article in Portuguese: 'humor bastante absurdo ou surreal (49,7%)'; 'Fora do país, o Brasil tem o humor que mais agrada a população de Portugal.' Commercial source, sample unspecified.",
+          "source_url": "https://preply.com/pt/blog/humor-portugues",
+          "confidence": "low"
+        },
+        {
+          "claim": "A wordless-style Portuguese-context video reached about 500k views within days. It used music and a close-up of a dessert, with no speech, and spread in Portugal through a Hungarian creator's Instagram.",
+          "evidence": "NiT (19 Nov 2026): video shared 16 Nov by creator Panni Anikó Cser (@annainlisbon); 'Bastaram alguns segundos e a música de Carlos Paredes'; over 500k views and 8k likes in a few days. Food video, not a web toy.",
+          "source_url": "https://www.nit.pt/comida/restaurantes/a-mousse-de-chocolate-do-padeiro-que-se-tornou-um-fenomeno-viral-nas-redes-sociais",
+          "confidence": "medium"
+        },
+        {
+          "claim": "DefendRush.org, a one-line English web joke ('a poop joke'), reached over 400,000 viewers. It started on Reddit, then spread through Facebook and Twitter. Adding a 'Created by' link 24 hours in led to press coverage.",
+          "evidence": "Creator Mario Lurig's 2012 postmortem: 'Over 400,000 individuals have seen the website'; 'I decided to add a Created by link... best decision'; page was plain HTML with one image served from a CDN.",
+          "source_url": "https://mariolurig.com/web/life-and-times-viral-internet-website-defendrush-org",
+          "confidence": "high"
+        },
+        {
+          "claim": "One Million Checkboxes, a page with no words and one click action, spread on X, Mastodon and Hacker News. About 700k boxes were checked within seven days, and the creator's server crashed under around half a million players.",
+          "evidence": "NYT 3 Jul 2024: 'more than 700,000 boxes have been filled in' in seven days. Washington Post via Spokesman: creator 'spent two days coding the website and hoped a few hundred people would try it'; 'roughly half a million players... kept crashing the website'.",
+          "source_url": "https://www.spokesman.com/stories/2024/jul/02/this-is-the-most-pointless-website-on-the-planet-i/",
+          "confidence": "high"
+        },
+        {
+          "claim": "Brazilian Instagram humour creators in Portuguese reach millions of followers. Matheus Costa has 3.3M and Lara Santana 2.1M, and their humour is a person or character, not a web page.",
+          "evidence": "Gazeta de São Paulo (Feb 2024, updated Jul 2024): Matheus Costa 'Seu perfil no Instagram conta com 3,3 milhões de seguidores'; Lara Santana 'Com mais de 2,1 milhões de seguidores'. Follower counts are as of the article date.",
+          "source_url": "https://www.gazetasp.com.br/gazeta-mais/curiosidades/conheca-influenciadores-de-humor-que-estao-em-alta-na-internet",
+          "confidence": "medium"
+        },
+        {
+          "claim": "I found no source that reports an English-only web toy's organic reach in Portugal, or a Portuguese-language web toy's reach measured against an English one. The language-choice question for Portugal is still open.",
+          "evidence": "Ten searches run (one WebSearch, then nine Parallel Search queries). Results covered translated-joke diffusion, Portuguese meme pages and English one-click toys, with no Portugal-specific comparison or measured reach for a language-matched pair.",
+          "source_url": "https://academic.oup.com/jcmc/article/19/4/727/4067503",
+          "confidence": "high"
+        },
+        {
+          "claim": "Portuguese users laugh online in Portuguese formats: 'HAHAHA' is used by 66%, and 'LOL' by 37.7%, in a survey of Portuguese people. The survey's sample is not stated.",
+          "evidence": "Preply survey excerpt: 'o comum HAHAHA (66%)... e LOL (37,7%)'.",
+          "source_url": "https://preply.com/pt/blog/humor-portugues",
+          "confidence": "low"
+        }
+      ],
+      "examples": [
+        {
+          "name": "Site dos Menes",
+          "mechanic": "Portuguese-language, image-based memes where the image breaks the expected punchline; community-sourced content, Facebook group growth",
+          "reach": "Over 1M Facebook followers; about 16k on Instagram (Folha 2023)",
+          "why_it_spread": "Expectation-breaking pictures that need little reading; fans contribute content",
+          "year": "2011 onward",
+          "url": "https://www1.folha.uol.com.br/blogs/hashtag/2023/07/com-senso-de-comunidade-site-dos-menes-faz-humor-que-quebra-expectativas.shtml"
+        },
+        {
+          "name": "One Million Checkboxes",
+          "mechanic": "A single page of a million checkboxes, one click each; no words; shared check state",
+          "reach": "About 700k boxes checked in seven days; around half a million players (NYT, WaPo)",
+          "why_it_spread": "Pure pointless interaction; spread on X, Mastodon and Hacker News",
+          "year": "2024",
+          "url": "https://www.nytimes.com/2024/07/03/style/one-million-checkboxes-game.html"
+        },
+        {
+          "name": "DefendRush.org",
+          "mechanic": "One-line English joke page, a deadpan 'poop joke' on a plain HTML page",
+          "reach": "Over 400,000 viewers (creator postmortem)",
+          "why_it_spread": "Reddit submission, then Facebook and Twitter; 'Created by' link led to press",
+          "year": "2012",
+          "url": "https://mariolurig.com/web/life-and-times-viral-internet-website-defendrush-org"
+        },
+        {
+          "name": "annainlisbon mousse video",
+          "mechanic": "Wordless-style short video with music and a close-up of a dessert, no speech, Portugal-set",
+          "reach": "Over 500k views and 8k likes within days (NiT 2026)",
+          "why_it_spread": "Few seconds, music, and a visible reaction; shared by a foreign creator in Lisbon",
+          "year": "2026",
+          "url": "https://www.nit.pt/comida/restaurantes/a-mousse-de-chocolate-do-padeiro-que-se-tornou-um-fenomeno-viral-nas-redes-sociais"
+        },
+        {
+          "name": "Matheus Costa (Instagram)",
+          "mechanic": "Brazilian Portuguese short videos irritating his parents; the family's reaction is the joke",
+          "reach": "3.3M Instagram followers (Gazeta 2024)",
+          "why_it_spread": "Recognisable reaction clips; works without much text",
+          "year": "2024",
+          "url": "https://www.gazetasp.com.br/gazeta-mais/curiosidades/conheca-influenciadores-de-humor-que-estao-em-alta-na-internet"
+        },
+        {
+          "name": "Translated internet jokes in Portuguese",
+          "mechanic": "English web jokes translated by users; Portuguese had the most translated copies of the 100 jokes studied",
+          "reach": "Average 355 translated URLs per joke in Portuguese (2011 data)",
+          "why_it_spread": "Global-hit premises travel; wordplay-based ones are less likely to be translated",
+          "year": "2011 data, published 2014",
+          "url": "https://academic.oup.com/jcmc/article/19/4/727/4067503"
+        }
+      ],
+      "takeaways": [
+        "Keep the premise universal and visual: global hits in the translation study were about consumerism, gender and brands, while wordplay and local politics did not travel. A wordless or single-click premise avoids the translation problem entirely.",
+        "No source confirms that an English-only toy reaches Portuguese audiences, or that a Portuguese one does better. Settle the language with a small Portuguese test (for example, 20 people shown EN, PT and wordless variants) before building.",
+        "If you write any Portuguese text, decide the variant (PT-PT or PT-BR) on purpose: Brazilian Portuguese humour has large reach, and a Portuguese survey says Brazilian humour is what Portuguese audiences like most (low confidence).",
+        "Put one line of credit and a link back to yourself on the page; DefendRush's creator says that link drove the press coverage that grew its traffic.",
+        "Expect a traffic spike from social sharing (One Million Checkboxes crashed under half a million players). Host it as static files on a CDN or similar, and keep the page light, like DefendRush's plain HTML and single CDN image.",
+        "The strongest sources here are one 2014 study of 2011 data and one 2012 creator postmortem. Portugal-specific reach evidence is thin; treat the survey and influencer figures as low-confidence context."
+      ],
+      "verified": false
+    },
+    {
+      "angle": "gap:verify-arousal-and-pause-claims",
+      "question": "Do the primary sources for Berger and Milkman's 2012 arousal finding and the 35.6% longer pause before high-surprise punchlines (the preprint) say what the digest reports, including their sample sizes and whether the pause effect was measured on any web or interactive format? Also, can the STEPPS names be confirmed from Berger's publisher or a primary text?",
+      "findings": [
+        {
+          "claim": "Berger & Milkman (2012, Journal of Marketing Research) used all New York Times articles published over a three-month period. Their abstract reports that high-arousal positive (awe) and negative (anger, anxiety) content is more viral, low-arousal content (sadness) is less viral, and the arousal link holds after controlling for surprise, usefulness and featuring. Experiments support causal impact. The full text is paywalled, so the experiment sample sizes are not confirmed.",
+          "evidence": "JMR abstract (Sage page, DOI 10.1509/jmr.10.0353): 'Using a unique data set of all the New York Times articles published over a three-month period... Virality is partially driven by physiological arousal... Content that evokes high-arousal positive (awe) or negative (anger or anxiety) emotions is more viral.' Experimental sample sizes were not visible.",
+          "source_url": "https://journals.sagepub.com/doi/10.1509/jmr.10.0353",
+          "confidence": "high"
+        },
+        {
+          "claim": "The NYT article count is 'nearly 7,000' or 'over 7,000', as stated by secondary coverage. The primary JMR abstract does not give a number. The Wharton PDF link returned 404, so this could not be checked against the primary paper.",
+          "evidence": "Knowledge at Wharton: 'Using data from nearly 7,000 New York Times articles published on the paper's website in a three-month period.' NYT Insider (2022): 'analyzed over 7,000 Times articles.'",
+          "source_url": "https://knowledge.wharton.upenn.edu/article/marketing-lessons-from-the-man-with-the-golden-voice",
+          "confidence": "medium"
+        },
+        {
+          "claim": "The 35.6% longer pause before high-surprise punchlines comes from an arXiv preprint (2026, Peking University authors), not from Berger & Milkman. It studied 828 televised Chinese stand-up comedy performances (86 hours), not web or interactive content. Pauses were measured from ASR transcripts, and audience appreciation came from live TV voting.",
+          "evidence": "Preprint abstract: 'By analyzing 828 professional Chinese stand-up performances... pauses systematically lengthen before high-surprise punchlines.' Methods: 'We processed each performance using timestamped asr' and 'Audience appreciation was measured through live voting during each performance.' Result: high-surprise pauses M=1.37 s vs low-surprise M=1.01 s, a 35.6% increase, t(1638)=6.15, p<0.001.",
+          "source_url": "https://arxiv.org/html/2605.00143v2",
+          "confidence": "high"
+        },
+        {
+          "claim": "The preprint is an unreviewed arXiv paper. Its own limitation section says the causal mechanism is ambiguous, with at least three plausible interpretations for the timing-content coupling. It does not show that a pause makes a reader or viewer laugh more, and it did not test a web page.",
+          "evidence": "Preprint Section 5.3: 'This pattern demonstrates timing-content coordination may be a marker of comedic expertise, but the causal mechanism remains ambiguous. Three interpretations are plausible.' The source is an arXiv HTML preprint, version v2, with no journal publication found.",
+          "source_url": "https://arxiv.org/html/2605.00143v2",
+          "confidence": "high"
+        },
+        {
+          "claim": "No source found ties the pause-before-punchline timing effect to Berger & Milkman's arousal study. The Berger & Milkman paper does not measure pauses. Using the pause figure to justify a web-page reveal timing rule has no direct support from the arousal paper.",
+          "evidence": "JMR abstract covers emotion, arousal, and virality of NYT articles only. The arXiv preprint is the only source with the 35.6% figure and it measures spoken stand-up audio.",
+          "source_url": "https://journals.sagepub.com/doi/10.1509/jmr.10.0353",
+          "confidence": "high"
+        },
+        {
+          "claim": "The six STEPPS principles are confirmed as Social Currency, Triggers, Emotion, Public, Practical Value and Stories, from Jonah Berger's publisher page. The acronym follows from the first letter of each name.",
+          "evidence": "Simon & Schuster page lists 'Principle #1 of crafting contagious content: Social Currency' through 'Principle #6: Stories' (Triggers, Emotion, Public, Practical Value), and the book is described as 'six basic principles'. The reading guide names them as STEPPS.",
+          "source_url": "https://www.simonandschuster.com/books/Contagious/Jonah-Berger/9781451686579",
+          "confidence": "high"
+        },
+        {
+          "claim": "Berger's publisher material says no single STEPPS principle is the most important, and some are easier to apply in certain situations. Emotion is easier for products related to children or animals; Public is easier for physical products.",
+          "evidence": "Publisher reading guide, answer to question 9: 'No one of the STEPPS is most important, but certain ones are definitely easier to apply in certain situations... It's easier to use Emotion if you sell something related to children or animals.'",
+          "source_url": "https://www.simonandschuster.com/books/Contagious/Jonah-Berger/9781451686579",
+          "confidence": "medium"
+        },
+        {
+          "claim": "Research confirmed in this run: the arousal effect is well sourced. The timing effect rests only on a small, unreviewed preprint with a different domain (live spoken comedy). Treat the pause rule as an untested hypothesis.",
+          "evidence": "Arousal: JMR abstract, a peer-reviewed marketing journal. Pause: arXiv preprint with 828 performances, limitations stated, and no web or interactive test. Confidence is high for the arousal claim and low for transfer of the pause figure to a web page.",
+          "source_url": "https://arxiv.org/html/2605.00143v2",
+          "confidence": "high"
+        }
+      ],
+      "examples": [
+        {
+          "name": "Berger & Milkman 2012 (JMR)",
+          "mechanic": "Analysis of all NYT articles over three months plus experiments; arousal (awe, anger, anxiety) predicts virality.",
+          "why_it_spread": "Peer-reviewed marketing study; the arousal finding is the best-supported basis for emotional tone in this research.",
+          "year": "2012",
+          "url": "https://journals.sagepub.com/doi/10.1509/jmr.10.0353"
+        },
+        {
+          "name": "Timing is Everything preprint (arXiv 2605.00143v2)",
+          "mechanic": "828 Chinese stand-up performances; pauses about 35.6% longer before high-surprise punchlines (1.37 s vs 1.01 s).",
+          "why_it_spread": "The 35.6% figure is widely quoted, but the study is an unreviewed arXiv preprint on live spoken comedy, not web content.",
+          "year": "2026",
+          "url": "https://arxiv.org/html/2605.00143v2"
+        },
+        {
+          "name": "Knowledge at Wharton summary of Berger & Milkman",
+          "mechanic": "Secondary write-up that reports nearly 7,000 NYT articles and the arousal link.",
+          "why_it_spread": "Useful for the article count, but it is secondary, and the Wharton PDF it links to returned 404.",
+          "year": "2011",
+          "url": "https://knowledge.wharton.upenn.edu/article/marketing-lessons-from-the-man-with-the-golden-voice"
+        },
+        {
+          "name": "Contagious publisher page (Simon & Schuster)",
+          "mechanic": "Lists the six STEPPS principles: Social Currency, Triggers, Emotion, Public, Practical Value, Stories.",
+          "why_it_spread": "Primary publisher confirmation of the framework names.",
+          "year": "2013",
+          "url": "https://www.simonandschuster.com/books/Contagious/Jonah-Berger/9781451686579"
+        }
+      ],
+      "takeaways": [
+        "Build the emotional tone around high-arousal feelings (awe, anger, anxiety, surprise) because the Berger & Milkman JMR abstract supports them. Avoid sadness-type tone. Treat this as evidence about news articles and does not prove it for a comedy page.",
+        "Do not rely on the 35.6% pause figure. It comes from an unreviewed arXiv preprint on live spoken stand-up. Any pause before the reveal is a design test: A/B or time it on your own page, and do not claim the research backs it.",
+        "Do not cite Berger & Milkman as supporting a pause rule. Their paper does not measure timing or pauses.",
+        "The STEPPS names are confirmed by the publisher: Social Currency, Triggers, Emotion, Public, Practical Value, Stories. Use them as a checklist for shareability, and note that Berger says no single one is most important.",
+        "Research limits in this run: the WebSearch budget ran out, so the searches were run through the Parallel Search tool (4 queries, 3 fetches). The Berger & Milkman experiment sample sizes are unconfirmed (full text paywalled), and the Wharton PDF returned 404."
+      ],
+      "verified": false
+    }
+  ],
+  "failed": []
+}

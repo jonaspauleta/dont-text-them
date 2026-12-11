@@ -1,0 +1,1827 @@
+{
+  "research": [
+    {
+      "angle": "laravel-rust",
+      "findings": [
+        {
+          "claim": "Laravel Rust is in first beta, announced 1 Dec 2026 by Taylor Otwell. It is built on Axum and Tokio and is described as near feature parity with Laravel PHP. The docs say releases before 1.0 may include breaking changes to APIs and configuration.",
+          "evidence": "Blog: 'Today we are releasing the first beta of Laravel Rust... built end-to-end on Axum and Tokio'; 'near feature parity to Laravel PHP'. Installation page: 'Laravel for Rust is currently in beta. Releases before 1.0 may include breaking changes to APIs and configuration.' Docs version label is 0.x.",
+          "source_url": "https://laravel.com/blog/introducing-laravel-for-rust",
+          "confidence": "high",
+          "verdict": "confirmed",
+          "verdict_note": "Blog dated Dec 1, 2026, by Taylor Otwell: built on Axum and Tokio, near feature parity. Installation page: beta, breaking changes possible before 1.0, docs 0.x. All match."
+        },
+        {
+          "claim": "Project creation: install the Laravel CLI, then run `laravel new <app>` and pick Rust (or pass `--rust`). Requires Rust 1.99 or later and Node.js. The CLI installs frontend deps and compiles the app.",
+          "evidence": "Installation page: 'Laravel needs Rust 1.99 or later'; 'Now create your application with laravel new... pass --rust'; 'The CLI downloads a new application into the example-app directory, creates its .env file, installs its frontend dependencies, and comp...'. CLI installs to ~/.laravel/bin and may conflict with Herd or Composer laravel binaries.",
+          "source_url": "https://laravel.com/rust/docs/installation",
+          "confidence": "high",
+          "verdict": "confirmed",
+          "verdict_note": "Installation page (undated, docs 0.x): Rust 1.99+, Node.js, laravel new with --rust, CLI installs deps and compiles, ~/.laravel/bin, Herd/Composer PATH conflicts. All match."
+        },
+        {
+          "claim": "Project layout: routes in src/routes/web.rs, src/routes/api.rs and src/routes/channels.rs (channel auth); handlers in src/http/handlers/; app setup in src/app.rs; schedule in src/console/mod.rs; migrations in database/migrations/ compiled into the binary. There is no artisan file; console commands are run through the binary.",
+          "evidence": "Blog: 'register in src/routes/web.rs and src/routes/api.rs... handler modules under src/http/handlers/'; 'Authorize private and presence channels in src/routes/channels.rs'; 'Database migrations are Rust files in database/migrations/ that compile directly into your application binary'. Deployment page: '.health(\"/up\") in src/app.rs'; scheduling in src/console/mod.rs.",
+          "source_url": "https://laravel.com/rust/docs/deployment",
+          "confidence": "high",
+          "verdict": "confirmed",
+          "verdict_note": "Blog (Dec 1) names routes/web.rs, routes/api.rs, routes/channels.rs, http/handlers, migrations compiled into binary. Cloud guide: .health('/up') in src/app.rs, no artisan. Scheduling page: src/console/mod.rs."
+        },
+        {
+          "claim": "Frontend: Inertia with React, Vue or Svelte pages rendered from Rust handlers, with deferred props, live props, prefetching, polling, flash data and server-side rendering. Built-in Blade-like views with Vite asset integration also exist. Frontend build runs as an npm step before cargo.",
+          "evidence": "Blog section 'Inertia.js and server-side views': 'full Inertia support for building modern React, Vue, and Svelte frontends... live props... server-side rendering'. Cloud guide build step: 'npm ci --audit false' then 'npm run build', then 'cargo build --release'.",
+          "source_url": "https://laravel.com/cloud/docs/deploy-guides/laravel-rust",
+          "confidence": "high",
+          "verdict": "confirmed",
+          "verdict_note": "Blog: Inertia for React, Vue, Svelte; deferred and live props; SSR. Installation: resources/views templates with Vite. Cloud guide: npm ci and npm run build before cargo build --release."
+        },
+        {
+          "claim": "Realtime: a Reverb WebSocket server written in Rust ships with the framework (enable the reverb feature, run `laravel reverb:start`). Broadcasts use public, private and presence channels, authorized in src/routes/channels.rs. Clients use Laravel Echo over the Pusher protocol. Production uses managed Reverb on Laravel Cloud via env vars.",
+          "evidence": "Broadcasting page: 'Anyone may subscribe to a public channel. Your application authorizes subscriptions to private channels and presence channels'. WebSockets page: 'Laravel ships with Reverb, a local WebSocket server'; 'switch your credentials to managed Reverb on Laravel Cloud'. Blog: 'Enable the reverb feature and run laravel reverb:start'.",
+          "source_url": "https://laravel.com/rust/docs/websockets",
+          "confidence": "high",
+          "verdict": "confirmed",
+          "verdict_note": "Websockets page: reverb feature, laravel reverb:start, Pusher protocol with Echo, private/presence auth in src/routes/channels.rs, managed Reverb on Cloud via env vars. All match."
+        },
+        {
+          "claim": "Reverb implements the Pusher protocol, not a raw WebSocket wire format, so clients need Echo, pusher-js or a compatible library. The docs I read do not show a way to register a custom raw WebSocket route on the underlying Axum router, so a raw socket endpoint is unconfirmed.",
+          "evidence": "WebSockets page: 'Reverb implements the Pusher protocol rather than a raw WebSocket wire format... Laravel Echo, pusher-js, and any other Pusher-compatible client library can connect to Reverb without custom adapters'. The Routing page fetch had no mention of Axum router access or raw WebSocket routes (not found in the fetched text).",
+          "source_url": "https://laravel.com/rust/docs/websockets",
+          "confidence": "medium",
+          "verdict": "confirmed",
+          "verdict_note": "Websockets page: Reverb implements Pusher protocol, not raw WebSocket; Echo and pusher-js connect without adapters. Routing and websockets pages show no Axum or raw route access, so that part stays unconfirmed."
+        },
+        {
+          "claim": "Any event can broadcast by adding #[event(broadcast(..))]. Only pub fields go on the wire, sent to channels such as private-orders.{order_id}. The React side subscribes with Echo's useEcho hook.",
+          "evidence": "Blog: 'Any event can broadcast over WebSockets by adding #[event(broadcast(..))]'; 'Laravel broadcasts its pub fields to private-orders.{order_id} while leaving pub(crate) and private fields off the wire'; 'subscribe to the private channel... using Laravel Echo's useEcho React hook'.",
+          "source_url": "https://laravel.com/blog/introducing-laravel-for-rust",
+          "confidence": "high",
+          "verdict": "confirmed",
+          "verdict_note": "Blog (Dec 1), verbatim: #[event(broadcast(..))], pub fields sent to private-orders.{order_id}, pub(crate) and private excluded, Echo useEcho React hook."
+        },
+        {
+          "claim": "Routing: routes are closures or handler functions registered with route.get(...) on a &mut Router. Route model binding loads records from URI segments. route!(handler, &x) generates URLs from handler functions, so there are no string URLs to break.",
+          "evidence": "Blog: 'URLs to routes can be generated from their handler functions through macros such as route!(posts::show, &post)'. Routing docs example: 'pub fn routes(route: &mut Router) { route.get(\"/greeting\", async || \"Hello World\"); }'.",
+          "source_url": "https://laravel.com/rust/docs/routing",
+          "confidence": "high",
+          "verdict": "confirmed",
+          "verdict_note": "Routing page: route.get closures on &mut Router. Blog: route!(posts::show, &post); renaming a path never leaves broken string URLs. Claim paraphrases that wording."
+        },
+        {
+          "claim": "Data and queues: Postgres, MySQL, MariaDB and SQLite are supported. Queues use a unified API over the database, Redis, Amazon SQS and Cloud managed queues, with retries, chains and batches. Known limits: block_for is unsupported on Redis Cluster; SQS FIFO does not support per-message delays.",
+          "evidence": "Blog: 'generates the right SQL for PostgreSQL, MySQL, MariaDB, or SQLite'; 'Queues share one unified API across the database, Redis, Amazon SQS, and Laravel Cloud managed queue drivers'. Queues page: '`block_for` is not supported on a Redis Cluster'; 'SQS FIFO queues do not support per-message delays'.",
+          "source_url": "https://laravel.com/rust/docs/queues",
+          "confidence": "high",
+          "verdict": "confirmed",
+          "verdict_note": "Queues page, verbatim: block_for not supported on a Redis Cluster; SQS FIFO queues do not support per-message delays. Blog: Postgres, MySQL, MariaDB, SQLite; unified queue API across drivers."
+        },
+        {
+          "claim": "Scheduling: tasks are defined with #[schedule::tasks] in src/console/mod.rs. The server needs one cron entry for schedule:run. On Cloud, enable the Scheduler toggle and it runs every minute. Use on_one_runner when several instances run. Whether the 2am local time trigger is timezone-aware is not confirmed.",
+          "evidence": "Scheduling page: 'New applications define their schedule in src/console/mod.rs using the #[schedule::tasks] attribute'. Cloud guide: 'Enable the Scheduler toggle on your environment's App cluster... Cloud runs schedule:run every minute... mark tasks that should run only once with on_one_runner'.",
+          "source_url": "https://laravel.com/rust/docs/scheduling",
+          "confidence": "high",
+          "verdict": "partly",
+          "verdict_note": "Scheduling docs say all times are evaluated in UTC, so the 2am local trigger is not timezone-aware by default. Cloud guide says Cloud runs schedule:work, not schedule:run as cited. Other parts match."
+        },
+        {
+          "claim": "Testing: #[laravel::test] boots an isolated in-memory application, cache and controllable clock, so full HTTP stack, fakes and time-dependent logic can be tested without starting a server.",
+          "evidence": "Blog: 'Every #[laravel::test] boots an isolated in-memory application, cache, and controllable clock, so you can exercise your full HTTP stack, fakes, and time-dependent logic without starting a server'.",
+          "source_url": "https://laravel.com/blog/introducing-laravel-for-rust",
+          "confidence": "high",
+          "verdict": "confirmed",
+          "verdict_note": "Blog (Dec 1), verbatim: every #[laravel::test] boots an isolated in-memory application, cache and controllable clock, without starting a server."
+        },
+        {
+          "claim": "Laravel Cloud build for a Laravel Rust app: Cloud detects the laravel-rust dependency in Cargo.toml and pre-fills build commands: npm ci --audit false, npm run build, then cargo build --release. Build commands must finish within 15 minutes and run without root. Commit Cargo.lock for cache reuse. Rust 1.99 or later is required.",
+          "evidence": "Laravel Rust deploy guide: 'Cloud detects a Laravel Rust application from the laravel-rust dependency'; build block 'npm ci --audit false / npm run build / cargo build --release'. Generic Rust guide: 'Build commands must complete within 15 minutes'; 'Build commands run without root privileges'; 'commit your Cargo.lock file'.",
+          "source_url": "https://laravel.com/cloud/docs/deploy-guides/laravel-rust",
+          "confidence": "high",
+          "verdict": "confirmed",
+          "verdict_note": "Cloud guide: detects laravel-rust, pre-fills npm ci --audit false, npm run build, cargo build --release; 15-minute limit; commit Cargo.lock; Rust 1.99+. Generic Rust guide: builds run without root."
+        },
+        {
+          "claim": "Run and health: the start command runs the built binary with no args. The app listens on the PORT Cloud sets, on the IPv6 wildcard. Health route /up returns 200 once started. On SIGTERM, requests get up to 20 seconds (SERVER_SHUTDOWN_TIMEOUT). Cloud generates APP_KEY per environment and sets APP_ENV=production and APP_DEBUG=false. Deploy commands run migrations, for example `<app> migrate --force`.",
+          "evidence": "Laravel Rust deploy guide: 'Cloud sets your environment's start command to run your application's binary'; 'waits up to 20 seconds for running requests to finish... SERVER_SHUTDOWN_TIMEOUT'; 'Health checks: ... /up, which responds with a 200 once your application has started'. Deployment page: 'add your frontend build to its build commands and your migrations to its deploy commands'.",
+          "source_url": "https://laravel.com/cloud/docs/deploy-guides/laravel-rust",
+          "confidence": "high",
+          "verdict": "confirmed",
+          "verdict_note": "Deploy page: /up returns 200 once started; SIGTERM waits 20s by default via SERVER_SHUTDOWN_TIMEOUT, then 503. Cloud guide: PORT, IPv6 wildcard, per-env APP_KEY, production and debug settings, migrate --force."
+        },
+        {
+          "claim": "Shared state across instances: without an attached cache, Laravel Rust stores cache values in each instance's memory, so instances do not share them. Attach Valkey (sets REDIS_URL and CACHE_STORE=redis), or set CACHE_STORE=database. In-process ticks are per process, so they are not shared.",
+          "evidence": "Laravel Rust deploy guide: 'Without a cache, Laravel Rust stores cached values in each instance's memory, so instances don't share them... attach a cache or set CACHE_STORE to another shared store, such as database'. Blog: 'you may register repeating in-process ticks that run on an interval' (state lives inside each running process).",
+          "source_url": "https://laravel.com/cloud/docs/deploy-guides/laravel-rust",
+          "confidence": "high",
+          "verdict": "confirmed",
+          "verdict_note": "Cloud guide: without a cache, values live in each instance's memory. Valkey sets REDIS_URL and CACHE_STORE=redis; CACHE_STORE=database also works. Blog: in-process ticks live inside each process."
+        },
+        {
+          "claim": "Quiet hours: Laravel Cloud compute can scale to zero when idle. Its scheduler wakes the application on time even when it has scaled to zero. Cold starts are therefore possible for the live boss page.",
+          "evidence": "Deployment page: 'scale-to-zero compute' and 'A built-in scheduler that runs your scheduled tasks, waking your application on time even when it has scaled to zero'. Cloud guide: the start command runs a compiled binary, so cold start is about boot time, not compile time.",
+          "source_url": "https://laravel.com/rust/docs/deployment",
+          "confidence": "medium",
+          "verdict": "confirmed",
+          "verdict_note": "Deployment page: scale-to-zero when idle; built-in scheduler wakes the app on time even when scaled to zero. Cloud guide confirms wake for scheduled tasks. Live boss page is not in any source."
+        },
+        {
+          "claim": "Performance claim: Laravel says Laravel Rust runs 18x faster than Laravel PHP in its own internal benchmarks on Laravel Cloud. No independent verification was found. The blog says small remaining gaps will close within weeks.",
+          "evidence": "Blog: 'In our internal benchmarks on Laravel Cloud, Laravel Rust runs 18x faster than Laravel PHP'; 'the small gaps that remain will be closed within the coming weeks'.",
+          "source_url": "https://laravel.com/blog/introducing-laravel-for-rust",
+          "confidence": "medium",
+          "verdict": "partly",
+          "verdict_note": "Blog (Dec 1) says 18x faster in internal Cloud benchmark. That figure is best 10-second window throughput (1,774 vs 97 RPS) on one app. Search found no independent replication."
+        },
+        {
+          "claim": "Repository state: the GitHub repo laravel/rust-framework has default branch 0.x. The Releases section was empty and showed no version at fetch time. The README points to github.com/laravel/rust as the main app repo for project creation. The README lists no known-gaps section.",
+          "evidence": "GitHub README page fetch: 'Default branch is 0.x... The Releases section is empty, and no version number appears'; 'Project creation commands: Not on page. The README points to the main app repository (github.com/laravel/rust)'; 'The page lists no known gaps or limitations'.",
+          "source_url": "https://github.com/laravel/rust-framework",
+          "confidence": "medium",
+          "verdict": "confirmed",
+          "verdict_note": "GitHub API: zero releases, default branch 0.x. README points to github.com/laravel/rust for app creation and has no known-gaps section. All match the claim."
+        },
+        {
+          "claim": "Crate version and docs: the Cloud guide shows the dependency as laravel-rust = { version = \"0.1\", features = [\"database-mysql\", \"redis\", \"sqs\"] }. API docs are at docs.rs/laravel-rust. Context7 resolves a DeepWiki-derived library id, /websites/deepwiki_laravel_rust (183 snippets). That id is secondary, not official.",
+          "evidence": "Laravel Rust deploy guide Cargo snippet: 'laravel-rust = { version = \"0.1\", features = [\"database-mysql\", \"redis\", \"sqs\"] }'. Installation and docs at laravel.com/rust/docs (version 0.x). Context7 resolve-library-id returned '/websites/deepwiki_laravel_rust' with 'Source Reputation: High'.",
+          "source_url": "https://laravel.com/cloud/docs/deploy-guides/laravel-rust",
+          "confidence": "medium",
+          "verdict": "confirmed",
+          "verdict_note": "Cloud guide Cargo snippet matches verbatim. docs.rs/laravel-rust 302s to laravel crate docs. Context7 id live: 183 snippets, High reputation. crates.io latest is 0.3.0 (Dec 8); the 0.1 pin is older."
+        }
+      ],
+      "takeaways": [
+        "Pin laravel-rust = \"0.1\" in Cargo.toml and Rust 1.99 or later (rust-toolchain.toml if needed), commit Cargo.lock, and expect breaking changes before 1.0. Source: https://laravel.com/rust/docs/installation and https://laravel.com/cloud/docs/deploy-guides/laravel-rust.",
+        "Build the live boss as a Reverb broadcast on a public channel. Do not depend on a raw WebSocket route: the Pusher protocol is documented and a custom Axum route is not confirmed. Source: https://laravel.com/rust/docs/websockets.",
+        "Set CACHE_STORE to a shared store (attached Valkey or database) before any shared state such as boss HP or the 2am spawn flag. In-process ticks and in-memory cache are per instance. Source: https://laravel.com/cloud/docs/deploy-guides/laravel-rust.",
+        "For the 2am boss, define the spawn in #[schedule::tasks] with on_one_runner and enable the Cloud Scheduler toggle. Check the timezone handling yourself, since the sources do not confirm it. Source: https://laravel.com/rust/docs/scheduling.",
+        "Use the Cloud Laravel Rust guide rather than the generic Rust guide. The Laravel Rust build (npm ci, npm run build, cargo build --release) must finish within 15 minutes. Health route is /up. Source: https://laravel.com/cloud/docs/deploy-guides/laravel-rust.",
+        "Quiet hours: scale-to-zero means cold starts on a shared live page. Plan a visible boot state or a static fallback. Source: https://laravel.com/rust/docs/deployment.",
+        "Research limits: the search budget ran out after 12 searches, so the crates.io page, GitHub issues and Cloud WebSocket scaling were not checked. Doc sources for coding agents: laravel.com/rust/docs, docs.rs/laravel-rust and Context7 id /websites/deepwiki_laravel_rust (secondary)."
+      ],
+      "verified": true
+    },
+    {
+      "angle": "genre-ip-boundary",
+      "findings": [
+        {
+          "claim": "Nintendo of America's lawyers sent multiple takedown notices after Pokemon Uranium passed 1.5 million downloads, and the creators pulled the game in August 2016. The notices were aimed at the fan game's Pokemon content, not its mechanics.",
+          "evidence": "Ars Technica (Sept 2016) quotes the creators' statement citing takedown notices from lawyers representing Nintendo of America after more than 1,500,000 downloads.",
+          "source_url": "https://arstechnica.com/gaming/2016/09/nintendos-dmca-backed-quest-against-online-fangames/",
+          "confidence": "high",
+          "verdict": "partly",
+          "verdict_note": "Ars Technica (2 Sep 2016) confirms 1.5M downloads, takedown notices from Nintendo of America's lawyers, and an August pull. Fetched text does not say the notices targeted Pokemon content rather than mechanics."
+        },
+        {
+          "claim": "Nintendo's counsel sent a cease-and-desist on 21 December 2016 that stopped the Pokemon Prism ROM hack four days before launch. The letter relied on copyright in Pokemon characters and trademarks, and objected to the creator's site calling itself official.",
+          "evidence": "The archived C&D letter cites Nintendo's US copyright registrations for Pokemon characters and an unauthorised-use claim. Ars Technica (21 Dec 2016) reports the project was stopped four days before its planned launch.",
+          "source_url": "https://arstechnica.com/gaming/2016/12/nintendo-sends-cease-and-desist-notice-to-pokemon-rom-hacker",
+          "confidence": "high",
+          "verdict": "partly",
+          "verdict_note": "Ars (21 Dec 2016) confirms the stop four days before launch. Excerpt says the letter, from Nintendo's Australian firm, alleged breaches of Australian law. Copyright, trademark and 'official' objection not seen."
+        },
+        {
+          "claim": "Nintendo had the Pokemon Essentials fan-game creation tool taken down in August 2018 through a DMCA notice to GitHub, and its wiki was also removed. So enforcement reached the tool and its documentation, not only the finished games.",
+          "evidence": "The Verge (29 Aug 2018) reports the tool was unavailable after a Nintendo takedown and that its wiki was also shut. The GitHub DMCA log for 2018-08-30 records the notice.",
+          "source_url": "https://www.theverge.com/2018/8/29/17793044/pokemon-essentials-nintendo-takedown-fandom-wiki",
+          "confidence": "high",
+          "verdict": "partly",
+          "verdict_note": "Verge (29 Aug 2018) confirms the tool was unavailable after a Nintendo takedown and the wiki was shut. Excerpt says the wiki came down after a DMCA notice to Fandom. No GitHub DMCA route for the tool found."
+        },
+        {
+          "claim": "In September 2024 Nintendo and The Pokemon Company sued Pocketpair in Tokyo District Court over Palworld, claiming three Japanese patents. They sought an injunction and 5 million yen each in damages.",
+          "evidence": "Pocketpair's 8 Nov 2024 report names patents 7545191, 7493117 and 7528390 and lists the injunction and 5 million yen claims against Pocketpair.",
+          "source_url": "https://www.pocketpair.jp/en/news/report-on-patent-infringement-lawsuit",
+          "confidence": "high",
+          "verdict": "partly",
+          "verdict_note": "Pocketpair report (8 Nov 2024) confirms the three patents, injunction and 5 million yen each. It gives 19 Sep 2024 as the announcement date, not a filing date, and names no court."
+        },
+        {
+          "claim": "The Palworld patents cover mechanics, not creature designs. 7493117 covers aiming a capture item and judging capture success on a hit. 7545191 covers firing a capture item or battle character toward an aim point to run the capture check and start battle. 7528390 covers switching smoothly onto a riding creature.",
+          "evidence": "A Japanese patent-attorney firm's July 2026 article summarises the three patents in a table: capture item aiming and hit-based capture judgment, capture item or battle character fired at an aim point, and riding-creature switching.",
+          "source_url": "https://siarasia.jp/patent/2638",
+          "confidence": "medium",
+          "verdict": "confirmed",
+          "verdict_note": "Article (dated 8 Jul 2026, updated 5 Aug 2026) describes the three patents as capture aiming and hit-based judgment, aim-point firing, and riding-object switching. Mechanics, not designs."
+        },
+        {
+          "claim": "As of July 2026, Nintendo narrowed the Palworld claim in November 2025 to the pre-change old version, so the current version is effectively out of the injunction. Evidence hearings are set for 1 October 2026 and a judgment indication for 9 November 2026. A US suit has not been filed.",
+          "evidence": "The same July 2026 article reports the narrowed claim, the scheduled hearing dates and that no US lawsuit exists, citing games fray and USPTO records. These are reported dates, not a court order.",
+          "source_url": "https://siarasia.jp/patent/2638",
+          "confidence": "medium",
+          "verdict": "partly",
+          "verdict_note": "Article confirms the Nov 2025 narrowing to the old version, the 1 Oct 2026 evidence date and no US suit. The 9 Nov 2026 event is a court's preliminary view (心証), not a judgment."
+        },
+        {
+          "claim": "Palworld's US counterpart patents (US12179111, US12220638, US12246255, US12409387) were granted in 2024 to 2025. Those grants show the mechanics are being patented in the US as well as Japan.",
+          "evidence": "The same article lists the US counterparts and their 2024 to 2025 grant status, and notes that a US action had not been filed as of July 2026.",
+          "source_url": "https://siarasia.jp/patent/2638",
+          "confidence": "medium",
+          "verdict": "confirmed",
+          "verdict_note": "Article lists US12179111 (granted 31 Dec 2024), US12220638 (11 Feb 2025), US12246255 (11 Mar 2025) and US12409387 (9 Sep 2025). No US action as of July 2026."
+        },
+        {
+          "claim": "Temtem's developer Crema says it used no Pokemon brand or design, that everything is original, and that the claim is to differ on the points that are unique to Pokemon. Its battle system is two-versus-two with a stamina system and hold mechanic.",
+          "evidence": "A 2020 La Vanguardia interview quotes Crema's Guillermo Andrades saying no Pokemon brand or design is used. Game Developer (2021) quotes lead programmer Daniel Barba on the two-on-two battles, stamina and hold system.",
+          "source_url": "https://www.lavanguardia.com/videojuegos/20200129/473199735793/videojuegos-temtem-entrevista-guillermo-andrades-crema-pokemon-steam.html",
+          "confidence": "medium",
+          "verdict": "partly",
+          "verdict_note": "La Vanguardia (29 Jan 2020) quotes Andrades: no Pokemon brand or design used, all original, differing on Pokemon-unique points. The 2v2, stamina and hold details are not in the cited page."
+        },
+        {
+          "claim": "Cassette Beasts (Bytten Studio) uses its own creature set and a fusion system that merges any two creatures. The developers have said the design is possible for them because Pikachu-type IP constraints stop Pokemon from doing the same.",
+          "evidence": "Film Stories (Aug 2022) preview quotes the developers on the fusion system and on Pokemon being unable to dilute its IP. Nintendo Life (Apr 2023) covers the same original overworld design.",
+          "source_url": "https://filmstories.co.uk/gaming/creature-collecting-gets-an-analogue-upgrade-in-cassette-beasts",
+          "confidence": "medium",
+          "verdict": "confirmed",
+          "verdict_note": "Film Stories (22 Aug 2022): 120 original monsters, all can fuse, and Pikachu IP that Pokemon cannot dilute. 'Any two' is inferred from 'every monster can fuse'."
+        },
+        {
+          "claim": "Coromon's developer TRAGsoft says it set out to make a GBA-era style monster RPG with exploration and charm, drawing on games like Golden Sun and Zelda as well as Pokemon. It built its own creatures and world rather than reusing Pokemon assets.",
+          "evidence": "Twinfinite's 2021 interview with TRAGsoft describes the inspirations and the aim of making an exploration-heavy monster RPG of the same genre.",
+          "source_url": "https://twinfinite.net/features/coromon-interview-tragsoft",
+          "confidence": "medium",
+          "verdict": "partly",
+          "verdict_note": "Twinfinite (14 Jun 2021) confirms the Golden Sun, Zelda and Pokemon inspirations and the exploration-heavy GBA-style aim. Fetched text does not show own creatures or world rather than Pokemon assets."
+        },
+        {
+          "claim": "Andy Warhol Foundation v. Goldsmith (2023) holds that a use can be fair only if its purpose and character are sufficiently distinct from the original. Commentary that targets the original work carries more weight, while commentary that does not target it loses weight in factor one.",
+          "evidence": "The Supreme Court opinion (No. 21-869, 18 May 2023) says commentary on the original supports fair use, and that commentary with no critical bearing on the original 'diminishes accordingly (if it does not vanish)'.",
+          "source_url": "https://www.supremecourt.gov/opinions/22pdf/21-869_87ad.pdf",
+          "confidence": "high",
+          "verdict": "partly",
+          "verdict_note": "Warhol opinion (18 May 2023) quotes 'diminishes accordingly (if it does not vanish)'. But it calls distinctness a matter of degree weighed against commercialism, not a condition that fair use 'only if' meets."
+        },
+        {
+          "claim": "Tetris Holding v. Xio Interactive (D.N.J. 2012) granted summary judgment to Tetris on copyright and trade dress. The court rejected the defence that the clone copied only rules and functionality, because it had copied the game's overall look and feel.",
+          "evidence": "The Loeb and Loeb summary and the CourtListener opinion record the court finding the look and feel copied and substantial similarity to protectable elements. The trade dress claim required secondary meaning and non-functionality.",
+          "source_url": "https://www.courtlistener.com/opinion/8715588/tetris-holding-llc-v-xio-interactive-inc/",
+          "confidence": "high",
+          "verdict": "partly",
+          "verdict_note": "CourtListener (30 May 2012): Plaintiffs' motion granted, addressing Counts One (copyright) and Two (federal trade dress). Look-and-feel reasoning and secondary-meaning findings not in fetched text."
+        },
+        {
+          "claim": "The US Copyright Office says the idea for a game, its title or name, and the methods of play are not protected by copyright. Rules text, board or screen art and other expressive material can be registered.",
+          "evidence": "The Copyright Office games registration page states that the idea, the name or title and the methods for playing a game are not protected, while text and graphic art can be.",
+          "source_url": "https://www.copyright.gov/register/tx-games.html",
+          "confidence": "high",
+          "verdict": "confirmed",
+          "verdict_note": "Copyright Office page: the idea, title or name, and methods of play are not protected; rules text and graphic art can be registered. Matches the claim."
+        },
+        {
+          "claim": "The Pokemon name is a trademark, and Pokemon was adopted only because 'Capsule Monsters' was already taken. Using Pokemon-family names, titles or marks risks trademark claims even when the game is original.",
+          "evidence": "The German DPMA publication on Pokemon records that the working title Capsule Monsters could not be used because the rights were already taken, leading to the Pokemon name.",
+          "source_url": "https://dpma.de/english/our_office/publications/background/world-trade-marks/pokemon/index.html",
+          "confidence": "medium",
+          "verdict": "confirmed",
+          "verdict_note": "DPMA page (30 Mar 2026): 'Capsule Monsters' rights were already taken, so Pokemon was adopted; Pokemon marks are trade marks. The trademark-risk inference is the claim's own."
+        },
+        {
+          "claim": "A 2024 patent-law blog argues the 'Pokemon with guns' parody is arguable but weak. Palworld's main purpose was commercial, so parody did not carry the fair-use argument.",
+          "evidence": "Patent Docs (April 2024) analyses fair use for Palworld, saying 'it would be difficult for Pocket Pair to argue that Palworld is a parody' given its commercial purpose.",
+          "source_url": "https://patentdocs.org/2024/04/30/palworld-friend-or-foe",
+          "confidence": "low",
+          "verdict": "confirmed",
+          "verdict_note": "Patent Docs (30 Apr 2024) says it would be difficult for Pocket Pair to argue parody, given commercial purpose. The author calls the parody argument colorable but uphill."
+        }
+      ],
+      "takeaways": [
+        "Safe to use freely: turn-based battles, HP bars, a type chart, four moves per creature, overworld or grid exploration, pixel sprites drawn from scratch, creature collection and team building. The Copyright Office says game ideas and methods of play are unprotected, and Temtem, Coromon and Cassette Beasts all share these conventions.",
+        "Avoid: Pokemon names or puns in the title, domain, hashtags, alt text or share images. Also avoid any creature that looks like a real species, the Poke Ball name or look, and Pokemon sounds, music or fonts. Use an original name (Capsule Monsters was already taken).",
+        "Patent risk sits in specific mechanics, so avoid these: aimed-throw capture where a hit decides success, a capture-success meter tied to the throw, and smooth switching onto a riding creature. Palworld's claims cover these. The page's core is a type chart and a turn-based fight, which these claims do not touch. Have a lawyer check before any paid or commercial release.",
+        "Trade dress and look-and-feel are the real copy risk. Do not copy a handheld's screen layout, font, HUD arrangement or menu structure. Tetris won because a clone copied its overall look and feel, even though the rules were the same. Design a distinct layout.",
+        "Parody is a weak shield here. Warhol gives more weight to commentary aimed at the original, and this game's jokes target dating behaviour, not Pokemon. Rely on originality, not parody, for legal cover.",
+        "Enforcement is aimed at Pokemon-branded or ROM-based fan games and at the tools behind them. Nintendo has used copyright and DMCA notices on those. An original game with no Pokemon IP is outside that pattern, but the Palworld suit shows that mechanics-level patents are enforced too.",
+        "Confidence note: WebSearch hit its session limit partway through, so the remaining searches ran on the Parallel Search tool. Several findings rest on search excerpts rather than full-page opens, and the Palworld status is a July 2026 secondary report. This is not legal advice."
+      ],
+      "verified": true
+    },
+    {
+      "angle": "game-feel",
+      "findings": [
+        {
+          "claim": "WCAG 2.3.1 says content must not flash more than three times in any one-second period, unless it stays under the general or red flash thresholds. The rule covers all content, and the page gives no exception for users with reduced motion enabled.",
+          "evidence": "W3C Understanding WCAG 2.1 SC 2.3.1 page: 'flashes more than three times in any one second period'; 'all content on the web page ... must meet this success criterion'; reduced motion not mentioned as an exception.",
+          "source_url": "https://www.w3.org/WAI/WCAG21/Understanding/three-flashes-or-below-threshold.html",
+          "confidence": "high",
+          "verdict": "confirmed",
+          "verdict_note": "W3C Understanding page (updated 17 Sep 2025) states the three-flash rule, the general and red flash threshold exceptions, and that all content must meet it. It mentions no reduced-motion exception."
+        },
+        {
+          "claim": "Stimulation Clicker (Neal Agarwal, neal.fun, 6 Jan 2025) is a one-button clicker where every upgrade adds another competing stream, such as a true-crime podcast, Subway Surfers footage and DVD logos. Progress cannot be saved. Reviewers widely called it chaotic.",
+          "evidence": "Wikipedia article: 'piled multiple competing media streams onto a simple click loop'; reviewers Engadget ('funny, bruising commentary'), Polygon ('terrifying art project'), The Atlantic.",
+          "source_url": "https://en.wikipedia.org/wiki/Stimulation_Clicker",
+          "confidence": "high",
+          "verdict": "partly",
+          "verdict_note": "Upgrades (podcast, Subway Surfers, Duolingo questions, DVD logos), no-save, 6 Jan 2025 release, reviewer quotes and 'chaotic' are supported. The quoted phrase 'competing media streams' is absent, and the article does not say every upgrade adds a stream. Wiki edited 9 Oct 2026."
+        },
+        {
+          "claim": "The prefers-reduced-motion media query is Baseline widely available since January 2020. It lets a page remove, reduce or replace motion. Users turn it on in iOS Settings > Accessibility > Motion and in Android 9+ under 'Remove animations'.",
+          "evidence": "MDN prefers-reduced-motion page: 'Baseline Widely available ... since January 2020'; the OS paths listed under 'Where users enable it'.",
+          "source_url": "https://developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-reduced-motion",
+          "confidence": "high",
+          "verdict": "confirmed",
+          "verdict_note": "MDN (modified 10 Dec 2026): Widely available since January 2020. The iOS and Android paths match, listed under 'User preferences' rather than a 'Where users enable it' heading."
+        },
+        {
+          "claim": "navigator.vibrate does not work on iPhone. Caniuse lists no iOS Safari version as supported, from 3.2 through 27.1 and 27.2. Feature-detect it and provide a visual or audio fallback.",
+          "evidence": "Caniuse page for navigator.vibrate: iOS Safari 3.2-27.1 and 27.2 both 'Not supported'. The MDN page says it does not work in some major browsers and is 'Limited availability'.",
+          "source_url": "https://caniuse.com/mdn-api_navigator_vibrate",
+          "confidence": "high",
+          "verdict": "confirmed",
+          "verdict_note": "Caniuse shows iOS Safari 3.2 to 27.1 and 27.2 as Not supported, with no partial rows. MDN says limited availability and not working in some widely used browsers. The fallback advice is unsourced."
+        },
+        {
+          "claim": "navigator.vibrate needs sticky user activation, so it must be called from a tap or click handler. Calling it with 0 or an empty array cancels a vibration in progress.",
+          "evidence": "MDN Navigator.vibrate page: 'Sticky user activation is required'; example calls from a click listener; '0, [], or an array of all zeros cancels the current vibration'.",
+          "source_url": "https://developer.mozilla.org/en-US/docs/Web/API/Navigator/vibrate",
+          "confidence": "high",
+          "verdict": "partly",
+          "verdict_note": "Sticky activation and cancel behaviour (0, [], all zeros) are confirmed, MDN modified 30 Nov 2025. No click-listener example exists on the page. Activation covers any user interaction, not only tap or click."
+        },
+        {
+          "claim": "A practical latency budget: feedback should start within 50-80 ms of finger release, and past 100 ms the player may stop linking the input to the result. This is a secondary guide and gives no primary citation.",
+          "evidence": "eonevolve game-feel page: 'Feedback should begin within 50-80 ms of finger release. Past 100 ms, the player may stop connecting the input to the result.'",
+          "source_url": "https://learn.eonevolve.com/topics/game-design/game-feel-and-juice/",
+          "confidence": "medium",
+          "verdict": "confirmed",
+          "verdict_note": "Source says feedback 'must begin within 50-80ms of finger release' on mobile touchscreens, and past 100ms the player's brain disconnects cause and effect. No author, date or primary citation, as the claim notes."
+        },
+        {
+          "claim": "Hitstop of 20-50 ms on impact works, with 30-40 ms for a slashing hit. The same guide advises a 2-frame, high-frequency micro-shake with instant damping, under 150 ms, and warns that shake over 300 ms counts as clutter.",
+          "evidence": "eonevolve page: 'Hitstop: 20-50 ms on impact, with 30-40 ms recommended for a slashing hit'; 'Shake longer than 300 ms counts as clutter'.",
+          "source_url": "https://learn.eonevolve.com/topics/game-design/game-feel-and-juice/",
+          "confidence": "medium",
+          "verdict": "confirmed",
+          "verdict_note": "20-50ms hitstop, 30-40ms for slashing, 2-frame micro-shake with instant damping, and shake over 300ms listed as clutter all appear. The under-150ms figure is from a different table row. No date given."
+        },
+        {
+          "claim": "A concrete engine example (Unreal) uses a 0.07 s hitstop at time dilation 0.05 and a 0.15 s camera shake with a 0.02 s blend-in and 0.08 s blend-out. It warns that a timer at or below zero stops the slowdown from restoring.",
+          "evidence": "uhiyama-lab UE5 hit-feel article: 'Duration: 0.07 s' with 'Target time dilation: 0.05'; screen shake 'Duration: 0.15 s', 'Blend In / Blend Out: 0.02 s / 0.08 s'; 'The timer must stay above 0'.",
+          "source_url": "https://uhiyama-lab.com/en/notes/ue/game-feel-hit-feedback/",
+          "confidence": "high",
+          "verdict": "confirmed",
+          "verdict_note": "Source (created 20 Jul 2026, updated 6 Sep 2026) gives hitstop 0.07s at time dilation 0.05, shake 0.15s, blend 0.02/0.08s, and says a timer at 0 or below is cleared. Only 'UE5' is stated."
+        },
+        {
+          "claim": "Juice It or Lose It (Martin Jonasson and Petri Purho, GDC Europe 2012, Independent Games Summit) takes a boring game and pushes it 'to eleven' live on stage, and attendees get the source code. The full video is members-only and was not accessible, so specific techniques are unconfirmed here.",
+          "evidence": "GDC Vault session page: 'take a \"boring old game\" and push it up \"to eleven\" live on stage'; 'The page doesn't list the specific techniques'; login limit reached.",
+          "source_url": "https://www.gdcvault.com/play/1016487/juice-it-or-lose",
+          "confidence": "high",
+          "verdict": "partly",
+          "verdict_note": "'Cranking a boring old game up to eleven, live on stage', source code for attendees, speakers and GDC Europe 2012 IGS are confirmed. The page does not label the session members-only; only a generic icon and login notice appear. No techniques listed."
+        },
+        {
+          "claim": "'The Art of Screenshake' is by Jan Willem Nijman of Vlambeer, shown in a 2013 INDIGO Classes talk. A GitHub Unity recreation says 'most of the steps weren't fully implemented', so do not treat it as a reference implementation.",
+          "evidence": "GitHub colinbellino/screenshake README: 'a recreation of the demo presented in the video \"The art of screenshake\" (by Jan Willem Nijman - Vlambeer)'; 'most of the steps weren't fully implemented'. The 2013 venue comes from a search result, not an opened page.",
+          "source_url": "https://github.com/colinbellino/screenshake",
+          "confidence": "medium",
+          "verdict": "partly",
+          "verdict_note": "README confirms the recreation of Nijman/Vlambeer's 'The art of screenshake' and that 'most of the steps weren't fully implemented'. It names no 2013 INDIGO venue, so that part is unverified. Repo archived 23 Jan 2025."
+        },
+        {
+          "claim": "Canvas 2D performance in an animated scene matters more than the shake style. Sprite-count and mobile FPS estimates found in search results are unbenchmarked, so the builder should test on a mid-range phone rather than trust them.",
+          "evidence": "Search excerpts only (not opened): one guide's sprite estimates were called 'unbenchmarked, so don't rely on them'. PixiJS performance-tips URL returned 404 when fetched.",
+          "source_url": "https://pixijs.com/7.x/guides/basics/what-pixijs-is",
+          "confidence": "low",
+          "verdict": "unconfirmed",
+          "verdict_note": "The PixiJS performance-tips URL is 404, as claimed. The cited what-pixijs-is page has only qualitative sprite claims, with no Canvas 2D or shake comparison, so the recommendation is unsourced. Search excerpts were not opened."
+        },
+        {
+          "claim": "Reduced motion applies to the CSS and OS layers, but the flash rule is separate. A flash-safe mode needs its own switch so that a visitor who has not set reduced motion still gets flash limits.",
+          "evidence": "Combined from MDN reduced-motion page (a user preference signal, not a flash rule) and W3C SC 2.3.1 (flash limit applies to all content).",
+          "source_url": "https://www.w3.org/WAI/WCAG21/Understanding/three-flashes-or-below-threshold.html",
+          "confidence": "medium",
+          "verdict": "partly",
+          "verdict_note": "W3C confirms the flash rule covers all content, with no reduced-motion exception. It does not support a user switch as the fix: it says turning flashing off is 'not an option' for users. The switch design is unsourced."
+        },
+        {
+          "claim": "Research gap: the web search budget was used up after 8 searches, so these were not checked: Squirrel Eiserloh's trauma-based shake talk, sound-layering and haptics craft, combo-counter design, and Canvas versus WebGL mobile benchmarks.",
+          "evidence": "WebSearch returned: 'this session's web search budget is used up (limit: 200 WebSearch calls shared by every agent in this session)'.",
+          "source_url": "https://www.gdcvault.com/play/1016487/juice-it-or-lose",
+          "confidence": "high",
+          "verdict": "unconfirmed",
+          "verdict_note": "The cited GDC page does not mention Eiserloh, haptics, sound layering, combo counters or Canvas/WebGL benchmarks, so it cannot support the gap note. The 8-search budget claim was not tested, to spare the shared budget."
+        }
+      ],
+      "takeaways": [
+        "Target a feedback response under about 80 ms on tap (number pop, flash, and sound start together), and keep hitstop at 20-50 ms and shake under 150 ms. Those numbers come from secondary guides, so have the builder confirm them with a device timer.",
+        "Put one flash guard in the core loop: cap flashing and strobing effects at three per second (or below the WCAG thresholds), including slot-spins and boss flashes. This applies even when the visitor has not set reduced motion, so add an in-page calm toggle as well.",
+        "Respect prefers-reduced-motion by swapping shake, spins and particle bursts for static or opacity-only versions. Keep the number popups, since they are not motion-heavy.",
+        "Do not depend on navigator.vibrate on iPhone. Feature-detect it and fall back to a visual pulse plus optional audio. Call it only inside a tap handler.",
+        "Layer chaos on top of a loop the player can still read. The reviewed parodies, Stimulation Clicker in particular, pile on media streams while keeping one simple click loop underneath.",
+        "Set a test: measure hitstop and shake durations in ms and count particles and sprites per frame on a mid-range phone. The sprite and particle figures found in search are unbenchmarked and must not be taken as acceptance numbers."
+      ],
+      "verified": true
+    },
+    {
+      "angle": "code-drawn-monsters",
+      "findings": [
+        {
+          "claim": "Use CSS image-rendering: pixelated (or crisp-edges) so scaled pixel art keeps hard edges.",
+          "evidence": "MDN: crisp-edges is 'generally intended for images such as pixel art... no blurring or color smoothing occurs'; pixelated uses nearest-neighbor scaling to an integer multiple, then smooth interpolation to the final size. Widely available since January 2020.",
+          "source_url": "https://developer.mozilla.org/en-US/docs/Web/CSS/image-rendering",
+          "confidence": "high",
+          "verdict": "confirmed",
+          "verdict_note": "MDN supports both: crisp-edges has no smoothing; pixelated uses nearest-neighbor only up to an integer multiple, then smooths. Hard edges hold only at integer scales. Last modified Sep 10, 2026."
+        },
+        {
+          "claim": "Size the canvas backing store by devicePixelRatio to stop blur on high-density phone screens.",
+          "evidence": "MDN: a canvas 'can appear too blurry on retina screens. Use window.devicePixelRatio...'. Modern mobile screens often exceed 2. The example sets style width/height to CSS size and canvas.width to size times the ratio.",
+          "source_url": "https://developer.mozilla.org/en-US/docs/Web/API/Window/devicePixelRatio",
+          "confidence": "high",
+          "verdict": "confirmed",
+          "verdict_note": "MDN example sets CSS size to size px and backing store to size times devicePixelRatio, as claimed. MDN says 'sharper', not 'stop blur'; 'phones exceed 2' is not in the source. Last modified Nov 13, 2026."
+        },
+        {
+          "claim": "Set ctx.imageSmoothingEnabled = false when drawing sprites to a canvas so pixels stay sharp.",
+          "evidence": "MDN: default smoothing 'will blur the pixels'; setting it to false 'to retain the pixels' sharpness' is described as useful for games with pixel art. The setting persists on the context until changed.",
+          "source_url": "https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D/imageSmoothingEnabled",
+          "confidence": "high",
+          "verdict": "confirmed",
+          "verdict_note": "MDN says default smoothing blurs enlarged pixel art and false keeps pixels sharp, for pixel-art games. Persistence is only implied (last value is returned), not stated. Last modified Sep 25, 2025."
+        },
+        {
+          "claim": "Drive idle bob, lunge and hit-flash animation from requestAnimationFrame timestamps, not frame counts.",
+          "evidence": "MDN: callbacks match display refresh (60, 75, 120, 144 Hz are common); animation must use the timestamp or 'the animation will run faster on high refresh-rate screens'. rAF is paused in background tabs and must be re-requested each frame.",
+          "source_url": "https://developer.mozilla.org/en-US/docs/Web/API/Window/requestAnimationFrame",
+          "confidence": "high",
+          "verdict": "confirmed",
+          "verdict_note": "MDN: use the rAF timestamp or animation runs faster on 120/144 Hz screens; rAF is paused in background tabs and is one-shot, so callbacks must re-request. Last modified Aug 21, 2026."
+        },
+        {
+          "claim": "A seed only means something for a fixed generator; changing the generator changes output for the same seed.",
+          "evidence": "Wikipedia: 'The map seed only has meaning in the context of the algorithm used to generate the map.' Changing the generator can cause discontinuities after updates. Fixed parameters and assets lead to repetition.",
+          "source_url": "https://en.wikipedia.org/wiki/Procedural_generation",
+          "confidence": "high",
+          "verdict": "confirmed",
+          "verdict_note": "Procedural-generation article quotes 'seed only has meaning in the context of the algorithm'; updates cause jarring discontinuities; fixed parameters cause repetition. Last edited 26 Oct 2026."
+        },
+        {
+          "claim": "Simple LCG seeded PRNGs give reproducible sequences but have known weaknesses.",
+          "evidence": "Wikipedia: the same seed gives the same sequence; LCGs 'must not be used' for cryptography. Taking the low bits (mod 2) alternates 0 and 1 without truncation, which matters for random pixel placement. Floor(r*X/m) is higher quality than X mod r.",
+          "source_url": "https://en.wikipedia.org/wiki/Linear_congruential_generator",
+          "confidence": "high",
+          "verdict": "confirmed",
+          "verdict_note": "LCG article: must not be used for cryptography; power-of-2 modulus alternates odd and even; floor(rX/m) beats X mod r. Same-seed quote is from a Free Pascal section. Last edited 17 Oct 2026."
+        },
+        {
+          "claim": "Cellular automata give deterministic output from a starting pattern; the random part is the initial state.",
+          "evidence": "Wikipedia: standard rules are deterministic, and for maze automata 'each maze generated is uniquely determined by its random starting pattern.' Probabilistic rule variants exist. Wrap-around edges are easy to program with modular arithmetic.",
+          "source_url": "https://en.wikipedia.org/wiki/Cellular_automaton",
+          "confidence": "medium",
+          "verdict": "partly",
+          "verdict_note": "Rules are deterministic and the start pattern fixes each maze, as claimed. But the page says rules can be probabilistic, so 'deterministic output' needs a standard-rules qualifier. Wrap-around is supported. No date in fetched text."
+        },
+        {
+          "claim": "Wave Function Collapse can make pixel-art bitmaps from one sample, but output is limited to patterns in the input.",
+          "evidence": "WFC README: it suits 'level generation in games and pixel art, and less suited for large full-color textures'; output 'contains only those NxN patterns that are present in the input'. The page does not mention seeds or reproducibility.",
+          "source_url": "https://github.com/mxgmn/WaveFunctionCollapse",
+          "confidence": "high",
+          "verdict": "confirmed",
+          "verdict_note": "README supports pixel-art suitability and the input-NxN-pattern limit. Seeds are not mentioned, and the claim does not need them. 'One sample' wording was not quoted. No article date; footer shows 2026."
+        },
+        {
+          "claim": "WFC picks the lowest-entropy cell and restarts from scratch on contradiction, so runtime is unbounded.",
+          "evidence": "Wikipedia: each step collapses the cell with the fewest remaining states; if the output breaks the rules it is discarded and the process restarts. Merrell's variant works in chunks to cut failure rates on large models. Scanline variants can show directional artifacts.",
+          "source_url": "https://en.wikipedia.org/wiki/Wave_function_collapse_(algorithm)",
+          "confidence": "high",
+          "verdict": "partly",
+          "verdict_note": "Wikipedia supports lowest-entropy selection and discard-and-repeat on invalid output. It never calls runtime bounded or unbounded, so 'unbounded' is an unsourced inference. Last edited 16 Oct 2026."
+        },
+        {
+          "claim": "WebAssembly targets CPU-heavy work and is meant to complement JavaScript, not replace it.",
+          "evidence": "MDN: Wasm runs 'at near-native speed' for intensive uses such as games, image and video editing. 'WebAssembly is a different language from JavaScript, but it is not intended as a replacement.'",
+          "source_url": "https://developer.mozilla.org/en-US/docs/WebAssembly/Concepts",
+          "confidence": "high",
+          "verdict": "confirmed",
+          "verdict_note": "MDN quotes 'not intended as a replacement' verbatim and names JavaScript performance problems in 3D games and image/video editing. The 'near-native speed' pairing in the evidence is not on the page. Modified Oct 7, 2026."
+        },
+        {
+          "claim": "Wasm cannot touch the DOM or canvas directly and must call JavaScript, so each draw call crosses a boundary.",
+          "evidence": "MDN: 'By itself, WebAssembly cannot currently directly access the DOM; it can only call JavaScript, which then makes the Web API call.' Arbitrary JavaScript functions can be called synchronously from Wasm.",
+          "source_url": "https://developer.mozilla.org/en-US/docs/WebAssembly/Concepts",
+          "confidence": "high",
+          "verdict": "confirmed",
+          "verdict_note": "MDN quotes verbatim that Wasm cannot currently access the DOM and must call JavaScript for Web API calls; synchronous JS imports are confirmed. Canvas is not named, only implied by the Web API line. Modified Oct 7, 2026."
+        },
+        {
+          "claim": "wasm-bindgen handles Rust-to-JS interop, and generated bindings cover only the imports and exports used.",
+          "evidence": "README: it provides 'high-level interactions between Wasm modules and JavaScript'; #[wasm_bindgen] exports Rust functions; bindings are generated only for what is used ('Only pay for what you use'). Canvas access goes through the web-sys crate, which the page links but does not describe.",
+          "source_url": "https://github.com/rustwasm/wasm-bindgen",
+          "confidence": "medium",
+          "verdict": "confirmed",
+          "verdict_note": "README: 'high-level interactions between Wasm modules and JavaScript'; 'Only pay for what you use' means bindings only for used imports and exports. web-sys is linked; canvas is not named. No date shown."
+        },
+        {
+          "claim": "The official Rust and WebAssembly book is no longer maintained, so its tutorial may be outdated.",
+          "evidence": "The book's landing page states: 'This project and website is no longer maintained.' It lists sections on adding interactivity and JavaScript interop, with no details given on the page.",
+          "source_url": "https://rustwasm.github.io/docs/book/",
+          "confidence": "high",
+          "verdict": "confirmed",
+          "verdict_note": "Landing page verbatim: 'This project and website is no longer maintained.' Interactivity (4.7) and JavaScript interop (5.7) sections exist. The page shows no date; 2025/07/21 appears only in a link URL."
+        },
+        {
+          "claim": "Research gap: no source was confirmed for mirrored-mask monster generators, template-and-part assembly, palette selection, open-source generator examples, or Wasm-versus-JS timing for sprite generation.",
+          "evidence": "The web search budget was exhausted, so no searches ran (0 of the 6 required). Only the primary pages listed above were opened. Each point here is an unsourced gap, not a finding.",
+          "source_url": "https://developer.mozilla.org/en-US/docs/WebAssembly/Concepts",
+          "confidence": "low",
+          "verdict": "partly",
+          "verdict_note": "The cited MDN page mentions none of the five topics, so the gap holds for that page. Whether the search budget ran out or no other source exists cannot be checked from here."
+        }
+      ],
+      "takeaways": [
+        "Render at integer scale: a canvas sized by devicePixelRatio, imageSmoothingEnabled=false, and CSS image-rendering: pixelated. Check it with a snapshot at dpr 1, 2 and 3.",
+        "Seeds: write one small self-owned PRNG with a version constant stored beside the seed. Never use a raw LCG's low bits for choices. Gate changes with a golden test that the same three traits always give the same pixel hash.",
+        "Make a monster from a fixed template and parts chosen from the seed, plus a palette, rather than from a free random grid. This keeps variety while the design stays intentional. Mirrored-mask generation was not sourced here, so test it before relying on it.",
+        "Animate from rAF timestamp deltas: idle bob, attack lunge and hit flash, paused when the tab is hidden. Keep effects to a few frames so they stay readable.",
+        "Skip WFC and cellular automata for monster bodies: WFC needs a sample image and gives patterns only from that sample, and CA output depends on its start pattern. Keep them as optional texture tricks at most.",
+        "Keep generation in JavaScript unless measurements show a bottleneck. The cited sources support Wasm for CPU-heavy work but say nothing about sprite generation cost, and every canvas call crosses into JS. Sharing code with the server is the only clear reason to choose Rust, and it needs a check.",
+        "Research gap: this angle has no sourced evidence for mirrored masks, palette methods, open-source generators, or canvas versus WebGL for this scale. The web search budget ran out, so 0 of the 6 required searches succeeded. Run a fresh search pass before the builder relies on those points."
+      ],
+      "verified": true
+    }
+  ],
+  "designs": [
+    {
+      "lens": "comedy-first",
+      "design": {
+        "title_options": [
+          "DON'T TEXT THEM: The Game",
+          "EXBEAST: Beat It Before You Text It",
+          "Red Flag Rumble",
+          "Read Receipt Arena",
+          "Block Party (Turn-Based)"
+        ],
+        "one_sentence_premise": "Your ex is a pixel monster built from three red flags you pick, and you have to beat it in a turn-based battle before your thumb texts them.",
+        "philosophical_message": "The game is about the length of an urge. The battle is tuned to last about three minutes, and the ending says so: \"Congratulations. You just spent 3 minutes not texting them. That's the whole trick. That's the game. That's therapy, roughly, minus $140.\" The second laugh comes on the share card. The monster was built from the three flags YOU chose, and the card shows how often other people picked the same three: \"You keep choosing the same three. The monster is a mirror with HP.\"",
+        "first_10_seconds": "A black screen with the words \"Your ex is a pixel monster. Beat it before you text it.\" in a chunky original bitmap font. One beat of silence (about 600 ms, A/B tested). Then a fake phone keyboard slides up with \"hey\" already typed and the cursor blinking. A huge button says \"FIGHT INSTEAD\". There are three red-flag chips to tap (or \"Surprise Me\"). On the third tap the monster assembles pixel by pixel in a slot-machine spin, and the HP bar fills with the label \"EMOTIONAL DAMAGE: 100%\". First line: \"A FAMILIAR SILHOUETTE BLOCKS THE PATH. IT HAS NOT CHANGED. IT SAYS IT HAS CHANGED.\"",
+        "core_loop": "Each turn you pick one of four moves. Every tap pops at least three things inside about 80 ms: a damage number, a coin burst and a combo counter. The monster answers with its own move, which hits your Self-Esteem bar. Every third turn a slot reel spins for a random buff (\"CRITICAL CLOSURE x2\"). Between turns the fake keyboard creeps up the screen and types a draft of a text to your ex on its own. Tapping the draft deletes it for bonus coins (\"RESTRAINT COMBO x4\"). The monster's HP falls, the chaos rises, and the loop is the same at second 10 and at minute 3.",
+        "escalation_timeline": [
+          {
+            "at": "0:00-0:10",
+            "what_happens": "Premise, the 'hey' draft, three flag chips, the monster spin. The game is calm, deadpan and almost polite."
+          },
+          {
+            "at": "0:10-0:40",
+            "what_happens": "First turns. Damage numbers, coins, a soft screen shake. The type chart is explained in one line: 'IT'S SUPER EFFECTIVE. YOUR FRIENDS AGREE.'"
+          },
+          {
+            "at": "0:40-1:10",
+            "what_happens": "The combo counter appears, then a second coin currency nobody asked for ('Closure Tokens, non-refundable'). A slot spin pays out. The monster uses 'Story View' and a tiny eye icon follows you around the HUD."
+          },
+          {
+            "at": "1:10-1:20",
+            "what_happens": "The keyboard draft starts typing by itself: 'hey so I was just thinking'. A ticker says 'Monster is typing...' and then 'Monster stopped typing.' (no damage, all emotional)."
+          },
+          {
+            "at": "1:20-2:00",
+            "what_happens": "COOKIE BOSS. The consent banner slides over the battle, gets its own HP bar and takes over. The ex monster waits in the corner holding a tiny coffee."
+          },
+          {
+            "at": "2:00-2:40",
+            "what_happens": "Full chaos. Three tickers, a fake podcast caption ('ep 212: are YOU the toxic one'), confetti on every miss, and the combo counter in scientific notation. The monster drops to 1 HP and offers a deal: 'one coffee. as friends.'"
+          },
+          {
+            "at": "2:40-3:00",
+            "what_happens": "The final choice: FINISH IT or TEXT THEM. Either way the screen goes black. The ending card arrives with the 3-minute timer and the punchline."
+          }
+        ],
+        "monsters": [
+          {
+            "name": "The Gaslighter",
+            "type": "Gaslight",
+            "red_flag": "Says it never happened, then says you're the one who's obsessed.",
+            "signature_move": "THAT NEVER HAPPENED: undoes your last hit and rewrites the battle log. Your HP bar now says you started it.",
+            "look": "A flickering candle blob with a sincere face that swaps colours every time you look away."
+          },
+          {
+            "name": "The Breadcrumber",
+            "type": "Ambiguity",
+            "red_flag": "One heart reaction every eleven days, timed perfectly.",
+            "signature_move": "SINGLE LIKE: does 1 damage, heals itself 40. 'They're thinking about you!!' (They are not.)",
+            "look": "A walking baguette shedding pixel crumbs in a trail you follow by accident."
+          },
+          {
+            "name": "The Situationship",
+            "type": "Ambiguity",
+            "red_flag": "Eight months, zero labels, one shared toothbrush.",
+            "signature_move": "WHAT ARE WE: both sides take 30 damage and nobody wins. Repeats every turn until someone asks.",
+            "look": "Two overlapping blurry outlines that never fully become one creature."
+          },
+          {
+            "name": "The Love Bomber",
+            "type": "Hot",
+            "red_flag": "Said 'soulmate' on date two, booked flights on date three.",
+            "signature_move": "TOO MUCH TOO SOON: 99 hearts rain down. Each one does 0 damage but blocks the screen.",
+            "look": "A round pink grenade with eyelashes and a lit fuse shaped like a heart."
+          },
+          {
+            "name": "The Ghost",
+            "type": "Ambiguity",
+            "red_flag": "Vanished mid-conversation. Still views your stories.",
+            "signature_move": "SEEN 3:14AM: turns invisible. Your attacks hit 'Delivered' and nothing else.",
+            "look": "A bedsheet with a read receipt for a face. Half its sprite is missing on purpose."
+          },
+          {
+            "name": "The Future Faker",
+            "type": "Hot",
+            "red_flag": "Planned your wedding, your dog's name and nothing past Thursday.",
+            "signature_move": "NEXT SUMMER WE'LL...: promises 200 damage next turn. Next turn never comes.",
+            "look": "A creature made of calendar pages, every one torn off before the date."
+          },
+          {
+            "name": "The Orbiter",
+            "type": "Nostalgia",
+            "red_flag": "Never replies, never leaves, likes your 2019 beach photo at 2am.",
+            "signature_move": "DEEP LIKE: a small moon circles you forever and does 2 damage a turn, permanently.",
+            "look": "A little grey moon with a phone, always just off screen."
+          },
+          {
+            "name": "The Capacity Haver",
+            "type": "Therapy",
+            "red_flag": "Uses therapy words as weapons. Doesn't go to therapy.",
+            "signature_move": "I DON'T HAVE THE CAPACITY: blocks your move and calls it a boundary. Your move was 'Hello'.",
+            "look": "A smug potted plant holding a tiny notebook, wearing glasses with no lenses."
+          },
+          {
+            "name": "The Gym Rebrand",
+            "type": "Hot",
+            "red_flag": "Posted a thirst trap 40 minutes after the breakup, captioned 'healing'.",
+            "signature_move": "GLOW UP STORY: heals to full and flexes. Your Self-Esteem takes 25 just from the pixels.",
+            "look": "A muscular raisin with a ring light behind it at all times."
+          },
+          {
+            "name": "The Main Character",
+            "type": "Gaslight",
+            "red_flag": "Your breakup is a chapter in their podcast. Episode 3, sponsored.",
+            "signature_move": "ACTUALLY I WAS THE VICTIM: steals your damage numbers and shows them as its own.",
+            "look": "A creature with a spotlight sprouting from its head that follows it, not you."
+          }
+        ],
+        "type_chart": [
+          "Gaslight beats Self-Esteem ('You never had any. You're remembering it wrong.')",
+          "Therapy beats Gaslight ('Your therapist has heard about this one.')",
+          "Hot beats Therapy ('Seven months of progress undone by one gym selfie.')",
+          "Self-Esteem beats Hot ('You notice it's just a person with lighting.')",
+          "Nostalgia beats Self-Esteem (a song in a supermarket: 4x damage)",
+          "Group Chat beats Nostalgia ('Your friends have screenshots. They kept them.')",
+          "Ambiguity beats Group Chat ('Even the group chat is split 3-3.')",
+          "Block beats everything except Wine. Wine beats Block. Wine beats you.",
+          "Closure: listed in the chart with every cell marked 'N/A, does not exist'."
+        ],
+        "player_moves": [
+          "LEFT ON READ (Ambiguity): 40 damage. They see you saw it.",
+          "PARAGRAPH (Therapy): 90 damage after a 4-second typing animation. 30% chance you hit yourself.",
+          "GROUP CHAT (Group Chat): summons three friend sprites, each typing 'girl.' / 'bro.' / 'no.'",
+          "BLOCK (Block): one-hit KO attempt. Fails if you've had Wine this battle.",
+          "TOUCH GRASS (Self-Esteem): heals 30. A pixel lawn grows under you.",
+          "GYM SELFIE (Hot): 60 damage. Only works if the monster is watching your story (it is).",
+          "DELETE THE PHOTOS (Self-Esteem): 70 damage. Asks 'Are you sure?' three times, then once more.",
+          "CALL YOUR MOM (Therapy): full heal, then she asks if you've eaten.",
+          "k. (Ambiguity): 1 damage. Crit chance 100%. Emotionally devastating.",
+          "ONE GLASS OF WINE (Wine): heals 20, unlocks the TEXT THEM button. A trap."
+        ],
+        "cookie_boss": "At 1:20 the cookie banner slides up and grows HP: \"CONSENTOR, GUARDIAN OF LEGITIMATE INTEREST\". Its moves: WE VALUE YOUR PRIVACY (heals 50); MANAGE PREFERENCES (a scroll of 847 toggles, all already on); PARTNERS (1,312 vendors, each a tiny banner); and a REJECT ALL button that physically runs from your thumb. Catch it with 7 taps to win. Its defeat line is the reveal: \"Fine. We'll respect your choice. We'll remember you anyway.\" The game then notes: \"It wouldn't take no for an answer. Sound familiar?\" The boss is your ex in a legal costume. There are no real cookies: the banner says \"This site uses 0 cookies. We just like the drama.\"",
+        "dopamine_layer": "Overstimulation as parody, under a flash guard. Every tap makes a number pop, coins burst, a 30 ms hitstop and a micro-shake under 150 ms. Combo counter: \"x4 RESTRAINT\", then \"x40\", then \"x1.2e9 EMOTIONAL MATURITY\". Three currencies (Coins, Closure Tokens, Aura) with no shop. Every third turn a slot reel pays out \"JACKPOT: THEY'RE IN THEIR FLOP ERA\". A ticker of fake achievements: \"Didn't check their Spotify (12 s)\". Sound starts only after the first tap. With reduced motion, shake and spins become opacity changes, and the number pops stay. The CALM button is labelled \"I am an adult\" and stays reachable through all the chaos.",
+        "win_ending": "The monster falls and pixel-dissolves into the three flags you picked. Then silence, a black screen, and a single timer reading 03:00.4. \"Congratulations. You just spent 3 minutes not texting them. That's the whole trick. That's the game. That's therapy, roughly, minus $140.\" The second beat: \"Fun fact: 61% of players picked the same three flags as last time. The monster is a mirror with HP.\" Buttons: SHARE MY VICTORY / FIGHT A NEW EX (THE SAME EX) / CREDITS.",
+        "lose_ending": "The ex's next move is \"u up?\" and your Self-Esteem hits 0. The fake keyboard takes the whole screen and types slowly: \"hey stranger\". Your thumb's shadow hovers. SEND. A blue bubble. Delivered. Then Read. Then \"...typing\". Three seconds of real dread. Then the bubble cracks and the game says: \"LMAO. Kidding. This page can't text anyone. We checked. It's in the headers.\" Then: \"But your heart rate just did something, didn't it. You lasted 2:14. The urge lasts about 3:00. Try again, champ.\"",
+        "share_card": "1200x630, drawn on the server from the same seed as the game. On the left, your monster sprite huge and pixelated, its three flags underneath like a trading-card weakness line. On the right: \"I BEAT THE GASLIGHTER IN 3:02 WITHOUT TEXTING THEM\", the combo record \"RESTRAINT x1.2e9\" and one stat: \"Type: Gaslight. Weak to: Therapy, Group Chat.\" A small tag: \"built by [owner name]\". The lose card reads: \"I LASTED 2:14. I TYPED 'hey stranger'. Don't tell anyone.\" It is also served as a plain img tag so people can long-press to save it inside in-app browsers, plus a 9:16 story version.",
+        "live_shared_layer": "\"U UP?\", the world boss: it's always 2am somewhere. The boss travels around the globe and is active wherever local time is 02:00-03:00. The server schedules it in UTC by time-zone band and keeps one shared HP in Valkey through atomic decrements, with Reverb broadcasting the HP in batches every 250 ms. The header reads \"Currently 2am in: Lisbon, Lagos, Kaliningrad\". Each hit shows as a phone-glow pixel on a world strip: \"412 people are awake and weak right now.\" The boss's moves: \"you up?\", \"random thought\", \"saw this and thought of u\". When it falls, the message to everyone awake is \"Go to sleep. All of you.\"",
+        "quiet_hours_plan": "The boss never needs a crowd, and quiet hours are honest. With fewer than 5 live players, the strip shows \"ECHOES\": real hits from the past 24 hours, replayed, greyed out and labelled \"someone, 9 hours ago, also weak\". With zero live players: \"Just you. At 2am. Of course.\" The boss then has solo HP scaled to about 90 seconds of hits. On a cold start, a boot screen reads \"Waking the ex up. They're taking a while. Classic.\" over a static fallback battle. The single-player game never depends on the socket: if the socket drops, the HUD says \"Connection lost. Like your dignity. Playing offline.\"",
+        "nerd_feats": [
+          {
+            "feat": "One seed, two renderers, identical pixels",
+            "why_developers_care": "The same monster renders in the browser (JS canvas) and in the Rust og:image endpoint. Matching byte for byte across languages is hard and easy to show.",
+            "how": "A small versioned PRNG plus a template-and-parts assembler, ported to both. A golden test hashes the pixel buffers for 200 seeds in both runtimes, and CI fails on any mismatch. The URL /ex/gaslight-ghost-hot-7f3a is the monster."
+          },
+          {
+            "feat": "The page provably cannot text anyone",
+            "why_developers_care": "The fake send is a joke backed by a real security guarantee they can verify in DevTools.",
+            "how": "A strict Content-Security-Policy (connect-src limited to self and Reverb), no sms: or tel: links, no third-party scripts. The lose screen links to the response headers. A test asserts the CSP header and greps the bundle for 'sms:'."
+          },
+          {
+            "feat": "Flash guard in the render loop",
+            "why_developers_care": "Chaos that is still WCAG 2.3.1 compliant is a real constraint solved in code, not a disclaimer.",
+            "how": "Each frame, sample the mean luminance of the canvas and count large flips over a sliding 1 s window. Above 3 flips, damp the effects. #debug shows a live flips-per-second graph, and a Playwright test records 10 s of the boss fight and asserts at most 3."
+          },
+          {
+            "feat": "#debug panel with tap-to-pixel latency",
+            "why_developers_care": "Developers check performance first. Showing measured numbers invites respect instead of doubt.",
+            "how": "#debug overlays FPS, tap-to-first-paint ms (target under 80), hitstop and shake durations, particle count, the seed, PRNG version and Reverb round-trip. It has sliders to tune juice live."
+          },
+          {
+            "feat": "Laravel Rust, days after the beta",
+            "why_developers_care": "Shipping a viral toy on a framework released in December 2026 is a flex, and the write-up becomes the dev-thread post.",
+            "how": "Inertia React pages, Reverb broadcast for boss HP, a Valkey atomic DECRBY, and a #[schedule::tasks] on_one_runner job rotating the 2am band. Includes a short postmortem with real numbers: bytes per sprite, peak broadcasts per second, cold-start ms."
+          }
+        ],
+        "best_lines": [
+          "A FAMILIAR SILHOUETTE BLOCKS THE PATH. IT HAS NOT CHANGED. IT SAYS IT HAS CHANGED.",
+          "You just spent 3 minutes not texting them. That's the whole trick. That's therapy, roughly, minus $140.",
+          "The monster is a mirror with HP.",
+          "LMAO. Kidding. This page can't text anyone. We checked. It's in the headers.",
+          "Fine. We'll respect your choice. We'll remember you anyway.",
+          "This site uses 0 cookies. We just like the drama.",
+          "THE GHOST used SEEN 3:14AM. Your attack was Delivered.",
+          "Closure: N/A. Does not exist. We looked.",
+          "Just you. At 2am. Of course.",
+          "Connection lost. Like your dignity. Playing offline."
+        ],
+        "risks": [
+          "The fake-send bit can cause real panic, or someone may read it as an actual send. Keep the dread to 3 seconds and say clearly that nothing was sent. Test it with friends.",
+          "Too much chaos can hide the 5-second laugh. The premise line and the 'hey' draft must land before any effects start.",
+          "Looking too much like the genre's layout (trade dress). Use an original HUD arrangement, font, sounds and capsule-free UI, and avoid 'wild ... appeared' phrasing.",
+          "Behaviour-based monsters could drift into jokes about who people are. Every flag must describe something a person does, and gendered pronouns are avoided.",
+          "WebGL, sound, sharing and saving images are unreliable inside the Instagram and X in-app browsers. Use a 2D canvas baseline, an img-tag share card and an 'Open in browser' nudge.",
+          "The live boss feels dead at low traffic. The echoes and the solo-HP fallback must be built and tested, not treated as optional.",
+          "Laravel Rust is a 0.1 beta, so breaking changes are likely. Pin the versions and keep the Cloudflare static fallback ready for spikes."
+        ],
+        "cut_list": [
+          "Camera or selfie features (in-app browsers fail at these, and they're creepy)",
+          "Typing your ex's real name. Seeds and flags only, and no personal data stored",
+          "Accounts, leaderboards with names, saved progress",
+          "Collecting or catching monsters, capture items and throws (also a patent risk)",
+          "AI-written roasts or any paid model call",
+          "Vibration as the main feedback, iOS motion controls",
+          "A shop to spend the three currencies (their uselessness is the joke)",
+          "Portuguese localisation until the small language test is done",
+          "WebGPU particle storm (later, as a feature-detected bonus)",
+          "User-submitted red flags (needs moderation)"
+        ]
+      }
+    },
+    {
+      "lens": "feel-first",
+      "design": {
+        "title_options": [
+          "DON'T TEXT THEM: A Battle Game",
+          "Red Flag Arena",
+          "Situationshipwreck",
+          "Left On Read: Battle Edition",
+          "EXORCISE"
+        ],
+        "one_sentence_premise": "Your ex is a pixel monster. Beat it before you text it.",
+        "philosophical_message": "In an overstimulating game, the strongest move is doing nothing. Every attack button chips at the monster. When it reaches 1 HP it stops taking damage and says \"It's in your head now.\" The only finishing move is Touch Grass, and it unlocks after you stop tapping for 5 full seconds. The ex you are fighting is a sprite you built from three flags you chose. You can't beat it. You can stop respawning it. Closure isn't a win screen. It's closing the tab. The end card says it straight: \"Some monsters you beat by leaving.\"",
+        "first_10_seconds": "0.0s: a black screen reads \"YOUR EX IS A PIXEL MONSTER. BEAT IT BEFORE YOU TEXT IT.\" A phone sits in the corner with a draft that keeps showing \"typing...\" 0.5s: 24 red-flag chips, each a large tap target. Tap 1: +10 Closure Coins, a 120ms shake, and the first body part of the sprite snaps into place. Tap 2: a second part, +20 coins, \"COMBO x2\". Tap 3: a 700ms freeze with all sound cut, then the reveal \"YOUR EX HAS LOGGED ON. It still has your hoodie.\" The sprite blinks, and the battle panel slides up. The laugh lands at about 4 seconds.",
+        "core_loop": "It is turn-based. You tap one of 4 move buttons in a fixed bottom panel that nothing ever covers. Within 80ms you get a damage number, a 40ms hitstop, a white flash on the sprite, a coin burst and a combo tick. The monster answers with a behaviour move (a 600ms pause, then a deadpan log line). That move damages your SELF-RESPECT bar and fills the TEXT URGE meter. A battle has three bars: the monster's HP, your Self-Respect and Text Urge. When Urge reaches 100 you get the lose ending. The monster drops to 1 HP, then goes quiet, and stillness ends the fight. Each fight lasts about 8 to 14 turns. The type chart tells you which moves land.",
+        "escalation_timeline": [
+          {
+            "at": "0:00",
+            "what_happens": "Premise line and flag picker. One effect per tap: shake plus coins."
+          },
+          {
+            "at": "0:10",
+            "what_happens": "The battle opens almost calm: HP bars, 4 moves, a text log. Damage numbers only. The player learns the loop."
+          },
+          {
+            "at": "0:30",
+            "what_happens": "The Closure Coins counter and the combo multiplier switch on ('x5 HEALING ARC'). Particles double."
+          },
+          {
+            "at": "0:50",
+            "what_happens": "Every 5th hit spins a 3-reel slot (a 1.2s spin) with buffs like 'THERAPIST CANCELLED: -20% DEF' and 'MERCURY RETROGRADE: moves randomised'."
+          },
+          {
+            "at": "1:15",
+            "what_happens": "Phase 2: the monster mutates and adds a part. Fake notifications slide in ('Mom liked your post', 'Your ex viewed your story 0.2s ago'). Banner ads for 'Closure Pro'."
+          },
+          {
+            "at": "1:40",
+            "what_happens": "A cookie banner slides up, stops, and gets an HP bar. The Consent Manager boss fight interrupts the battle."
+          },
+          {
+            "at": "2:15",
+            "what_happens": "Back in the main battle, chaos is at maximum: every layer at once, the Urge meter racing, the phone draft auto-typing. The monster sits at 1 HP and is immune."
+          },
+          {
+            "at": "2:30",
+            "what_happens": "A small grey line under the buttons: 'or... don't.' After 5s with no input, all audio and effects cut to silence, and Touch Grass lights up."
+          },
+          {
+            "at": "2:45-3:00",
+            "what_happens": "The sprite dissolves pixel by pixel. The end card and share image appear with your stats and the builder's credit."
+          }
+        ],
+        "monsters": [
+          {
+            "name": "The Gaslighter",
+            "type": "Gaslight",
+            "red_flag": "\"That never happened.\"",
+            "signature_move": "REVISIONIST HISTORY: rewrites your last damage number to 0, and the log reads 'You imagined that.'",
+            "look": "A lava lamp with one eye; its flame flickers a different colour each turn"
+          },
+          {
+            "name": "The Breadcrumber",
+            "type": "Crumbs",
+            "red_flag": "Likes your story at 3am, three months later",
+            "signature_move": "STORY LIKE: deals 1 damage and +25 Text Urge. Crit chance 100%.",
+            "look": "A stale croissant holding a phone, shedding crumbs"
+          },
+          {
+            "name": "The Situationship",
+            "type": "Vague",
+            "red_flag": "\"Let's not put a label on it.\"",
+            "signature_move": "NO LABELS: strips the type labels off your move buttons for 2 turns",
+            "look": "A blob that is only half-rendered, with a question-mark antenna"
+          },
+          {
+            "name": "The Love Bomber",
+            "type": "Hot",
+            "red_flag": "400 texts on day one",
+            "signature_move": "HEART BARRAGE: floods the screen with hearts, does 0 damage, +30 Urge",
+            "look": "A cherub fused with a tiny tank"
+          },
+          {
+            "name": "The Ghost",
+            "type": "Gone",
+            "red_flag": "Vanishes mid-conversation",
+            "signature_move": "VANISH: goes invisible for 2 turns, and its HP bar shows 'last seen 3w ago'",
+            "look": "A bedsheet with two blue read-receipt ticks for eyes"
+          },
+          {
+            "name": "The Future Faker",
+            "type": "Vague",
+            "red_flag": "\"We should go to Japan.\"",
+            "signature_move": "BIG PLANS: starts a 'Trip to Japan' countdown that adds a day every second",
+            "look": "A suitcase with legs and a passport that is blank"
+          },
+          {
+            "name": "The Therapy Speaker",
+            "type": "Therapy",
+            "red_flag": "\"I'm holding space for your hurt.\"",
+            "signature_move": "BOUNDARY: your damage becomes their 'growth', and they heal for it",
+            "look": "A potted plant wearing glasses, on a meditation cushion"
+          },
+          {
+            "name": "The Podcaster",
+            "type": "Ego",
+            "red_flag": "\"I've been thinking of starting a podcast.\"",
+            "signature_move": "UNSOLICITED MONOLOGUE: a text crawl you can skip after 3s, and Self-Respect drains while it scrolls",
+            "look": "A microphone with a beard and a ring light for a halo"
+          },
+          {
+            "name": "The Revenge Body",
+            "type": "Hot",
+            "red_flag": "Gym selfies 48 hours after the breakup",
+            "signature_move": "GYM ARC: +50% DEF and a mirror-selfie flash, capped by the flash guard",
+            "look": "A dumbbell with abs and a phone stuck to it"
+          },
+          {
+            "name": "The Visionary",
+            "type": "Ego",
+            "red_flag": "\"I'm basically a founder.\"",
+            "signature_move": "PIVOT: swaps its type at random each turn",
+            "look": "A hoodie with no body inside, holding a pitch deck"
+          },
+          {
+            "name": "The Rose Tint",
+            "type": "Nostalgia",
+            "red_flag": "You only remember the good parts",
+            "signature_move": "REMEMBER THAT SUMMER?: heals itself to full with memories that never happened. It is a secret monster that spawns when you pick 3 flags from 3 different exes.",
+            "look": "A heart-shaped sunglasses lens with a sunset trapped inside"
+          }
+        ],
+        "type_chart": [
+          "Gaslight beats Self-Esteem",
+          "Therapy beats Gaslight",
+          "Hot beats Therapy",
+          "Group Chat beats Hot (they have seen the screenshots)",
+          "Gone beats Group Chat (there is nothing to screenshot)",
+          "Crumbs beats Self-Esteem, slowly, forever",
+          "Direct Question beats Vague, but you never use it",
+          "Ego is immune to Therapy (they went once)",
+          "Nostalgia beats Common Sense",
+          "Touch Grass beats everything, and nothing beats Touch Grass"
+        ],
+        "player_moves": [
+          "LEFT ON READ (Gone): 18 dmg. 'Seen 4:12am.'",
+          "PARAGRAPH (Therapy): 900 words, 2 dmg. 'It was not effective.'",
+          "GROUP CHAT (Group Chat): 3 friends gang up, 3x8 dmg. One of them is still friends with your ex.",
+          "SCREENSHOT EVIDENCE (Group Chat): 25 dmg, weak against Gaslight ('cropped')",
+          "MUTE STORY (Self-Esteem): halves the Urge gain for 3 turns",
+          "CLOSE FRIENDS DEMOTION (Ego): 30 dmg, a 10% chance they never notice",
+          "DIRECT QUESTION (Direct): 40 dmg against Vague. You hesitate. 50% miss.",
+          "BLOCK: always greyed out. 'You're not ready.'",
+          "TOUCH GRASS: unlocks after 5s with no input. Deals 9,999 damage."
+        ],
+        "cookie_boss": "THE CONSENT MANAGER (Legal type, 847 HP). It starts as a real-looking banner: \"We value your privacy.\" Then it grows an HP bar. Moves: LEGITIMATE INTEREST re-ticks 3 boxes you unticked. REJECT ALL runs away from your finger, and its tap area stays at least 48px. 847 PARTNERS scrolls vendors like \"Your Ex's New Partner LLC\" and \"Mutual Friends Data Broker\". To win, untick 12 toggles in 20 seconds; each untick is a hit with coins. Defeat line: \"Preferences saved. We saved nothing. That is the joke and also our actual privacy policy.\" The page sets no tracking cookies, and the boss says so in its last line.",
+        "dopamine_layer": "These layers stack one at a time. Closure Coins, worthless and ticking up. The combo multiplier (\"x12 MAIN CHARACTER\"). The slot machine on every 5th hit. Screen shake under 150ms. A 40ms hitstop. Confetti on crits. Fake notifications and banner ads for \"Closure Pro\". Three rules keep it readable on a phone. The bottom 40% (4 move buttons plus the HP bars) never gets an overlay. Chaos lives only in the top 60%. One global flash governor caps flashes at 3 per second. prefers-reduced-motion swaps shake and spin for opacity, and a visible CALM toggle does the same. The visual \"vibrate\" pulse is used on every phone, and iPhone gets nothing extra.",
+        "win_ending": "You stop tapping, and 5 seconds later everything goes silent. Touch Grass lights up green. One tap, and the sprite dissolves pixel by pixel over 2s. The card reads: \"YOU DID NOT TEXT THEM. Defeated: The Breadcrumber. Closure Coins: 48,210 (exchange rate: zero). Time spent not texting: 3:04. Some monsters you beat by leaving.\" Below it, a smaller line: \"Now close this tab. Seriously. That's the last level.\"",
+        "lose_ending": "Text Urge reaches 100. The chaos freezes. A pixel keyboard slides up and types \"hey stranger\" one letter at a time. The send animation plays, then \"Delivered\", then, after a 1.5s pause, \"Read\". The pause holds 2s. Then: \"lol. we didn't send it. we would never.\" Another beat. \"you would though.\" The lose card: \"I LOST TO THE BREADCRUMBER. Drafted 'hey stranger' at 1:12.\" There is a Rematch button. In mid-battle, Self-Respect at 0 triggers the same ending.",
+        "share_card": "The server renders a 1200x630 PNG for og:image and a 1080x1920 version for stories, from the same seed as the in-game sprite. It shows the monster sprite at integer scale, its name and the 3 chosen flags as chips. The headline is \"I BEAT THE GASLIGHTER WITHOUT TEXTING\" or \"I LOST TO THE GASLIGHTER AT 1:12\", with one stat (coins or time). The footer carries the builder's credit and the URL. The share URL /ex/{seed} rebuilds the same monster for a friend (\"fight my ex\"). Fallbacks: navigator.canShare first. If that fails, a plain <img> with a \"long-press to save\" hint, plus an \"Open in browser\" link for in-app browsers.",
+        "live_shared_layer": "The \"U UP?\" world boss rides the 2am line around the planet. The server runs in UTC, and a scheduler (on_one_runner, every minute) spawns the boss for every UTC offset where it is now 2:00-2:59, including +5:30 and +5:45. Visitors in that hour hit one shared HP pool over a public Reverb channel. Taps are batched on the client and merged with INCRBY in Valkey, and HP is broadcast 4 times a second. Its moves: \"u up?\", \"wyd\", \"thinking of u\". The banner reads \"1,204 people are awake and not texting. None of you are special. That's the comforting part.\" Outside 2am, a pixel map shows where it is now: \"Currently haunting Lisbon.\"",
+        "quiet_hours_plan": "1) Echoes: the server records real hits from past nights, and when few visitors are live it replays them as translucent \"echoes\". The labels stay honest: \"3 awake, 41 echoes from last night.\" 2) Boss HP scales with the live count, so 2 people can still win. 3) Outside the 2am hour, the boss is a teaser with a countdown to your own 2am, plus the live map. 4) To hide cold starts, the single-player game is static and has no server dependency. The live layer shows \"booting your feelings...\" until /up answers. If Reverb fails, the boss runs locally on echoes. 5) Launch day is a Friday night in Lisbon time, seeded with friends.",
+        "nerd_feats": [
+          {
+            "feat": "One sprite, two languages, byte-identical",
+            "why_developers_care": "The same seed renders the same pixels in Rust (og:image on the server) and in TypeScript (canvas). That is deterministic procedural art across two runtimes.",
+            "how": "A versioned xorshift PRNG, a template plus part tables in shared JSON, and a golden test: 3 flags plus a seed give a fixed SHA-256 in both cargo test and vitest."
+          },
+          {
+            "feat": "Winning by not playing",
+            "why_developers_care": "The win condition is the absence of input in a game built to provoke input. It is a design inversion they will talk about.",
+            "how": "An idle detector across pointer and key events with a 5000ms window that resets on any input. A test drives a fake clock and asserts that Touch Grass unlocks."
+          },
+          {
+            "feat": "A world boss that follows the 2am line",
+            "why_developers_care": "Timezones are cursed. Handling the +5:45 offsets and DST in a UTC scheduler is a visible flex.",
+            "how": "A #[schedule::tasks] every-minute job computes the offsets at 2am and broadcasts on Reverb. A #[laravel::test] with a controllable clock checks Kathmandu and the DST edges."
+          },
+          {
+            "feat": "Flash governor plus a #debug panel",
+            "why_developers_care": "Maximum chaos that stays WCAG 2.3.1-compliant, provably, is the respect bait.",
+            "how": "One scheduler queues every flash and drops any past 3 per second. #debug shows fps, hitstop ms, shake ms, particles and flashes/s live, and Playwright asserts at most 3."
+          },
+          {
+            "feat": "A game under 120KB with zero image files",
+            "why_developers_care": "Every sprite is drawn by code, and the bundle is small enough to survive a viral spike.",
+            "how": "A CI budget check on gzipped JS+CSS, no PNG or SVG assets in the client bundle, and a Lighthouse mobile score of 90 or more asserted in CI."
+          },
+          {
+            "feat": "10,000 taps a second, 4 broadcasts",
+            "why_developers_care": "Coalescing a thundering herd into a shared counter is the One Million Checkboxes lesson, learned.",
+            "how": "Clients send batched deltas every 250ms, Valkey merges them with INCRBY, rate limits come with a joke 429 ('Calm down, it's 2am'), and a load-test script checks p95."
+          }
+        ],
+        "best_lines": [
+          "YOUR EX HAS LOGGED ON. It still has your hoodie.",
+          "You used PARAGRAPH. It was 900 words. It was not effective.",
+          "THE GASLIGHTER used THAT NEVER HAPPENED. Your last attack never happened.",
+          "BLOCK is greyed out. You're not ready, and we both know it.",
+          "Closure Coins: 48,210. Exchange rate: zero.",
+          "We value your privacy. We just value 847 partners more.",
+          "hey stranger. Delivered. Read. lol we didn't send it. You would have though.",
+          "Text Urge: 97%. Your thumb has entered its villain arc.",
+          "1,204 people are awake and not texting. None of you are special. That's the comforting part.",
+          "Some monsters you beat by leaving. Yes, this one. Close the tab."
+        ],
+        "risks": [
+          "The chaos turns unreadable on a phone. The fixed bottom panel and a test with 5 people over 40 are the guards.",
+          "Players never find the stillness win. Show the 'or... don't.' hint by 2:30 at the latest.",
+          "Gaslighting is real abuse for some visitors. Keep it on the behaviour, add a quiet support link in the footer, and avoid domestic-violence references.",
+          "Instagram and X in-app browsers break sharing and image saving. Use the long-press <img> and 'Open in browser' fallbacks.",
+          "Laravel Rust is a beta with breaking changes. Pin 0.1 and commit Cargo.lock. Cloudflare static hosting is the fallback for the single-player part.",
+          "The live boss feels dead with few people. Echoes and scaled HP handle that.",
+          "Look-and-feel too close to the handheld classics. Use an original layout (bottom-docked phone-UI panel, not the classic two-box battle screen) and an original pixel font.",
+          "Flash and shake trigger discomfort. The governor, reduced motion and the CALM toggle cover this."
+        ],
+        "cut_list": [
+          "Collecting, team building and an overworld",
+          "Custom monster names or typed text from visitors (needs moderation)",
+          "Any real send or SMS integration",
+          "Camera, device-motion shake and vibration as core features",
+          "WebGPU effects and AI-generated text or art",
+          "Accounts, leaderboards and saved progress",
+          "A Portuguese localisation (run a test first)",
+          "Music tracks (a few synth blips after the first tap only)",
+          "PvP 'fight a friend's ex' live battles"
+        ]
+      }
+    },
+    {
+      "lens": "flex-first",
+      "design": {
+        "title_options": [
+          "DO NOT TEXT: A Red Flag Battle Game",
+          "Hey Stranger (Battle Edition)",
+          "Left On Read: Turn-Based Healing",
+          "Red Flag Arena",
+          "Unsendable"
+        ],
+        "one_sentence_premise": "Your ex is a pixel monster built from three red flags you pick, and you have to beat it before your thumb hits the giant TEXT THEM button that keeps growing in the corner.",
+        "philosophical_message": "Winning looks exactly like doing nothing. On the win screen the monster doesn't faint. It just stops getting replies and fades out. Then the game shows the twist: you picked all three red flags, and the generator saved your picks from last time too. \"You didn't beat your ex. You beat the version of them you keep rebuilding.\" Closure isn't a message you get. It's one you don't send. The joke lands on the visitor's own habit, not on the ex.",
+        "first_10_seconds": "0.0s: a black screen and deadpan type: \"YOUR EX HAS ENTERED THE CHAT.\" 0.8s: three slot reels are already spinning red flags (\"Says 'u up' at 2am\", \"Has a podcast\", \"Never asks a question back\"). One tap stops all three, and the page picks for you if you don't tap. 2.5s: a 600ms pause, then the sprite assembles pixel by pixel with a crunchy synth sound after the first tap. 4s: the name card slams in: \"THE BREADCRUMBER, Lv. 3 Situationship.\" 5s: the first joke line, plus a jiggling TEXT THEM button that says \"go on.\"",
+        "core_loop": "Each turn, four move cards come up in a slot spin: Left On Read, Paragraph, Group Chat, Touch Grass, and so on. You tap one. A hit gives 40ms of hitstop, a damage number pop, a shake, coins and a combo tick. The ex answers with a move taken from real life. Every turn you don't text adds +1 to the NOT TEXTING combo and makes the TEXT THEM button 8% bigger and louder. Tapping it ends the game instantly with the lose ending. Get the ex's HP to 0 before the button covers the screen. The chaos piles up on top, but the loop underneath stays the same: tap a move, read the result.",
+        "escalation_timeline": [
+          {
+            "at": "0-5s",
+            "what_happens": "Red-flag slot reels. The monster assembles and the first deadpan line appears. A small TEXT THEM button shows up in the corner."
+          },
+          {
+            "at": "5-40s",
+            "what_happens": "Normal turns. Type chart popups roast you ('Gaslight is super effective against Self-Esteem'). Coins and combo start counting."
+          },
+          {
+            "at": "40-70s",
+            "what_happens": "Fake notifications from the ex slide in over the battle ('i saw a dog that looked like u'). Ignoring them gives +50 coins and a 'RESTRAINT' toast. The button is now thumb-sized and pulsing."
+          },
+          {
+            "at": "70-110s",
+            "what_happens": "COOKIE BOSS: a consent banner slides up, gets an HP bar and takes over the fight. The battle music turns into hold music."
+          },
+          {
+            "at": "110-140s",
+            "what_happens": "The ex drops below 25% HP and uses NOSTALGIA. The screen goes sepia, with a slideshow of generic memories ('that taco place', 'the song'). The button now covers 40% of the screen and is labelled 'just one'."
+          },
+          {
+            "at": "140-160s",
+            "what_happens": "Final turns. A fake keyboard slides up by itself and the word 'hey' types itself out. You have to keep tapping moves to delete it."
+          },
+          {
+            "at": "160-180s",
+            "what_happens": "Win or lose ending, then the share card, a 'rematch with new red flags' button and a live counter of people currently not texting."
+          }
+        ],
+        "monsters": [
+          {
+            "name": "The Gaslighter",
+            "type": "Gaslight",
+            "red_flag": "\"That never happened. You're being crazy.\"",
+            "signature_move": "REVISIONIST HISTORY: your last hit visibly rewinds off its HP bar, and a log line reads 'That damage never happened.'",
+            "look": "A flickering desk lamp with a smoky mustache, and a pixel palette that shifts slightly every turn"
+          },
+          {
+            "name": "The Breadcrumber",
+            "type": "Breadcrumb",
+            "red_flag": "Likes your story at 1:14am, never replies",
+            "signature_move": "SINGLE HEART REACT: heals 1 HP every turn, forever",
+            "look": "A one-eyed baguette that leaves a trail of tiny heart-shaped crumbs"
+          },
+          {
+            "name": "The Typing...",
+            "type": "Vanish",
+            "red_flag": "Was typing for three days, sent nothing",
+            "signature_move": "THREE DOTS: three dots bounce for 4 seconds and you lose your turn",
+            "look": "A speech bubble on spindly legs. Its body is just an ellipsis"
+          },
+          {
+            "name": "The Love Bomber",
+            "type": "Love-Bomb",
+            "red_flag": "Said 'soulmate' on date two",
+            "signature_move": "WEEKEND IN PARIS: 999 damage of compliments that heals you, then you're confused for 2 turns",
+            "look": "A heart-shaped grenade with the pin out, eyes like spinning hearts"
+          },
+          {
+            "name": "The Situationship",
+            "type": "Situationship",
+            "red_flag": "'What are we?' 'Let's not label it.'",
+            "signature_move": "UNDEFINED: its HP bar shows '???' and damage numbers render as 'maybe'",
+            "look": "A blob that is half one sprite template and half another, with a seam glitch down the middle"
+          },
+          {
+            "name": "The Orbiter",
+            "type": "Vanish",
+            "red_flag": "Never texts, watches every story within 30 seconds",
+            "signature_move": "SEEN 2:03: Your next move shows 'Seen' and does half damage",
+            "look": "A small moon with one huge eyeball that circles your HP bar"
+          },
+          {
+            "name": "The Visionary",
+            "type": "Ego",
+            "red_flag": "Pitched you their startup on the first date",
+            "signature_move": "PIVOT: changes its own type at random, mid-fight",
+            "look": "A pixel blob in a vest, holding a pie chart where every slice is them"
+          },
+          {
+            "name": "The Boundary Lawyer",
+            "type": "Jargon",
+            "red_flag": "Uses therapy words to win arguments",
+            "signature_move": "HOLDING SPACE: walls itself off for a turn, and every hit reads 'I don't have capacity for that'",
+            "look": "A beige filing cabinet with a calming succulent on top"
+          },
+          {
+            "name": "The Future Faker",
+            "type": "Love-Bomb",
+            "red_flag": "Planned your wedding, cancelled Thursday",
+            "signature_move": "NEXT SUMMER, PROMISE: heals you 50 HP, but only after 3 turns, and never pays out",
+            "look": "A calendar with every square crossed out except one that says 'soon'"
+          },
+          {
+            "name": "The Group Chat",
+            "type": "Committee",
+            "red_flag": "Their friends vote on you",
+            "signature_move": "SCREENSHOT LEAK: your last move gets posted to a fake chat that answers 'lmaooo'",
+            "look": "Five tiny heads stacked on one body, all holding phones"
+          },
+          {
+            "name": "The Mirror",
+            "type": "Ego",
+            "red_flag": "More gym selfies than photos with you",
+            "signature_move": "GOLDEN HOUR: a soft blinding glow (non-flashing) and your accuracy drops",
+            "look": "A handheld mirror with arms that only flexes at itself"
+          },
+          {
+            "name": "U UP? (world boss)",
+            "type": "2AM",
+            "red_flag": "Only texts after midnight",
+            "signature_move": "LOW BATTERY: everyone's screens dim 10% for every 1,000 HP it has left",
+            "look": "A huge pixel moon wearing sunglasses, with a speech bubble that reads only 'u up?'"
+          }
+        ],
+        "type_chart": [
+          "Gaslight beats Self-Esteem (2x). 'It's super effective. You apologised to it.'",
+          "Therapy beats Gaslight (2x). 'Your therapist has receipts.'",
+          "Hot beats Therapy (2x). 'You forgot every session the second they posted that photo.'",
+          "Group Chat beats Hot (2x). 'The group chat has seen worse.'",
+          "Vanish beats Paragraph (0x). 'They will never open it. It was 400 words.'",
+          "Paragraph beats Situationship (2x). 'You forced a label. It hated that.'",
+          "Ego is immune to Therapy (0x). 'They've already done the work.'",
+          "Self-Esteem beats Breadcrumb (2x). 'One heart react is not a meal.'",
+          "Touch Grass is neutral against everything except 2AM, where it does 0x. 'Grass is closed.'",
+          "Love-Bomb beats Self-Esteem, but it hits you too (recoil)"
+        ],
+        "player_moves": [
+          "LEFT ON READ (Vanish): high damage. Costs nothing. Costs everything.",
+          "PARAGRAPH (Paragraph): huge damage, takes 2 turns to type",
+          "GROUP CHAT (Committee): summon 3 friends who each do 'lmao' damage",
+          "TOUCH GRASS (Nature): heals 30. The grass pixel art is drawn badly on purpose",
+          "DELETE PHOTOS: removes one ex buff. A fake progress bar runs 'Deleting 2,341 photos...'",
+          "THERAPY (Therapy): slow and steady, guaranteed damage, $180 per turn (coins)",
+          "GLOW UP (Hot): doubles your next hit, then posts a mirror selfie into the log",
+          "MUTE STORY: cancels Orbiter and Breadcrumber heals",
+          "BLOCK (ultimate): only unlocks at combo x20. One-shots the ex. The animation is a door slamming in 1-bit"
+        ],
+        "cookie_boss": "At about 70s, a consent banner called THE LEGITIMATE INTEREST slides up over the battle, gets 1,000 HP and starts attacking. Its moves: ACCEPT ALL (a huge green button that heals the boss if you tap it), MANAGE PREFERENCES (opens 47 toggles, and your moves are locked until you switch off 12), LEGITIMATE INTEREST (re-checks boxes you already unchecked), and REJECT ALL (a 9px link that runs away from your thumb). You win by toggling and chasing. Its death line: \"This site sets 0 cookies. This banner had no reason to exist. Like that text you were about to send.\" It drops a pixel cookie worth +500 coins.",
+        "dopamine_layer": "This is a parody of overstimulation that stays readable. You earn Dignity Coins, and you lose coins for every second your thumb hovers over or holds TEXT THEM. Combo meter: 'x12 NOT TEXTING'. Move cards come from a slot spin. Hits use 40ms hitstop, a 120ms micro-shake and damage numbers in a chunky font of our own. A capped number of pixel particles burst on hits. Achievement toasts appear ('Opened Their Profile: -50 dignity', 'Did Not Check If They Viewed Your Story: +1'). A fake streak counter reads '0 days since you almost texted them'. Fake level-up fanfare: 'YOU GREW AS A PERSON (cosmetic)'. All sound is WebAudio synthesis that starts on the first tap. Everything stays under the flash and motion governor.",
+        "win_ending": "The ex's HP hits 0. There's no faint animation. Its notifications slowly stop, the sprite loses one pixel per second, and the music cuts to silence. Deadpan text: \"You won. Nothing happens. That's the prize.\" Then the reveal card: \"Fun fact: you picked all three red flags. You have a type.\" The stats show turns, the best combo, coins and 'texts not sent: 1'. The share card is built at the same moment. The final button reads \"Rematch (new red flags, same you)\".",
+        "lose_ending": "You tap TEXT THEM. The battle freezes, the screen turns into a plain messaging thread, and \"hey stranger\" types itself out letter by letter. Sending... a fake progress bar, a delivered tick, then a read tick with typing dots. A 2-second pause, then: \"KIDDING. We'd never. Nothing was sent. You would though.\" The ex sprite does a victory dance in the corner. Share card: \"I lasted 9 turns before texting my ex (in a game).\"",
+        "share_card": "A 1200x630 PNG and a 1080x1920 story version, both rendered on the server from the battle seed. They show the pixel sprite at 8x scale, the monster name and its three red flags, and a big verdict: \"BEAT IT. DID NOT TEXT.\" or \"TEXTED IN 9 TURNS (SIMULATED)\". Below that are turns, best combo, a type-chart roast line, and the credit \"built by [owner name]\". The URL is small. The punchline reads at thumbnail size. Each card has a versioned path /card/{seed}-{v}.png, so it's served as a plain img tag (long-press to save in in-app browsers) and works as og:image when someone posts the link.",
+        "live_shared_layer": "U UP? the world boss follows 2am around the planet. It runs as an hourly scheduled task (on_one_runner, UTC) that spawns the boss for whichever time zones just hit 2am, so it is always 2am somewhere. Anyone awake in that time-zone band joins a public Reverb channel and hits one shared HP pool stored in Valkey. Damage is batched every 250ms. A live ticker shows \"312 people currently not texting their ex\" and \"41,203 texts not sent today\". When someone loses, an anonymous toast says \"someone in Europe/Lisbon just drafted 'hey stranger'\". That place comes from the browser's time zone only. Nothing tied to an IP is stored.",
+        "quiet_hours_plan": "Keep at least 1 instance warm at all times (cost isn't a constraint), so there's no cold start on the live page. The rolling 2am spawn always targets populated time-zone bands. Boss HP scales with how many people are present (500 HP per live player, minimum 2,000), so a solo player can still win in about 60s. Below 5 live players, the page says so honestly: \"It's just you and 3 insomniacs.\" It also replays damage recorded from the previous time zone's fight, clearly labelled \"echoes from Lisbon, 1 hour ago\". If Reverb is down, the boss falls back to the echo-only solo version. The single-player battle never depends on the live layer.",
+        "nerd_feats": [
+          {
+            "feat": "One Rust battle engine, compiled twice",
+            "why_developers_care": "The same crate runs native on the server and as Wasm in the browser. The server replays your move log to check your share card, so nobody can fake 'beat it in 3 turns'.",
+            "how": "A deterministic battle crate (no floats, PRNG version pinned beside the seed) is built to wasm32 with wasm-bindgen (target under 80KB gzipped) and also linked into the Laravel Rust app. POST /verify replays the log in under 1ms. Pass/fail: a golden test runs 10,000 random battles and requires identical end states native vs Wasm."
+          },
+          {
+            "feat": "Pixel-identical monsters, client and server",
+            "why_developers_care": "The sprite you fought and the og:image are the same pixels, generated twice from the same 3 flags. No stored images, no AI.",
+            "how": "A template-plus-parts generator in the shared crate outputs a 32x32 indexed buffer. The browser blits it to a DPR-sized canvas with smoothing off. The server encodes it to PNG for the card. With 20 flags and 3 picks there are 1,140 combos times palettes. Pass/fail: SHA-256 of the buffer must match across Wasm, native and the snapshot at dpr 1, 2 and 3."
+          },
+          {
+            "feat": "A world boss chasing 2am across 24 time zones",
+            "why_developers_care": "The scheduler only speaks UTC, so the boss turns that into the feature: it moves around the planet.",
+            "how": "An hourly #[schedule::tasks] job with on_one_runner works out which IANA zones are at 02:00 and spawns that band's boss. Shared HP uses atomic DECRBY in Valkey. A batched Reverb broadcast goes out every 250ms. Pass/fail: a #[laravel::test] with a controllable clock covers spawns for Lisbon, Tokyo and LA, and a load script holds 5k sockets."
+          },
+          {
+            "feat": "The only honest cookie banner",
+            "why_developers_care": "The consent boss guards a site that sets zero cookies, and you can check that yourself.",
+            "how": "No session middleware, no analytics cookies (cookieless analytics). Pass/fail: a CI crawl asserts no Set-Cookie header on any route and document.cookie === '' after a full battle."
+          },
+          {
+            "feat": "A chaos governor that enforces WCAG 2.3.1 in code",
+            "why_developers_care": "Maximum overstimulation that is provably flash-safe and runs at 60fps on a mid-range phone.",
+            "how": "Every effect requests budget from a FlashBudget (3 or fewer per second) and a FrameGovernor that drops particles when frame time goes over 16.7ms. prefers-reduced-motion and a calm toggle swap shake for opacity. A #debug panel shows the seed, flash count, frame times and Wasm timings. Pass/fail: Playwright measures 80ms or less from tap to feedback and counts flashes."
+          }
+        ],
+        "best_lines": [
+          "Your ex is a pixel monster. Beat it before you text it.",
+          "THE GASLIGHTER used REVISIONIST HISTORY. That damage never happened.",
+          "It's super effective. You still miss them. Both can be true.",
+          "THE BREADCRUMBER healed 1 HP by liking your story from 2021.",
+          "Therapy is not very effective. They've already done the work.",
+          "This site sets 0 cookies. This banner had no reason to exist. Like that text.",
+          "Combo x17: NOT TEXTING. Your hand is shaking. That's the screen shake. Probably.",
+          "You won. Nothing happens. That's the prize.",
+          "Fun fact: you picked all three red flags. You have a type.",
+          "Drafted 'hey stranger'. Sending... Kidding. We'd never. You would though."
+        ],
+        "risks": [
+          "The genre look leans too close to the classic handheld. Use an original layout (vertical phone-first, HP as a phone battery icon, no bottom text-box menu), an original font, and no '-mon' names or 'wild X appeared' phrasing.",
+          "Red flags drift into real abuse. Keep the list to annoying dating behaviours, ban coercion or violence, and add a quiet footer link to support resources.",
+          "Instagram and X in-app browsers: WebGL, audio and saving are unreliable. Canvas 2D is the base, the share card is a plain img for long-press, and there's an 'Open in browser' fallback.",
+          "Laravel Rust is a beta with breaking changes before 1.0. Pin 0.1, commit Cargo.lock, and keep a static Cloudflare fallback of the solo game.",
+          "Chaos makes the core loop unreadable. Playtest with 5-10 non-technical people over 40 and require them to understand the button within 5s.",
+          "Flashing and motion sickness: enforce the governor and the calm toggle, and test them in CI.",
+          "Unattended agents may ship non-determinism between Wasm and native. The golden hash tests are blocking."
+        ],
+        "cut_list": [
+          "Camera, device motion and vibrate as anything except optional extras",
+          "Any real SMS, DM or contact access, plus typing your ex's real name (keep it nameless)",
+          "AI-generated text or images",
+          "Accounts, saved progress and named leaderboards",
+          "Capture or collection mechanics, throw-to-catch, team building and an overworld",
+          "User-written text shown to other people",
+          "Portuguese translation (test EN first)",
+          "Story-mode campaign and multiple endings beyond win and lose",
+          "WebGPU effects",
+          "A sound-on-by-default soundtrack"
+        ]
+      }
+    },
+    {
+      "lens": "share-first",
+      "design": {
+        "title_options": [
+          "BEAT IT BEFORE YOU TEXT IT",
+          "hey stranger.exe",
+          "EXBEASTS: Red Flag Battle",
+          "Left On Red",
+          "DO NOT TEXT (A Battle Game)"
+        ],
+        "one_sentence_premise": "Your ex is a pixel monster. Beat it before you text it.",
+        "philosophical_message": "The monster's HP is your urge, and the urge only eats attention. Every coin, combo and slot spin feeds it. The one move that kills it is Put Phone Down: ten seconds of not touching anything while the page loses its mind. Closing line: \"Urges are monsters that starve in about 90 seconds. You usually feed them.\" Underneath: you can't beat your ex. You can only get bored first. The joke is that a game built to overstimulate you is won by ignoring it, and nerds will spot that the dopamine layer is the villain.",
+        "first_10_seconds": "0.0s: the server-rendered headline \"Your ex is a pixel monster. Beat it before you text it.\" loads above a grid of 12 big red-flag chips (Says 'crazy ex', Likes stories never texts, 'Let's not label it'...). A pre-rolled monster idles and taunts: \"pick 3. we both know which.\" Every chip tap gives a coin pop, a 120ms shake and a slot 'ding'. After the third tap the screen freezes for 700ms and goes black except \"assembling your ex...\". Then the slot reels slam and the sprite builds part by part: \"THE BREADCRUMBING GASLIGHTER, Lv. 31 (allegedly)\". That is the laugh. The fight starts at about 8s.",
+        "core_loop": "The layout is original and vertical. The battle happens inside a fake chat thread with the ex: the monster sprite sits where the contact photo would be, its HP bar is the 'typing...' bubble, and your four moves are the quick-reply chips above the keyboard. You tap a move, the ex counterattacks with a fake notification or a rewritten message, and you take damage to SELF-ESTEEM. A permanent, pulsing TEXT THEM button sits where Send should be. Damage pops, combo, coins, and a slot spin every 5th hit that rerolls one move. The urge meter (the monster's HP) climbs whenever you tap and falls whenever you don't, and the game never tells you that.",
+        "escalation_timeline": [
+          {
+            "at": "0:00",
+            "what_happens": "Headline, 12 red-flag chips, idle taunting monster. Pick 3."
+          },
+          {
+            "at": "0:06",
+            "what_happens": "700ms blackout, then the slot reels assemble the ex monster with a generated name and level."
+          },
+          {
+            "at": "0:10",
+            "what_happens": "First turn. Left On Read, Paragraph, Group Chat and Screenshot Receipts appear as quick-reply chips. Damage numbers, shake, COPE x1."
+          },
+          {
+            "at": "0:30",
+            "what_happens": "Combos unlock. Every 5th hit spins the slot. Achievement toasts start: 'Opened Their Profile (Again)'. Coins pile up in a counter that does nothing."
+          },
+          {
+            "at": "0:50",
+            "what_happens": "Ex counterattack: a fake push notification 'liked your photo from 2019' covers half the screen. Your SELF-ESTEEM drops 40%."
+          },
+          {
+            "at": "1:10",
+            "what_happens": "The cookie banner slides up mid-turn, grows an HP bar and becomes the boss: WE VALUE YOUR PRIVACY, 247/247 vendors."
+          },
+          {
+            "at": "1:40",
+            "what_happens": "Cookie boss down. The ex reaches 1 HP and uses HEY STRANGER, which heals it to full. A deadpan caption: 'it does this.'"
+          },
+          {
+            "at": "2:00",
+            "what_happens": "Peak overload: coins raining, four achievement toasts, a fake ad and a tiny DVD-bounce sprite of the ex. A greyed 5th move appears: PUT PHONE DOWN."
+          },
+          {
+            "at": "2:10",
+            "what_happens": "Tap it and everything stops. 'Don't touch anything for 10 seconds.' Chaos keeps running silently around a still centre while the urge bar drains. A tap resets it: 'you checked.'"
+          },
+          {
+            "at": "2:25",
+            "what_happens": "Win (the monster gets bored and leaves) or lose (you hit TEXT THEM, or the 3rd reset drafts 'hey stranger')."
+          },
+          {
+            "at": "2:40",
+            "what_happens": "Share card, 'Build your friend's ex' link and the live urges-resisted counter."
+          }
+        ],
+        "monsters": [
+          {
+            "name": "The Gaslighter",
+            "type": "GASLIGHT",
+            "red_flag": "'That never happened.'",
+            "signature_move": "Revisionist History: rewrites your HP bar and adds the caption 'it was always this low.'",
+            "look": "A lava lamp with one eye and a tiny microphone"
+          },
+          {
+            "name": "The Breadcrumber",
+            "type": "LIMBO",
+            "red_flag": "Likes your story at 1:14am, then nothing for nine days",
+            "signature_move": "Single Crumb: 1 damage every turn, forever, with no end.",
+            "look": "A walking loaf that leaves a trail of pixel crumbs"
+          },
+          {
+            "name": "The Situationship",
+            "type": "LIMBO",
+            "red_flag": "'Let's not put a label on it.'",
+            "signature_move": "Undefined: its name, level and HP all show NaN.",
+            "look": "A blurry blob whose face is a loading spinner"
+          },
+          {
+            "name": "The Ghoster",
+            "type": "VANISH",
+            "red_flag": "Disappears mid-conversation",
+            "signature_move": "Seen 3w: loses 30% opacity every turn until your moves hit empty air.",
+            "look": "A grey double-check-mark with little legs"
+          },
+          {
+            "name": "The Lovebomber",
+            "type": "LOVEBOMB",
+            "red_flag": "'Soulmate' on day two",
+            "signature_move": "Day Two Ring: 99 hearts flood the screen and stun you for a turn.",
+            "look": "A heart-shaped grenade with eyelashes"
+          },
+          {
+            "name": "The Future Faker",
+            "type": "LOVEBOMB",
+            "red_flag": "Plans a trip to Lisbon, cancels on Tuesday",
+            "signature_move": "Itinerary: shows a fake boarding pass, then CANCELLED is stamped across it.",
+            "look": "A suitcase that never closes, with a calendar for a tongue"
+          },
+          {
+            "name": "The Monologuer",
+            "type": "EGO",
+            "red_flag": "Never asks one question back",
+            "signature_move": "Anyway, Me: skips your turn and talks about its podcast.",
+            "look": "A protein shaker with a mirror for a face"
+          },
+          {
+            "name": "The Zombie",
+            "type": "NOSTALGIA",
+            "red_flag": "'hey stranger' after eight months",
+            "signature_move": "Resurrection: comes back with 1 HP whenever you're doing well.",
+            "look": "A cracked phone rising out of a pixel grave"
+          },
+          {
+            "name": "The Orbiter",
+            "type": "VANISH",
+            "red_flag": "Never texts, watches every story within 3 seconds",
+            "signature_move": "Story View 0:03: appears in the corner of every screen and stays there.",
+            "look": "A tiny moon that is mostly eyeball"
+          },
+          {
+            "name": "The Therapy Speaker",
+            "type": "THERAPY",
+            "red_flag": "Uses therapy words as weapons",
+            "signature_move": "Holding Space: 'I'm holding space for your boundary to not exist.' Cancels Boundaries.",
+            "look": "A houseplant holding a notebook and nodding"
+          },
+          {
+            "name": "The Hot Mess",
+            "type": "HOT",
+            "red_flag": "'But they're so hot though'",
+            "signature_move": "Thirst Trap: your accuracy drops 50% and you hit Group Chat by mistake.",
+            "look": "A pixel flame in tiny sunglasses"
+          }
+        ],
+        "type_chart": [
+          "GASLIGHT beats SELF-ESTEEM (x2). It was always going to.",
+          "THERAPY beats GASLIGHT (x2). $140 per hit.",
+          "HOT beats THERAPY (x2). You know why.",
+          "SCREENSHOT beats GASLIGHT (x3). Receipts are canon.",
+          "GROUP CHAT beats HOT (x2). Three friends typing 'no'.",
+          "LOVEBOMB beats SELF-ESTEEM. BOUNDARIES halves LOVEBOMB.",
+          "VANISH is immune to everything. It isn't here.",
+          "NOSTALGIA beats MEMORY. It's a highlight reel, not a memory.",
+          "SLEEP beats every type. Nobody ever picks it."
+        ],
+        "player_moves": [
+          "Left On Read: 20 damage, and the monster's next turn is 'typing...' for 4 seconds.",
+          "Paragraph: damage grows with every extra tap, but you take 30% recoil. 'You sent 400 words.'",
+          "Group Chat: three pixel friend avatars appear and each says 'absolutely not'. 3 hits.",
+          "Screenshot Receipts: x3 against GASLIGHT, does nothing against VANISH.",
+          "Mute Story: removes The Orbiter's corner sprite for 2 turns.",
+          "Go To Gym: heals 15, but you post about it and give HOT +10.",
+          "Block: once per fight, 95% accuracy. The Zombie still comes back at 1 HP.",
+          "Put Phone Down: hidden until 2:00. Ten seconds of not touching anything. The only move that wins."
+        ],
+        "cookie_boss": "At 1:10 the banner 'We value your privacy' slides up over the battle, grows an HP bar of 247/247 VENDORS and gets a pixel face made of cookie crumbs. The ACCEPT ALL button glows and grows every turn. MANAGE PREFERENCES opens 247 toggles, and each one you flip does 1 damage. Its move Legitimate Interest switches 5 of them back on. REJECT ALL runs away from your finger three times, then gives up. When it dies: 'This site sets 0 cookies. The banner was here because you'd miss it.' Deadpan point: it is the most toxic relationship on the internet. It asks for consent and then ignores it.",
+        "dopamine_layer": "Every tap gives feedback within 80ms: a number pop, a 40ms hitstop, a shake under 150ms and a coin sound after the first tap. COPE xN combo counter. A three-reel slot spins on every 5th hit with red-flag icons, and three matching icons give a CRITICAL OVERTHINK. Cope Coins pile up and buy nothing ('shop closed: emotionally'). Fake achievement toasts: 'Checked Their Spotify', 'Typed And Deleted x4'. A flash governor caps the page at 3 flashes per second. A 'Therapist Mode' toggle and prefers-reduced-motion swap shake and spins for opacity changes. Vibration is used only when detected. The joke: all of it feeds the urge bar.",
+        "win_ending": "During PUT PHONE DOWN the chaos keeps going silently while the centre stays still. At 10 seconds the monster yawns, checks a tiny phone and walks off screen. Caption: 'THE BREADCRUMBING GASLIGHTER got bored and left. Like always.' Stats: 'Urge lasted 2:31. You won by doing nothing for 10 seconds. Nobody ever taught you that.' The live counter ticks up: 'Urges resisted today: 14,204.' Then the share card.",
+        "lose_ending": "You tap TEXT THEM, or you break PUT PHONE DOWN three times. The keyboard rises and the page types 'hey stranger' one letter at a time, adds ' :)', deletes it and adds it back. It fakes the send with a whoosh and shows 'Delivered'. Two seconds of silence. Then: 'lol. we didn't send it. we don't have your number. we don't even have cookies.' Then: 'You'd have sent it though.' The share card reads LOST, and Rematch is the biggest button.",
+        "share_card": "Two server-rendered PNGs from the same seed: a 1080x1920 story card and a 1200x630 og:image. Each shows the pixel monster, its name and three red flags, a big verdict and a short typed URL. Win text: 'I beat THE LOVEBOMBING SITUATIONSHIP (Lv 27) by putting my phone down for 10 seconds. Took 3 tries.' Lose text: 'I lost to THE ORBITER. The game drafted \"hey stranger\". I let it.' Footer: 'built by [builder name] · [short URL]'. The send-to-one-friend hook is a button, 'Build your friend's ex': pick their 3 flags, and the friend gets 'I built your ex. Beat it.' Everyone has that one friend.",
+        "live_shared_layer": "'U UP?' rolling world boss: whenever it is 2:00 to 2:59 local time somewhere, visitors in that UTC offset share one Reverb channel and one boss HP stored in Valkey (atomic DECRBY). It is always 2am somewhere, so the boss travels round the planet. HP scales with the people present. A ticker shows anonymous events: 'someone in UTC+0 just beat THE ZOMBIE'. A global counter: 'Urges resisted today'. Copy: 'You and 312 strangers are fighting the same text.' No names, no chat and no free text, so there is nothing to moderate.",
+        "quiet_hours_plan": "Single-player always works with no server round trip, so the shared layer is a bonus and never a dependency. With fewer than 5 people live, the boss HP floor drops and the copy owns it: 'It's just you and 3 others. All of you should be asleep.' Empty slots are filled by 'Echoes', replayed anonymous hit logs from earlier nights, honestly labelled 'echo, 3 nights ago'. Keep minimum compute at 1 to avoid cold starts. If Reverb is unreachable, poll every 10 seconds, and failing that the boss turns into 'U UP? is sleeping. Respect.' The counter is cached at the edge.",
+        "nerd_feats": [
+          {
+            "feat": "Same pixels on server and client",
+            "why_developers_care": "A deterministic generator turns 3 flags into a seed and the seed into a sprite. Rust renders the og:image and the browser renders the fight, and they match pixel for pixel.",
+            "how": "One Rust generator with a versioned PRNG, compiled natively for the PNGs and to Wasm for the client. Check: a golden test asserts identical pixel hashes on both sides for 50 seeds at dpr 1, 2 and 3."
+          },
+          {
+            "feat": "A world boss that follows 2am around the planet",
+            "why_developers_care": "Timezone-sharded live state on a framework released 10 days ago. The scheduler runs in UTC, so 'local 2am' is computed, not assumed.",
+            "how": "An hourly #[schedule::tasks] job with on_one_runner opens the channel for the offsets where it is now 2am. HP is a Valkey DECRBY. Check: a controllable-clock test spawns the right offsets at 24 simulated hours."
+          },
+          {
+            "feat": "Zero cookies, honestly",
+            "why_developers_care": "The cookie boss is a joke because the site stores nothing. Anyone can check it in DevTools.",
+            "how": "No cookies, localStorage or IndexedDB; state lives in the URL seed. Check: a Playwright run asserts that document.cookie, localStorage and the Set-Cookie headers are all empty after a full fight."
+          },
+          {
+            "feat": "Flash governor",
+            "why_developers_care": "Maximum chaos that still meets WCAG 2.3.1. Every effect goes through one budgeted scheduler.",
+            "how": "A global counter refuses a flash past 3 per rolling second. Check: the #debug panel shows the live flash count, and a test fires 50 effects in 1s and counts at most 3 flashes."
+          },
+          {
+            "feat": "#debug panel",
+            "why_developers_care": "Live type-chart editor, seed inspector, frame-time graph, flash meter and an 'Urge physics' readout that exposes the hidden mechanic.",
+            "how": "Code-split and loaded only on #debug. Check: it adds 0 bytes to the main bundle."
+          }
+        ],
+        "best_lines": [
+          "Your ex is a pixel monster. Beat it before you text it.",
+          "THE GASLIGHTER used REVISIONIST HISTORY. Your HP was always this low.",
+          "THE SITUATIONSHIP is level undefined.",
+          "We value your privacy. We just don't respect it.",
+          "247 vendors have a legitimate interest in your situationship.",
+          "Group Chat used 'absolutely not'. It hit 3 times.",
+          "Achievement unlocked: Typed And Deleted (x4).",
+          "It's 2am. You and 312 strangers are fighting the same text.",
+          "You won by doing nothing for 10 seconds. Nobody ever taught you that.",
+          "lol. we didn't send it. we don't have your number. You'd have sent it though."
+        ],
+        "risks": [
+          "The hidden win (doing nothing) may confuse people: test whether players find PUT PHONE DOWN within 30 seconds, and add one hint at 2:30.",
+          "Instagram and X in-app browsers: Wasm, Web Share and image saving may fail. Fall back to a JS generator, a plain long-press img and an 'Open in Safari' prompt.",
+          "Flashing and overload: the governor and Therapist Mode are required, and too much chaos may lose the 40+ audience.",
+          "2am users may really be vulnerable: keep the stakes obviously fake, and never mock the visitor's worth, only the behaviour.",
+          "Genre look-alike risk: no -mon suffix, no capture, no catchphrases, original layout (the chat thread) and original font.",
+          "Laravel Rust is a 10-day-old beta: pin 0.1, and keep a Cloudflare static fallback of the single-player page.",
+          "A traffic spike on the PNG renderer: cache cards by seed at the edge."
+        ],
+        "cut_list": [
+          "Typing the ex's real name, or any free text",
+          "Camera, selfie or photo upload",
+          "Capture, collection or team building",
+          "Accounts, saved progress, named leaderboards",
+          "Music tracks (SFX only, after the first tap)",
+          "WebGPU effects",
+          "Portuguese translation (test first)",
+          "AI-generated text or images",
+          "User-submitted red flags",
+          "Multiple battles or an overworld map",
+          "Vibration as anything but an optional extra"
+        ]
+      }
+    }
+  ],
+  "judgments": [
+    {
+      "judge": "average-joe",
+      "scores": [
+        {
+          "design": "comedy-first",
+          "score": 8,
+          "reason": "The 5-second hook works: the opener and 'hey' draft land fast, and the win line ('That's therapy, roughly, minus $140') is screenshot-ready. Penalised for bloat: nine monsters, a long type chart, three currencies and a 'muscular raisin' body joke that punches at gym-goers as a group."
+        },
+        {
+          "design": "feel-first",
+          "score": 6,
+          "reason": "'Some monsters you beat by leaving' is a real philosophical hook, but the win needs five seconds of doing nothing, which a non-technical phone user will read as the app being broken. Three bars, Urge and Self-Respect mechanics and 'Consent Manager (Legal type)' add explaining. Strong lines, weak 5-second read."
+        },
+        {
+          "design": "flex-first",
+          "score": 7,
+          "reason": "The growing TEXT THEM button is the clearest tension device in the set: you see the risk without reading. Red-flag slot reels and 'You won. Nothing happens. That's the prize.' are funny. Docked for dense dev-facing feats (Wasm engine, golden hashes) and a turn-based card system that needs learning."
+        },
+        {
+          "design": "share-first",
+          "score": 7,
+          "reason": "Battle inside a fake chat thread, with TEXT THEM where Send sits, reads in one glance and is the most original layout. Share captions ('putting my phone down for 10 seconds') are the best send-to-friend hooks. Docked for 'level undefined / NaN' as a programmer-only joke and a hidden only-win move that nobody will find."
+        }
+      ],
+      "best_ideas": [
+        {
+          "from": "comedy-first",
+          "idea": "Win ending: 'Congratulations. You just spent 3 minutes not texting them... That's therapy, roughly, minus $140.'",
+          "why": "Plain-language punchline that works without context and is easy to quote in a post."
+        },
+        {
+          "from": "comedy-first",
+          "idea": "Opening line 'A FAMILIAR SILHOUETTE BLOCKS THE PATH. IT HAS NOT CHANGED. IT SAYS IT HAS CHANGED.'",
+          "why": "Lands the premise and a laugh in the first seconds with no explanation needed."
+        },
+        {
+          "from": "share-first",
+          "idea": "The battle happens inside a fake chat thread: monster sprite where the contact photo sits, TEXT THEM where Send sits, moves as quick-reply chips.",
+          "why": "Instantly understood by anyone who has used a phone, and an original layout that avoids handheld trade dress."
+        },
+        {
+          "from": "share-first",
+          "idea": "Share caption: 'I beat THE LOVEBOMBING SITUATIONSHIP by putting my phone down for 10 seconds. Took 3 tries.'",
+          "why": "A self-deprecating result people want to post, and it carries the philosophical point in one line."
+        },
+        {
+          "from": "flex-first",
+          "idea": "TEXT THEM button grows about 8% for every turn you do not text, and tapping it ends the game.",
+          "why": "Makes the core tension visible without any text, which is the 5-second test."
+        },
+        {
+          "from": "comedy-first",
+          "idea": "Cookie boss reveal: 'This site uses 0 cookies. We just like the drama.'",
+          "why": "A joke about a universal annoyance that a non-technical visitor gets instantly, and developers can verify it."
+        },
+        {
+          "from": "flex-first",
+          "idea": "Lose ending: 'Drafted hey stranger. Sending... Kidding. We'd never. You would though.'",
+          "why": "The fake send is a strong share hook, and the last line is a laugh that lands on the visitor."
+        },
+        {
+          "from": "flex-first",
+          "idea": "Win reveal: 'Fun fact: you picked all three red flags. You have a type.'",
+          "why": "Turns the joke back on the visitor, which makes it personal and worth sending to a friend."
+        }
+      ],
+      "kill_list": [
+        {
+          "from": "share-first",
+          "idea": "Situationship 'level undefined' and 'Undefined: its name, level and HP all show NaN'",
+          "why": "NaN is a programmer-only inside joke. A non-technical scroller reads it as an error, not a laugh."
+        },
+        {
+          "from": "share-first",
+          "idea": "PUT PHONE DOWN as the only win, hidden until 2:00 and requiring 10 seconds of no touch",
+          "why": "Undiscoverable and slow. The design's own risk section admits players may not find it, and a 10-second wait is not a laugh."
+        },
+        {
+          "from": "feel-first",
+          "idea": "Stillness win: Touch Grass unlocks after 5 seconds of no input and deals 9,999 damage",
+          "why": "Same flaw as the share-first hidden win. It needs explaining, and a phone user who stops tapping may think the page froze."
+        },
+        {
+          "from": "comedy-first",
+          "idea": "'The Gym Rebrand' as a muscular raisin with a ring light",
+          "why": "Body-shaming look aimed at a group (people who post gym selfies). It mocks bodies, not a dating behaviour, which the brief forbids."
+        },
+        {
+          "from": "comedy-first",
+          "idea": "Title 'EXBEAST: Beat It Before You Text It' (also share-first's 'EXBEASTS: Red Flag Battle')",
+          "why": "A '-beast' naming pun sits too close to the genre's creature-name convention the brief warns about, and it adds nothing a laugh needs."
+        },
+        {
+          "from": "feel-first",
+          "idea": "Three-bar battle (monster HP, Self-Respect, Text Urge) with a 'Gaslight' type chart and 'Consent Manager (Legal type, 847 HP)'",
+          "why": "Too many meters and legal jargon to read in 5 seconds. The chaos has to explain itself, which the brief penalises."
+        }
+      ]
+    },
+    {
+      "judge": "developer",
+      "scores": [
+        {
+          "design": "comedy-first",
+          "score": 6,
+          "reason": "The cross-runtime golden hash and the real Laravel postmortem plan are checkable, teachable feats. Weak spots: the CSP 'cannot text anyone' claim is theatre, and the flash guard samples mean luminance, a loose proxy for WCAG. The 'mirror with HP' share stat is the one piece that serves the joke."
+        },
+        {
+          "design": "feel-first",
+          "score": 7,
+          "reason": "The 2am scheduler with +5:45 offsets, DST edges and a controllable-clock test is a visible, teachable feat that serves the joke. Stillness as the win is the strongest philosophy in the set. Penalised: 'winning by not playing' is just a timer, and 'provably' WCAG is overclaimed."
+        },
+        {
+          "design": "flex-first",
+          "score": 6,
+          "reason": "A deterministic, no-float battle crate built native and to Wasm, with a 10,000-battle golden test, is the hardest feat here. But server replay of move logs to verify share cards has no purpose once leaderboards are cut, and the dpr hash check tests nothing new."
+        },
+        {
+          "design": "share-first",
+          "score": 7,
+          "reason": "A zero-state design (no cookies or storage, state in the URL seed) is checkable, so the cookie-boss joke rests on a real property. Quiet-hours copy is honest. Penalised: the live type-chart editor and urge readout are gimmicks, and a fake messaging thread risks messaging-app trade dress."
+        }
+      ],
+      "best_ideas": [
+        {
+          "from": "comedy-first",
+          "idea": "Publish a postmortem with measured numbers: bytes per sprite, peak broadcasts per second, cold-start ms, tap-to-first-paint ms.",
+          "why": "It is the one piece that teaches the reader something concrete. Real numbers are what make a dev-thread write-up worth reading."
+        },
+        {
+          "from": "flex-first",
+          "idea": "One deterministic battle crate (no floats, pinned PRNG) built native and to Wasm, with a golden test over 10,000 random battles.",
+          "why": "It is the hardest and most visible engineering feat in the set. Keep it for running the fight in the browser, not for server-side checks."
+        },
+        {
+          "from": "feel-first",
+          "idea": "U UP? spawns for every UTC offset where local time is 02:00-02:59, including +5:30 and +5:45, with a controllable-clock test covering DST edges.",
+          "why": "Timezone math is a real, checkable feat, and it turns the 2am joke into the mechanic."
+        },
+        {
+          "from": "feel-first",
+          "idea": "Stillness as the finishing move: Touch Grass unlocks after 5 seconds with no input.",
+          "why": "The philosophy lives in the mechanic, not only in the copy. It is a design inversion that developers will remember."
+        },
+        {
+          "from": "share-first",
+          "idea": "No cookies, localStorage or IndexedDB. State lives in the URL seed, and a Playwright run asserts all storage is empty after a full fight.",
+          "why": "The cookie-boss joke rests on a property a visitor can check in DevTools, so the joke is earned."
+        },
+        {
+          "from": "share-first",
+          "idea": "PUT PHONE DOWN: the chaos keeps running silently around a still centre while the urge bar drains.",
+          "why": "It is a strong single visual joke about overstimulation, and it makes the hidden win visible on screen."
+        },
+        {
+          "from": "comedy-first",
+          "idea": "Share-card stat: how often other players picked the same three flags, shown as 'the monster is a mirror with HP'.",
+          "why": "A cheap aggregate that gives a second laugh on the share card and supports the philosophical message with real data."
+        },
+        {
+          "from": "share-first",
+          "idea": "Quiet-hours copy that owns low traffic: 'It's just you and 3 others. All of you should be asleep.'",
+          "why": "It is honest, costs nothing to build, and turns the dead-room problem into part of the joke."
+        }
+      ],
+      "kill_list": [
+        {
+          "from": "comedy-first",
+          "idea": "'The page provably cannot text anyone': a strict CSP plus a grep for sms: and tel: links.",
+          "why": "A CSP limits the page's own requests, not a visitor's phone. The grep proves nothing about texting, so 'we checked, it's in the headers' overclaims. Reword to what the test really covers."
+        },
+        {
+          "from": "flex-first",
+          "idea": "POST /verify replays battle move logs so share cards cannot be faked.",
+          "why": "The brief cuts leaderboards and accounts, so nothing rewards a faked '3 turns'. This is technology used for no reason."
+        },
+        {
+          "from": "comedy-first; feel-first; flex-first",
+          "idea": "A flash governor that 'provably' enforces WCAG 2.3.1, counting flips in mean canvas luminance.",
+          "why": "A whole-canvas mean misses small high-contrast flashes, and WCAG's test is relative luminance over area. Keep it as a budget limiter with an honest name, and drop the word 'provably'."
+        },
+        {
+          "from": "feel-first",
+          "idea": "'Winning by not playing' presented as a technical feat.",
+          "why": "It is an idle timer checked with a fake clock, which is a setTimeout. Keep the design beat, but it is not a nerd feat."
+        },
+        {
+          "from": "flex-first",
+          "idea": "SHA-256 of the 32x32 sprite buffer checked at devicePixelRatio 1, 2 and 3.",
+          "why": "The buffer does not depend on devicePixelRatio, so the check tests nothing new. The real risk is the scaled blit, which this check never touches."
+        },
+        {
+          "from": "feel-first",
+          "idea": "'10,000 taps a second' with a joke 429 and a One Million Checkboxes nod.",
+          "why": "A single visitor cannot produce that rate, and batched INCRBY is a standard pattern. It is a name-drop, not a feat worth a write-up."
+        }
+      ]
+    },
+    {
+      "judge": "chaos-with-a-spine",
+      "scores": [
+        {
+          "design": "comedy-first",
+          "score": 7,
+          "reason": "The premise, the 'hey' draft and the fake-send lose ending land fast, and the escalation to the cookie boss is clear. But 2:40-3:00 stacks three tickers, a podcast caption, a scientific-notation combo and confetti on a phone, and the 3-minute timed win is a timer, not a skill."
+        },
+        {
+          "design": "feel-first",
+          "score": 8,
+          "reason": "The premise stays one sentence, a fixed bottom panel that no overlay covers is a real phone-readability rule, and the escalation is staged. 'Close the tab. Seriously. That's the last level.' turns the message into a joke. Weak spot: the 'or... don't' hint arrives only at 2:30, so the stillness win may be missed."
+        },
+        {
+          "design": "flex-first",
+          "score": 4,
+          "reason": "The growing TEXT THEM button covers 40% of the screen, which breaks phone readability and adds a second goal that competes with the fight. The win is HP 0 followed by 'nothing happens', so the philosophy sits on a normal combat win. Messy, yes, but unreadable where it matters."
+        },
+        {
+          "design": "share-first",
+          "score": 7,
+          "reason": "The chat-thread layout is phone-native, the share card is strong, and framing the dopamine layer as the villain is a sharp joke. But the only win, Put Phone Down, is hidden until 2:00, the 'Urge physics' reveal undercuts the mystery, and 'starve in about 90 seconds' edges toward a self-help lecture."
+        }
+      ],
+      "best_ideas": [
+        {
+          "from": "feel-first",
+          "idea": "Fixed bottom 40% panel (move buttons and HP bars) never gets an overlay; all chaos lives in the top 60%.",
+          "why": "It is the one concrete rule that keeps maximum chaos readable on a phone, and it is testable."
+        },
+        {
+          "from": "feel-first",
+          "idea": "Stillness is the win: Touch Grass unlocks after 5 s with no input, and the ending says 'Close the tab. Seriously. That's the last level.'",
+          "why": "The philosophical point is built into the mechanic and lands as a joke, not a sermon."
+        },
+        {
+          "from": "feel-first",
+          "idea": "Live counter copy: '1,204 people are awake and not texting. None of you are special. That's the comforting part.'",
+          "why": "One line makes the shared 2am layer funny and sets its tone without needing a feature."
+        },
+        {
+          "from": "comedy-first",
+          "idea": "Lose ending: 'hey stranger' is drafted and faked as sent, then 'Kidding. This page can't text anyone. We checked. It's in the headers.'",
+          "why": "The joke pays off a real, checkable guarantee (strict CSP), which nerds will respect and which keeps the dread to seconds."
+        },
+        {
+          "from": "comedy-first",
+          "idea": "Cookie boss line: 'This site uses 0 cookies. We just like the drama.' and the defeat line 'We'll respect your choice. We'll remember you anyway.'",
+          "why": "The boss is the ex in a legal costume, so the reveal is the joke and the banner doubles as the mid-battle escalation."
+        },
+        {
+          "from": "comedy-first",
+          "idea": "Share card second laugh: 'Fun fact: 61% of players picked the same three flags. The monster is a mirror with HP.'",
+          "why": "It turns the share image into a second punchline, so the card lands on its own without the game."
+        },
+        {
+          "from": "share-first",
+          "idea": "Put Phone Down as the only win: ten seconds of not touching anything while the chaos keeps running silently around a still centre.",
+          "why": "It puts the joke into the mechanic: the dopamine layer is the thing you beat by ignoring it. Surface the hint before 2:30 so people can find it."
+        }
+      ],
+      "kill_list": [
+        {
+          "from": "flex-first",
+          "idea": "TEXT THEM button that grows every turn and covers up to 40% of the screen.",
+          "why": "It breaks phone readability and adds a second clock that competes with the fight. The lens fails on both counts."
+        },
+        {
+          "from": "flex-first",
+          "idea": "Win on monster HP 0, then 'You won. Nothing happens. That's the prize.'",
+          "why": "The philosophy is pasted onto a normal combat win. Stillness, not HP, should be what wins if the message is about doing nothing."
+        },
+        {
+          "from": "comedy-first",
+          "idea": "2:40-3:00 stacking three tickers, a fake podcast caption, a scientific-notation combo and confetti on every miss.",
+          "why": "Four feedback layers at once on a phone are unreadable, which is the opposite of the one-premise rule. Keep one layer per beat."
+        },
+        {
+          "from": "comedy-first",
+          "idea": "Win as a battle tuned to last about 3 minutes, with the 'You just spent 3 minutes not texting them' ending.",
+          "why": "A timer is not a skill, so the win is arbitrary, and the 'therapy, roughly, minus $140' line over-explains the joke."
+        },
+        {
+          "from": "share-first",
+          "idea": "#debug 'Urge physics' readout that exposes the hidden mechanic.",
+          "why": "It reveals the punchline (taps feed the urge bar) before a player finds it. Keep the hidden meter hidden."
+        },
+        {
+          "from": "share-first",
+          "idea": "'Urges are monsters that starve in about 90 seconds. You usually feed them.' as the closing line.",
+          "why": "It reads as an earnest self-help sentence, not a joke. The 'you can only get bored first' idea works better left unsaid."
+        }
+      ]
+    },
+    {
+      "judge": "risk-and-buildability",
+      "scores": [
+        {
+          "design": "comedy-first",
+          "score": 7,
+          "reason": "Most complete spec: golden hash, CSP and flash tests, quiet-hours plan, cut list. Scope is huge for unattended builds (10 monsters, cookie boss, 2am boss, debug panel). Unbacked 61% stat and no abuse support link. Check Laravel Rust attribute names against the pinned 0.1 release."
+        },
+        {
+          "design": "feel-first",
+          "score": 8,
+          "reason": "Cleanest buildable core: bottom 40% stays overlay-free, stillness win has a fake-clock test, 120KB budget with no image assets, echoes over a static single-player. Avoids the two-box menu and has a support link. Weak spots: stillness is the only win path; 2am boss needs DST tests."
+        },
+        {
+          "design": "flex-first",
+          "score": 4,
+          "reason": "Wasm-only battle engine with no JS fallback is a real in-app-browser failure point. Growing TEXT THEM button covers the battle. Screen-dimming boss hurts contrast for everyone. Replay verifier and multi-runtime golden tests add build fragility. The 'you have a type' twist works."
+        },
+        {
+          "design": "share-first",
+          "score": 6,
+          "reason": "Best empty-room and privacy plan: zero storage, URL-seed state, no free text, edge-cached cards, poll fallback. Dragged down by a messaging-app chat-thread layout (trade dress), a win move hidden until 2am, and an urge bar that rises when you tap and is never explained."
+        }
+      ],
+      "best_ideas": [
+        {
+          "from": "feel-first",
+          "idea": "Bottom 40% (move buttons and HP bars) never gets an overlay; chaos lives only in the top 60%.",
+          "why": "Keeps controls readable on small in-app viewports, and it is a layout rule an agent can check with a test."
+        },
+        {
+          "from": "feel-first",
+          "idea": "Stillness wins: after 5 s with no input, sound and effects cut out and TOUCH GRASS unlocks, ending on 'Some monsters you beat by leaving.'",
+          "why": "The philosophy is the mechanic and a fake-clock test verifies it. Show the hint before 2:30, since this is the only finishing move and people must be able to find it."
+        },
+        {
+          "from": "feel-first",
+          "idea": "Echo fallback: replay recorded hits with honest labels ('3 awake, 41 echoes from last night') over a static single-player game with no server dependency.",
+          "why": "Answers the empty room directly, and it is testable by turning the socket off."
+        },
+        {
+          "from": "share-first",
+          "idea": "Zero storage: no cookies, localStorage or IndexedDB; the state is the URL seed. A Playwright run asserts it.",
+          "why": "The cookie-banner joke becomes true and checkable, and in-app browsers' storage limits stop mattering."
+        },
+        {
+          "from": "share-first",
+          "idea": "No names, no free text, no chat. The 'Build your friend's ex' share takes only three flags.",
+          "why": "Nothing to moderate, safe for 2am visitors, and it gives a one-friend viral loop."
+        },
+        {
+          "from": "comedy-first",
+          "idea": "One seed, two renderers: a golden hash over 200 seeds in the JS canvas and the Rust og:image, with CI failing on any mismatch.",
+          "why": "A concrete pass/fail check for unattended agents, and a proof point developers can verify."
+        },
+        {
+          "from": "comedy-first",
+          "idea": "Ending line 'That's therapy, roughly, minus $140.' over a 03:00.4 timer.",
+          "why": "Lands the philosophy in one short, deadpan screen."
+        },
+        {
+          "from": "flex-first",
+          "idea": "Win card: 'Fun fact: you picked all three red flags. You have a type.' with a rematch button 'new red flags, same you'.",
+          "why": "The joke uses the player's own picks, so it needs no fabricated stats and no server data."
+        }
+      ],
+      "kill_list": [
+        {
+          "from": "flex-first",
+          "idea": "Battle engine compiled to Wasm in the browser, plus a POST /verify replay on the server to check share cards.",
+          "why": "No named JS fallback for in-app browsers, and a joke page does not need anti-cheat. It doubles the determinism work for unattended agents."
+        },
+        {
+          "from": "flex-first",
+          "idea": "TEXT THEM button that grows 8% per turn until it covers the screen.",
+          "why": "Hides the monster and the controls on small in-app viewports. Its only check is that it grows. The bottom-40% rule from feel-first replaces it."
+        },
+        {
+          "from": "flex-first",
+          "idea": "U UP? boss dims every visitor's screen by 10% per 1,000 HP left ('LOW BATTERY').",
+          "why": "Shared contrast loss for everyone, with no fun payoff, and it works against the readability the other designs guard."
+        },
+        {
+          "from": "share-first",
+          "idea": "Battle inside a fake messaging thread: contact photo, typing bubble as HP bar, Send button, grey double-check, 'Delivered'.",
+          "why": "Copies a messaging app's look and feel. That is the trade-dress risk the brief's Tetris rule warns about, and the brief asks for an original layout."
+        },
+        {
+          "from": "feel-first, share-first",
+          "idea": "Gaslighter rewrites the player's own damage numbers or HP bar ('it was always this low', damage set to 0).",
+          "why": "The screen lies about the player's numbers, so readability and debug-panel checks fail by design. It also looks like a bug to players, and the joke touches real abuse."
+        },
+        {
+          "from": "comedy-first",
+          "idea": "Fixed '61% of players picked the same three flags' on the win card.",
+          "why": "The number is false when the room is empty, and nothing computes it. Compute it live or drop it. flex-first's 'you have a type' gets the laugh with no data."
+        }
+      ]
+    }
+  ],
+  "missing": []
+}
