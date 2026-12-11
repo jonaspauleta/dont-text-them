@@ -60,7 +60,13 @@
       "go for it",
       "g one thing that is dead important here, we are building slop but the code needs to really be ay the highest laravel-level craftbar, and I mean the code, the harness engineering everything that goes on the github repo G, it is a way of showing that even sloppy projects can be well engineered",
       "go for it",
-      "I have just bought donttextthem.lol on laravel cloud"
+      "I have just bought donttextthem.lol on laravel cloud",
+      "just made the repo public btw",
+      "Do this on the side please\nDo you want to interview me to scope this?",
+      "2 separate, one focusing on the game, other on the ai slop (on the fact that with AI we can make shit look good and do a shitty idea well done but it is still a shitty idea)",
+      "btw, the initial screen doesn't give me enough time to select a red black it just automatically picks something, why?",
+      "btw, on the slop video, you mentioned \"we\", and we close with me, I think it should be singlar, like \"I spent...\"",
+      "it shouldn't automatically pick something"
     ]
   },
   "build": {
@@ -201,14 +207,41 @@
         "tool_calls": 433,
         "review_rounds": 6,
         "findings_fixed": 9
+      },
+      {
+        "task": "Final review of the whole branch, and its fixes",
+        "implementer": "Opus, medium and low; Sonnet, high",
+        "agents": 14,
+        "subagent_tokens": 1614356,
+        "tool_calls": 1423,
+        "review_rounds": 9,
+        "findings_fixed": 24
+      },
+      {
+        "task": "Owner play-test: the picker stops picking for you",
+        "implementer": "Opus, low",
+        "agents": 2,
+        "subagent_tokens": 104809,
+        "tool_calls": 61,
+        "review_rounds": 1,
+        "findings_fixed": 0
+      },
+      {
+        "task": "Two launch videos (kept outside the repository)",
+        "implementer": "Opus, medium",
+        "agents": 2,
+        "subagent_tokens": 440633,
+        "tool_calls": 278,
+        "review_rounds": 0,
+        "findings_fixed": 0
       }
     ],
     "totals": {
-      "agents": 128,
-      "subagent_tokens": 9237768,
-      "tool_calls": 5933,
-      "review_rounds": 61,
-      "findings_fixed": 149
+      "agents": 146,
+      "subagent_tokens": 11397566,
+      "tool_calls": 7695,
+      "review_rounds": 71,
+      "findings_fixed": 173
     },
     "not_counted": "tokens used by the controller session and by the reviewer"
   }
