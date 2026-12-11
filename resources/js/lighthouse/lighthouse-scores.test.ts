@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vite-plus/test';
 
-import { medianRun, scoresOf, shortfalls } from '../../../tools/lighthouse-scores.ts';
+import { medianScores, scoresOf, shortfalls } from '../../../tools/lighthouse-scores.ts';
 
 describe('lighthouse scores', () => {
     it('reads each category out of 100 and counts an unscored one as 0', () => {
@@ -9,18 +9,28 @@ describe('lighthouse scores', () => {
         expect(scoresOf(report)).toEqual({ performance: 93, accessibility: 0 });
     });
 
-    it('takes the run with the median performance score', () => {
+    it('takes the median of each category on its own', () => {
         const runs = [
-            { performance: 99, accessibility: 100, run: 1 },
-            { performance: 80, accessibility: 100, run: 2 },
-            { performance: 92, accessibility: 96, run: 3 },
+            { performance: 99, accessibility: 100 },
+            { performance: 80, accessibility: 100 },
+            { performance: 92, accessibility: 96 },
         ];
 
-        expect(medianRun(runs).run).toBe(3);
+        expect(medianScores(runs)).toEqual({ performance: 92, accessibility: 100 });
+    });
+
+    it('fails accessibility when two runs miss it, whichever run has the median performance', () => {
+        const runs = [
+            { performance: 91, accessibility: 94 },
+            { performance: 95, accessibility: 100 },
+            { performance: 99, accessibility: 94 },
+        ];
+
+        expect(shortfalls(medianScores(runs))).toEqual(['accessibility 94 is below 95']);
     });
 
     it('refuses to take the median of nothing', () => {
-        expect(() => medianRun([])).toThrow('no runs');
+        expect(() => medianScores([])).toThrow('no runs');
     });
 
     it('names each category below its threshold', () => {

@@ -1,13 +1,13 @@
 // Usage: npm run lighthouse
-// Audits the home page with Lighthouse's mobile profile against the release binary, three times, and judges the run
-// with the median performance score: performance must reach 90 and accessibility 95. It runs Playwright's Chromium,
+// Audits the home page with Lighthouse's mobile profile against the release binary, three times, and judges the median
+// of each category on its own: performance must reach 90 and accessibility 95. It runs Playwright's Chromium,
 // so run `npm run build`, `cargo build --release` and `npx playwright install chromium` first, and have a .env file.
-// Exit code: 0 when the median run meets both thresholds, 1 when it does not or an audit fails to run.
+// Exit code: 0 when both medians meet their thresholds, 1 when it does not or an audit fails to run.
 import { spawnSync } from 'node:child_process';
 
 import { chromium } from '@playwright/test';
 
-import { THRESHOLDS, medianRun, scoresOf, shortfalls } from './lighthouse-scores.ts';
+import { THRESHOLDS, medianScores, scoresOf, shortfalls } from './lighthouse-scores.ts';
 import { ORIGIN, startReleaseServer } from './release-server.mjs';
 
 const RUNS = 3;
@@ -42,11 +42,11 @@ try {
         console.log(`  run ${run}: performance ${performance}, accessibility ${accessibility}`);
     }
 
-    const median = medianRun(runs);
+    const median = medianScores(runs);
     const problems = shortfalls(median);
     console.log(
-        `lighthouse: median run ${median.run}, performance ${median.performance} (needs ${THRESHOLDS.performance}), ` +
-            `accessibility ${median.accessibility} (needs ${THRESHOLDS.accessibility}).`,
+        `lighthouse: median performance ${median.performance} (needs ${THRESHOLDS.performance}), ` +
+            `median accessibility ${median.accessibility} (needs ${THRESHOLDS.accessibility}).`,
     );
     for (const problem of problems) {
         console.error(`lighthouse: ${problem}.`);

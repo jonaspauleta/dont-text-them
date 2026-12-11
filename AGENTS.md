@@ -11,7 +11,7 @@ application; the spec is `docs/spec.md`, the plan `docs/plan.md` (the spec wins)
 - Rust: `cargo fmt`, `cargo clippy --all-targets -- -D warnings`, `cargo test` (filter by name: `cargo test game`).
 - Frontend: `npm run check` (format and lint, `check:fix` repairs), `npm run types:check`, `npm test` (Vitest).
 - Assets and size: `npm run build`, then `npm run budget`. `npm run lighthouse` audits `/` with the mobile profile against the
-  release binary (three runs, the median must score performance 90 and accessibility 95).
+  release binary (three runs; the median of each category must reach performance 90 and accessibility 95).
 - The numbers on `/slop`: `slop/ledger.json` is kept by the build, and `npm run slop:stats` rewrites `slop/build.json` (it runs every
   test suite, so build first: `npm run build` and `cargo build --release`, and run it on a clean checkout: the file names
   the revision it measured). Both files are compiled into the binary and served at `/slop` and `/slop/build.json`.
