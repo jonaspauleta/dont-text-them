@@ -1,19 +1,19 @@
 {
-    "revision": "c9e5fd7",
-    "commits": 101,
+    "revision": "032be89",
+    "commits": 103,
     "tests": {
         "rust": 85,
         "unit": 457,
-        "browser": 97,
-        "total": 639
+        "browser": 98,
+        "total": 640
     },
     "first_load": {
-        "bytes": 136392,
+        "bytes": 136483,
         "budget_bytes": 150000
     },
     "lines": {
         "rust": 3450,
-        "typescript": 14844
+        "typescript": 14863
     },
     "stack_proof": {
         "clients": 2000,
