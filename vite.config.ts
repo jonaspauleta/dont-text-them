@@ -20,12 +20,17 @@ export default defineConfig({
         include: ['resources/js/**/*.test.ts'],
     },
     plugins: lazyPlugins(() => [
-        laravel({
-            input: 'resources/js/app.tsx',
-            refresh: ['resources/views/**'],
-            // The Rust server uses HTTP by default.
-            detectTls: false,
-        }),
+        // Unit tests need no asset pipeline, and the Laravel plugin refuses to start outside a build when CI is set.
+        ...(process.env.VITEST
+            ? []
+            : [
+                  laravel({
+                      input: 'resources/js/app.tsx',
+                      refresh: ['resources/views/**'],
+                      // The Rust server uses HTTP by default.
+                      detectTls: false,
+                  }),
+              ]),
         inertia(),
         react(),
         tailwindcss(),
