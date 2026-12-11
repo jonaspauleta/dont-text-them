@@ -1,4 +1,8 @@
-/** The live layer's four endpoints (`src/routes/api.rs`). Nothing here throws: a failed call is an answer like any other. */
+/**
+ * The live layer's four endpoints (`src/routes/api.rs`). Nothing here throws: a failed call, or one whose body is not
+ * what the endpoint sends, is an answer like any other.
+ */
+import { type Reader, readAwake, readBoss, readResisted, readState } from './answers.ts';
 
 /** The boss as every browser in its band sees it. */
 export interface Boss {
@@ -44,7 +48,7 @@ export interface LiveApi {
 const TIMEOUT_MS = 5000;
 
 export function createApi(fetcher: typeof fetch = (input, init) => fetch(input, init)): LiveApi {
-    const call = async <T>(path: string, body?: object): Promise<Answer<T>> => {
+    const call = async <T>(read: Reader<T>, path: string, body?: object): Promise<Answer<T>> => {
         try {
             const response = await fetcher(`/api/live/${path}`, {
                 method: body === undefined ? 'GET' : 'POST',
@@ -53,7 +57,11 @@ export function createApi(fetcher: typeof fetch = (input, init) => fetch(input, 
                 signal: AbortSignal.timeout(TIMEOUT_MS),
             });
             const json: unknown = await response.json().catch(() => null);
-            if (response.ok) return { ok: true, value: json as T };
+            if (response.ok) {
+                const value = read(json);
+
+                return value === null ? { ok: false, status: response.status } : { ok: true, value };
+            }
             const message = (json as { message?: unknown } | null)?.message;
 
             return { ok: false, status: response.status, message: typeof message === 'string' ? message : undefined };
@@ -63,9 +71,9 @@ export function createApi(fetcher: typeof fetch = (input, init) => fetch(input, 
     };
 
     return {
-        beat: (id, offset) => call('beat', { id, offset }),
-        state: (offset) => call(`state?offset=${offset}`),
-        resisted: () => call('resisted', {}),
-        hits: (offset, count) => call(`uup/${offset}/hits`, { count }),
+        beat: (id, offset) => call(readAwake, 'beat', { id, offset }),
+        state: (offset) => call(readState, `state?offset=${offset}`),
+        resisted: () => call(readResisted, 'resisted', {}),
+        hits: (offset, count) => call(readBoss, `uup/${offset}/hits`, { count }),
     };
 }

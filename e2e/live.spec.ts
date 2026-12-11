@@ -54,6 +54,15 @@ test('the whole session plays with the live endpoints blocked, and the strip say
     expect(failures).toEqual([]);
 });
 
+test('an open page beats from the picker on, before any fight', async ({ page }) => {
+    await fakeLive(page, {});
+    const beat = page.waitForRequest('**/api/live/beat');
+
+    await openGame(page);
+
+    expect((await beat).postDataJSON()).toMatchObject({ id: expect.stringMatching(/^[0-9a-f]{16}$/) });
+});
+
 test('the strip in a fight counts who is awake', async ({ page }) => {
     await fakeLive(page, { awake: 1_204 });
     await openGame(page);

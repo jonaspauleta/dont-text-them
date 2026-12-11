@@ -6,8 +6,11 @@ import type { Awake } from '../live/presence.ts';
 let loaded: LiveClient | null = null;
 let loading: Promise<LiveClient | null> | null = null;
 
-/** Fetches the live layer's chunk once. A failed fetch is forgotten, so a later screen may try again. */
-function loadLive(): Promise<LiveClient | null> {
+/**
+ * Fetches the live layer's chunk once and starts it, so the page beats from then on. A failed fetch is forgotten, so a
+ * later screen may try again.
+ */
+export function loadLive(): Promise<LiveClient | null> {
     loading ??= import('../live/client.ts').then(
         ({ liveClient }) => (loaded = liveClient()),
         () => {
@@ -21,8 +24,8 @@ function loadLive(): Promise<LiveClient | null> {
 }
 
 /**
- * The live layer, or null while its chunk is on the way or could not come. It loads only once a fight has started, and
- * nothing in the game waits for it: every screen is whole without it.
+ * The live layer, or null while its chunk is on the way or could not come. The page loads it once the fight's code is
+ * here (`pages/Game.tsx`), and nothing in the game waits for it: every screen is whole without it.
  */
 export function useLive(): LiveClient | null {
     const [live, setLive] = useState(loaded);

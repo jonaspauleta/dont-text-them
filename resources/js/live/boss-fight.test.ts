@@ -44,18 +44,53 @@ it('starts from the state and follows the socket', async () => {
     expect(bossFight.view().boss).toEqual(boss(350, 50));
 });
 
-it('asks for the state only after ten seconds without a word', async () => {
-    const { clock, server, socket } = fight();
+it('asks for the state every ten seconds, however busy the socket and the taps are', async () => {
+    const { clock, server, fight: bossFight, socket } = fight();
     await settle();
 
-    clock.advance(POLL_MS - 1000);
-    socket.send(boss(390, 10));
-    clock.advance(1000);
-    expect(server.callsTo('state')).toHaveLength(1);
+    for (let second = 1; second <= 20; second += 1) {
+        server.answer('hits', ok(boss(400 - second, second)));
+        bossFight.tap();
+        socket.send(boss(400 - second, second));
+        clock.advance(1000);
+        await settle();
+    }
 
+    expect(server.callsTo('state')).toHaveLength(3);
+});
+
+it('hears the band go quiet from the state while the socket only carries the boss', async () => {
+    const echoes = { total: 5, hits: [[870, 5]] as const };
+    const { clock, server, fight: bossFight, socket } = fight();
+    await settle();
+    expect(bossFight.view()).toMatchObject({ quiet: false, echoes: null });
+
+    server.answer('state', ok(state({ boss: { ...boss(380, 20), awake: 2, echoes } })));
+    for (let second = 1; second <= 10; second += 1) {
+        socket.send(boss(400 - second, second));
+        clock.advance(1000);
+    }
+    await settle();
+
+    expect(bossFight.view()).toMatchObject({ awake: 2, quiet: true, echoes });
+});
+
+it('keeps a boss that is down down when a slower answer arrives late', async () => {
+    const { clock, server, fight: bossFight, socket } = fight();
+    await settle();
+    server.answer('hits', ok(boss(10, 390)));
+    server.answer('state', ok(state({ boss: { ...boss(30, 370), awake: 9, echoes: null } })));
+
+    bossFight.tap();
+    socket.send(boss(0, 400));
+    clock.advance(BATCH_MS);
+    await settle();
     clock.advance(POLL_MS);
     await settle();
+
+    expect(server.callsTo('hits')).toHaveLength(1);
     expect(server.callsTo('state')).toHaveLength(2);
+    expect(bossFight.view().boss).toEqual(boss(0, 400));
 });
 
 it('polls without the socket, and says it is offline when polling fails too', async () => {

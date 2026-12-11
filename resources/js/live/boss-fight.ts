@@ -6,7 +6,10 @@ import { QUIET_BELOW } from './presence.ts';
 import { openBossSocket } from './socket.ts';
 import type { WallClock } from './wall-clock.ts';
 
-/** With no word of the boss for this long, the fight asks for it. Without a socket, that is polling. */
+/**
+ * How often the fight asks for the state, whatever the socket says: the socket carries only the boss, and without it this
+ * is the fight's polling.
+ */
 export const POLL_MS = 10_000;
 
 /** How often the night before's hits are replayed, as they come due. */
@@ -41,9 +44,22 @@ export interface BossFight {
     leave: () => void;
 }
 
+/** Before the fight has heard from the server. */
+export const ENTERING: BossFightView = {
+    boss: null,
+    awake: null,
+    quiet: false,
+    echoes: null,
+    echoed: 0,
+    link: 'socket',
+    refused: null,
+    over: false,
+};
+
 /**
- * The boss fight's connection to the server: a socket while it lasts, the state whenever the boss has gone unheard for
- * ten seconds, and the visitor's taps in batches.
+ * The boss fight's connection to the server: a socket while it lasts, the state every ten seconds, and the visitor's
+ * taps in batches. The boss comes from all three, so an answer that left the server before one already shown is
+ * dropped: the hits only ever grow within a night.
  */
 export function enterBossFight(
     offset: number,
@@ -51,19 +67,9 @@ export function enterBossFight(
     clock: WallClock,
     openSocket: typeof openBossSocket = openBossSocket,
 ): BossFight {
-    let view: BossFightView = {
-        boss: null,
-        awake: null,
-        quiet: false,
-        echoes: null,
-        echoed: 0,
-        link: 'socket',
-        refused: null,
-        over: false,
-    };
+    let view = ENTERING;
     const listeners = new Set<() => void>();
     const timers = new Set<number>();
-    let heardAt = -Infinity;
     let left = false;
 
     const update = (change: Partial<BossFightView>) => {
@@ -71,9 +77,9 @@ export function enterBossFight(
         view = { ...view, ...change };
         listeners.forEach((listener) => listener());
     };
+    const newer = (boss: Boss) => view.boss === null || boss.hits >= view.boss.hits;
     const heard = (boss: Boss) => {
-        heardAt = clock.now();
-        update({ boss });
+        if (newer(boss)) update({ boss });
     };
     const every = (ms: number, work: () => void) => {
         const handle = clock.setTimeout(() => {
@@ -91,9 +97,9 @@ export function enterBossFight(
         if (!answer.ok) return update({ link });
         const { boss } = answer.value;
         if (boss === null) return update({ link, over: true });
-        heardAt = clock.now();
-        const quiet = boss.awake < QUIET_BELOW;
-        update({ link, boss, awake: boss.awake, quiet, echoes: quiet ? boss.echoes : null });
+        const { awake, echoes, ...shown } = boss;
+        const quiet = awake < QUIET_BELOW;
+        update({ link, awake, quiet, echoes: quiet ? echoes : null, ...(newer(shown) && { boss: shown }) });
     };
 
     let replayedTo = secondOfHour(offset, clock.now());
@@ -116,9 +122,7 @@ export function enterBossFight(
         });
     });
     void ask();
-    every(POLL_MS, () => {
-        if (clock.now() - heardAt >= POLL_MS) void ask();
-    });
+    every(POLL_MS, () => void ask());
     every(ECHO_MS, replay);
 
     return {

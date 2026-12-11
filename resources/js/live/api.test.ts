@@ -47,3 +47,33 @@ it('answers with the body, the refusal line, or nothing', async () => {
     });
     expect(await createApi(() => Promise.reject(new TypeError('offline'))).resisted()).toEqual({ ok: false });
 });
+
+it('treats a body that is not what the endpoint sends as no answer', async () => {
+    const html = () => Promise.resolve(new Response('<!doctype html><p>Hold on.</p>', { status: 200 }));
+    expect(await createApi(html).beat('0123456789abcdef', 0)).toEqual({ ok: false, status: 200 });
+    expect(await createApi(respond(200, { awake: '3' })).beat('0123456789abcdef', 0)).toEqual({
+        ok: false,
+        status: 200,
+    });
+    expect(await createApi(respond(200, { awake: 3 })).state(0)).toEqual({ ok: false, status: 200 });
+    expect(await createApi(respond(200, { awake: 3, resisted: 1, boss: { offset: 60 } })).state(60)).toEqual({
+        ok: false,
+        status: 200,
+    });
+    expect(await createApi(respond(200, { health: 397 })).hits(60, 3)).toEqual({ ok: false, status: 200 });
+    expect(await createApi(respond(200, null)).resisted()).toEqual({ ok: false, status: 200 });
+});
+
+it('reads a whole state, the boss and its echoes included', async () => {
+    const boss = { offset: 330, health: 390, max_health: 400, hits: 10 };
+    const state = { awake: 3, resisted: 1, boss: { ...boss, awake: 2, echoes: { total: 7, hits: [[870, 7]] } } };
+
+    expect(await createApi(respond(200, state)).state(330)).toEqual({ ok: true, value: state });
+    expect(await createApi(respond(200, { ...state, boss: null })).state(330)).toEqual({
+        ok: true,
+        value: { ...state, boss: null },
+    });
+    const halfAnEcho = { ...state, boss: { ...state.boss, echoes: { total: 7, hits: [[870]] } } };
+    expect(await createApi(respond(200, halfAnEcho)).state(330)).toEqual({ ok: false, status: 200 });
+    expect(await createApi(respond(200, boss)).hits(330, 10)).toEqual({ ok: true, value: boss });
+});

@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
 
 import { copy } from '../game/data.ts';
-import type { BossFightView } from '../live/boss-fight.ts';
+import { type BossFight as Fight, type BossFightView, ENTERING } from '../live/boss-fight.ts';
 import type { LiveClient } from '../live/client.ts';
 import { lineFor } from './lines.ts';
 import { PixelText } from './PixelText.tsx';
@@ -19,12 +19,18 @@ interface Props {
  * server's. On a quiet night the night before's hits come back as faint echoes, and the stage says that is what they are.
  */
 export function BossFight({ live, seedKey, onLeave }: Props) {
-    const [fight] = useState(live.enterBossFight);
-    const view = useSyncExternalStore(fight.subscribe, fight.view);
+    const [fight, setFight] = useState<Fight | null>(null);
+    const view = useSyncExternalStore(fight?.subscribe ?? nobody, fight?.view ?? entering);
     const { boss } = view;
     const down = boss !== null && boss.health === 0;
 
-    useEffect(() => () => fight.leave(), [fight]);
+    // The fight opens its socket and starts asking, so it starts with the screen and ends with it.
+    useEffect(() => {
+        const entered = live.enterBossFight();
+        setFight(entered);
+
+        return () => entered.leave();
+    }, [live]);
     // The band's hour ended under the visitor: the boss has gone, and so does its screen.
     useEffect(() => {
         if (view.over) onLeave();
@@ -61,8 +67,8 @@ export function BossFight({ live, seedKey, onLeave }: Props) {
                         <button
                             type="button"
                             className="chip min-h-20 w-full items-center text-center text-xl"
-                            disabled={down}
-                            onClick={fight.tap}
+                            disabled={fight === null || down}
+                            onClick={() => fight?.tap()}
                         >
                             Hit
                         </button>
@@ -109,6 +115,9 @@ function Health({ view: { boss } }: { view: BossFightView }) {
         </div>
     );
 }
+
+const nobody = () => () => {};
+const entering = () => ENTERING;
 
 /** What the panel says: a refusal or the lost connection first, then who is here. */
 function fightLine({ refused, link, awake, quiet }: BossFightView, seedKey: string): string | null {

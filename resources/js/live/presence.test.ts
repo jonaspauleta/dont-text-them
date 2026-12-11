@@ -1,5 +1,6 @@
 import { expect, it } from 'vite-plus/test';
 
+import type { LiveApi } from './api.ts';
 import { BEAT_MS, pageId, startPresence } from './presence.ts';
 import { fakeApi, ok, settle, testWallClock } from './test-helpers.ts';
 
@@ -20,6 +21,19 @@ it('beats at once and every 30 seconds with the page id and its band at the time
         ['0123456789abcdef', 60],
     ]);
     expect(presence.view().count).toBe(8);
+    presence.stop();
+});
+
+it('keeps time from when each beat starts, however slow the answer', async () => {
+    const clock = testWallClock('2026-12-11T10:00:00Z');
+    const { api, callsTo } = fakeApi();
+    const unanswered: LiveApi = { ...api, beat: (...args) => (void api.beat(...args), new Promise(() => {})) };
+
+    const presence = startPresence(unanswered, clock, '0123456789abcdef', () => 0);
+    clock.advance(BEAT_MS);
+    clock.advance(BEAT_MS);
+
+    expect(callsTo('beat')).toHaveLength(3);
     presence.stop();
 });
 

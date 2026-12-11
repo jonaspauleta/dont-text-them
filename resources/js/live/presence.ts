@@ -20,7 +20,7 @@ export interface Presence {
 }
 
 /**
- * Beats now and every 30 seconds after, with the page's random id and its band at the time. The id lives only in this
+ * Beats now and every 30 seconds after, counted from when each beat starts, with the page's random id and its band at the time. The id lives only in this
  * closure, so it goes with the page.
  */
 export function startPresence(api: LiveApi, clock: WallClock, id: string, bandAt: (utc: number) => number): Presence {
@@ -30,11 +30,12 @@ export function startPresence(api: LiveApi, clock: WallClock, id: string, bandAt
     let stopped = false;
 
     const beat = async () => {
+        // Beats keep time from when each starts, so a slow answer does not push the next one back.
+        timer = clock.setTimeout(() => void beat(), BEAT_MS);
         const answer = await api.beat(id, bandAt(clock.now()));
         if (stopped) return;
         view = answer.ok ? awake(answer.value.awake) : { ...view, offline: true };
         listeners.forEach((listener) => listener());
-        timer = clock.setTimeout(() => void beat(), BEAT_MS);
     };
     void beat();
 

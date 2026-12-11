@@ -13,6 +13,7 @@ import { type Entry, parseEntry } from '../ui/address.ts';
 import { type Setup, useSetup } from '../ui/setup.ts';
 import { LAST_SNAP_MS } from '../ui/timing.ts';
 import { useFight } from '../ui/use-fight.ts';
+import { loadLive } from '../ui/use-live.ts';
 import { usePicker } from '../ui/use-picker.ts';
 
 interface Props {
@@ -35,6 +36,10 @@ export default function Game({ app_url }: Props) {
 /** The picker, and the fight once the flags are in. The picker is only usable once the fight's code is here. */
 function Session({ setup, entry, siteUrl }: { setup: Setup; entry: Entry; siteUrl: string }) {
     const { fight, failed, retry } = useFight();
+    // An open page counts as awake from the picker on. The live layer waits for the fight's code, which the picker needs first.
+    useEffect(() => {
+        if (fight !== null) void loadLive();
+    }, [fight]);
     // The visitor is building a friend's monster, not playing: nothing is picked for them and no fight follows.
     const [forFriend, setForFriend] = useState(false);
     // Plays finished in this page load: only the first can come by a friend's link, and only the first gets the owner's quote.
