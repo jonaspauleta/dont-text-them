@@ -21,18 +21,24 @@ async fn beat(app: &Application, id: &str, offset: i32) -> u64 {
 #[laravel::test]
 async fn a_page_counts_once_a_minute_however_often_it_beats(app: Application) {
     app.travel_to(at("2026-12-11T10:00:05Z"));
-
-    assert_eq!(beat(&app, PAGE, 60).await, 1);
+    beat(&app, PAGE, 60).await;
     app.travel_to(at("2026-12-11T10:00:35Z"));
-    assert_eq!(beat(&app, PAGE, 60).await, 1);
-    assert_eq!(beat(&app, OTHER_PAGE, -300).await, 2);
+    beat(&app, PAGE, 60).await;
+    beat(&app, OTHER_PAGE, -300).await;
+
+    app.travel_to(at("2026-12-11T10:01:05Z"));
+    assert_eq!(beat(&app, PAGE, 60).await, 2);
 }
 
 #[laravel::test]
 async fn awake_comes_from_the_last_full_minute(app: Application) {
     app.travel_to(at("2026-12-11T10:00:05Z"));
-    beat(&app, PAGE, 60).await;
+    assert_eq!(beat(&app, PAGE, 60).await, 0);
     beat(&app, OTHER_PAGE, 60).await;
+
+    // The minute still filling does not count, however many it has seen.
+    app.travel_to(at("2026-12-11T10:00:59Z"));
+    assert_eq!(beat(&app, PAGE, 60).await, 0);
 
     // A new minute in which only one page has beaten so far still counts both from the minute before.
     app.travel_to(at("2026-12-11T10:01:05Z"));

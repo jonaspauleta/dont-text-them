@@ -1,76 +1,102 @@
 //! Sends each band's boss to the browsers watching it, on the public channel `uup.{offset}`. Managed Reverb is billed by
-//! connections and by messages a day, so a band hears at most one message a second, only when its boss has changed,
-//! and nothing once the day's message budget is spent (`docs/decisions/0004-live-layer-without-identity-or-scheduler.md`).
+//! connections and by messages a day, so a band hears at most one message a second, and only when its boss has changed
+//! (`docs/decisions/0004-live-layer-without-identity-or-scheduler.md`).
 
 use std::time::Duration;
 
 use laravel::cache;
 use laravel::prelude::*;
 use laravel::task;
+use serde::{Deserialize, Serialize};
 
-use super::{band, boss, presence};
+use super::{band, boss};
 use crate::events::UupHealth;
 
-/// The smallest managed Reverb plan delivers 200,000 messages a day. A message counts once for each browser it reaches,
-/// so this leaves a tenth for safety.
-pub const MESSAGES_A_DAY: i64 = 180_000;
+/// The least time between two messages to a band.
+const INTERVAL_MS: i64 = 1_000;
 
-/// The smallest plan's connection limit: no message can reach more browsers than this.
-const MOST_LISTENERS: u64 = 100;
+/// The last message a band heard: when it went, and the boss's hits in it.
+#[derive(Serialize, Deserialize)]
+struct Sent {
+    at_ms: i64,
+    hits: u64,
+}
 
-/// Sends the band's boss if this second has not had a message yet and the boss changed since the last one. A change in
-/// a second that has had its message goes out at the start of the next second, so the last hit is never lost.
+/// What became of a band's boss when it was due to be sent.
+enum Outcome {
+    /// Sent, or nothing new to send.
+    Done,
+    /// Not sent yet: try again in this many milliseconds.
+    Later(i64),
+}
+
+/// Sends the band's boss if it changed since the band's last message and that message is a second old. One sender at a
+/// time per band decides; a change that cannot go now leaves one follow-up behind, so the last hit is never lost.
 pub async fn publish(offset: i32) -> laravel::Result<()> {
-    let now = laravel::now();
-    let second = now.timestamp().as_second();
-    if claim(offset, second).await? {
-        return send_if_changed(offset).await;
+    match attempt(offset).await? {
+        Outcome::Done => Ok(()),
+        Outcome::Later(wait_ms) => follow_up(offset, wait_ms).await,
     }
-    if !cache::add(&format!("live:uup:{offset}:due:{second}"), true, 2.seconds()).await? {
-        return Ok(());
-    }
-
-    let wait = Duration::from_secs(1).saturating_sub(Duration::from_nanos(
-        u64::try_from(now.subsec_nanosecond()).unwrap_or(0),
-    ));
-    // Whoever claims the next second sends the boss as it is then, this change included...
-    task::background(async move {
-        task::sleep(wait).await;
-        if claim(offset, second + 1).await? {
-            send_if_changed(offset).await?;
-        }
-
-        Ok(())
-    })
 }
 
-/// Takes the band's message for `second`, if nobody has yet.
-async fn claim(offset: i32, second: i64) -> laravel::Result<bool> {
-    cache::add(&format!("live:uup:{offset}:sent:{second}"), true, 2.seconds()).await
+/// Sends the boss if it is due, holding the band so nobody else sends at the same time. A sender already holding it may
+/// have read the boss before this change, so that is a try again later too.
+async fn attempt(offset: i32) -> laravel::Result<Outcome> {
+    let outcome = cache::lock(&format!("live:uup:{offset}:sending"), 5.seconds())?
+        .get(async || send_if_due(offset).await)
+        .await?;
+
+    Ok(outcome.unwrap_or(Outcome::Later(INTERVAL_MS)))
 }
 
-async fn send_if_changed(offset: i32) -> laravel::Result<()> {
+async fn send_if_due(offset: i32) -> laravel::Result<Outcome> {
     let Some(boss) = boss::find(offset).await? else {
-        return Ok(());
+        return Ok(Outcome::Done);
     };
-    let last_key = format!(
-        "live:uup:{offset}:{}:last_sent",
-        band::night(offset, laravel::now().timestamp())
-    );
-    if cache::get::<u64>(&last_key).await? == Some(boss.hits) || !spend_budget(offset).await? {
+    let now = laravel::now().timestamp();
+    let key = format!("live:uup:{offset}:{}:sent", band::night(offset, now));
+
+    if let Some(last) = cache::get::<Sent>(&key).await? {
+        if last.hits == boss.hits {
+            return Ok(Outcome::Done);
+        }
+        let since = now.as_millisecond() - last.at_ms;
+        if since < INTERVAL_MS {
+            return Ok(Outcome::Later(INTERVAL_MS - since));
+        }
+    }
+
+    let sent = Sent {
+        at_ms: now.as_millisecond(),
+        hits: boss.hits,
+    };
+    UupHealth::from(boss).dispatch().await?;
+    cache::put(&key, sent, 2.hours()).await?;
+
+    Ok(Outcome::Done)
+}
+
+/// Tries the band again after `wait_ms`, and again until the boss has gone out, unless a follow-up is already waiting:
+/// that one sends whatever the boss is by then.
+async fn follow_up(offset: i32, wait_ms: i64) -> laravel::Result<()> {
+    let waiting = format!("live:uup:{offset}:follow-up");
+    if !cache::add(&waiting, true, 2.seconds()).await? {
         return Ok(());
     }
 
-    cache::put(&last_key, boss.hits, 2.hours()).await?;
-    UupHealth::from(boss).dispatch().await
-}
+    task::background(async move {
+        let mut wait_ms = wait_ms;
+        loop {
+            task::sleep(Duration::from_millis(u64::try_from(wait_ms).unwrap_or(0))).await;
+            cache::forget(&waiting).await?;
 
-/// Takes one message for each browser that may be listening in the band, as if every visitor awake there were, and
-/// says whether the day's budget had room for them.
-async fn spend_budget(offset: i32) -> laravel::Result<bool> {
-    let listeners = presence::awake_in(offset).await?.clamp(1, MOST_LISTENERS);
-    let key = format!("live:messages:{}", laravel::time::today());
-    let spent = cache::increment_or_add(&key, i64::try_from(listeners).unwrap_or(1), 2.days()).await?;
-
-    Ok(spent <= MESSAGES_A_DAY)
+            let Outcome::Later(next) = attempt(offset).await? else {
+                return Ok(());
+            };
+            if !cache::add(&waiting, true, 2.seconds()).await? {
+                return Ok(());
+            }
+            wait_ms = next;
+        }
+    })
 }

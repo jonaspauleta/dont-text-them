@@ -59,16 +59,29 @@ pub async fn hit(offset: i32, count: u32) -> laravel::Result<Option<Boss>> {
 
     let night = band::night(offset, now);
     let max_health = health_pool(offset, night).await?;
-    let hits: u64 = cache::get(&hits_key(offset, night)).await?.unwrap_or(0);
-    if hits >= max_health {
-        return Ok(Some(boss(offset, max_health, hits)));
+    let count = count.min(MOST_HITS_PER_BATCH);
+    // One increment both takes the batch and says what was left before it, so two batches that finish the boss
+    // together cannot both land in full...
+    let hits = cache::increment_or_add(&hits_key(offset, night), i64::from(count), KEPT_HOURS.hours()).await?;
+    let hits = u64::try_from(hits).unwrap_or(0);
+
+    let landed = landed(max_health, hits, count);
+    if landed > 0
+        && let Err(error) = echoes::record(offset, night, band::second_of_hour(offset, now), landed).await
+    {
+        // The hits have landed: a lost echo must not turn them into a failed request...
+        laravel::report(error);
     }
 
-    let count = count.min(MOST_HITS_PER_BATCH);
-    let hits = cache::increment_or_add(&hits_key(offset, night), i64::from(count), KEPT_HOURS.hours()).await?;
-    echoes::record(offset, night, band::second_of_hour(offset, now), count).await?;
+    Ok(Some(boss(offset, max_health, hits)))
+}
 
-    Ok(Some(boss(offset, max_health, u64::try_from(hits).unwrap_or(0))))
+/// How many of a batch of `count` hits landed, when the band's hit counter reads `hits` with the batch included: only
+/// what the boss had left before it.
+pub fn landed(max_health: u64, hits: u64, count: u32) -> u32 {
+    let before = hits.saturating_sub(u64::from(count));
+
+    u32::try_from(max_health.saturating_sub(before).min(u64::from(count))).unwrap_or(count)
 }
 
 /// The night's health pool, created by the first hit from the band's awake count then.
@@ -87,10 +100,13 @@ async fn health_pool(offset: i32, night: i64) -> laravel::Result<u64> {
     Ok(cache::get(&key).await?.unwrap_or(created))
 }
 
+/// The boss after `hits`. The counter keeps taking batches once the boss is down, but only the hits that landed count.
 fn boss(offset: i32, max_health: u64, hits: u64) -> Boss {
+    let hits = hits.min(max_health);
+
     Boss {
         offset,
-        health: max_health.saturating_sub(hits),
+        health: max_health - hits,
         max_health,
         hits,
     }
@@ -121,5 +137,15 @@ mod tests {
         assert_eq!(boss(60, 400, 0).health, 400);
         assert_eq!(boss(60, 400, 399).health, 1);
         assert_eq!(boss(60, 400, 415).health, 0);
+        assert_eq!(boss(60, 400, 415).hits, 400);
+    }
+
+    #[test]
+    fn a_batch_lands_only_what_the_boss_had_left_before_it() {
+        assert_eq!(landed(400, 20, 20), 20);
+        assert_eq!(landed(400, 390, 20), 20);
+        assert_eq!(landed(400, 410, 20), 10);
+        assert_eq!(landed(400, 420, 20), 0);
+        assert_eq!(landed(400, 900, 20), 0);
     }
 }

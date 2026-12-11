@@ -19,6 +19,7 @@ async fn the_state_is_who_is_awake_and_the_urges_resisted_today(app: Application
     app.travel_to(at("2026-12-11T10:00:05Z"));
     beats(&app, 3, 60).await;
     app.post("/api/live/resisted").await.assert_ok();
+    app.travel_to(at("2026-12-11T10:01:05Z"));
 
     app.get("/api/live/state?offset=60")
         .await
@@ -37,8 +38,9 @@ async fn no_shared_cache_may_keep_one_bands_state_for_another(app: Application) 
 
 #[laravel::test]
 async fn the_boss_shows_only_during_the_bands_2am_hour(app: Application) {
-    app.travel_to(at("2026-12-11T01:30:00Z"));
+    app.travel_to(at("2026-12-11T01:29:30Z"));
     beats(&app, 6, 60).await;
+    app.travel_to(at("2026-12-11T01:30:00Z"));
 
     app.get("/api/live/state?offset=60")
         .await
@@ -84,8 +86,9 @@ async fn a_busy_night_has_no_echoes(app: Application) {
         .await
         .assert_ok();
 
-    app.travel_to(at("2026-12-11T20:35:00Z"));
+    app.travel_to(at("2026-12-11T20:34:30Z"));
     beats(&app, 5, 330).await;
+    app.travel_to(at("2026-12-11T20:35:00Z"));
     app.get("/api/live/state?offset=330")
         .await
         .assert_json_path("boss.echoes", json!(null));

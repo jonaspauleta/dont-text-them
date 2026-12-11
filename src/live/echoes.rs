@@ -24,23 +24,17 @@ pub struct Echoes {
 /// Records `count` hits that landed in the band at `second_of_hour` on `night`.
 pub async fn record(offset: i32, night: i64, second_of_hour: u32, count: u32) -> laravel::Result<()> {
     let slot = second_of_hour / SLOT_SECONDS;
-
     cache::increment_or_add(&slot_key(offset, night, slot), i64::from(count), KEPT_DAYS.days()).await?;
-    cache::increment_or_add(&total_key(offset, night), i64::from(count), KEPT_DAYS.days()).await?;
 
     Ok(())
 }
 
-/// The band's echoes from the night before `night`, or `None` when nobody hit anything then.
+/// The band's echoes from the night before `night`, or `None` when nobody hit anything then. The total is the sum of
+/// the slots, so the label always agrees with what is replayed.
 pub async fn night_before(offset: i32, night: i64) -> laravel::Result<Option<Echoes>> {
     let night = night - 1;
-    let total: u64 = cache::get(&total_key(offset, night)).await?.unwrap_or(0);
-    if total == 0 {
-        return Ok(None);
-    }
-
     let counts: Vec<Option<u64>> = cache::many((0..SLOTS).map(|slot| slot_key(offset, night, slot))).await?;
-    let hits = (0..SLOTS)
+    let hits: Vec<(u32, u64)> = (0..SLOTS)
         .zip(counts)
         .filter_map(|(slot, count)| {
             count
@@ -49,13 +43,14 @@ pub async fn night_before(offset: i32, night: i64) -> laravel::Result<Option<Ech
         })
         .collect();
 
+    let total = hits.iter().map(|&(_, count)| count).sum();
+    if total == 0 {
+        return Ok(None);
+    }
+
     Ok(Some(Echoes { total, hits }))
 }
 
 fn slot_key(offset: i32, night: i64, slot: u32) -> String {
     format!("live:echoes:{offset}:{night}:{slot}")
-}
-
-fn total_key(offset: i32, night: i64) -> String {
-    format!("live:echoes:{offset}:{night}:total")
 }

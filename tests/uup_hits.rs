@@ -1,8 +1,8 @@
 use app::events::UupHealth;
-use app::live::broadcast;
+use laravel::broadcast as broadcasts;
+use laravel::task;
 use laravel::testing::prelude::*;
 use laravel::time::Timestamp;
-use laravel::{broadcast as broadcasts, cache};
 
 /// 02:30 in the +1:00 band.
 const TWO_THIRTY_IN_PLUS_ONE: &str = "2026-12-11T01:30:00Z";
@@ -22,9 +22,11 @@ async fn beats(app: &Application, pages: u32, offset: i32) {
 
 #[laravel::test]
 async fn the_first_hit_creates_the_health_from_the_bands_awake_count(app: Application) {
-    app.travel_to(at(TWO_THIRTY_IN_PLUS_ONE));
+    // Awake now is the last full minute.
+    app.travel_to(at("2026-12-11T01:29:30Z"));
     beats(&app, 3, 60).await;
     beats(&app, 9, 0).await;
+    app.travel_to(at(TWO_THIRTY_IN_PLUS_ONE));
 
     app.post("/api/live/uup/60/hits")
         .json(json!({ "count": 5 }))
@@ -34,6 +36,7 @@ async fn the_first_hit_creates_the_health_from_the_bands_awake_count(app: Applic
 
     // More people arriving later do not grow a boss that already exists.
     beats(&app, 10, 60).await;
+    app.travel_to(at("2026-12-11T01:31:00Z"));
     app.post("/api/live/uup/60/hits")
         .json(json!({ "count": 7 }))
         .await
@@ -186,7 +189,33 @@ async fn the_band_hears_its_boss_on_its_own_channel(app: Application) {
 }
 
 #[laravel::test]
-async fn a_band_hears_at_most_one_message_a_second_and_only_of_a_change(app: Application) -> laravel::Result<()> {
+async fn batches_that_finish_the_boss_together_land_only_what_it_had_left(app: Application) {
+    app.travel_to(at(TWO_THIRTY_IN_PLUS_ONE));
+    for _ in 0..19 {
+        app.post("/api/live/uup/60/hits")
+            .json(json!({ "count": 20 }))
+            .await
+            .assert_ok();
+    }
+    app.post("/api/live/uup/60/hits")
+        .json(json!({ "count": 10 }))
+        .await
+        .assert_ok();
+
+    let finishing = || app.post("/api/live/uup/60/hits").json(json!({ "count": 20 }));
+    let (first, second) = task::join!(finishing(), finishing());
+    first.assert_ok().assert_json_path("health", 0);
+    second.assert_ok().assert_json_path("health", 0);
+
+    // The next night replays only the hits that landed.
+    app.travel_to(at("2026-12-12T01:30:00Z"));
+    app.get("/api/live/state?offset=60")
+        .await
+        .assert_json_path("boss.echoes.total", 400);
+}
+
+#[laravel::test]
+async fn a_band_hears_at_most_one_message_a_second_and_only_of_a_change(app: Application) {
     let sent = broadcasts::fake();
     app.travel_to(at(TWO_THIRTY_IN_PLUS_ONE));
 
@@ -197,34 +226,35 @@ async fn a_band_hears_at_most_one_message_a_second_and_only_of_a_change(app: App
             .assert_ok();
     }
     sent.assert_broadcasted_times::<UupHealth>(1);
+    sent.assert_broadcasted_where::<UupHealth>(|event| event.payload["hits"] == 1);
 
-    // The next second sends what the second before held back.
+    // The follow-up the held-back hits left goes out once a second has passed.
     app.travel_to(at("2026-12-11T01:30:01Z"));
-    broadcast::publish(60).await?;
+    task::sleep(1_500.milliseconds()).await;
     sent.assert_broadcasted_times::<UupHealth>(2);
     sent.assert_broadcasted_where::<UupHealth>(|event| event.payload["hits"] == 3);
 
-    // Nothing changed since, so nothing is sent.
-    app.travel_to(at("2026-12-11T01:30:02Z"));
-    broadcast::publish(60).await?;
+    // Nothing changed since, so nothing more is sent.
+    app.travel_to(at("2026-12-11T01:30:05Z"));
+    app.get("/api/live/state?offset=60").await.assert_ok();
+    task::sleep(1_500.milliseconds()).await;
     sent.assert_broadcasted_times::<UupHealth>(2);
-
-    Ok(())
 }
 
 #[laravel::test]
-async fn nothing_is_sent_once_the_days_messages_are_spent(app: Application) -> laravel::Result<()> {
+async fn a_change_a_second_after_the_last_message_goes_out_at_once(app: Application) {
     let sent = broadcasts::fake();
     app.travel_to(at(TWO_THIRTY_IN_PLUS_ONE));
-    cache::put("live:messages:2026-12-11", broadcast::MESSAGES_A_DAY, 1.day()).await?;
-
     app.post("/api/live/uup/60/hits")
         .json(json!({ "count": 1 }))
         .await
-        .assert_ok()
-        .assert_json_path("hits", 1);
+        .assert_ok();
 
-    sent.assert_nothing_broadcasted();
+    app.travel_to(at("2026-12-11T01:30:01Z"));
+    app.post("/api/live/uup/60/hits")
+        .json(json!({ "count": 1 }))
+        .await
+        .assert_ok();
 
-    Ok(())
+    sent.assert_broadcasted_times::<UupHealth>(2);
 }
