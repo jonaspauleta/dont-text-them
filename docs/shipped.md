@@ -19,6 +19,7 @@ were. This page lists where what was built differs from them. Where they disagre
 | Test hooks | `?test=1` and `#debug` | They work only on a server started with `TEST_HOOKS=true`, so a copied test address plays like any other |
 | Stack proof | A first build step, pass or fail, on staging, with a scheduled task on one instance | The staging build and `/up` passed. The transport proof ran locally only: 2,000 visitors, 5 minutes, p95 36 ms on one machine. No Reverb cluster has been created. Nothing is scheduled, so that check was dropped. |
 | The repository | A private repository | Public, as of 2026-12-11. The staging environment serves `donttextthem.lol`, and it sends `noindex` until the owner allows indexing |
+| Picking for the visitor | If the visitor does nothing for 6 seconds, the page picks for them | Removed on 2026-12-11 after the owner played it, because it fired on visitors who were still reading the flags. Only the visitor's taps or a friend's link choose the flags |
 | Research verdicts | A checker's verdict on each claim in `docs/research/` | 116 of the 163 claims in `sweep-general.json` and every claim in the other two files. The 47 claims found by filling gaps were not checked |
 
 ## Limits added after the final review
