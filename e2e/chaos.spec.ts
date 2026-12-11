@@ -6,6 +6,13 @@ import { playerMoves } from '../resources/js/game/data.ts';
 import * as play from './play.ts';
 import { coveredPoints, openGame, pickFlags, playUntil, SEED_KEY, sessionState } from './play.ts';
 
+declare global {
+    interface Window {
+        /** Set by a test that keeps every frame slow, until it clears it. */
+        __stalled?: boolean;
+    }
+}
+
 const FIGHTING: readonly SessionState['phase'][] = ['ex-fight', 'cookie-boss', 'self-round'];
 const inFightAt = (level: number) => (state: SessionState) =>
     state.chaosLevel === level && FIGHTING.includes(state.phase);
@@ -213,6 +220,41 @@ test('a level-up wash asks the governor too, so it is refused when the flashes a
 
     expect(await flashesShown(page)).toEqual({ dom: 0, canvas: 3 });
     expect((await stats(page)).flashes).toBe(3);
+});
+
+test('a ticker the governor refused at its start crawls once the frames recover', async ({ page }) => {
+    await openGame(page);
+    await pickFlags(page);
+    await playUntilState(page, inFightAt(3), 'best');
+    await advance(page, 2000);
+    // Every frame takes 60 ms, and the clock moves with it so no particle outlives the frame that threw it. Once eight
+    // frames in a row were that slow, the governor sheds what the game puts up by itself.
+    await page.evaluate(
+        () =>
+            new Promise<void>((started) => {
+                let frames = 0;
+                const stall = () => {
+                    const end = performance.now() + 60;
+                    while (performance.now() < end);
+                    window.__game!.advance(1000);
+                    if (++frames === 8) started();
+                    if (window.__stalled) requestAnimationFrame(stall);
+                };
+                window.__stalled = true;
+                requestAnimationFrame(stall);
+            }),
+    );
+
+    await playUntilState(page, inFightAt(4), 'best');
+    await settle(page);
+    expect(await count(page, 'ticker')).toBe(0);
+
+    await page.evaluate(() => (window.__stalled = false));
+    await settle(page);
+    await settle(page);
+    await advance(page, 5000);
+
+    await expect(page.locator('[data-effect=ticker] .fx-ticker-crawl')).toHaveCount(1);
 });
 
 /** Whether any stylesheet on the page has a rule for the debug panel. */

@@ -77,11 +77,11 @@ function Ad({ clock, governor, seedKey, leaving }: PartProps & Pick<Props, 'gove
 }
 
 /**
- * The ticker crawls across the stage's foot, if the governor lets it start. In calm mode it shows one line at a time
- * instead, each line asking again.
+ * The ticker crawls across the stage's foot once the governor lets it start, and it keeps asking until then. In calm
+ * mode it shows one line at a time instead, each line asking again.
  */
 function Ticker({ clock, governor, calm, seedKey, leaving }: PartProps & Pick<Props, 'governor' | 'calm'>) {
-    const count = useCycle(calm && !leaving, clock, TICKER_EVERY_MS, () => governor.allow('ticker'));
+    const count = useCycle(!leaving, clock, TICKER_EVERY_MS, () => governor.allow('ticker'));
     if (count < 0) return null;
 
     return (
