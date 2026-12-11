@@ -226,9 +226,7 @@
             "Not texting took {time}, and {monster} was in the way. Screen time is proud of me.",
             "{time} to beat {monster}. My red flags were bigger. We do not discuss this.",
             "Defeated {monster} in {time}. Nearly typed 'hey'. Did not.",
-            "{monster} lost in {time}. I lost a lot to the app. Worth it."
-        ],
-        "winUntimed": [
+            "{monster} lost in {time}. I lost a lot to the app. Worth it.",
             "Won the fight against {monster}. Lost the argument. Still did not text.",
             "{monster} fell. The final boss was me. Won on points.",
             "Defeated {monster}. Nearly typed 'hey'. Did not."

@@ -20,10 +20,14 @@ pub struct ShareQuery {
 
 const SECONDS: std::ops::RangeInclusive<u32> = 1..=5999;
 
-/// Clamps a whole number of seconds to `SECONDS`, however far outside it the number is. Anything that is not a
-/// whole number is `None`.
+/// Clamps a whole number of seconds to `SECONDS`, however far outside it the number is. Like the framework's integer
+/// query values, it allows surrounding whitespace and a leading `+`. Anything that is not a whole number is `None`.
 fn clamp_seconds(t: &str) -> Option<u32> {
-    let (negative, digits) = t.strip_prefix('-').map_or((false, t), |digits| (true, digits));
+    let t = t.trim();
+    let (negative, digits) = match t.strip_prefix('-') {
+        Some(digits) => (true, digits),
+        None => (false, t.strip_prefix('+').unwrap_or(t)),
+    };
     if digits.is_empty() || !digits.bytes().all(|byte| byte.is_ascii_digit()) {
         return None;
     }

@@ -18,8 +18,6 @@ struct Copy {
 #[derive(Deserialize)]
 struct Share {
     win: Vec<String>,
-    #[serde(rename = "winUntimed")]
-    win_untimed: Vec<String>,
     lose: Vec<String>,
 }
 
@@ -32,14 +30,17 @@ static SHARE: LazyLock<Share> = LazyLock::new(|| {
 /// The randomness stream the verdict draws from (see `seed_from`).
 const VERDICT_STREAM: &str = "verdict";
 
-/// One line from `share.win`, `share.winUntimed` or `share.lose` in `copy.json`, chosen by the seed key, with the
-/// monster's name and the fight's length (as minutes and seconds) filled in. A win shared without a length uses
-/// `share.winUntimed`, whose lines need none.
+/// One line from `share.win` or `share.lose` in `copy.json`, chosen by the seed key, with the monster's name and
+/// the fight's length (as minutes and seconds) filled in. A win shared with a length picks from the win lines that
+/// show `{time}`, one shared without from those that do not.
 pub fn verdict(seed_key: &str, outcome: Outcome, monster: &str, seconds: Option<u32>) -> String {
-    let lines = match (outcome, seconds) {
-        (Outcome::Win, Some(_)) => &SHARE.win,
-        (Outcome::Win, None) => &SHARE.win_untimed,
-        (Outcome::Lose, _) => &SHARE.lose,
+    let lines: Vec<&String> = match outcome {
+        Outcome::Win => SHARE
+            .win
+            .iter()
+            .filter(|line| line.contains("{time}") == seconds.is_some())
+            .collect(),
+        Outcome::Lose => SHARE.lose.iter().collect(),
     };
     let mut random = Prng::new(seed_from(seed_key, data().version, VERDICT_STREAM));
     let line = lines[random.below(lines.len())].replace("{monster}", monster);
@@ -64,13 +65,14 @@ mod tests {
     }
 
     #[test]
-    fn an_untimed_win_comes_from_the_untimed_lines() {
+    fn an_untimed_win_comes_from_the_win_lines_without_a_time() {
         let line = verdict(KEY, Outcome::Win, "X", None);
 
         assert!(
             SHARE
-                .win_untimed
+                .win
                 .iter()
+                .filter(|template| !template.contains("{time}"))
                 .any(|template| template.replace("{monster}", "X") == line),
             "{line}"
         );

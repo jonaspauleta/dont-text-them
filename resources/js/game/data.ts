@@ -94,9 +94,8 @@ export interface Copy {
         readonly reveal: readonly string[];
     };
     readonly share: {
+        /** Lines with `{time}` are for a win shared with the fight's length, lines without it for one shared without. */
         readonly win: readonly string[];
-        /** For a win shared without the fight's length. */
-        readonly winUntimed: readonly string[];
         readonly lose: readonly string[];
     };
     readonly live: {

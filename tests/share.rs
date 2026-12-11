@@ -21,6 +21,7 @@ fn png_size(png: &[u8]) -> (u32, u32) {
         .expect("a PNG header");
     let mut pixels = vec![0; reader.output_buffer_size().expect("a sane size")];
     let frame = reader.next_frame(&mut pixels).expect("PNG pixel data");
+    reader.finish().expect("a complete PNG through IEND");
 
     (frame.width, frame.height)
 }
@@ -69,6 +70,18 @@ async fn the_time_is_clamped_to_one_through_5999_seconds(app: Application) {
     for t in ["0", "-1", "-99999999999999999999999"] {
         assert!(
             body(&app, &format!("/card/{KEY}/win.png?t={t}")).await == shortest,
+            "t={t}"
+        );
+    }
+}
+
+#[laravel::test]
+async fn the_time_may_carry_a_plus_sign_and_surrounding_spaces(app: Application) {
+    let plain = body(&app, &format!("/card/{KEY}/win.png?t=65")).await;
+
+    for t in ["%2B65", "%2065%20"] {
+        assert!(
+            body(&app, &format!("/card/{KEY}/win.png?t={t}")).await == plain,
             "t={t}"
         );
     }
