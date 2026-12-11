@@ -35,7 +35,7 @@ These bind every task.
 - Deadpan, never explains the joke. Aims at behaviours, at the visitor, at the game and at the absurd.
 - Exes are any gender: "they" or "your ex". No gendered pronouns.
 - No slurs. No jokes about bodies, looks, weight, race, religion, sexuality, disability or mental illness.
-- No real people. No real brands, except that `/slop` names the tools really used.
+- No real people, except the closing quote, which the spec signs "Marcus Aurelius, probably". No real brands, except that `/slop` names the tools really used.
 - Nothing borrowed from an existing game, film or show: no names, creatures, items, catchphrases, fonts, sounds or screen layouts. No capture or throwing mechanic. Not the look of any real messaging app.
 - Copy comes from `content/jokes.json` (lines with laugh 4 or 5 and no flag) unless a task says otherwise.
 

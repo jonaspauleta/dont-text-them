@@ -39,7 +39,7 @@ Directories appear as the plan reaches them.
 - **First load is at most 150 KB gzipped** of JavaScript and CSS. `npm run budget` enforces it. Later screens are code-split.
 - **Content rules for all visible copy.** Deadpan, and it never explains the joke. It aims at behaviours, at the visitor,
   at the game and at the absurd. Exes are "they" or "your ex", never gendered. No slurs, and no jokes about bodies, looks,
-  weight, race, religion, sexuality, disability or mental illness. No real people. No real brands, except that `/slop`
+  weight, race, religion, sexuality, disability or mental illness. No real people, except the closing quote signed "Marcus Aurelius, probably". No real brands, except that `/slop`
   names the tools really used. Nothing borrowed from an existing game, film or show (no names, creatures, items,
   catchphrases, fonts, sounds or screen layouts), no capture or throwing mechanic, and nothing that looks like a real
   messaging app. Copy comes
