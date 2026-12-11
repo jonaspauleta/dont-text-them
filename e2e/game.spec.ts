@@ -27,6 +27,10 @@ const storage = (page: Page) =>
         indexedDB: (await indexedDB.databases()).length,
     }));
 
+/** The values of the Set-Cookie headers among a response's headers. */
+const setCookies = (headers: { name: string; value: string }[]) =>
+    headers.filter(({ name }) => name.toLowerCase() === 'set-cookie').map(({ value }) => value);
+
 test('the game page shows the premise and stores nothing', async ({ page, context }) => {
     await page.goto('/');
 
@@ -188,11 +192,16 @@ test('a full session leaves no cookie and no stored data, and replay returns to 
     page,
     context,
 }) => {
+    // The jar at the end cannot show a cookie that was refused or deleted, so every response is asked for its header.
+    const cookieHeaders: Promise<string[]>[] = [];
+    context.on('response', (response) => cookieHeaders.push(response.headersArray().then(setCookies)));
     await openGame(page);
     await pickFlags(page);
     await playUntil(page, 'result-win', 'best');
     expect(await storage(page)).toEqual({ cookie: '', localStorage: 0, sessionStorage: 0, indexedDB: 0 });
     expect(await context.cookies()).toEqual([]);
+    expect(cookieHeaders.length).toBeGreaterThan(5);
+    expect((await Promise.all(cookieHeaders)).flat()).toEqual([]);
 
     await page.getByRole('button', { name: 'new red flags, same you' }).click();
     await expect(page.getByLabel('Controls').locator('button.chip')).toHaveCount(24);

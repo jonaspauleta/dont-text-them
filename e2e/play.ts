@@ -2,11 +2,10 @@ import { readFileSync } from 'node:fs';
 
 import type { Locator, Page } from '@playwright/test';
 
-import { BASE_POWER } from '../resources/js/game/battle.ts';
-import { effectiveness } from '../resources/js/game/chart.ts';
-import { copy, type PlayerMove, type TypeId } from '../resources/js/game/data.ts';
+import { copy } from '../resources/js/game/data.ts';
 import type { Phase, SessionState } from '../resources/js/game/session.ts';
 import { idleBob, spriteRgba } from '../resources/js/sprite/draw.ts';
+import { pickMove } from '../resources/js/game/test-helpers.ts';
 import type { Sprite } from '../resources/js/sprite/generate.ts';
 import {
     LAST_SNAP_MS,
@@ -35,10 +34,13 @@ export function inkColour(): string {
 /** The twist runs this long before its button comes: the fall, the silence, each line and a beat after the last. */
 export const TWIST_MS = TWIST_FALL_MS + TWIST_SILENCE_MS + copy.twist.length * TWIST_LINE_MS;
 
-/** Opens the game with the test hooks on: time stands still until `advance` moves it. */
+/**
+ * Opens the game with the test hooks on: time stands still until `advance` moves it. It returns once the picker takes
+ * actions, which it does a render after the hooks appear; a `dispatch` before that goes nowhere.
+ */
 export async function openGame(page: Page, path = '/'): Promise<void> {
     await page.goto(`${path}${path.includes('?') ? '&' : '?'}test=1`);
-    await page.waitForFunction(() => window.__game !== undefined);
+    await page.waitForFunction(() => window.__game?.ready === true);
 }
 
 /** Waits for the CSS animations on `locator`'s element to finish, so the box a test reads is where the element stays. */
@@ -164,9 +166,6 @@ export const coveredPoints = (page: Page, viewportHeight: number) =>
         return strays;
     }, viewportHeight);
 
-const damage = (move: PlayerMove, defender: TypeId) =>
-    move.power === 0 ? 0 : (move.power + BASE_POWER) * effectiveness(move.type, defender);
-
 /**
  * Plays like a visitor, through the screen's own buttons, until the session reaches `phase`. A "best" player takes the
  * move that hits hardest, a "worst" player the one that hits least and costs most urge.
@@ -201,10 +200,7 @@ export async function playUntilState(
                     await advance(page, 600);
                     break;
                 }
-                const sign = player === 'best' ? -1 : 1;
-                const move = [...state.moves].sort(
-                    (a, b) => sign * (damage(a, state.enemy!.type) - damage(b, state.enemy!.type)) || b.urge - a.urge,
-                )[0]!;
+                const move = pickMove(state.moves, state.enemy!.type, player);
                 await controls.locator('button.chip').nth(state.moves.indexOf(move)).click();
                 break;
             }

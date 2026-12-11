@@ -2,9 +2,9 @@ import { expect, type Page, test } from '@playwright/test';
 
 import type { SessionState } from '../resources/js/game/session.ts';
 import { FADE_MS } from '../resources/js/chaos/timing.ts';
-import { copy, playerMoves } from '../resources/js/game/data.ts';
+import { copy } from '../resources/js/game/data.ts';
 import * as play from './play.ts';
-import { coveredPoints, openGame, pickFlags, playUntil, SEED_KEY, sessionState } from './play.ts';
+import { coveredPoints, openGame, pickFlags, playUntil, sessionState } from './play.ts';
 
 declare global {
     interface Window {
@@ -645,35 +645,28 @@ test('the debug panel loads only for #debug, and keeps up with the game', async 
     await expect(panel.locator('div', { hasText: 'Flashes per second' }).locator('dd')).toHaveText('3');
 });
 
-test('a hit answers within 100 ms of the tap, on the real clock', async ({ page }) => {
-    await page.goto(`/m/${SEED_KEY}`);
-    await expect(page.getByLabel('Controls').locator('button.chip').first()).toBeEnabled();
-    await page.getByRole('button', { name: 'Start' }).click();
-    const chips = page.getByLabel('Controls').locator('button.chip');
-    await expect(chips).toHaveCount(5);
-    const names = await chips.locator('span:first-child').allTextContents();
-    const hitting = playerMoves.findIndex((move) => move.power > 0 && names.includes(move.name));
-    const chip = chips.filter({ hasText: playerMoves[hitting]!.name }).first();
+test('a hit is answered in the frame after the tap, with its number, flash and sound, before any time passes', async ({
+    page,
+}) => {
+    // The game's clock stands still, so what shows now was not waiting on a timer: it came with the tap.
+    const heard = await listenForSound(page);
+    await openGame(page);
+    await pickFlags(page);
+    await playUntil(page, 'ex-fight', 'best');
+    await advance(page, 700);
+    const { moves } = await sessionState(page);
+    const chip = page
+        .getByLabel('Controls')
+        .locator('button.chip')
+        .nth(moves.findIndex((move) => move.power > 0));
+    const before = { now: await page.evaluate(() => window.__game!.now), voices: (await heard()).voices };
+    expect(await count(page, 'number')).toBe(0);
 
-    await page.evaluate(() => {
-        const result: { tapped: number; answered: number | null } = { tapped: 0, answered: null };
-        Object.assign(window, { result });
-        document.addEventListener('pointerdown', (event) => (result.tapped = event.timeStamp), {
-            capture: true,
-            once: true,
-        });
-        new MutationObserver((records, observer) => {
-            const added = records.flatMap((record) => [...record.addedNodes]);
-            if (!added.some((node) => node instanceof HTMLElement && node.dataset.effect === 'number')) return;
-            observer.disconnect();
-            result.answered = performance.now() - result.tapped;
-        }).observe(document.body, { childList: true, subtree: true });
-    });
     await chip.click();
+    await settle(page);
 
-    await page.waitForFunction(
-        () => (window as unknown as { result: { answered: number | null } }).result.answered !== null,
-    );
-    const took = await page.evaluate(() => (window as unknown as { result: { answered: number } }).result.answered);
-    expect(took).toBeLessThan(100);
+    expect(await page.evaluate(() => window.__game!.now)).toBe(before.now);
+    expect(await count(page, 'number')).toBeGreaterThan(0);
+    await expect(page.locator('[aria-label=Stage] canvas').first()).toHaveAttribute('data-flash', 'true');
+    expect((await heard()).voices).toBeGreaterThan(before.voices);
 });

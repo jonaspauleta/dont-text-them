@@ -1,17 +1,12 @@
 import { describe, expect, it } from 'vite-plus/test';
 
 import { allSeedKeys, parseSeedKey } from '../sprite/seed.ts';
-import { BASE_POWER } from './battle.ts';
-import { effectiveness } from './chart.ts';
 import { type PlayerMove, type TypeId, types } from './data.ts';
 import { type Action, initialSession, type SessionState, step } from './session.ts';
+import { damage } from './test-helpers.ts';
 
 /** No session needs more actions than this: a fight that runs on is a rule that broke, and must not hang the suite. */
 const MOST_ACTIONS = 400;
-
-/** Expected damage before the roll: what a player who reads the chart would rank moves by. */
-const damage = (move: PlayerMove, defender: TypeId) =>
-    move.power === 0 ? 0 : (move.power + BASE_POWER) * effectiveness(move.type, defender);
 
 /** Ties go to the move that adds least to the urge, so each player is as good or as bad as it can be. */
 const cost = (move: PlayerMove) => move.urge + (move.selfDamage ?? 0);

@@ -1,8 +1,7 @@
 import { describe, expect, it } from 'vite-plus/test';
 
-import { copy, type PlayerMove } from '../game/data.ts';
-import { effectiveness } from '../game/chart.ts';
-import { BASE_POWER } from '../game/battle.ts';
+import { copy } from '../game/data.ts';
+import { pickMove } from '../game/test-helpers.ts';
 import { COOKIE_TAPS, COUNTDOWN_MS } from '../game/session.ts';
 import { parseSeedKey } from '../sprite/seed.ts';
 import { manualClock } from './manual-clock.ts';
@@ -21,9 +20,6 @@ function open(picks: readonly string[] = FLAG_IDS) {
     return { clock, store };
 }
 
-const damage = (move: PlayerMove, defender: string) =>
-    move.power === 0 ? 0 : (move.power + BASE_POWER) * effectiveness(move.type, defender as never);
-
 /** Plays like a person: reads the offered moves and answers every wait with the time it takes. */
 function playTo(store: GameStore, clock: ReturnType<typeof manualClock>, phase: string, pick: 'best' | 'worst') {
     for (let guard = 0; guard < 400 && store.view().session.phase !== phase; guard++) {
@@ -35,12 +31,7 @@ function playTo(store: GameStore, clock: ReturnType<typeof manualClock>, phase: 
                     clock.advance(ENEMY_PAUSE_MS);
                     break;
                 }
-                const sign = pick === 'best' ? -1 : 1;
-                const [move] = [...session.moves].sort(
-                    (a, b) =>
-                        sign * (damage(a, session.enemy!.type) - damage(b, session.enemy!.type)) || b.urge - a.urge,
-                );
-                store.dispatch({ type: 'move', moveId: move!.id });
+                store.dispatch({ type: 'move', moveId: pickMove(session.moves, session.enemy!.type, pick).id });
                 break;
             }
             case 'cookie-boss':

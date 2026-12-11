@@ -13,8 +13,8 @@ import type { GameStore } from './store.ts';
  */
 export interface TestHooks {
     readonly state: SessionState;
-    /** Every log line so far. */
-    readonly log: readonly string[];
+    /** The picker or the fight has taken over `dispatch`: before this, an action goes nowhere. */
+    readonly ready: boolean;
     readonly dispatch: (action: Action) => void;
     /** Moves the game's clock forward, running every timer that falls due. */
     readonly advance: (ms: number) => void;
@@ -52,7 +52,7 @@ export function openTestSetup(): Setup {
     const clock = manualClock();
     const random = new Prng(1);
     let picked: readonly string[] = [];
-    let act: (action: Action) => void = () => {};
+    let act: ((action: Action) => void) | null = null;
     let store: GameStore | null = null;
     let effects: ((events: readonly EffectEvent[]) => void) | null = null;
     const governor = createGovernor(clock.now);
@@ -61,10 +61,10 @@ export function openTestSetup(): Setup {
         get state() {
             return store?.view().session ?? pickerState(picked);
         },
-        get log() {
-            return store?.view().log ?? [];
+        get ready() {
+            return store !== null || act !== null;
         },
-        dispatch: (action) => (store?.dispatch ?? act)(action),
+        dispatch: (action) => (store?.dispatch ?? act)?.(action),
         advance: clock.advance,
         fire: (count) =>
             effects?.(Array.from({ length: count }, () => ({ kind: 'damage', amount: 120, effectiveness: 2 }))),

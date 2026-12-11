@@ -67,8 +67,11 @@ test.describe('at 02:30 in +5:30', () => {
         await page.getByRole('button', { name: 'Fight U UP?' }).click();
         await expect(page.getByRole('progressbar', { name: 'U UP? HP' })).toHaveAttribute('aria-valuenow', '2400');
         await expect(page.getByTestId('echo-label')).toHaveText('3 awake, 41 echoes from last night.');
-        await page.getByRole('button', { name: 'Hit' }).click();
-        await page.getByRole('button', { name: 'Hit' }).click();
+        // Both taps in one task, so they are one batch however slow the machine is.
+        await page.getByRole('button', { name: 'Hit' }).evaluate((hit: HTMLButtonElement) => {
+            hit.click();
+            hit.click();
+        });
 
         await expect.poll(() => hits).toEqual(['/api/live/uup/330/hits 2']);
         await expect(page.getByRole('progressbar', { name: 'U UP? HP' })).toHaveAttribute('aria-valuenow', '2390');
