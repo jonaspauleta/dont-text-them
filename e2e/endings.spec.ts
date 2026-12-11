@@ -20,6 +20,7 @@ import {
     atRest,
     changedPixels,
     FLAG_LABELS,
+    inkColour,
     landLastPart,
     pixelsShowing,
     openGame,
@@ -361,6 +362,8 @@ test.describe("a friend's ex", () => {
         const link = page.getByRole('textbox', { name: "Link to your friend's ex" });
         // The address the application is configured with, not the one this browser happens to be on.
         await expect(link).toHaveValue(`https://donttextthem.lol/m/${SEED_KEY}?from=friend`);
+        // Once the selection goes, the text is what is read: ink on the paper field, not paper on paper.
+        await expect(link).toHaveCSS('color', inkColour());
         await expect(page).toHaveURL('/?test=1');
         expect((await sessionState(page)).phase).toBe('picking');
 

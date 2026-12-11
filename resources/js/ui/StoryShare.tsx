@@ -2,10 +2,12 @@ import { useEffect, useState } from 'react';
 
 import { monsterName } from '../sprite/name.ts';
 import { monsterLink } from './address.ts';
+import { LinkField, useCopyLink } from './CopyLink.tsx';
+import { InAppHint } from './InAppHint.tsx';
 import { isInAppBrowser } from './in-app-browser.ts';
 import { loseVerdict, winVerdict } from './lines.ts';
 import { playedTime } from './played.ts';
-import { sharePayload, shareStory, storyPath } from './share.ts';
+import { canShareFiles, sharePayload, shareStory, storyLink, storyPath } from './share.ts';
 import { useStory } from './use-story.ts';
 import { cleanName, useVisitorName } from './visitor.ts';
 
@@ -18,41 +20,30 @@ interface Props {
     siteUrl: string;
 }
 
-/** Selects the link, so a browser that will not copy it leaves it ready for a long press. */
-function selectLink(field: HTMLInputElement | null): void {
-    field?.focus();
-    field?.select();
-}
-
 /**
  * The story image as an ordinary picture, so a long press saves it, with the ways to send it on: the share sheet where the
  * browser has one, and the link to copy (shown to select where the browser will not copy it). A visitor who gave a
  * name can put it on the picture (drawn in their browser, never sent), and what is shared waits for that picture. If it
- * cannot be drawn, the tick comes off and the plain picture is what is shown and shared. Inside another app's browser, which cannot do much of this, the way out is to open the site in a real one.
+ * cannot be drawn, the tick comes off and the plain picture is what is shown and shared. Inside another app's browser, which cannot do much of this, the way out is to open the picture itself in a real one.
  */
 export function StoryShare({ seedKey, won, playedMs, siteUrl }: Props) {
     const { name: monster } = monsterName(seedKey);
     const owner = cleanName(useVisitorName());
     const [withName, setWithName] = useState(false);
-    const story = useStory(storyPath(seedKey, won, playedMs), withName && owner !== '' ? owner : null);
+    const story = useStory(
+        storyPath(seedKey, won, playedMs),
+        withName && owner !== '' ? owner : null,
+        canShareFiles(navigator),
+    );
     // The story is the server's. Offline the ending is complete without it, so it leaves no broken image behind.
     const [failed, setFailed] = useState(false);
-    const [copied, setCopied] = useState<'copied' | 'failed' | null>(null);
     useEffect(() => {
         if (story.failed) setWithName(false);
     }, [story.failed]);
     const link = monsterLink(siteUrl, seedKey);
+    const { state: copied, copy, field } = useCopyLink(link);
     const verdict = won ? winVerdict(seedKey, monster, playedTime(playedMs)) : loseVerdict(seedKey, monster);
     const payload = sharePayload(navigator, story.file, verdict, link);
-
-    const copy = async () => {
-        try {
-            await navigator.clipboard.writeText(link);
-            setCopied('copied');
-        } catch {
-            setCopied('failed');
-        }
-    };
 
     return (
         <section aria-label="Share" className="flex w-full flex-col items-center gap-3">
@@ -91,29 +82,13 @@ export function StoryShare({ seedKey, won, playedMs, siteUrl }: Props) {
                         Share
                     </button>
                 )}
-                <button
-                    type="button"
-                    className="chip flex-1 items-center text-center text-base"
-                    onClick={() => void copy()}
-                >
+                <button type="button" className="chip flex-1 items-center text-center text-base" onClick={copy}>
                     {copied === 'copied' ? 'Copied' : copied === 'failed' ? 'Not copied' : 'Copy link'}
                 </button>
             </div>
-            {copied === 'failed' && (
-                <input
-                    ref={selectLink}
-                    readOnly
-                    value={link}
-                    aria-label="Link to this monster"
-                    className="min-h-11 w-full border-2 border-ink bg-paper px-2 text-base text-ink"
-                    onFocus={(event) => event.currentTarget.select()}
-                />
-            )}
+            {copied === 'failed' && <LinkField link={link} label="Link to this monster" field={field} />}
             {isInAppBrowser(navigator.userAgent) && (
-                <div className="flex w-full flex-col gap-1 border-2 border-gold p-2 text-xs" data-testid="in-app-hint">
-                    <p className="m-0 font-bold text-gold">Open in your browser</p>
-                    <p className="m-0 break-all text-paper select-all">{siteUrl}</p>
-                </div>
+                <InAppHint imageLink={storyLink(siteUrl, seedKey, won, playedMs)} />
             )}
         </section>
     );

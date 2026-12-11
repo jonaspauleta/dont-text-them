@@ -11,9 +11,22 @@ export function storyPath(seedKey: string, won: boolean, playedMs: number): stri
     return `/story/${seedKey}/win.png${seconds === null ? '' : `?t=${seconds}`}`;
 }
 
+/** The address of the story image of an ending on the site at `siteUrl`, which opens the picture itself. */
+export function storyLink(siteUrl: string, seedKey: string, won: boolean, playedMs: number): string {
+    return `${siteUrl.replace(/\/+$/, '')}${storyPath(seedKey, won, playedMs)}`;
+}
+
 /** What a browser can say about the payloads it shares: the `canShare` of `navigator`, if it has one. */
 interface Sharer {
     canShare?: (data?: ShareData) => boolean;
+}
+
+/** Whether the browser's share sheet takes the story as a file, so the page needs the picture as one before the tap. */
+export function canShareFiles(sharer: Sharer): boolean {
+    return (
+        typeof sharer.canShare === 'function' &&
+        sharer.canShare({ files: [new File([], 'story.png', { type: 'image/png' })] })
+    );
 }
 
 /**

@@ -1,3 +1,5 @@
+import { readFileSync } from 'node:fs';
+
 import type { Locator, Page } from '@playwright/test';
 
 import { BASE_POWER } from '../resources/js/game/battle.ts';
@@ -21,6 +23,14 @@ export const FLAG_LABELS = [
     'Calls it a "situationship"',
 ];
 export const SEED_KEY = 'hot-and-cold.love-bombing.situationship';
+
+/** The theme's ink as the browser reports a computed colour. */
+export function inkColour(): string {
+    const hex = /--color-ink: #([0-9a-f]{6});/.exec(readFileSync('resources/css/theme.css', 'utf8'))![1]!;
+    const [r, g, b] = [0, 2, 4].map((at) => Number.parseInt(hex.slice(at, at + 2), 16));
+
+    return `rgb(${r}, ${g}, ${b})`;
+}
 
 /** The twist runs this long before its button comes: the fall, the silence, each line and a beat after the last. */
 export const TWIST_MS = TWIST_FALL_MS + TWIST_SILENCE_MS + copy.twist.length * TWIST_LINE_MS;

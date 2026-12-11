@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vite-plus/test';
 import { copy } from '../game/data.ts';
 import { monsterLink } from './address.ts';
 import { loseVerdict } from './lines.ts';
-import { sharePayload, storyPath } from './share.ts';
+import { canShareFiles, sharePayload, storyLink, storyPath } from './share.ts';
 
 const KEY = 'healing-podcast.love-bombing.situationship';
 
@@ -20,6 +20,37 @@ describe('storyPath', () => {
 
     it('asks for the story of a loss without one, so every play of the monster shares one image', () => {
         expect(storyPath(KEY, false, 65_000)).toBe(`/story/${KEY}/lose.png`);
+    });
+});
+
+describe('storyLink', () => {
+    it('is the story image on the site, with or without a closing slash on the site', () => {
+        expect(storyLink('https://donttextthem.lol', KEY, true, 65_000)).toBe(
+            `https://donttextthem.lol/story/${KEY}/win.png?t=65`,
+        );
+        expect(storyLink('https://donttextthem.lol/', KEY, false, 65_000)).toBe(
+            `https://donttextthem.lol/story/${KEY}/lose.png`,
+        );
+    });
+});
+
+describe('canShareFiles', () => {
+    it('is true when the browser takes a PNG in a share', () => {
+        let asked: ShareData | undefined;
+        const sharer = {
+            canShare: (data?: ShareData) => {
+                asked = data;
+                return true;
+            },
+        };
+
+        expect(canShareFiles(sharer)).toBe(true);
+        expect(asked?.files?.[0]).toMatchObject({ name: 'story.png', type: 'image/png' });
+    });
+
+    it('is false when the browser takes no files, or cannot share at all', () => {
+        expect(canShareFiles({ canShare: (data?: ShareData) => data?.files === undefined })).toBe(false);
+        expect(canShareFiles({})).toBe(false);
     });
 });
 

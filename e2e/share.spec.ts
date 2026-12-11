@@ -5,7 +5,7 @@ import { expect, type Page, test } from '@playwright/test';
 import { monsterName } from '../resources/js/sprite/name.ts';
 import { playedTime } from '../resources/js/ui/played.ts';
 import { REVEAL_HOLD_MS } from '../resources/js/ui/timing.ts';
-import { advance, landLastPart, openGame, pickFlags, playUntil, SEED_KEY } from './play.ts';
+import { advance, inkColour, landLastPart, openGame, pickFlags, playUntil, SEED_KEY } from './play.ts';
 
 const copy = JSON.parse(readFileSync('resources/data/copy.json', 'utf8'));
 
@@ -14,14 +14,6 @@ const SITE = 'https://donttextthem.lol';
 
 const INSTAGRAM =
     'Mozilla/5.0 (iPhone; CPU iPhone OS 17_4 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/21E219 Instagram 345.0.2.5.108 (iPhone14,5; iOS 17_4; en_US; en-US; scale=3.00; 1170x2532; 6)';
-
-/** The theme's ink as the browser reports a computed colour. */
-function inkColour(): string {
-    const hex = /--color-ink: #([0-9a-f]{6});/.exec(readFileSync('resources/css/theme.css', 'utf8'))![1]!;
-    const [r, g, b] = [0, 2, 4].map((at) => Number.parseInt(hex.slice(at, at + 2), 16));
-
-    return `rgb(${r}, ${g}, ${b})`;
-}
 
 const story = (page: Page) => page.getByRole('img', { name: /story image/i });
 
@@ -39,6 +31,8 @@ async function finish(page: Page, outcome: 'win' | 'lose', name?: string): Promi
     }
     await playUntil(page, outcome === 'win' ? 'result-win' : 'result-lose', outcome === 'win' ? 'best' : 'worst');
     await expect(story(page)).toBeVisible();
+    // A browser that shares files shows the picture from the one copy it fetched, so it is blank until that is here.
+    await expect.poll(() => story(page).evaluate((image: HTMLImageElement) => image.naturalWidth)).toBeGreaterThan(0);
 }
 
 /** A browser whose share sheet takes anything, and remembers what it was handed. */
@@ -77,6 +71,15 @@ const verdicts = (outcome: 'win' | 'lose', time: string): string[] => {
 };
 
 test.describe('the story image', () => {
+    test('is asked for once by a browser that shares no files', async ({ page }) => {
+        const asked: string[] = [];
+        page.on('request', (request) => request.url().includes('/story/') && asked.push(request.url()));
+        await finish(page, 'win');
+        await expect.poll(() => story(page).evaluate((image: HTMLImageElement) => image.complete)).toBe(true);
+
+        expect(asked).toHaveLength(1);
+    });
+
     test('a win shows it as an ordinary picture, loaded from the server, with a way to save it and a link to copy', async ({
         page,
         context,
@@ -127,7 +130,60 @@ test.describe('the story image', () => {
     });
 });
 
+/** Plays to a win without waiting for the story image to show, which a test that holds or blocks it cannot wait for. */
+async function reachWin(page: Page): Promise<void> {
+    await openGame(page);
+    await pickFlags(page);
+    await playUntil(page, 'result-win', 'best');
+}
+
 test.describe('the share button', () => {
+    test('waits for the story file, and one tap then hands it over', async ({ page }) => {
+        let release!: () => void;
+        const held = new Promise<void>((resolve) => (release = resolve));
+        await page.route('**/story/**', async (route) => {
+            await held;
+            await route.continue();
+        });
+        await stubShare(page);
+        await reachWin(page);
+        const share = page.getByRole('button', { name: 'Share', exact: true });
+
+        await expect(share).toBeDisabled();
+        release();
+        await expect(share).toBeEnabled();
+        await share.click();
+
+        const shared = await page.evaluate(() => window.__shared);
+        expect(shared).toHaveLength(1);
+        expect(shared[0]!.files).toHaveLength(1);
+    });
+
+    test('shares the words and the address when the story file cannot be fetched', async ({ page }) => {
+        await page.route('**/story/**', (route) => route.abort());
+        await stubShare(page);
+        await reachWin(page);
+        const share = page.getByRole('button', { name: 'Share', exact: true });
+
+        await expect(share).toBeEnabled();
+        await share.click();
+
+        const [shared] = await page.evaluate(() => window.__shared);
+        expect(shared!.files).toEqual([]);
+        expect(shared!.url).toBe(`${SITE}/m/${SEED_KEY}`);
+    });
+
+    test('asks for the story image once, whether or not the browser shares files', async ({ page }) => {
+        const asked: string[] = [];
+        page.on('request', (request) => request.url().includes('/story/') && asked.push(request.url()));
+        await stubShare(page);
+        await finish(page, 'win');
+        await expect(page.getByRole('button', { name: 'Share', exact: true })).toBeEnabled();
+        await expect.poll(() => story(page).evaluate((image: HTMLImageElement) => image.complete)).toBe(true);
+
+        expect(asked).toHaveLength(1);
+    });
+
     test('is not there in a browser that cannot share', async ({ page }) => {
         await page.addInitScript(() =>
             Object.defineProperty(navigator, 'canShare', { value: undefined, configurable: true }),
@@ -223,7 +279,8 @@ test.describe('the name on the story', () => {
         expect(await goldInTheNameSpot(page)).toBe(0);
 
         await page.getByLabel('Put the name on it').check();
-        await expect(story(page)).toHaveAttribute('src', /^blob:/);
+        // A browser that shares files shows the story from a copy it holds, so the drawn one is the next picture.
+        await expect(story(page)).not.toHaveAttribute('src', plain);
         await expect
             .poll(() => story(page).evaluate((image: HTMLImageElement) => [image.naturalWidth, image.naturalHeight]))
             .toEqual([1080, 1920]);
@@ -283,6 +340,7 @@ test.describe('the name on the story', () => {
         });
         await stubShare(page);
         await finish(page, 'win', NAME);
+        const plain = await story(page).getAttribute('src');
         const share = page.getByRole('button', { name: 'Share', exact: true });
         await expect(share).toBeEnabled();
 
@@ -296,7 +354,7 @@ test.describe('the name on the story', () => {
                 await page.evaluate(() => window.__release());
                 return story(page).getAttribute('src');
             })
-            .toMatch(/^blob:/);
+            .not.toBe(plain);
         await expect(share).toBeEnabled();
         const shownSize = await story(page).evaluate(
             async (image: HTMLImageElement) => (await (await fetch(image.src)).blob()).size,
@@ -330,12 +388,25 @@ test.describe('the name on the story', () => {
 test.describe('an in-app browser', () => {
     test.use({ userAgent: INSTAGRAM });
 
-    test('is told to open the site in a real one, with the plain address', async ({ page }) => {
+    test('is told to open the picture in a real one, with its own address to copy', async ({ page, context }) => {
+        await context.grantPermissions(['clipboard-read', 'clipboard-write']);
         await finish(page, 'win');
 
         const hint = page.getByTestId('in-app-hint');
         await expect(hint).toContainText('Open in your browser');
-        await expect(hint).toContainText(SITE);
+        const address = hint.getByLabel('Link to the story image');
+        await expect(address).toHaveValue(new RegExp(`^${SITE}/story/${SEED_KEY}/win\\.png\\?t=\\d+$`));
+        await expect(address).toHaveCSS('color', inkColour());
+
+        await hint.getByRole('button', { name: 'Copy image link' }).click();
+        await expect(hint.getByRole('button', { name: 'Copied' })).toBeVisible();
+        expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(await address.inputValue());
+    });
+
+    test('is not sent to the home page, which would start another game', async ({ page }) => {
+        await finish(page, 'lose');
+
+        await expect(page.getByLabel('Link to the story image')).toHaveValue(`${SITE}/story/${SEED_KEY}/lose.png`);
     });
 });
 
