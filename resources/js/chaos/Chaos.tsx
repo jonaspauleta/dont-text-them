@@ -1,4 +1,4 @@
-import { lazy, type RefObject, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { type RefObject, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 
 import type { StageHandle } from '../ui/MonsterStage.tsx';
 import type { Setup } from '../ui/setup.ts';
@@ -7,18 +7,16 @@ import { Hud } from './Hud.tsx';
 import { ParticleCanvas } from './ParticleCanvas.tsx';
 import { Popup } from './Popup.tsx';
 import type { EffectEvent } from './events.ts';
-import { useItems } from './items.ts';
+import { layerOf, useItems } from './items.ts';
 import { layersFor } from './levels.ts';
 import { createParticles } from './particles.ts';
 import { useCalm, useMuted } from './preferences.ts';
 import { levelUp, react, type Stagehands } from './reactions.ts';
-import { sound } from './sound.ts';
+import { type Sfx, sound } from './sound.ts';
 import { emptyTally, tally } from './tally.ts';
+import { useDebugPanel } from './use-debug-panel.ts';
 import { buzz } from './vibrate.ts';
 import './chaos.css';
-
-// A chunk of its own: nobody downloads the debug panel unless the address asks for it.
-const DebugPanel = lazy(() => import('./DebugPanel.tsx'));
 
 export interface ChaosProps {
     setup: Setup;
@@ -44,14 +42,22 @@ export function Chaos({ setup, level, version, events, seedKey, stage }: ChaosPr
     const muted = useMuted();
     const layers = layersFor(level);
     const root = useRef<HTMLDivElement>(null);
-    const { shown, show, clear } = useItems(clock);
+    const { shown, show, release, clear } = useItems(clock);
     const particles = useMemo(() => createParticles(governor, random, clock.now), [governor, random, clock]);
     const [totals, setTotals] = useState(emptyTally);
     const running = useRef(emptyTally);
-    const [debug] = useState(() => window.location.hash === '#debug');
+    const Debug = useDebugPanel();
 
     const latest = useRef({ level, calm, seedKey });
     latest.current = { level, calm, seedKey };
+
+    // Sound is an effect like the rest: it starts when the governor says so.
+    const play = useCallback(
+        (sfx: Sfx) => {
+            if (governor.allow('sound')) sound.play(sfx);
+        },
+        [governor],
+    );
 
     const hands = useCallback(
         (): Stagehands => ({
@@ -65,13 +71,13 @@ export function Chaos({ setup, level, version, events, seedKey, stage }: ChaosPr
             height: root.current?.clientHeight ?? 0,
             burst: particles.burst,
             show,
-            play: sound.play,
+            play,
             vibrate: buzz,
         }),
-        [governor, random, stage, particles, show],
+        [governor, random, stage, particles, show, play],
     );
 
-    const play = useCallback(
+    const answer = useCallback(
         (incoming: readonly EffectEvent[]) => {
             if (latest.current.level === 0) return;
             const now = hands();
@@ -90,21 +96,37 @@ export function Chaos({ setup, level, version, events, seedKey, stage }: ChaosPr
     useEffect(() => {
         if (seen.current === version) return;
         seen.current = version;
-        play(events);
-    }, [version, events, play]);
+        answer(events);
+    }, [version, events, answer]);
 
     const before = useRef(level);
     useEffect(() => {
         const rose = level > before.current;
+        const fell = level < before.current;
         before.current = level;
         if (rose) levelUp(level, hands());
+        if (fell) {
+            // What a layer made fades with the layer, so nothing outlives the level that switched it on.
+            const on = layersFor(level);
+            release((item) => {
+                const layer = layerOf(item);
+
+                return layer === null || on[layer];
+            });
+            particles.fade((kind) => on[kind]);
+        }
         if (level === 0) {
             // The countdown: the sound stops and what is left on the stage goes.
             sound.cut();
             particles.clear();
             clear();
         }
-    }, [level, hands, particles, clear]);
+    }, [level, hands, particles, release, clear]);
+
+    // CALM turned on, by the visitor or by the device: what is already flying stops where it is.
+    useEffect(() => {
+        if (calm) particles.settle();
+    }, [calm, particles]);
 
     useEffect(() => {
         sound.listen();
@@ -113,24 +135,20 @@ export function Chaos({ setup, level, version, events, seedKey, stage }: ChaosPr
         if (muted) sound.cut();
     }, [muted]);
     useEffect(() => {
-        bridge?.effects(play);
+        bridge?.effects(answer);
 
         return () => bridge?.effects(null);
-    }, [bridge, play]);
+    }, [bridge, answer]);
 
     return (
         <div ref={root} className="fx-root" aria-hidden="true" data-calm={calm || undefined}>
             <ParticleCanvas particles={particles} governor={governor} />
             <Hud layers={layers} totals={totals} clock={clock} seedKey={seedKey} />
-            <Feed layers={layers} clock={clock} calm={calm} seedKey={seedKey} />
+            <Feed layers={layers} clock={clock} governor={governor} play={play} calm={calm} seedKey={seedKey} />
             {shown.map((item) => (
                 <Popup key={item.id} item={item} />
             ))}
-            {debug && (
-                <Suspense fallback={null}>
-                    <DebugPanel governor={governor} level={level} />
-                </Suspense>
-            )}
+            {Debug && <Debug governor={governor} level={level} />}
         </div>
     );
 }

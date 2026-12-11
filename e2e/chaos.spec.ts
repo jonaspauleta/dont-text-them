@@ -1,6 +1,7 @@
 import { expect, type Page, test } from '@playwright/test';
 
 import type { SessionState } from '../resources/js/game/session.ts';
+import { FADE_MS } from '../resources/js/chaos/timing.ts';
 import { playerMoves } from '../resources/js/game/data.ts';
 import * as play from './play.ts';
 import { coveredPoints, openGame, pickFlags, playUntil, SEED_KEY, sessionState } from './play.ts';
@@ -96,8 +97,18 @@ test('layers fade out as the level falls through the self rounds, and every effe
     expect(await kinds(page)).toEqual(expect.arrayContaining(['currency', 'second-currency', 'combo']));
     for (const gone of ['ticker', 'notification', 'ad']) expect(await count(page, gone), gone).toBe(0);
 
+    // A slot spin that is still on the stage when its level goes begins to fade at that moment, not when its time is up.
+    await playUntilState(
+        page,
+        (state) => state.chaosLevel === 3 && state.phase === 'self-round' && state.fight!.enemyHp <= 150,
+        'best',
+    );
+    await fire(page, 5);
+    await expect(page.locator('[data-effect=slot]')).not.toHaveAttribute('data-leaving');
     await playUntilState(page, (state) => state.chaosLevel === 1 && state.phase === 'self-round', 'best');
-    // A slot spin that began at level 3 still has its few seconds on the stage.
+    await expect(page.locator('[data-effect=slot]')).toHaveAttribute('data-leaving', 'true');
+    await advance(page, FADE_MS);
+    expect(await count(page, 'slot')).toBe(0);
     await advance(page, 3000);
     for (const gone of ['combo', 'currency', 'second-currency', 'slot']) expect(await count(page, gone), gone).toBe(0);
     await fire(page, 2);
@@ -121,35 +132,108 @@ test('a tap on a flag answers with a coin pop', async ({ page }) => {
     expect((await stats(page)).particles).toBeGreaterThan(0);
 });
 
-test('fifty effects in one second let at most three flashes through', async ({ page }) => {
-    await openGame(page);
-    await pickFlags(page);
-    await playUntil(page, 'ex-fight', 'best');
-    await page.evaluate(() => {
-        const seen = { flashes: 0 };
+/** What the page really shows as a flash: a wash added to the page, and each time the stage's canvas begins to flash. */
+interface Flashes {
+    dom: number;
+    canvas: number;
+}
+const watchFlashes = (page: Page) =>
+    page.evaluate(() => {
+        const seen: Flashes = { dom: 0, canvas: 0 };
         Object.assign(window, { seen });
         new MutationObserver((records) => {
             for (const added of records.flatMap((record) => [...record.addedNodes])) {
-                if (added instanceof HTMLElement && added.dataset.effect === 'flash') seen.flashes++;
+                if (added instanceof HTMLElement && added.dataset.effect === 'flash') seen.dom++;
             }
         }).observe(document.body, { childList: true, subtree: true });
+        new MutationObserver((records) => {
+            for (const record of records) if (record.oldValue !== 'true') seen.canvas++;
+        }).observe(document.querySelector('canvas[data-flash]')!, {
+            attributes: true,
+            attributeFilter: ['data-flash'],
+            attributeOldValue: true,
+        });
     });
+const flashesShown = (page: Page) => page.evaluate(() => (window as unknown as { seen: Flashes }).seen);
 
-    const reported: number[] = [];
-    for (let batch = 0; batch < 5; batch++) {
-        await fire(page, 10);
-        reported.push((await stats(page)).flashes);
-        await advance(page, 190);
+/** `times` hits, `ms` of the game's time apart. */
+const hitEvery = async (page: Page, ms: number, times: number) => {
+    for (let hit = 0; hit < times; hit++) {
+        if (hit > 0) await advance(page, ms);
+        await fire(page, 1);
     }
+};
 
-    expect(Math.max(...reported)).toBe(3);
-    expect(await page.evaluate(() => (window as unknown as { seen: { flashes: number } }).seen.flashes)).toBe(3);
+test('fifty effects in one second show at most three flashes, on the canvas and in the page together', async ({
+    page,
+}) => {
+    await openGame(page);
+    await pickFlags(page);
+    await playUntil(page, 'ex-fight', 'best');
+    await watchFlashes(page);
+
+    await hitEvery(page, 20, 50);
+
+    const { dom, canvas } = await flashesShown(page);
+    expect((await stats(page)).flashes).toBe(3);
+    expect(dom + canvas).toBeGreaterThan(0);
+    expect(dom + canvas).toBeLessThanOrEqual(3);
 
     // A second later the budget is back.
     await advance(page, 1000);
-    await fire(page, 50);
+    await hitEvery(page, 20, 50);
+    const later = await flashesShown(page);
     expect((await stats(page)).flashes).toBe(3);
-    expect(await page.evaluate(() => (window as unknown as { seen: { flashes: number } }).seen.flashes)).toBe(6);
+    expect(later.dom + later.canvas).toBeLessThanOrEqual(6);
+    expect(later.dom + later.canvas).toBeGreaterThan(dom + canvas);
+});
+
+test('every flash the governor grants is one flash on the screen', async ({ page }) => {
+    await openGame(page);
+    await pickFlags(page);
+    await playUntil(page, 'ex-fight', 'best');
+    await watchFlashes(page);
+
+    // Hits 300 ms apart: the first three are granted, the fourth is inside their second, the fifth is not.
+    await hitEvery(page, 300, 5);
+
+    expect(await flashesShown(page)).toEqual({ dom: 0, canvas: 4 });
+});
+
+/** Whether any stylesheet on the page has a rule for the debug panel. */
+const hasDebugStyles = (page: Page) =>
+    page.evaluate(() =>
+        [...document.styleSheets].some((sheet) =>
+            [...sheet.cssRules].some((rule) => rule.cssText.includes('fx-debug')),
+        ),
+    );
+
+test('the debug styles come only with the debug panel', async ({ page }) => {
+    await openGame(page);
+    await pickFlags(page);
+    await playUntil(page, 'ex-fight', 'best');
+    await fire(page, 2);
+    expect(await hasDebugStyles(page)).toBe(false);
+
+    await page.goto('/?test=1#debug');
+    await page.waitForFunction(() => window.__game !== undefined);
+    await expect(page.getByLabel('Debug')).toBeVisible();
+    expect(await hasDebugStyles(page)).toBe(true);
+});
+
+test('a debug panel that will not load costs the game nothing', async ({ page }) => {
+    const errors: Error[] = [];
+    page.on('pageerror', (error) => errors.push(error));
+    await page.route(/DebugPanel/, (route) => route.abort());
+    await page.goto('/?test=1#debug');
+    await page.waitForFunction(() => window.__game !== undefined);
+    await pickFlags(page);
+    await playUntil(page, 'ex-fight', 'best');
+    await fire(page, 2);
+
+    await expect(page.getByLabel('Debug')).toHaveCount(0);
+    expect(await count(page, 'number')).toBeGreaterThan(0);
+    expect(errors).toEqual([]);
 });
 
 /** What the page's animations are doing, as the browser computes it. */
@@ -211,19 +295,102 @@ test('a device that asks for reduced motion starts the game calm', async ({ page
     expect(await count(page, 'number')).toBeGreaterThan(0);
 });
 
+/** The box the particles cover on their canvas, in canvas pixels, or null when none is in the air. */
+const particleBox = (page: Page) =>
+    page.evaluate(() => {
+        const canvas = document.querySelector<HTMLCanvasElement>('canvas[data-effect=particles]')!;
+        const { data, width, height } = canvas.getContext('2d')!.getImageData(0, 0, canvas.width, canvas.height);
+        let box: { left: number; top: number; right: number; bottom: number } | null = null;
+        for (let y = 0; y < height; y++) {
+            for (let x = 0; x < width; x++) {
+                if (data[(y * width + x) * 4 + 3] === 0) continue;
+                box = box
+                    ? {
+                          left: Math.min(box.left, x),
+                          top: Math.min(box.top, y),
+                          right: Math.max(box.right, x),
+                          bottom: Math.max(box.bottom, y),
+                      }
+                    : { left: x, top: y, right: x, bottom: y };
+            }
+        }
+
+        return box;
+    });
+
+test('what is already in the air stops where it is, and fades, when CALM comes on', async ({ page }) => {
+    await openGame(page);
+    await pickFlags(page);
+    await playUntil(page, 'ex-fight', 'best');
+    await fire(page, 2);
+    await advance(page, 100);
+    const early = await particleBox(page);
+    await advance(page, 100);
+    const flying = await particleBox(page);
+    expect(early).not.toBeNull();
+    expect(flying).not.toEqual(early);
+
+    await page.getByRole('button', { name: 'Calm' }).click();
+    await advance(page, 100);
+    expect(await particleBox(page)).toEqual(flying);
+    await advance(page, 100);
+    expect(await particleBox(page)).toEqual(flying);
+    await advance(page, 400);
+    expect(await particleBox(page)).toBeNull();
+    expect((await stats(page)).particles).toBe(0);
+});
+
+test('the same when the device starts asking for reduced motion in the middle of the game', async ({ page }) => {
+    await openGame(page);
+    await pickFlags(page);
+    await playUntil(page, 'ex-fight', 'best');
+    await fire(page, 2);
+    await advance(page, 200);
+    const flying = await particleBox(page);
+    expect(flying).not.toBeNull();
+
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await expect(page.getByRole('button', { name: 'Calm' })).toHaveAttribute('aria-pressed', 'true');
+    await advance(page, 150);
+    expect(await particleBox(page)).toEqual(flying);
+    await advance(page, 500);
+    expect(await particleBox(page)).toBeNull();
+});
+
+test('each tap on the cookie banner is answered on the stage', async ({ page }) => {
+    await openGame(page);
+    await pickFlags(page);
+    await playUntil(page, 'cookie-boss', 'best');
+    await advance(page, 5000);
+    expect(await count(page, 'number')).toBe(0);
+    expect((await stats(page)).particles).toBe(0);
+
+    for (let taps = 1; taps <= 3; taps++) {
+        await page.getByRole('button', { name: 'Reject all' }).click();
+        await settle(page);
+        await expect(page.locator('[data-effect=number]', { hasText: '-1' })).toHaveCount(taps);
+        expect((await stats(page)).particles).toBeGreaterThan(0);
+    }
+});
+
 /** An audio context that only counts what is played on it, so a test can hear what the page does. */
-async function listenForSound(page: Page) {
-    await page.addInitScript(() => {
-        const audio = { contexts: 0, voices: 0, cuts: 0 };
+async function listenForSound(page: Page, refusals = 0) {
+    await page.addInitScript((refused) => {
+        const audio = { contexts: 0, voices: 0, cuts: 0, refusals: refused };
         Object.assign(window, { audio });
         const param = () => ({ setValueAtTime() {}, exponentialRampToValueAtTime() {} });
         class Counting {
             currentTime = 0;
             destination = {};
+            state = 'suspended';
             constructor() {
                 audio.contexts++;
             }
             resume() {
+                // A browser that is not yet sure of the visitor's tap says no, and a later tap may say yes.
+                if (audio.refusals > 0) return Promise.reject(new Error(`${audio.refusals--} more taps first`));
+                this.state = 'running';
+
                 return Promise.resolve();
             }
             createGain() {
@@ -245,7 +412,7 @@ async function listenForSound(page: Page) {
             }
         }
         Object.assign(window, { AudioContext: Counting });
-    });
+    }, refusals);
 
     return () => page.evaluate(() => (window as unknown as { audio: Record<string, number> }).audio);
 }
@@ -285,6 +452,24 @@ test('sound starts at the first tap, can be muted, and stops at the countdown', 
     expect((await heard()).voices).toBe(atCountdown.voices);
 });
 
+test('a browser that refuses to start the sound at the first tap gets it at the next', async ({ page }) => {
+    const heard = await listenForSound(page, 1);
+    const errors: Error[] = [];
+    page.on('pageerror', (error) => errors.push(error));
+    await openGame(page);
+    const chips = page.getByLabel('Controls').locator('button.chip');
+    await expect(chips.first()).toBeEnabled();
+
+    await chips.first().click();
+    expect(await heard()).toMatchObject({ contexts: 1, voices: 0 });
+
+    await chips.nth(1).click();
+    const second = await heard();
+    expect(second.contexts).toBe(1);
+    expect(second.voices).toBeGreaterThan(0);
+    expect(errors).toEqual([]);
+});
+
 test('the mute and CALM switches stay on the stage, above the panel, on every screen of the game', async ({
     page,
     viewport,
@@ -302,6 +487,23 @@ test('the mute and CALM switches stay on the stage, above the panel, on every sc
         }
     }
     expect((await sessionState(page)).phase).toBe('countdown');
+});
+
+test('at 200% zoom on a small phone the banner leaves the switches and REJECT ALL all within reach', async ({
+    page,
+}) => {
+    await page.setViewportSize({ width: 160, height: 284 });
+    await openGame(page);
+    await pickFlags(page);
+    await playUntil(page, 'cookie-boss', 'best');
+
+    // A click only lands if nothing else is on top of the button at the point it presses.
+    await page.getByRole('button', { name: 'Mute' }).click();
+    await expect(page.getByRole('button', { name: 'Mute' })).toHaveAttribute('aria-pressed', 'true');
+    await page.getByRole('button', { name: 'Calm' }).click();
+    await expect(page.getByRole('button', { name: 'Calm' })).toHaveAttribute('aria-pressed', 'true');
+    await page.getByRole('button', { name: 'Reject all' }).click();
+    expect((await sessionState(page)).cookieBoss.taps).toBe(1);
 });
 
 test('the debug panel loads only for #debug, and keeps up with the game', async ({ page }) => {

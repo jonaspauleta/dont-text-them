@@ -74,6 +74,8 @@ interface Gain {
     connect: (node: unknown) => unknown;
 }
 export interface AudioContextLike {
+    /** Only a context that is `running` makes a sound: a browser starts one suspended until a tap lets it. */
+    readonly state: string;
     readonly currentTime: number;
     readonly destination: unknown;
     createOscillator: () => Voice;
@@ -82,14 +84,17 @@ export interface AudioContextLike {
 }
 
 export interface Sound {
-    /** Starts waiting for the first tap or key press. Nothing makes a sound before one, and asking twice does nothing. */
+    /** Starts waiting for a tap or key press to start the audio. Nothing makes a sound before one, and asking twice does nothing. */
     listen: () => void;
     play: (sfx: Sfx) => void;
     /** Stops every sound that is still playing. */
     cut: () => void;
 }
 
-/** `makeContext` is only called at the first tap, which is when a browser allows sound to start. */
+/**
+ * `makeContext` is only called at the first tap. A touch allows sound to start when it lifts, not when it lands, and a
+ * browser may refuse the first try, so every tap asks again until the context really runs.
+ */
 export function createSound(makeContext: () => AudioContextLike, isMuted: () => boolean, page?: EventTarget): Sound {
     let context: AudioContextLike | null = null;
     let listening = false;
@@ -97,8 +102,15 @@ export function createSound(makeContext: () => AudioContextLike, isMuted: () => 
 
     const start = () => {
         context ??= makeContext();
-        void context.resume();
-        TAPS.forEach((tap) => (page ?? window).removeEventListener(tap, start));
+        const asked = context;
+        asked.resume().then(
+            () => {
+                if (asked.state === 'running') TAPS.forEach((tap) => (page ?? window).removeEventListener(tap, start));
+            },
+            () => {
+                // Not allowed yet: the listeners stay, and the next tap tries again.
+            },
+        );
     };
 
     return {
@@ -108,7 +120,7 @@ export function createSound(makeContext: () => AudioContextLike, isMuted: () => 
             TAPS.forEach((tap) => (page ?? window).addEventListener(tap, start));
         },
         play(sfx) {
-            if (context === null || isMuted()) return;
+            if (context === null || context.state !== 'running' || isMuted()) return;
             const { destination, currentTime } = context;
             for (const note of TONES[sfx] as readonly Note[]) {
                 const begin = currentTime + note.at / 1000;
@@ -135,7 +147,7 @@ export function createSound(makeContext: () => AudioContextLike, isMuted: () => 
     };
 }
 
-const TAPS = ['pointerdown', 'keydown'] as const;
+const TAPS = ['pointerup', 'keydown'] as const;
 
 /** The page's own sound. */
 export const sound = createSound(

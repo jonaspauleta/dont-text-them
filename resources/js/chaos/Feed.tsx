@@ -3,15 +3,19 @@ import { useEffect } from 'react';
 import { copy } from '../game/data.ts';
 import type { Clock } from '../ui/clock.ts';
 import { lineInRun } from '../ui/lines.ts';
+import type { Governor } from './governor.ts';
 import { Layer } from './Layer.tsx';
 import type { Layers } from './levels.ts';
-import { sound } from './sound.ts';
+import type { Sfx } from './sound.ts';
 import { AD_EVERY_MS, NOTICE_EVERY_MS, TICKER_EVERY_MS } from './timing.ts';
 import { useCycle } from './use-layer.ts';
 
 interface Props {
     layers: Layers;
     clock: Clock;
+    governor: Governor;
+    /** Makes a sound, if the governor lets it. */
+    play: (sfx: Sfx) => void;
     calm: boolean;
     seedKey: string;
 }
@@ -19,14 +23,16 @@ interface Props {
 const SEPARATOR = '   +++   ';
 
 /** Level 4's noise: a fake notification, a fake ad and a news ticker. */
-export function Feed({ layers, clock, calm, seedKey }: Props) {
+export function Feed({ layers, clock, governor, play, calm, seedKey }: Props) {
     return (
         <>
             <Layer active={layers.notifications} clock={clock}>
-                {(leaving) => <Notification clock={clock} seedKey={seedKey} leaving={leaving} />}
+                {(leaving) => (
+                    <Notification clock={clock} governor={governor} play={play} seedKey={seedKey} leaving={leaving} />
+                )}
             </Layer>
             <Layer active={layers.ads} clock={clock}>
-                {(leaving) => <Ad clock={clock} seedKey={seedKey} leaving={leaving} />}
+                {(leaving) => <Ad clock={clock} governor={governor} seedKey={seedKey} leaving={leaving} />}
             </Layer>
             <Layer active={layers.ticker} clock={clock}>
                 {(leaving) => <Ticker clock={clock} calm={calm} seedKey={seedKey} leaving={leaving} />}
@@ -41,10 +47,13 @@ interface PartProps {
     leaving: boolean;
 }
 
-/** A new notification every few seconds. Each arrives with a ping. */
-function Notification({ clock, seedKey, leaving }: PartProps) {
-    const count = useCycle(!leaving, clock, NOTICE_EVERY_MS);
-    useEffect(() => sound.play('ping'), [count]);
+/** A new notification every few seconds, if the governor lets it. Each arrives with a ping. */
+function Notification({ clock, governor, play, seedKey, leaving }: PartProps & Pick<Props, 'governor' | 'play'>) {
+    const count = useCycle(!leaving, clock, NOTICE_EVERY_MS, () => governor.allow('notification'));
+    useEffect(() => {
+        if (count >= 0) play('ping');
+    }, [count, play]);
+    if (count < 0) return null;
 
     return (
         <p key={count} data-effect="notification" data-leaving={leaving || undefined} className="fx-notice">
@@ -53,8 +62,9 @@ function Notification({ clock, seedKey, leaving }: PartProps) {
     );
 }
 
-function Ad({ clock, seedKey, leaving }: PartProps) {
-    const count = useCycle(!leaving, clock, AD_EVERY_MS);
+function Ad({ clock, governor, seedKey, leaving }: PartProps & Pick<Props, 'governor'>) {
+    const count = useCycle(!leaving, clock, AD_EVERY_MS, () => governor.allow('ad'));
+    if (count < 0) return null;
 
     return (
         <aside key={count} data-effect="ad" data-leaving={leaving || undefined} className="fx-ad">
@@ -66,7 +76,7 @@ function Ad({ clock, seedKey, leaving }: PartProps) {
 
 /** The ticker crawls across the stage's foot. In calm mode it shows one line at a time instead. */
 function Ticker({ clock, calm, seedKey, leaving }: PartProps & { calm: boolean }) {
-    const count = useCycle(calm && !leaving, clock, TICKER_EVERY_MS);
+    const count = useCycle(calm && !leaving, clock, TICKER_EVERY_MS, () => true);
 
     return (
         <div data-effect="ticker" data-leaving={leaving || undefined} className="fx-ticker">

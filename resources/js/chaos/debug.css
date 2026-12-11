@@ -1,0 +1,23 @@
+/* The debug panel. It is imported by the panel alone, so it comes in the panel's chunk and nowhere else. */
+
+.fx-debug {
+    position: absolute;
+    top: 3.5rem;
+    right: 0.5rem;
+    margin: 0;
+    padding: 0.25rem 0.375rem;
+    background: rgb(0 0 0 / 0.75);
+    font-size: 0.625rem;
+    line-height: 1.4;
+}
+
+.fx-debug div {
+    display: flex;
+    justify-content: space-between;
+    gap: 0.75rem;
+}
+
+.fx-debug dt,
+.fx-debug dd {
+    margin: 0;
+}

@@ -1,14 +1,15 @@
 import { useEffect, useState } from 'react';
 
 import type { Governor } from './governor.ts';
+import './debug.css';
 
-interface Props {
+export interface DebugPanelProps {
     governor: Governor;
     level: number;
 }
 
 /** The numbers the governor keeps, as a small panel. It loads only when the address ends in `#debug`. */
-export default function DebugPanel({ governor, level }: Props) {
+export default function DebugPanel({ governor, level }: DebugPanelProps) {
     const [stats, setStats] = useState(governor.stats());
 
     // The wall clock, not the game's: a test's frozen clock must not freeze the readings.

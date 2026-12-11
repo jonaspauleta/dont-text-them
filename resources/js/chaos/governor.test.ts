@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vite-plus/test';
 
-import { createGovernor, MAX_FLASHES_PER_SECOND, MAX_PARTICLES, SLOW_FRAME_MS } from './governor.ts';
+import { createGovernor, MAX_FLASHES_PER_SECOND, MAX_PARTICLES, SLOW_FRAME_MS, SLOW_STREAK } from './governor.ts';
 
 /** A governor on a clock the test moves by hand. */
 function governed() {
@@ -24,7 +24,7 @@ describe('flashes', () => {
     it('allows three in a second and refuses the fourth', () => {
         const { governor } = governed();
 
-        expect(Array.from({ length: 4 }, () => governor.allowFlash())).toEqual([true, true, true, false]);
+        expect(Array.from({ length: 4 }, () => governor.allow('flash'))).toEqual([true, true, true, false]);
         expect(MAX_FLASHES_PER_SECOND).toBe(3);
     });
 
@@ -33,7 +33,7 @@ describe('flashes', () => {
         let granted = 0;
         for (let request = 0; request < 50; request++) {
             at(request * 19);
-            if (governor.allowFlash()) granted++;
+            if (governor.allow('flash')) granted++;
         }
 
         expect(granted).toBe(3);
@@ -44,36 +44,36 @@ describe('flashes', () => {
         const { governor, at } = governed();
         for (const time of [0, 300, 600]) {
             at(time);
-            expect(governor.allowFlash()).toBe(true);
+            expect(governor.allow('flash')).toBe(true);
         }
         at(900);
-        expect(governor.allowFlash()).toBe(false);
+        expect(governor.allow('flash')).toBe(false);
         at(999);
-        expect(governor.allowFlash()).toBe(false);
+        expect(governor.allow('flash')).toBe(false);
         at(1000);
-        expect(governor.allowFlash()).toBe(true);
+        expect(governor.allow('flash')).toBe(true);
         at(1300);
-        expect(governor.allowFlash()).toBe(true);
-        expect(governor.allowFlash()).toBe(false);
+        expect(governor.allow('flash')).toBe(true);
+        expect(governor.allow('flash')).toBe(false);
     });
 
     it('does not count a refused flash against the next second', () => {
         const { governor, at } = governed();
-        for (let request = 0; request < 10; request++) governor.allowFlash();
+        for (let request = 0; request < 10; request++) governor.allow('flash');
         at(1000);
 
-        expect([governor.allowFlash(), governor.allowFlash(), governor.allowFlash(), governor.allowFlash()]).toEqual([
-            true,
-            true,
-            true,
-            false,
-        ]);
+        expect([
+            governor.allow('flash'),
+            governor.allow('flash'),
+            governor.allow('flash'),
+            governor.allow('flash'),
+        ]).toEqual([true, true, true, false]);
     });
 
     it('reports the flashes of the last second and none once they have passed', () => {
         const { governor, at } = governed();
-        governor.allowFlash();
-        governor.allowFlash();
+        governor.allow('flash');
+        governor.allow('flash');
         expect(governor.stats().flashes).toBe(2);
 
         at(1000);
@@ -95,12 +95,68 @@ describe('frames', () => {
         expect(governor.stats().fps).toBe(20);
     });
 
-    it('ignores the pause of a tab that was in the background', () => {
+    it('forgets the frame before a tab was hidden, so the wait is not counted as a frame', () => {
         const { governor } = governed();
         const last = frames(governor, 10, 16);
+        governor.setParticles(60);
+        governor.resetFrames();
         governor.frame(last + 30_000);
 
         expect(governor.stats().fps).toBe(63);
+        expect(governor.particleLimit()).toBe(MAX_PARTICLES);
+    });
+
+    it('counts a long stall in a visible page as a slow frame', () => {
+        const { governor } = governed();
+        const last = frames(governor, 10, 16);
+        governor.setParticles(60);
+        governor.frame(last + 600);
+
+        expect(governor.particleLimit()).toBe(30);
+    });
+});
+
+describe('the other effects', () => {
+    const decorative = ['shake', 'slot', 'notification', 'ad'] as const;
+    const always = ['number', 'banner', 'sound'] as const;
+
+    it('lets every effect start while frames are quick', () => {
+        const { governor } = governed();
+        frames(governor, 20, 16);
+
+        for (const effect of [...decorative, ...always]) expect(governor.allow(effect), effect).toBe(true);
+    });
+
+    it('does not shed anything but particles for a frame or two that ran long', () => {
+        const { governor } = governed();
+        frames(governor, 2, 50);
+
+        for (const effect of decorative) expect(governor.allow(effect), effect).toBe(true);
+    });
+
+    it('sheds the decorative effects once frames stay slow and no particles are left to drop', () => {
+        const { governor } = governed();
+        frames(governor, SLOW_STREAK + 1, 50);
+
+        for (const effect of decorative) expect(governor.allow(effect), effect).toBe(false);
+        for (const effect of always) expect(governor.allow(effect), effect).toBe(true);
+    });
+
+    it('drops particles before any other effect', () => {
+        const { governor } = governed();
+        governor.setParticles(40);
+        frames(governor, SLOW_STREAK + 1, 50);
+
+        expect(governor.particleLimit()).toBe(20);
+        for (const effect of decorative) expect(governor.allow(effect), effect).toBe(true);
+    });
+
+    it('brings them back with the first quick frame', () => {
+        const { governor } = governed();
+        const last = frames(governor, SLOW_STREAK + 1, 50);
+        governor.frame(last + 16);
+
+        for (const effect of decorative) expect(governor.allow(effect), effect).toBe(true);
     });
 });
 

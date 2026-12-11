@@ -1,5 +1,5 @@
 import { copy } from '../game/data.ts';
-import type { Feel } from '../ui/MonsterStage.tsx';
+import type { Feel } from '../ui/pose.ts';
 import { lineInRun } from '../ui/lines.ts';
 import { type EffectEvent, isHit } from './events.ts';
 import type { Governor } from './governor.ts';
@@ -10,7 +10,10 @@ import type { Sfx } from './sound.ts';
 import { ACHIEVEMENT_EVERY, achievementDue, SLOT_EVERY, slotDue, type Tally } from './tally.ts';
 import { BANNER_MS, FLASH_MS, NUMBER_MS, SLOT_MS } from './timing.ts';
 
-/** What the effects are allowed to touch. */
+/**
+ * What the effects are allowed to touch. Every effect starts with a yes from `governor`, and `play` is the governor's
+ * answer for sound too.
+ */
 export interface Stagehands {
     readonly layers: Layers;
     readonly calm: boolean;
@@ -43,6 +46,8 @@ export function react(event: EffectEvent, before: Tally, after: Tally, hands: St
             return isHit(event) ? hit(event.amount, event.effectiveness, before, after, hands) : undefined;
         case 'miss':
             return missed(hands);
+        case 'reject':
+            return rejected(hands);
         case 'heal':
             hands.play('heal');
             return number(`+${event.amount}`, 'heal', hands, 0.35, 0.65);
@@ -59,17 +64,22 @@ export function react(event: EffectEvent, before: Tally, after: Tally, hands: St
 
 /** The chaos level rose to `level`: from level 2 up, a line says so, with a flash if the governor allows one. */
 export function levelUp(level: number, hands: Stagehands): void {
-    if (!hands.layers.achievements) return;
-    hands.show(
-        { kind: 'banner', tone: 'level', text: lineInRun(copy.levelUp, hands.seedKey, 'level-up', level) },
-        BANNER_MS,
-    );
-    hands.play('level');
-    if (!hands.calm && hands.governor.allowFlash()) hands.show({ kind: 'flash' }, FLASH_MS);
+    const { layers, calm, governor, show, play } = hands;
+    if (!layers.achievements) return;
+    if (governor.allow('banner')) {
+        show(
+            { kind: 'banner', tone: 'level', text: lineInRun(copy.levelUp, hands.seedKey, 'level-up', level) },
+            BANNER_MS,
+        );
+    }
+    play('level');
+    if (!calm && governor.allow('flash')) show({ kind: 'flash' }, FLASH_MS);
 }
 
-function picked({ layers, calm, stage, width, height, burst, play, vibrate }: Stagehands): void {
-    if (layers.shake) stage?.punch({ knock: false, shake: true, stop: false, flash: false });
+function picked({ layers, calm, governor, stage, width, height, burst, play, vibrate }: Stagehands): void {
+    if (layers.shake && governor.allow('shake')) {
+        stage?.punch({ knock: false, shake: true, stop: false, flash: 'none' });
+    }
     if (layers.coins) {
         burst({ kind: 'coins', x: width / 2, y: height * 0.55, count: 4 }, calm);
         play('coin');
@@ -80,10 +90,9 @@ function picked({ layers, calm, stage, width, height, burst, play, vibrate }: St
 
 function hit(amount: number, strength: 0.5 | 1 | 2, before: Tally, after: Tally, hands: Stagehands): void {
     const { layers, calm, governor, stage, width, height, burst, show, play, vibrate, seedKey, random } = hands;
-    // One ask per hit: the sprite flashes, and a super effective hit washes the stage too, on the same grant.
-    const flash = !calm && governor.allowFlash();
-    stage?.punch({ knock: true, shake: layers.shake, stop: layers.hitStop, flash });
-    if (flash && strength === 2) show({ kind: 'flash' }, FLASH_MS);
+    // One ask for a flash, and the stage shows it as one: the sprite's, or the whole stage's for a super effective hit.
+    const flash = !calm && governor.allow('flash');
+    stage?.punch({ ...jolt(hands), knock: true, flash: flash ? (strength === 2 ? 'stage' : 'sprite') : 'none' });
 
     if (layers.numbers) {
         const tone = strength === 2 ? 'super' : strength === 0.5 ? 'weak' : 'damage';
@@ -96,12 +105,12 @@ function hit(amount: number, strength: 0.5 | 1 | 2, before: Tally, after: Tally,
     play(strength === 2 ? 'crit' : 'hit');
     if (!calm) vibrate(strength === 2 ? 40 : 20);
 
-    if (layers.slot && slotDue(before, after)) {
+    if (layers.slot && slotDue(before, after) && governor.allow('slot')) {
         const reels = Array.from({ length: 3 }, () => SLOT_SYMBOLS[Math.floor(random() * SLOT_SYMBOLS.length)]!);
         show({ kind: 'slot', reels, text: lineInRun(copy.slot, seedKey, 'slot', after.hits / SLOT_EVERY) }, SLOT_MS);
         play('slot');
     }
-    if (layers.achievements && achievementDue(before, after)) {
+    if (layers.achievements && achievementDue(before, after) && governor.allow('banner')) {
         const text = lineInRun(copy.achievements, seedKey, 'achievement', Math.floor(after.hits / ACHIEVEMENT_EVERY));
         show({ kind: 'banner', tone: 'achievement', text }, BANNER_MS);
         play('ping');
@@ -113,13 +122,35 @@ function missed({ layers, calm, burst, width, height, play }: Stagehands): void 
     if (layers.confetti) burst({ kind: 'confetti', x: width / 2, y: height * 0.4, count: 30 }, calm);
 }
 
+/** What a blow shakes and stops: the layers that are on, if the governor lets motion through. */
+function jolt({ layers, governor }: Stagehands): Pick<Feel, 'shake' | 'stop'> {
+    const moving = (layers.shake || layers.hitStop) && governor.allow('shake');
+
+    return { shake: moving && layers.shake, stop: moving && layers.hitStop };
+}
+
+/** A tap on the cookie banner's REJECT ALL: the banner loses one of its seven, and the screen says so. */
+function rejected(hands: Stagehands): void {
+    const { layers, calm, stage, width, height, burst, play, vibrate } = hands;
+    stage?.punch({ ...jolt(hands), knock: false, flash: 'none' });
+    number('-1', 'damage', hands, 0.35, 0.65);
+    if (layers.coins) {
+        burst({ kind: 'coins', x: width / 2, y: height * 0.45, count: 3 }, calm);
+        play('coin');
+    }
+    play('hit');
+    if (!calm) vibrate(20);
+}
+
 /** A number popup, somewhere from `from` to `to` of the way across the stage, if the numbers layer is on. */
 function number(
     text: string,
     tone: Extract<Item, { kind: 'number' }>['tone'],
-    { layers, show, random }: Stagehands,
+    { layers, governor, show, random }: Stagehands,
     from: number,
     to: number,
 ): void {
-    if (layers.numbers) show({ kind: 'number', tone, text, x: (from + random() * (to - from)) * 100 }, NUMBER_MS);
+    if (layers.numbers && governor.allow('number')) {
+        show({ kind: 'number', tone, text, x: (from + random() * (to - from)) * 100 }, NUMBER_MS);
+    }
 }

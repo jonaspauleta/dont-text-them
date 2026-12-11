@@ -1,30 +1,38 @@
 import type { Governor } from './governor.ts';
+import { FADE_MS } from './timing.ts';
+
+export type ParticleKind = 'coins' | 'confetti';
 
 export interface Particle {
+    readonly kind: ParticleKind;
     /** Where it is now, in pixels on the field: set by `step`. */
     x: number;
     y: number;
     /** Milliseconds lived so far: set by `step`. */
     age: number;
     readonly born: number;
-    readonly fromX: number;
-    readonly fromY: number;
+    /** Where its flight is counted from: its start, or where calm mode stopped it. */
+    fromX: number;
+    fromY: number;
     /** Pixels per millisecond, and 0 for a particle that only fades. */
-    readonly vx: number;
-    readonly vy: number;
-    readonly life: number;
+    vx: number;
+    vy: number;
+    /** Milliseconds it is drawn for, fading all the way: cut short when its layer goes. */
+    life: number;
     readonly color: string;
     readonly size: number;
 }
 
 export interface Burst {
-    readonly kind: 'coins' | 'confetti';
+    readonly kind: ParticleKind;
     /** Where it starts, in pixels on the field. */
     readonly x: number;
     readonly y: number;
     readonly count: number;
 }
 
+/** A particle that calm mode stopped in the air fades out in this long. */
+export const CALM_FADE_MS = 300;
 /** Pixels per square millisecond. */
 const GRAVITY = 0.0012;
 const COIN_COLOURS = ['#ffd23f', '#f2dfb4'];
@@ -37,6 +45,10 @@ export interface Particles {
     burst: (burst: Burst, calm: boolean) => void;
     /** Places every particle for the time it is now, and takes away the ones that have had their life. */
     step: () => void;
+    /** Lets the particles of every kind that `keep` refuses fade out now, in the time a layer takes to fade. */
+    fade: (keep: (kind: ParticleKind) => boolean) => void;
+    /** Calm mode came on: what is in the air stops where it is and fades out. */
+    settle: () => void;
     /** Takes every particle off the field at once. */
     clear: () => void;
     draw: (context: CanvasRenderingContext2D) => void;
@@ -61,6 +73,7 @@ export function createParticles(governor: Governor, random: () => number, now: (
                 const fromX = calm ? x + between(-30, 30) : x;
                 const fromY = calm ? y + between(-20, 20) : y;
                 alive.push({
+                    kind,
                     x: fromX,
                     y: fromY,
                     age: 0,
@@ -88,6 +101,20 @@ export function createParticles(governor: Governor, random: () => number, now: (
             // A slow frame thins the field, oldest first.
             alive = alive.slice(Math.max(0, alive.length - governor.particleLimit()));
             governor.setParticles(alive.length);
+        },
+        fade(keep) {
+            for (const particle of alive) {
+                if (!keep(particle.kind)) particle.life = Math.min(particle.life, particle.age + FADE_MS);
+            }
+        },
+        settle() {
+            for (const particle of alive) {
+                particle.fromX = particle.x;
+                particle.fromY = particle.y;
+                particle.vx = 0;
+                particle.vy = 0;
+                particle.life = Math.min(particle.life, particle.age + CALM_FADE_MS);
+            }
         },
         clear() {
             alive = [];

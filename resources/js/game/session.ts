@@ -52,7 +52,11 @@ export type Action =
     | { readonly type: 'input' }
     | { readonly type: 'tick'; readonly ms: number };
 
-export type SessionEvent = BattleEvent | { readonly kind: 'shed'; readonly flagId: string };
+export type SessionEvent =
+    | BattleEvent
+    | { readonly kind: 'shed'; readonly flagId: string }
+    /** A tap on the cookie banner's REJECT ALL that counted. */
+    | { readonly kind: 'reject' };
 
 export interface SessionState {
     readonly phase: Phase;
@@ -210,7 +214,9 @@ function tapCookieBoss(state: SessionState): SessionState {
     const taps = state.cookieBoss.taps + 1;
     const cookieBoss = { seen: true, taps };
 
-    return { ...state, phase: taps >= COOKIE_TAPS ? 'ex-fight' : 'cookie-boss', cookieBoss, events: [] };
+    const events = [{ kind: 'reject' as const }];
+
+    return { ...state, phase: taps >= COOKIE_TAPS ? 'ex-fight' : 'cookie-boss', cookieBoss, events };
 }
 
 /** A self round won: the first flag left, in seed order, is shed. */

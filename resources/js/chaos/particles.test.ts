@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'vite-plus/test';
 
 import { createGovernor, MAX_PARTICLES } from './governor.ts';
-import { createParticles } from './particles.ts';
+import { CALM_FADE_MS, createParticles } from './particles.ts';
+import { FADE_MS } from './timing.ts';
 
 /** A field on a governor and a clock the test moves by hand, and a "random" that always says the middle. */
 function field() {
@@ -119,5 +120,57 @@ describe('particles', () => {
         particles.step();
 
         expect(particles.all).toHaveLength(20);
+    });
+
+    it('fades the kinds a falling level switched off within half a second, and leaves the rest alone', () => {
+        const { particles, at } = field();
+        particles.burst({ kind: 'coins', x: 0, y: 0, count: 3 }, false);
+        particles.burst({ kind: 'confetti', x: 0, y: 0, count: 4 }, false);
+        at(100);
+        particles.step();
+        particles.fade((kind) => kind === 'coins');
+
+        at(100 + FADE_MS - 1);
+        particles.step();
+        expect(particles.all.map((particle) => particle.kind)).toEqual([
+            ...Array<string>(3).fill('coins'),
+            ...Array<string>(4).fill('confetti'),
+        ]);
+        at(100 + FADE_MS);
+        particles.step();
+        expect(particles.all.map((particle) => particle.kind)).toEqual(['coins', 'coins', 'coins']);
+    });
+
+    it('stops what is in the air where it is when calm comes on, and fades it', () => {
+        const { particles, at } = field();
+        particles.burst({ kind: 'confetti', x: 100, y: 200, count: 5 }, false);
+        at(200);
+        particles.step();
+        const where = particles.all.map(({ x, y }) => [x, y]);
+        expect(where[0]).not.toEqual([100, 200]);
+
+        particles.settle();
+        at(200 + CALM_FADE_MS - 1);
+        particles.step();
+        expect(particles.all.map(({ x, y }) => [x, y])).toEqual(where);
+
+        at(200 + CALM_FADE_MS);
+        particles.step();
+        expect(particles.all).toHaveLength(0);
+    });
+
+    it('does not shorten a particle that was about to end sooner anyway', () => {
+        const { particles, at } = field();
+        particles.burst({ kind: 'coins', x: 0, y: 0, count: 1 }, false);
+        at(650);
+        particles.step();
+        particles.settle();
+
+        at(699);
+        particles.step();
+        expect(particles.all).toHaveLength(1);
+        at(700);
+        particles.step();
+        expect(particles.all).toHaveLength(0);
     });
 });

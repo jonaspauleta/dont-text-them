@@ -1,25 +1,16 @@
 import { type ReactNode, type Ref, useEffect, useImperativeHandle, useRef } from 'react';
 
 import { preferences } from '../chaos/preferences.ts';
-import { attackLunge, drawSprite, hitReaction, idleBob } from '../sprite/draw.ts';
+import { drawSprite } from '../sprite/draw.ts';
 import type { Sprite } from '../sprite/generate.ts';
 import type { Clock } from './clock.ts';
+import { type Blow, type Feel, type Motion, pose } from './pose.ts';
 import { drawPlatform, drawScene, NIGHT } from './scene.ts';
-import { HIT_STOP_MS, SHAKE_STEP_MS, SHAKE_STEPS } from './timing.ts';
 
 /** Something that just happened to the monster. A new `id` starts the motion again. */
 export interface Cue {
     readonly kind: 'lunge' | 'snap';
     readonly id: number;
-}
-
-/** What a blow does to the stage: the monster is knocked back, the picture shakes or stops for a beat, the sprite flashes. */
-export interface Feel {
-    readonly knock: boolean;
-    readonly shake: boolean;
-    readonly stop: boolean;
-    /** The governor has allowed this flash. */
-    readonly flash: boolean;
 }
 
 export interface StageHandle {
@@ -43,10 +34,8 @@ interface Props {
     children?: ReactNode;
 }
 
-const SNAP_MS = 140;
-const SNAP_HOP = -3;
-/** Calm mode answers a blow by dimming the monster for this long, where it would otherwise move. */
-const DIM_MS = 120;
+/** What a flash of the whole stage is washed with. */
+const WASH = 'rgb(255 255 255 / 0.4)';
 
 /** The stage: a night scene and one monster, drawn on a canvas that fills it. Overlays go in `children`. */
 export function MonsterStage({
@@ -62,8 +51,8 @@ export function MonsterStage({
 }: Props) {
     const canvas = useRef<HTMLCanvasElement>(null);
     const look = useRef({ sprite, mirrored, ghost, dark, size });
-    const motion = useRef<{ kind: Cue['kind']; start: number } | null>(null);
-    const blow = useRef<(Feel & { start: number }) | null>(null);
+    const motion = useRef<Motion | null>(null);
+    const blow = useRef<Blow | null>(null);
     look.current = { sprite, mirrored, ghost, dark, size };
 
     useImperativeHandle(ref, () => ({ punch: (feel) => void (blow.current = { ...feel, start: clock.now() }) }), [
@@ -106,31 +95,16 @@ export function MonsterStage({
             const unit = Math.max(2, Math.floor(full / 2));
             const floorY = Math.round((height * 0.8) / unit) * unit;
 
-            let dx = 0;
-            let flash = false;
-            let dim = false;
-            let shake = 0;
-            let dy = calm ? 0 : idleBob(time) * scale;
-            const current = motion.current;
-            if (current !== null) {
-                const elapsed = time - current.start;
-                if (current.kind === 'lunge' && !calm) dy += attackLunge(elapsed) * scale;
-                if (current.kind === 'snap' && !calm && elapsed >= 0 && elapsed < SNAP_MS) dy += SNAP_HOP * scale;
-            }
-            const hit = blow.current;
-            if (hit !== null) {
-                const elapsed = time - hit.start;
-                if (calm) {
-                    dim = elapsed >= 0 && elapsed < DIM_MS;
-                } else {
-                    // The stop holds the first frame of the blow, with its flash, before the knockback and the shake begin.
-                    const held = hit.stop ? HIT_STOP_MS : 0;
-                    if (hit.knock) dx = hitReaction(elapsed - held).dx * scale;
-                    flash = hit.flash && hitReaction(elapsed).flash;
-                    const step = Math.floor((elapsed - held) / SHAKE_STEP_MS);
-                    if (hit.shake && step >= 0 && step < SHAKE_STEPS) shake = (step % 2 === 0 ? 1 : -1) * unit;
-                }
-            }
+            const { dx, dy, shake, flash, wash, dim } = pose({
+                time,
+                scale,
+                unit,
+                calm,
+                motion: motion.current,
+                blow: blow.current,
+            });
+            // The canvas says when it is flashing, so what the governor allowed can be seen at work.
+            if (element.dataset.flash !== String(flash)) element.dataset.flash = String(flash);
 
             context.fillStyle = NIGHT;
             context.fillRect(0, 0, width, height);
@@ -153,6 +127,10 @@ export function MonsterStage({
             drawSprite(context, sprite, x + dx, floorY - size + 2 * scale + dy, scale, { flash });
             context.restore();
             context.restore();
+            if (wash) {
+                context.fillStyle = WASH;
+                context.fillRect(0, 0, width, height);
+            }
 
             frame = requestAnimationFrame(draw);
         };

@@ -10,7 +10,8 @@ interface Props {
 
 /**
  * The canvas the particles fly on, and the frame loop that moves them. The loop also feeds the governor the real time of
- * every frame, so it can tell when a frame runs long.
+ * every frame, so it can tell when a frame runs long. A hidden tab draws no frames, so showing or hiding the page starts
+ * the count again: the wait is not a slow frame.
  */
 export function ParticleCanvas({ particles, governor }: Props) {
     const canvas = useRef<HTMLCanvasElement>(null);
@@ -38,10 +39,13 @@ export function ParticleCanvas({ particles, governor }: Props) {
             frame = requestAnimationFrame(loop);
         };
         frame = requestAnimationFrame(loop);
+        const visibility = () => governor.resetFrames();
+        document.addEventListener('visibilitychange', visibility);
 
         return () => {
             cancelAnimationFrame(frame);
             observer.disconnect();
+            document.removeEventListener('visibilitychange', visibility);
         };
     }, [particles, governor]);
 

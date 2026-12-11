@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vite-plus/test';
 
 import { copy } from '../game/data.ts';
-import type { Feel } from '../ui/MonsterStage.tsx';
-import { createGovernor } from './governor.ts';
+import type { Feel } from '../ui/pose.ts';
+import { createGovernor, type Effect } from './governor.ts';
 import type { Item } from './items.ts';
 import { layersFor } from './levels.ts';
 import type { Burst } from './particles.ts';
@@ -36,6 +36,12 @@ function stageAt(level: number, overrides: Partial<Stagehands> = {}) {
     return { hands, punches, bursts, shown, sounds, buzzes };
 }
 
+/** A governor that refuses the effects it is told to and lets the rest through. */
+const refusing = (...refused: Effect[]) => ({
+    ...createGovernor(() => 0),
+    allow: (effect: Effect) => !refused.includes(effect),
+});
+
 const hit = (amount: number, effectiveness: 0.5 | 1 | 2 = 1) => ({ kind: 'damage', amount, effectiveness }) as const;
 
 /** Plays `events` one after the other, keeping the tally the way the stage does. */
@@ -55,7 +61,7 @@ describe('a hit', () => {
         const { hands, punches, bursts, shown, sounds, buzzes } = stageAt(1);
         play([hit(123)], hands);
 
-        expect(punches).toEqual([{ knock: true, shake: true, stop: true, flash: true }]);
+        expect(punches).toEqual([{ knock: true, shake: true, stop: true, flash: 'sprite' }]);
         expect(shown).toMatchObject([{ kind: 'number', tone: 'damage', text: '-123' }]);
         expect(bursts).toMatchObject([{ kind: 'coins' }]);
         expect(sounds).toEqual(['coin', 'hit']);
@@ -73,11 +79,19 @@ describe('a hit', () => {
         ]);
     });
 
-    it('washes the stage for a super effective hit, once for each flash granted', () => {
-        const { hands, shown } = stageAt(1);
+    it('washes the whole stage for a super effective hit, on the one flash it was granted', () => {
+        const { hands, punches, shown } = stageAt(1);
         play([hit(200, 2)], hands);
 
-        expect(shown.map((item) => item.kind)).toEqual(['flash', 'number']);
+        expect(punches.map((punch) => punch.flash)).toEqual(['stage']);
+        expect(shown.map((item) => item.kind)).toEqual(['number']);
+    });
+
+    it('flashes only the sprite for a weak hit and a plain one', () => {
+        const { hands, punches } = stageAt(1);
+        play([hit(20, 0.5), hit(50)], hands);
+
+        expect(punches.map((punch) => punch.flash)).toEqual(['sprite', 'sprite']);
     });
 
     it('adds none of the layers at level 0', () => {
@@ -99,11 +113,11 @@ describe('a hit', () => {
 
     it('asks the governor once, and flashes nothing when it says no', () => {
         const governor = createGovernor(() => 0);
-        for (let ask = 0; ask < 3; ask++) governor.allowFlash();
+        for (let ask = 0; ask < 3; ask++) governor.allow('flash');
         const { hands, punches, shown } = stageAt(1, { governor });
         play([hit(200, 2)], hands);
 
-        expect(punches).toEqual([{ knock: true, shake: true, stop: true, flash: false }]);
+        expect(punches).toEqual([{ knock: true, shake: true, stop: true, flash: 'none' }]);
         expect(shown.map((item) => item.kind)).toEqual(['number']);
     });
 
@@ -114,8 +128,26 @@ describe('a hit', () => {
             hands,
         );
 
-        expect(punches.filter((punch) => punch.flash)).toHaveLength(3);
-        expect(shown.filter((item) => item.kind === 'flash')).toHaveLength(3);
+        expect(punches.filter((punch) => punch.flash !== 'none')).toHaveLength(3);
+        expect(shown.filter((item) => item.kind === 'flash')).toHaveLength(0);
+    });
+
+    it('shakes and stops only when the governor lets motion through, and shows its number all the same', () => {
+        const { hands, punches, shown } = stageAt(1, { governor: refusing('shake') });
+        play([hit(40)], hands);
+
+        expect(punches).toEqual([{ knock: true, shake: false, stop: false, flash: 'sprite' }]);
+        expect(shown).toMatchObject([{ kind: 'number', text: '-40' }]);
+    });
+
+    it('asks the governor before every number, slot and banner', () => {
+        const { hands, shown } = stageAt(5, { governor: refusing('number', 'slot', 'banner') });
+        play(
+            Array.from({ length: 5 }, () => hit(10)),
+            hands,
+        );
+
+        expect(shown).toEqual([]);
     });
 
     it('spins the slot on every fifth hit from level 3, with a line from the slot copy', () => {
@@ -165,7 +197,7 @@ describe('calm', () => {
         const { hands, punches, bursts, buzzes, shown } = stageAt(1, { calm: true });
         play([hit(200, 2)], hands);
 
-        expect(punches[0]!.flash).toBe(false);
+        expect(punches[0]!.flash).toBe('none');
         expect(buzzes).toEqual([]);
         expect(bursts).toMatchObject([{ kind: 'coins' }]);
         expect(shown.map((item) => item.kind)).toEqual(['number']);
@@ -215,9 +247,27 @@ describe('the other events', () => {
         const { hands, punches, bursts, sounds } = stageAt(1);
         play([{ kind: 'pick' }], hands);
 
-        expect(punches).toEqual([{ knock: false, shake: true, stop: false, flash: false }]);
+        expect(punches).toEqual([{ knock: false, shake: true, stop: false, flash: 'none' }]);
         expect(bursts).toMatchObject([{ kind: 'coins' }]);
         expect(sounds).toEqual(['coin', 'pick']);
+    });
+
+    it('answers each tap on the cookie banner with a number, coins, a jolt and a sound', () => {
+        const { hands, punches, bursts, shown, sounds, buzzes } = stageAt(4);
+        play([{ kind: 'reject' }], hands);
+
+        expect(punches).toEqual([{ knock: false, shake: true, stop: true, flash: 'none' }]);
+        expect(shown).toMatchObject([{ kind: 'number', tone: 'damage', text: '-1' }]);
+        expect(bursts).toMatchObject([{ kind: 'coins' }]);
+        expect(sounds).toEqual(['coin', 'hit']);
+        expect(buzzes).toEqual([20]);
+    });
+
+    it('counts a rejected banner as no hit and no miss', () => {
+        const { hands } = stageAt(4);
+        const totals = play([hit(10), { kind: 'reject' }, { kind: 'reject' }], hands);
+
+        expect(totals).toMatchObject({ hits: 1, combo: 1 });
     });
 
     it('ignores what is not about hitting', () => {
@@ -243,6 +293,25 @@ describe('levelUp', () => {
         expect(shown).toMatchObject([{ kind: 'banner', tone: 'level' }, { kind: 'flash' }]);
         expect(copy.levelUp).toContain((shown[0] as { text: string }).text);
         expect(sounds).toEqual(['level']);
+    });
+
+    it('washes the stage with a flash only if the governor allows one, and never in calm mode', () => {
+        const spent = createGovernor(() => 0);
+        for (let ask = 0; ask < 3; ask++) spent.allow('flash');
+        const refused = stageAt(2, { governor: spent });
+        levelUp(2, refused.hands);
+        expect(refused.shown.map((item) => item.kind)).toEqual(['banner']);
+
+        const calm = stageAt(2, { calm: true });
+        levelUp(2, calm.hands);
+        expect(calm.shown.map((item) => item.kind)).toEqual(['banner']);
+    });
+
+    it('asks the governor before its banner', () => {
+        const { hands, shown } = stageAt(2, { governor: refusing('banner') });
+        levelUp(2, hands);
+
+        expect(shown.map((item) => item.kind)).toEqual(['flash']);
     });
 
     it('is silent at level 1', () => {

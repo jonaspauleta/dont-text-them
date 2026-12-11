@@ -3,21 +3,26 @@ import { describe, expect, it } from 'vite-plus/test';
 import { createSound, TONES } from './sound.ts';
 
 /** An audio context that only remembers what was played on it. */
-function fakeContext() {
+function fakeContext(resumes: (attempt: number) => Promise<'running' | 'suspended'> = async () => 'running') {
     const oscillators: { type: string; started: number; stopped: number | null; ended: (() => void) | null }[] = [];
     const param = () => ({ setValueAtTime: () => {}, exponentialRampToValueAtTime: () => {} });
     let created = 0;
+    let resumed = 0;
 
     return {
+        resumed: () => resumed,
         oscillators,
         created: () => created,
         make: () => {
             created++;
 
-            return {
+            const context = {
                 currentTime: 0,
                 destination: {},
-                resume: () => Promise.resolve(),
+                state: 'suspended',
+                resume: async () => {
+                    context.state = await resumes(++resumed);
+                },
                 createGain: () => ({ gain: param(), connect: () => {} }),
                 createOscillator: () => {
                     const entry = {
@@ -41,13 +46,17 @@ function fakeContext() {
                         },
                     };
                 },
-            } as never;
+            };
+
+            return context as never;
         },
     };
 }
 
-function soundOn(muted = false) {
-    const context = fakeContext();
+/** Lets what the page does after a tap, which is asked of the audio context and answered later, finish. */
+const settled = () => new Promise<void>((done) => setTimeout(done, 0));
+
+function soundOn(muted = false, context = fakeContext()) {
     const page = new EventTarget();
     const sound = createSound(context.make, () => muted, page);
     sound.listen();
@@ -57,40 +66,92 @@ function soundOn(muted = false) {
 
 describe('sound', () => {
     it('stays silent, and creates no audio context, until the first tap', () => {
-        const { context, sound } = soundOn();
+        const { context, page, sound } = soundOn();
         sound.play('hit');
+        page.dispatchEvent(new Event('pointerdown'));
 
         expect(context.created()).toBe(0);
         expect(context.oscillators).toHaveLength(0);
     });
 
-    it.each(['pointerdown', 'keydown'])('starts at the first %s and plays from then on', (kind) => {
+    it.each(['pointerup', 'keydown'])('starts at the first %s and plays from then on', async (kind) => {
         const { context, page, sound } = soundOn();
         page.dispatchEvent(new Event(kind));
+        await settled();
         sound.play('hit');
 
         expect(context.created()).toBe(1);
         expect(context.oscillators).toHaveLength(TONES.hit.length);
     });
 
-    it('makes one audio context however many taps there are', () => {
+    it('makes one audio context however many taps there are', async () => {
         const { context, page } = soundOn();
-        for (let tap = 0; tap < 5; tap++) page.dispatchEvent(new Event('pointerdown'));
+        for (let tap = 0; tap < 5; tap++) {
+            page.dispatchEvent(new Event('pointerup'));
+            await settled();
+        }
 
         expect(context.created()).toBe(1);
+        expect(context.resumed()).toBe(1);
     });
 
-    it('plays nothing while muted', () => {
+    it('stays silent while the browser keeps the audio context suspended', async () => {
+        const { context, page, sound } = soundOn(
+            false,
+            fakeContext(async () => 'suspended'),
+        );
+        page.dispatchEvent(new Event('pointerup'));
+        await settled();
+        sound.play('hit');
+
+        expect(context.oscillators).toHaveLength(0);
+    });
+
+    it('tries again at the next tap when the browser refused to resume', async () => {
+        const refusing = fakeContext(async (attempt) => {
+            if (attempt === 1) throw new Error('not allowed to start');
+
+            return 'running';
+        });
+        const { context, page, sound } = soundOn(false, refusing);
+        page.dispatchEvent(new Event('pointerup'));
+        await settled();
+        sound.play('hit');
+        expect(context.oscillators).toHaveLength(0);
+
+        page.dispatchEvent(new Event('pointerup'));
+        await settled();
+        sound.play('hit');
+
+        expect(context.created()).toBe(1);
+        expect(context.resumed()).toBe(2);
+        expect(context.oscillators).toHaveLength(TONES.hit.length);
+    });
+
+    it('keeps listening until the audio really runs, and then stops', async () => {
+        const slow = fakeContext(async (attempt) => (attempt < 3 ? 'suspended' : 'running'));
+        const { context, page } = soundOn(false, slow);
+        for (let tap = 0; tap < 5; tap++) {
+            page.dispatchEvent(new Event('pointerup'));
+            await settled();
+        }
+
+        expect(context.resumed()).toBe(3);
+    });
+
+    it('plays nothing while muted', async () => {
         const { context, page, sound } = soundOn(true);
-        page.dispatchEvent(new Event('pointerdown'));
+        page.dispatchEvent(new Event('pointerup'));
+        await settled();
         sound.play('crit');
 
         expect(context.oscillators).toHaveLength(0);
     });
 
-    it('stops every sound that is still playing when it is cut', () => {
+    it('stops every sound that is still playing when it is cut', async () => {
         const { context, page, sound } = soundOn();
-        page.dispatchEvent(new Event('pointerdown'));
+        page.dispatchEvent(new Event('pointerup'));
+        await settled();
         sound.play('slot');
         const playing = context.oscillators.length;
         context.oscillators[0]!.ended?.();

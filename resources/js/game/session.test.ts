@@ -167,6 +167,15 @@ describe('the cookie boss', () => {
         expect(resumed.moves).toEqual(state.moves);
     });
 
+    it('reports each tap as a rejected banner, the last one included', () => {
+        let state = atHalf();
+        for (let tap = 1; tap <= COOKIE_TAPS; tap++) {
+            state = step(state, { type: 'cookie-tap' });
+            expect(state.events, `tap ${tap}`).toEqual([{ kind: 'reject' }]);
+        }
+        expect(state.phase).toBe('ex-fight');
+    });
+
     it('does not come back for the rest of the fight', () => {
         const resumed = run(tapCookieBoss(atHalf()), { type: 'enemy-turn' });
         const lower = hit(setFight(resumed, { enemyHp: EX_MAX_HP / 4 }));
