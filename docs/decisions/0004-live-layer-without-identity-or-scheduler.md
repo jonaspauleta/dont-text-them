@@ -11,10 +11,13 @@ and managed Reverb that may not be attached at all.
 
 ## Decision
 
-- Presence has no identity. Each open page holds a random id in memory only and sends a beat every 30 seconds, starting
-  when its first fight starts, so the live code stays out of the first load. The server keeps per-minute counters in the
-  cache with atomic increments and estimates "awake now" from the last full minute, or the current one when it already
-  counts more. No cookie, no stored id, and no address kept beyond rate limiting.
+- Presence has no identity. Each open page holds a random id in memory only and sends a beat every 30 seconds, timed
+  from when each beat starts. The page starts beating once the fight's code has arrived, while the visitor is still on
+  the picker, so the live code stays out of the first load and never competes with it. The server counts a page once a
+  minute under a SHA-256 digest of the application key, the minute and the id, so the id itself is never kept and a page
+  cannot be followed from one minute to the next. It keeps per-minute counters in the cache with atomic increments and
+  estimates "awake now" from the last full minute alone. No cookie, no stored id, and no address kept beyond rate
+  limiting.
 - The boss has no scheduler. A visitor's band is their UTC offset in minutes, and the server decides from that offset and
   its own clock whether the band is inside its 02:00 hour. Offsets that are not real (a multiple of 15 minutes from -12:00
   to +14:00) are rejected. The page works out the same hour from the device's clock and time zone to offer the fight
@@ -22,20 +25,28 @@ and managed Reverb that may not be attached at all.
 - Health is set once, by the first hit of the band's night: **400 hit points for each person awake in the band, and never
   less than 400**. A band whose people all tap four times a second brings it down in about 100 seconds, however many
   they are; later arrivals make it fall faster, never grow it.
-- Hits are batched by the client every 250 ms, capped at 20 a batch, and limited to 480 a minute for each address.
+- Hits are batched by the client every 250 ms, capped at 20 a batch, and limited to 480 a minute for each address. One
+  atomic increment takes each batch, and a batch lands only what the boss had left before it, so batches that finish
+  the boss together never overshoot it, and the echoes hold only hits that landed.
 - The boss is broadcast on the public channel `uup.{offset}` at most once a second per band, and only when it has
-  changed. A cache claim on the second decides which request sends; a request that loses it leaves one follow-up for the
-  next second, so the last hits of a burst are still sent.
+  changed. A cache lock per band lets one sender decide at a time: it compares the boss with the last message sent, and
+  writes that record only after the message has gone. A change that cannot go yet, because the band heard a message
+  less than a second ago or another sender holds the lock, leaves one follow-up behind that tries again until it does,
+  so the last hits of a burst are still sent.
+- The page takes the boss from its socket, its hit responses and its polls, and drops any that has fewer hits than the
+  one it shows, so a slow answer never brings a beaten boss back.
 - With fewer than 5 people present the page says so and replays anonymous "echoes" of the night before: the count of
   hits in each 10 seconds of the band's hour, kept for two days. They are drawn faint and labelled as what they are.
 - No names, no chat and no free text between visitors, so there is nothing to moderate.
-- The socket opens only on the boss fight and closes on leaving it. If it fails, is refused or is not configured, the
-  client polls the state every 10 seconds, and if that fails too it says so in a line from `system.offline`.
+- The socket opens only on the boss fight and closes on leaving it. The fight asks for the state every 10 seconds whatever
+  the socket does, because the socket carries only the boss and not who is awake or the echoes. If the socket fails, is
+  refused or is not configured, that poll is all the fight hears, and if it fails too the fight says so in a line from
+  `system.offline`. Pusher's habit of remembering the last transport in localStorage is pointed at the page's memory.
 - Without Reverb there are no `REVERB_*` variables: the server swaps a `reverb` broadcaster with no key for `discard`,
   so broadcasting is a silent no-op, and a build with no `VITE_REVERB_APP_KEY` never opens a socket and never logs one.
 - Every live endpoint has its own rate limit and answers 429 with a line from `system.rateLimit`.
 
-## The message budget
+## Messages a day
 
 The smallest managed Reverb plan allows 100 connections and 200,000 messages a day of up to 10 KB. A boss message,
 with its channel and event name, is well under 1 KB. The worst case counts one message for each connection a broadcast is delivered to.
@@ -46,21 +57,20 @@ with its channel and event name, is well under 1 KB. The worst case counts one m
 - The connection limit caps all bands together at 100 deliveries a second, so a busy night across the bands could reach
   millions.
 
-So the server keeps its own count of the day's deliveries in the cache, adding the band's awake count (1 to 100) for
-each broadcast, and stops broadcasting at 180,000, leaving a tenth of the allowance for what it cannot count. After
-that, and for every visitor past the 100th connection, the fight lives on its own hit responses and the 10-second
-poll, which the page shows exactly as it does when the socket fails.
+The server does not try to count deliveries itself: the page count it knows is not the number of open sockets. Past the
+day's allowance or the 100th connection, Reverb refuses, the failed broadcast is reported, and the fight lives on its
+own hit responses and the 10-second poll, which run whatever the socket does.
 
 ## What is kept, and for how long
 
 | What | Cache key | Kept for |
 |---|---|---|
-| That a page id beat this minute | `live:beat:{minute}:{id}` | 2 minutes |
+| That a page beat this minute | `live:beat:{minute}:{digest}`, 16 bytes of a SHA-256 of the app key, minute and id | 2 minutes |
 | Beats per minute, overall and per band | `live:awake:…:{minute}` | 3 minutes |
 | Urges resisted per UTC day | `live:resisted:{date}` | 2 days |
 | A band's boss: health and hits | `live:uup:{offset}:{night}:…` | 2 hours |
 | Hits per 10 seconds of a band's hour | `live:echoes:{offset}:{night}:…` | 2 days |
-| Broadcast bookkeeping and the day's message count | `live:uup:{offset}:…`, `live:messages:{date}` | 2 seconds to 2 days |
+| Broadcast bookkeeping: the band's lock, its follow-up and its last message | `live:uup:{offset}:…` | 2 seconds to 2 hours |
 | The rate limiter's bucket | `rate_limit:` and 16 bytes of a SHA-256 of the bucket and the address | until the bucket is full again, at most a minute |
 
 The address comes from the framework's proxy-aware client address and is never stored as it is: only that truncated
