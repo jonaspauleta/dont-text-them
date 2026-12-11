@@ -270,9 +270,9 @@ test.describe('the results', () => {
         await expect(page.getByRole('img', { name: /, defeated$/ })).toBeVisible();
         await expect(page.getByRole('status')).toContainText(time);
         await expect(page.getByText('Time played')).toContainText(time);
-        await expect(page.getByRole('img', { name: /share card/i })).toHaveAttribute(
+        await expect(page.getByRole('img', { name: /story image/i })).toHaveAttribute(
             'src',
-            `/card/${SEED_KEY}/win.png?t=${seconds}`,
+            `/story/${SEED_KEY}/win.png?t=${seconds}`,
         );
         await expect(page.getByRole('button', { name: 'new red flags, same you', exact: true })).toBeVisible();
         await expect(page.getByRole('button', { name: "Build your friend's ex", exact: true })).toBeVisible();
@@ -294,7 +294,7 @@ test.describe('the results', () => {
         ).toHaveAttribute('href', 'https://findahelpline.com');
     });
 
-    test('a two-hour fight reads as two hours, and the card is asked for the most it can carry', async ({ page }) => {
+    test('a two-hour fight reads as two hours, and the story is asked for the most it can carry', async ({ page }) => {
         await openGame(page);
         await pickFlags(page);
         await playUntil(page, 'ex-fight', 'best');
@@ -304,9 +304,9 @@ test.describe('the results', () => {
         const played = (await page.evaluate(() => window.__game!.played))!;
         expect(played).toBeGreaterThanOrEqual(2 * 60 * 60 * 1000);
         await expect(page.getByText('Time played')).toContainText(/ 120:\d\d$/);
-        await expect(page.getByRole('img', { name: /share card/i })).toHaveAttribute(
+        await expect(page.getByRole('img', { name: /story image/i })).toHaveAttribute(
             'src',
-            `/card/${SEED_KEY}/win.png?t=5999`,
+            `/story/${SEED_KEY}/win.png?t=5999`,
         );
     });
 
@@ -326,9 +326,9 @@ test.describe('the results', () => {
         await playUntil(page, 'result-lose', 'worst');
         await expect(page.getByRole('img', { name: /, undefeated$/ })).toBeVisible();
         await expect(page.getByRole('status').filter({ hasText: 'Nothing was sent' })).toBeVisible();
-        await expect(page.getByRole('img', { name: /share card/i })).toHaveAttribute(
+        await expect(page.getByRole('img', { name: /story image/i })).toHaveAttribute(
             'src',
-            `/card/${SEED_KEY}/lose.png`,
+            `/story/${SEED_KEY}/lose.png`,
         );
         // Two places: under the verdict, and in the footer.
         const help = page.getByRole('link', { name: 'If tonight is actually rough, talk to a person.' });

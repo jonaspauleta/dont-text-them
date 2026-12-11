@@ -116,9 +116,9 @@ test('a scripted session wins, and the countdown asks for the phone to be put do
     await playUntil(page, 'result-win', 'best');
 
     await expect(page.getByRole('heading', { name: 'You did not text them' })).toBeVisible();
-    await expect(page.getByRole('img', { name: /share card/i })).toHaveAttribute(
+    await expect(page.getByRole('img', { name: /story image/i })).toHaveAttribute(
         'src',
-        new RegExp(`^/card/${SEED_KEY}/win\\.png\\?t=\\d+$`),
+        new RegExp(`^/story/${SEED_KEY}/win\\.png\\?t=\\d+$`),
     );
     expect((await sessionState(page)).flagsRemaining).toEqual([]);
 });
@@ -199,8 +199,8 @@ test('the whole session plays with every request blocked from the moment the fla
     await playUntil(page, 'result-win', 'best');
 
     await expect(page.getByRole('button', { name: 'new red flags, same you' })).toBeVisible();
-    // The share card cannot come, and the ending carries on without it.
-    await expect(page.getByRole('img', { name: /share card/i })).toHaveCount(0);
+    // The story image cannot come, and the ending carries on without it.
+    await expect(page.getByRole('img', { name: /story image/i })).toHaveCount(0);
     expect(failures).toEqual([]);
 });
 

@@ -9,6 +9,8 @@ import { GameProvider } from './use-game.ts';
 
 export interface FightGameProps {
     setup: Setup;
+    /** The site's public address (`APP_URL`). */
+    siteUrl: string;
     /** The flags the monster is made of, in the order they were picked. */
     picks: readonly string[];
     /** A friend built this monster: the game says so before the reveal. */
@@ -30,11 +32,11 @@ export default function FightGame({ fromFriend, ...props }: FightGameProps) {
     return greeted ? <Playing {...props} /> : <Greeting clock={props.setup.clock} onDone={greet} />;
 }
 
-function Playing({ setup, picks, firstPlay, onReplay, onBuildFriend }: Omit<FightGameProps, 'fromFriend'>) {
+function Playing({ setup, siteUrl, picks, firstPlay, onReplay, onBuildFriend }: Omit<FightGameProps, 'fromFriend'>) {
     const { clock, bridge } = setup;
     const game = useMemo<Game>(
-        () => ({ clock, setup, firstPlay, store: createGameStore({ clock, picks }) }),
-        [clock, setup, firstPlay, picks],
+        () => ({ clock, setup, siteUrl, firstPlay, store: createGameStore({ clock, picks }) }),
+        [clock, setup, siteUrl, firstPlay, picks],
     );
 
     useEffect(() => {

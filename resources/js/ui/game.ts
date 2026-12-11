@@ -7,6 +7,8 @@ export interface Game {
     readonly store: GameStore;
     readonly clock: Clock;
     readonly setup: Setup;
+    /** The site's public address (`APP_URL`), which the links the game hands out are built on. */
+    readonly siteUrl: string;
     /** Nothing has been played yet in this page load, so the closing quote is the owner's. */
     readonly firstPlay: boolean;
 }

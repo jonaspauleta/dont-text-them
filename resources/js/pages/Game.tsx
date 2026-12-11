@@ -81,6 +81,7 @@ function Session({ setup, entry, siteUrl }: { setup: Setup; entry: Entry; siteUr
         return (
             <fight.Fight
                 setup={setup}
+                siteUrl={siteUrl}
                 picks={picked}
                 fromFriend={entry.friend && plays === 0}
                 firstPlay={plays === 0}

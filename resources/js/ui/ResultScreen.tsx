@@ -8,9 +8,10 @@ import { BossOffer } from './BossOffer.tsx';
 import { Footer, Helpline } from './Footer.tsx';
 import { lineFor, winVerdict } from './lines.ts';
 import { MonsterStage } from './MonsterStage.tsx';
-import { cardSeconds, playedTime } from './played.ts';
+import { playedTime } from './played.ts';
 import { PixelText } from './PixelText.tsx';
 import { Column } from './Shell.tsx';
+import { StoryShare } from './StoryShare.tsx';
 import { useGameContext } from './use-game.ts';
 import { useLive } from './use-live.ts';
 
@@ -29,17 +30,13 @@ interface Props {
  * own, under the verdict, as well as its place in the footer.
  */
 export function ResultScreen({ seedKey, won, playedMs, onReplay, onBuildFriend }: Props) {
-    const { clock } = useGameContext();
+    const { clock, siteUrl } = useGameContext();
     const live = useLive();
     const [fighting, setFighting] = useState(false);
     const leave = useCallback(() => setFighting(false), []);
     const { name } = monsterName(seedKey);
     const sprite = useMemo(() => generateSprite(seedKey), [seedKey]);
-    // The card comes from the server. Offline the ending is complete without it, so it leaves no broken image behind.
-    const [cardFailed, setCardFailed] = useState(false);
     const time = playedTime(playedMs);
-    // Only a win names the time, so a lost card is the same image for every play of the monster and the server keeps one.
-    const card = `/card/${seedKey}/${won ? `win.png?t=${cardSeconds(playedMs)}` : 'lose.png'}`;
 
     useEffect(() => {
         if (won) live?.resist();
@@ -73,16 +70,7 @@ export function ResultScreen({ seedKey, won, playedMs, onReplay, onBuildFriend }
             </p>
             {!won && <Helpline />}
             {live !== null && <BossOffer live={live} seedKey={seedKey} onFight={() => setFighting(true)} />}
-            {!cardFailed && (
-                <img
-                    src={card}
-                    width={1200}
-                    height={630}
-                    alt={`The share card: ${name}, ${won ? 'defeated' : 'undefeated'}.`}
-                    className="aspect-[1200/630] w-full border-4 border-paper bg-paper/10 text-xs"
-                    onError={() => setCardFailed(true)}
-                />
-            )}
+            <StoryShare seedKey={seedKey} won={won} playedMs={playedMs} siteUrl={siteUrl} />
             <button type="button" className="chip w-full items-center text-center text-base" onClick={onReplay}>
                 new red flags, same you
             </button>

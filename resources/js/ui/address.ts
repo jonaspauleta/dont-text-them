@@ -32,10 +32,13 @@ export function parseEntry(address: string): Entry {
     }
 }
 
-/** The link that opens `seedKey` for a friend, on the site at `siteUrl` (the application URL, with or without a closing slash). */
-export function friendLink(siteUrl: string, seedKey: string): string {
-    return `${siteUrl.replace(/\/+$/, '')}/m/${seedKey}?from=friend`;
+/** The link that opens `seedKey` on the site at `siteUrl` (the application URL, with or without a closing slash). */
+export function monsterLink(siteUrl: string, seedKey: string): string {
+    return `${siteUrl.replace(/\/+$/, '')}/m/${seedKey}`;
 }
+
+/** The same link, marked as one a friend built. */
+export const friendLink = (siteUrl: string, seedKey: string): string => `${monsterLink(siteUrl, seedKey)}?from=friend`;
 
 /**
  * Moves the address bar to the monster, or back to the picker, without a page load and without a new history entry.

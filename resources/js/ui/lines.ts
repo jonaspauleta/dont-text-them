@@ -56,6 +56,13 @@ export function closingLines(seedKey: string, firstPlay: boolean): { quote: Quot
     return { quote: copy.quotes[index]!, undercut: copy.undercut[undercut]! };
 }
 
+/** The verdict on a loss, drawn the way the server draws it so the page and the card say the same thing. */
+export function loseVerdict(seedKey: string, monster: string): string {
+    const line = copy.share.lose[new Prng(seedFrom(seedKey, sprite.version, 'verdict')).below(copy.share.lose.length)]!;
+
+    return line.replaceAll('{monster}', monster);
+}
+
 /**
  * The verdict on a win: the line the win's share card carries, drawn the way the server draws it (`src/card/verdict.rs`)
  * so the page and the card say the same thing. A win played with a time takes the win lines that show `{time}`.
