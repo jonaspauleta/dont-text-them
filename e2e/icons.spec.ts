@@ -2,7 +2,7 @@ import { expect, test } from '@playwright/test';
 
 const ICONS = [
     { selector: 'link[rel=icon][sizes="48x48"]', href: '/favicon.ico', type: 'image/x-icon' },
-    { selector: 'link[rel=icon][sizes="192x192"]', href: '/icon.png', type: 'image/png' },
+    { selector: 'link[rel=icon][type="image/png"][sizes="192x192"]', href: '/icon.png', type: 'image/png' },
     { selector: 'link[rel=apple-touch-icon]', href: '/apple-touch-icon.png', type: 'image/png' },
 ];
 
