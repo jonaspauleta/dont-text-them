@@ -19,13 +19,13 @@ it('sends each call to its endpoint', async () => {
 
     await api.beat('0123456789abcdef', -330);
     await api.state(345);
-    await api.resisted();
+    await api.resisted('0123456789abcdef');
     await api.hits(-60, 4);
 
     expect(sent).toEqual([
         { url: '/api/live/beat', method: 'POST', body: { id: '0123456789abcdef', offset: -330 } },
         { url: '/api/live/state?offset=345', method: 'GET', body: null },
-        { url: '/api/live/resisted', method: 'POST', body: {} },
+        { url: '/api/live/resisted', method: 'POST', body: { id: '0123456789abcdef' } },
         { url: '/api/live/uup/-60/hits', method: 'POST', body: { count: 4 } },
     ]);
 });
@@ -45,7 +45,9 @@ it('answers with the body, the refusal line, or nothing', async () => {
         status: 404,
         message: undefined,
     });
-    expect(await createApi(() => Promise.reject(new TypeError('offline'))).resisted()).toEqual({ ok: false });
+    expect(await createApi(() => Promise.reject(new TypeError('offline'))).resisted('0123456789abcdef')).toEqual({
+        ok: false,
+    });
 });
 
 it('treats a body that is not what the endpoint sends as no answer', async () => {
@@ -61,7 +63,7 @@ it('treats a body that is not what the endpoint sends as no answer', async () =>
         status: 200,
     });
     expect(await createApi(respond(200, { health: 397 })).hits(60, 3)).toEqual({ ok: false, status: 200 });
-    expect(await createApi(respond(200, null)).resisted()).toEqual({ ok: false, status: 200 });
+    expect(await createApi(respond(200, null)).resisted('0123456789abcdef')).toEqual({ ok: false, status: 200 });
 });
 
 it('reads a whole state, the boss and its echoes included', async () => {

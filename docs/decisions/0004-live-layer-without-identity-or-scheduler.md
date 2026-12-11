@@ -44,6 +44,8 @@ and managed Reverb that may not be attached at all.
   boss, or a fresh one after the cache was lost.
 - With fewer than 5 people present the page says so and replays anonymous "echoes" of the night before: the count of
   hits in each 10 seconds of the band's hour, kept for two days. They are drawn faint and labelled as what they are.
+- A won session counts one urge resisted. The page sends its id with the win, the server counts each id at most once
+  per UTC day under the same kind of digest presence uses, and an address may report 5 wins an hour.
 - No names, no chat and no free text between visitors, so there is nothing to moderate.
 - The socket opens only on the boss fight and closes on leaving it. The fight asks for the state every 10 seconds whatever
   the socket does, because the socket carries only the boss and not who is awake or the echoes. If the socket fails, is
@@ -77,10 +79,11 @@ own hit responses and the 10-second poll, which run whatever the socket does.
 | That a page beat this minute | `live:beat:{minute}:{digest}`, 16 bytes of a SHA-256 of the app key, minute and id | 2 minutes |
 | Beats per minute, overall and per band | `live:awake:…:{minute}` | 3 minutes |
 | Urges resisted per UTC day | `live:resisted:{date}` | 2 days |
+| That a page's win was counted today | `live:resisted:{date}:{digest}`, 16 bytes of a SHA-256 of the app key, date and id | 1 day |
 | A band's boss: generation, health and hits | `live:uup:{offset}:{night}:…` | 2 hours |
 | Hits per 10 seconds of a band's hour | `live:echoes:{offset}:{night}:…` | 2 days |
 | Broadcast bookkeeping: the band's lock and the stamp of its last message | `live:uup:{offset}:…` | 5 seconds to 2 hours |
-| The rate limiter's bucket | `rate_limit:` and 16 bytes of a SHA-256 of the bucket and the address | until the bucket is full again, at most a minute |
+| The rate limiter's bucket | `rate_limit:` and 16 bytes of a SHA-256 of the bucket and the address | until the bucket is full again, at most an hour |
 
 The address comes from the framework's proxy-aware client address and is never stored as it is: only that truncated
 hash, inside the limiter's key.

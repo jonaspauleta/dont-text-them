@@ -36,10 +36,11 @@ function createClient(): LiveClient {
     const api = createApi();
     const clock = wallClock;
     const band = () => visitorBand(clock.now());
+    const id = pageId();
     let resisted = false;
 
     return {
-        presence: startPresence(api, clock, pageId(), visitorBand),
+        presence: startPresence(api, clock, id, visitorBand),
         hour() {
             const now = clock.now();
 
@@ -53,7 +54,7 @@ function createClient(): LiveClient {
         resist() {
             if (resisted) return;
             resisted = true;
-            void api.resisted();
+            void api.resisted(id);
         },
         enterBossFight: () => enterBossFight(band(), api, clock),
     };

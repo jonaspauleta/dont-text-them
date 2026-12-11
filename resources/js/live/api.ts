@@ -42,7 +42,8 @@ export type Answer<T> =
 export interface LiveApi {
     beat: (id: string, offset: number) => Promise<Answer<{ awake: number }>>;
     state: (offset: number) => Promise<Answer<LiveState>>;
-    resisted: () => Promise<Answer<{ resisted: number }>>;
+    /** Counts a win once a day for the page with `id`, the id its beats carry. */
+    resisted: (id: string) => Promise<Answer<{ resisted: number }>>;
     hits: (offset: number, count: number) => Promise<Answer<Boss>>;
 }
 
@@ -75,7 +76,7 @@ export function createApi(fetcher: typeof fetch = (input, init) => fetch(input, 
     return {
         beat: (id, offset) => call(readAwake, 'beat', { id, offset }),
         state: (offset) => call(readState, `state?offset=${offset}`),
-        resisted: () => call(readResisted, 'resisted', {}),
+        resisted: (id) => call(readResisted, 'resisted', { id }),
         hits: (offset, count) => call(readBoss, `uup/${offset}/hits`, { count }),
     };
 }

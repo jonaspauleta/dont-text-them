@@ -17,10 +17,10 @@ pub fn routes(route: &mut Router) {
         route
             .get("/state", state::show)
             .middleware(Throttle::per_minute(60).bucket("live-state"));
-        // A page sends this once.
+        // A page sends this once a win, and counts once a day.
         route
             .post("/resisted", resisted::store)
-            .middleware((small_json(), Throttle::per_minute(10).bucket("live-resisted")));
+            .middleware((small_json(), Throttle::per_hour(5).bucket("live-resisted")));
         // A page in the boss fight sends a batch of taps at most every 250 milliseconds.
         route
             .post("/uup/{offset}/hits", hits::store)
