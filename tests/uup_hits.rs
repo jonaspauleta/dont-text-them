@@ -37,7 +37,7 @@ async fn the_first_hit_creates_the_health_from_the_bands_awake_count(app: Applic
         .await
         .assert_ok()
         .assert_exact_json(
-            json!({ "offset": 60, "generation": TWO_THIRTY_MS, "health": 1_195, "max_health": 1_200, "hits": 5 }),
+            json!({ "offset": 60, "generation": TWO_THIRTY_MS, "health": 475, "max_health": 480, "hits": 5 }),
         );
 
     // More people arriving later do not grow a boss that already exists.
@@ -47,7 +47,7 @@ async fn the_first_hit_creates_the_health_from_the_bands_awake_count(app: Applic
         .json(json!({ "id": PAGE, "count": 7 }))
         .await
         .assert_exact_json(
-            json!({ "offset": 60, "generation": TWO_THIRTY_MS, "health": 1_188, "max_health": 1_200, "hits": 12 }),
+            json!({ "offset": 60, "generation": TWO_THIRTY_MS, "health": 468, "max_health": 480, "hits": 12 }),
         );
 }
 

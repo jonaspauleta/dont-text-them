@@ -8,9 +8,16 @@ use serde::de::DeserializeOwned;
 
 use super::{band, echoes, presence};
 
-/// Each person awake in the band when the first hit lands adds this much health. At four taps a second, a band that
-/// all taps together brings it down in 100 seconds, however many it is.
-pub const HEALTH_PER_PERSON: u64 = 400;
+/// The health of a boss only the visitor landing the first hit is awake for: 100 seconds of tapping four times a second.
+pub const FIRST_PERSON_HEALTH: u64 = 400;
+
+/// What each other person awake in the band when the first hit lands adds. Many of them are still picking flags, or
+/// never come, so one visitor tapping four times a second still brings down a boss sized for 40 in about 8 minutes.
+pub const HEALTH_PER_OTHER_PERSON: u64 = 40;
+
+/// The largest boss, reached at 91 awake: about 17 minutes of one visitor tapping four times a second, inside the hour
+/// it lives.
+pub const MOST_HEALTH: u64 = 4_000;
 
 /// The most hits one request may carry: a quarter second of very fast tapping.
 pub const MOST_HITS_PER_BATCH: u32 = 20;
@@ -33,7 +40,11 @@ pub struct Boss {
 /// The boss's health when the first hit lands, from how many people are awake in the band then. Nobody awake still
 /// means the visitor landing the hit.
 pub fn max_health(awake: u64) -> u64 {
-    HEALTH_PER_PERSON * awake.max(1)
+    let others = awake.saturating_sub(1);
+
+    FIRST_PERSON_HEALTH
+        .saturating_add(others.saturating_mul(HEALTH_PER_OTHER_PERSON))
+        .min(MOST_HEALTH)
 }
 
 /// The band's boss now, or `None` outside the band's 2am hour. Before the first hit its health is what the first hit
@@ -148,12 +159,32 @@ fn hits_key(offset: i32, night: i64) -> String {
 mod tests {
     use super::*;
 
+    /// How long one visitor tapping four times a second takes to bring down a boss with `health`.
+    fn alone(health: u64) -> u64 {
+        health.div_ceil(4)
+    }
+
     #[test]
     fn health_grows_with_each_person_awake_and_never_starts_at_nothing() {
         assert_eq!(max_health(0), 400);
         assert_eq!(max_health(1), 400);
-        assert_eq!(max_health(3), 1_200);
-        assert_eq!(max_health(250), 100_000);
+        assert_eq!(max_health(3), 480);
+        assert!(max_health(41) > max_health(40));
+    }
+
+    #[test]
+    fn one_visitor_beats_a_boss_sized_for_40_awake_pages_in_under_10_minutes() {
+        assert!(alone(max_health(40)) < 10 * 60, "{} seconds", alone(max_health(40)));
+    }
+
+    #[test]
+    fn one_visitor_beats_the_largest_boss_in_under_20_minutes() {
+        assert_eq!(max_health(u64::MAX), max_health(1_000_000));
+        assert!(
+            alone(max_health(u64::MAX)) < 20 * 60,
+            "{} seconds",
+            alone(max_health(u64::MAX))
+        );
     }
 
     #[test]

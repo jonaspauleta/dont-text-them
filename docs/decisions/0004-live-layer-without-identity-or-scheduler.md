@@ -23,9 +23,11 @@ and managed Reverb that may not be attached at all.
   its own clock whether the band is inside its 02:00 hour. Offsets that are not real (a multiple of 15 minutes from -12:00
   to +14:00) are rejected. The page works out the same hour from the device's clock and time zone to offer the fight
   and count down to it; the server stays the judge, and answers 404 to hits outside the hour.
-- Health is set once, by the first hit of the band's night: **400 hit points for each person awake in the band, and never
-  less than 400**. A band whose people all tap four times a second brings it down in about 100 seconds, however many
-  they are; later arrivals make it fall faster, never grow it.
+- Health is set once, by the first hit of the band's night: **400 hit points, plus 40 for each other person awake in the
+  band, and never more than 4,000** (`src/live/boss.rs`). The awake count includes pages still on the flag picker and
+  people who never join the fight, so the boss must stay beatable by the few who do: one visitor tapping four times a
+  second brings down a boss sized for 40 awake in about 8 minutes, and the largest boss in under 17, well inside the
+  hour it lives. Later arrivals make it fall faster, never grow it.
 - Hits are batched by the client every 250 ms, capped at 20 a batch, and limited to 480 a minute for each page, the id its beats carry. Page ids come from
   the client, so an address also has a ceiling of 2,400 a minute, five pages tapping flat out, which leaves room for a few
   visitors behind one carrier address. One
@@ -65,8 +67,8 @@ and managed Reverb that may not be attached at all.
 The smallest managed Reverb plan allows 100 connections and 200,000 messages a day of up to 10 KB. A boss message,
 with its channel and event name, is well under 1 KB. The worst case counts one message for each connection a broadcast is delivered to.
 
-- A band brought down as designed: 100 seconds of one broadcast a second, to at most 100 listeners, is 10,000 messages.
-  At one tap a second each it lasts 400 seconds: 40,000.
+- A band brought down by one visitor tapping four times a second: the largest boss lasts 1,000 seconds, which to at most
+  100 listeners is 100,000 messages. The more people tap, the sooner it ends.
 - A boss nobody finishes: 3,600 seconds to 100 listeners is 360,000 messages, which alone is more than the day allows.
 - The connection limit caps all bands together at 100 deliveries a second, so a busy night across the bands could reach
   millions.

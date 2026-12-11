@@ -51,7 +51,7 @@ async fn the_boss_shows_only_during_the_bands_2am_hour(app: Application) {
         .await
         .assert_ok()
         .assert_json(json!({
-            "boss": { "offset": 60, "generation": 1_796_952_600_000_i64, "awake": 6, "health": 2_400, "max_health": 2_400, "hits": 0, "echoes": null }
+            "boss": { "offset": 60, "generation": 1_796_952_600_000_i64, "awake": 6, "health": 600, "max_health": 600, "hits": 0, "echoes": null }
         }));
     app.get("/api/live/state?offset=0")
         .await
