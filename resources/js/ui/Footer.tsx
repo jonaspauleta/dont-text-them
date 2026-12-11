@@ -4,7 +4,8 @@ const INSTAGRAM = 'https://instagram.com/jonaspauleta';
 const X = 'https://x.com/jonaspauleta';
 const HELPLINES = 'https://findahelpline.com';
 
-const link = 'underline underline-offset-2';
+/** Tall and wide enough to tap, at 44 pixels, though the words are small. */
+const link = 'inline-flex min-h-11 min-w-11 items-center justify-center underline underline-offset-2';
 
 /** The credit, with a link to each of the owner's profiles. The visible words are the credit line, in full. */
 function Credit() {

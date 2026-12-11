@@ -10,7 +10,10 @@ export function SlopLine({ className = '' }: { className?: string }) {
 
     return (
         <p className={`m-0 text-xs ${className}`}>
-            <a className="underline underline-offset-2" href="/slop">
+            <a
+                className="inline-flex min-h-11 min-w-11 items-center justify-center underline underline-offset-2"
+                href="/slop"
+            >
                 {slop_footer}
             </a>
         </p>
