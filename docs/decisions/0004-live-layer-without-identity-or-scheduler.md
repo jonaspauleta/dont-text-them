@@ -51,7 +51,9 @@ and managed Reverb that may not be attached at all.
   `system.offline`. Pusher's habit of remembering the last transport in localStorage is pointed at the page's memory.
 - Without Reverb there are no `REVERB_*` variables: the server swaps a `reverb` broadcaster with no key for `discard`,
   so broadcasting is a silent no-op, and a build with no `VITE_REVERB_APP_KEY` never opens a socket and never logs one.
-- Every live endpoint has its own rate limit and answers 429 with a line from `system.rateLimit`.
+- Every live endpoint has its own rate limit and answers 429 with a line from `system.rateLimit`. Each live POST takes
+  JSON of at most 512 bytes: a larger body answers 413 and any other kind of body 415, before anything reads it. The
+  application has no forms, so method spoofing is off.
 
 ## Messages a day
 

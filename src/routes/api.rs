@@ -1,7 +1,9 @@
-use laravel::http::middleware::Throttle;
+use laravel::http::MiddlewareGroup;
+use laravel::http::middleware::{LimitBody, Throttle};
 use laravel::prelude::*;
 
 use crate::http::handlers::live::{beats, hits, resisted, state};
+use crate::http::middleware::accept_json;
 
 /// The live layer, under `/api/live`. Each route counts a client's requests in its own bucket, by the address the
 /// edge reports. The limits leave room for a few pages behind one address.
@@ -10,7 +12,7 @@ pub fn routes(route: &mut Router) {
         // A page beats twice a minute.
         route
             .post("/beat", beats::store)
-            .middleware(Throttle::per_minute(30).bucket("live-beat"));
+            .middleware((small_json(), Throttle::per_minute(30).bucket("live-beat")));
         // A page in the boss fight asks at most every 10 seconds.
         route
             .get("/state", state::show)
@@ -18,10 +20,15 @@ pub fn routes(route: &mut Router) {
         // A page sends this once.
         route
             .post("/resisted", resisted::store)
-            .middleware(Throttle::per_minute(10).bucket("live-resisted"));
+            .middleware((small_json(), Throttle::per_minute(10).bucket("live-resisted")));
         // A page in the boss fight sends a batch of taps at most every 250 milliseconds.
         route
             .post("/uup/{offset}/hits", hits::store)
-            .middleware(Throttle::per_minute(480).bucket("live-hits"));
+            .middleware((small_json(), Throttle::per_minute(480).bucket("live-hits")));
     });
+}
+
+/// Every live call sends a few fields of JSON, well under this.
+fn small_json() -> MiddlewareGroup {
+    MiddlewareGroup::new().with(LimitBody::bytes(512)).with(accept_json)
 }

@@ -2,7 +2,7 @@ use laravel::cookie::EncryptCookies;
 use laravel::foundation::ApplicationBuilder;
 use laravel::head::{Head, OgType, TwitterCard};
 use laravel::http::layer;
-use laravel::http::middleware::PreventRequestForgery;
+use laravel::http::middleware::{PreventRequestForgery, SpoofMethods};
 use laravel::rate_limit::TooManyAttempts;
 use laravel::session::StartSession;
 use laravel::{Application, inertia};
@@ -27,6 +27,8 @@ pub fn configure() -> ApplicationBuilder {
                 .remove::<StartSession>()
                 .remove::<PreventRequestForgery>()
                 .remove::<EncryptCookies>();
+            // Nothing here takes a form, so no request may say it is another method...
+            middleware.remove::<SpoofMethods>();
             middleware.append(layer(CompressionLayer::new()));
 
             middleware.web(|web| {

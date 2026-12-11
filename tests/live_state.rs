@@ -18,7 +18,7 @@ async fn beats(app: &Application, pages: u32, offset: i32) {
 async fn the_state_is_who_is_awake_and_the_urges_resisted_today(app: Application) {
     app.travel_to(at("2026-12-11T10:00:05Z"));
     beats(&app, 3, 60).await;
-    app.post("/api/live/resisted").await.assert_ok();
+    app.post("/api/live/resisted").json(json!({})).await.assert_ok();
     app.travel_to(at("2026-12-11T10:01:05Z"));
 
     app.get("/api/live/state?offset=60")
