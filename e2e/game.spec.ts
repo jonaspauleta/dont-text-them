@@ -234,6 +234,8 @@ test('the reveal holds 700 ms before the name card and the Start button', async 
 
 test('the picker keeps waiting while someone moves between the flags with the keyboard', async ({ page }) => {
     await openGame(page);
+    // The wait starts when the flags can be tapped, so the clock moves only from then.
+    await expect(page.getByLabel('Controls').locator('button.chip').first()).toBeEnabled();
     await advance(page, 5000);
     await page.keyboard.press('Tab');
     await advance(page, 5000);
