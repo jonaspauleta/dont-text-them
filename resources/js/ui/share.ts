@@ -1,8 +1,14 @@
 import { cardSeconds } from './played.ts';
 
-/** The story image of a monster's ending. Only a win names the time, so a lost story is one image for every play. */
+/**
+ * The story image of a monster's ending. Only a win names the time, and only one the image can write, so a lost story
+ * is one image for every play.
+ */
 export function storyPath(seedKey: string, won: boolean, playedMs: number): string {
-    return `/story/${seedKey}/${won ? `win.png?t=${cardSeconds(playedMs)}` : 'lose.png'}`;
+    if (!won) return `/story/${seedKey}/lose.png`;
+    const seconds = cardSeconds(playedMs);
+
+    return `/story/${seedKey}/win.png${seconds === null ? '' : `?t=${seconds}`}`;
 }
 
 /** What a browser can say about the payloads it shares: the `canShare` of `navigator`, if it has one. */

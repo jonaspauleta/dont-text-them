@@ -57,19 +57,26 @@ async fn the_story_is_a_1080_by_1920_png(app: Application) {
 }
 
 #[laravel::test]
-async fn the_time_is_clamped_to_one_through_5999_seconds(app: Application) {
-    let longest = body(&app, &format!("/card/{KEY}/win.png?t=5999")).await;
+async fn a_time_under_a_second_reads_as_one_second(app: Application) {
     let shortest = body(&app, &format!("/card/{KEY}/win.png?t=1")).await;
 
-    for t in ["6000", "4294967296", "99999999999999999999999"] {
-        assert!(
-            body(&app, &format!("/card/{KEY}/win.png?t={t}")).await == longest,
-            "t={t}"
-        );
-    }
     for t in ["0", "-1", "-99999999999999999999999"] {
         assert!(
             body(&app, &format!("/card/{KEY}/win.png?t={t}")).await == shortest,
+            "t={t}"
+        );
+    }
+}
+
+#[laravel::test]
+async fn a_win_longer_than_99_59_gets_the_untimed_verdict(app: Application) {
+    let untimed = body(&app, &format!("/card/{KEY}/win.png")).await;
+    let longest = body(&app, &format!("/card/{KEY}/win.png?t=5999")).await;
+
+    assert!(untimed != longest, "the longest time is drawn as no time");
+    for t in ["6000", "4294967296", "99999999999999999999999"] {
+        assert!(
+            body(&app, &format!("/card/{KEY}/win.png?t={t}")).await == untimed,
             "t={t}"
         );
     }

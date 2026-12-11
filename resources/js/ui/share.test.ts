@@ -8,9 +8,14 @@ import { sharePayload, storyPath } from './share.ts';
 const KEY = 'healing-podcast.love-bombing.situationship';
 
 describe('storyPath', () => {
-    it('asks for the story of a win with the time, clamped as the page clamps the card', () => {
+    it('asks for the story of a win with the time', () => {
         expect(storyPath(KEY, true, 65_000)).toBe(`/story/${KEY}/win.png?t=65`);
-        expect(storyPath(KEY, true, 9_000_000)).toBe(`/story/${KEY}/win.png?t=5999`);
+        expect(storyPath(KEY, true, 5_999_000)).toBe(`/story/${KEY}/win.png?t=5999`);
+    });
+
+    it('asks for the untimed story of a win longer than the image can write, so it never names a wrong time', () => {
+        expect(storyPath(KEY, true, 6_000_000)).toBe(`/story/${KEY}/win.png`);
+        expect(storyPath(KEY, true, 9_000_000)).toBe(`/story/${KEY}/win.png`);
     });
 
     it('asks for the story of a loss without one, so every play of the monster shares one image', () => {

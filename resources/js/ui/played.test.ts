@@ -27,8 +27,14 @@ describe('the seconds the share image is asked for', () => {
         expect(cardSeconds(0)).toBe(1);
     });
 
-    it('stay within what the share image accepts, however long the play', () => {
-        expect(cardSeconds(2 * 60 * 60 * 1000)).toBe(5999);
-        expect(cardSeconds(10 ** 9)).toBe(5999);
+    it('go up to 99:59, the longest time the share image writes', () => {
+        expect(cardSeconds(5_999_000)).toBe(5999);
+        expect(cardSeconds(5_999_499)).toBe(5999);
+    });
+
+    it('are none for a longer play, which the share image does not time', () => {
+        expect(cardSeconds(5_999_500)).toBeNull();
+        expect(cardSeconds(2 * 60 * 60 * 1000)).toBeNull();
+        expect(cardSeconds(10 ** 9)).toBeNull();
     });
 });

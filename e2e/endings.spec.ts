@@ -294,7 +294,9 @@ test.describe('the results', () => {
         ).toHaveAttribute('href', 'https://findahelpline.com');
     });
 
-    test('a two-hour fight reads as two hours, and the story is asked for the most it can carry', async ({ page }) => {
+    test('a two-hour fight reads as two hours, and the story is asked for no time rather than a wrong one', async ({
+        page,
+    }) => {
         await openGame(page);
         await pickFlags(page);
         await playUntil(page, 'ex-fight', 'best');
@@ -306,7 +308,7 @@ test.describe('the results', () => {
         await expect(page.getByText('Time played')).toContainText(/ 120:\d\d$/);
         await expect(page.getByRole('img', { name: /story image/i })).toHaveAttribute(
             'src',
-            `/story/${SEED_KEY}/win.png?t=5999`,
+            `/story/${SEED_KEY}/win.png`,
         );
     });
 

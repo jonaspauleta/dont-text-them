@@ -3,9 +3,14 @@ export function wholeSeconds(ms: number): number {
     return Math.max(1, Math.round(ms / 1000));
 }
 
-/** The seconds to ask the share image for: it takes 1 to 5999 and clamps the rest, so the page asks for no more. */
-export function cardSeconds(ms: number): number {
-    return Math.min(5999, wholeSeconds(ms));
+/** The longest time the share image writes: 99:59. */
+const LONGEST_CARD_SECONDS = 5999;
+
+/** The seconds to ask the share image for, or none for a play longer than it writes: it then names no time at all. */
+export function cardSeconds(ms: number): number | null {
+    const seconds = wholeSeconds(ms);
+
+    return seconds <= LONGEST_CARD_SECONDS ? seconds : null;
 }
 
 /** Minutes and seconds the way the share card writes them: 1:05. A long play keeps counting minutes: 120:00. */
