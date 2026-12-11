@@ -341,10 +341,7 @@ test.describe('the results', () => {
 });
 
 test.describe("a friend's ex", () => {
-    test('three picks make a link to the monster, and nothing is picked for the visitor or fought', async ({
-        page,
-        context,
-    }) => {
+    test('three picks make a link to the monster, and nothing is fought', async ({ page, context }) => {
         await context.grantPermissions(['clipboard-read', 'clipboard-write']);
         await openGame(page);
         await pickFlags(page);
@@ -353,7 +350,6 @@ test.describe("a friend's ex", () => {
 
         await expect(page.getByRole('heading', { name: "Build your friend's ex" })).toBeVisible();
         await expect(page.getByLabel('Controls').locator('button.chip')).toHaveCount(24);
-        // Nobody picks for someone building a friend's: the idle timer is off.
         await advance(page, 60_000);
         expect((await sessionState(page)).picked).toEqual([]);
 

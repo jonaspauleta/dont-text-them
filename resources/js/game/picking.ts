@@ -1,4 +1,3 @@
-import { Prng } from '../sprite/prng.ts';
 import { flags } from './data.ts';
 
 export const FLAGS_TO_PICK = 3;
@@ -10,16 +9,4 @@ export function addFlag(picked: readonly string[], flagId: string): readonly str
     return picked.length >= FLAGS_TO_PICK || !knownFlags.has(flagId) || picked.includes(flagId)
         ? picked
         : [...picked, flagId];
-}
-
-/** The picks filled up to `FLAGS_TO_PICK` with flags drawn from `seed`. */
-export function completePicks(picked: readonly string[], seed: number): readonly string[] {
-    const random = new Prng(seed);
-    const all = [...picked];
-    while (all.length < FLAGS_TO_PICK) {
-        const left = flags.filter((flag) => !all.includes(flag.id));
-        all.push(left[random.below(left.length)]!.id);
-    }
-
-    return all;
 }

@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vite-plus/test';
 
 import { flags } from './data.ts';
-import { addFlag, completePicks, FLAGS_TO_PICK } from './picking.ts';
+import { addFlag } from './picking.ts';
 
 const [a, b, c] = flags.map((flag) => flag.id) as [string, string, string];
 
@@ -21,20 +21,5 @@ describe('addFlag', () => {
         const picked = [a, b, c];
 
         expect(addFlag(picked, flags[3]!.id)).toBe(picked);
-    });
-});
-
-describe('completePicks', () => {
-    it('keeps what was picked and fills up to three different flags', () => {
-        const all = completePicks([c], 7);
-
-        expect(all).toHaveLength(FLAGS_TO_PICK);
-        expect(all[0]).toBe(c);
-        expect(new Set(all).size).toBe(FLAGS_TO_PICK);
-    });
-
-    it('draws the same flags from the same seed', () => {
-        expect(completePicks([], 42)).toEqual(completePicks([], 42));
-        expect(completePicks([], 42)).not.toEqual(completePicks([], 43));
     });
 });

@@ -69,13 +69,14 @@ describe('picking', () => {
         ]);
     });
 
-    it('fills the rest from the seed after an idle timeout, the same way every time', () => {
+    it('picks nothing for the visitor, however long the picker waits', () => {
         const one = step(initialSession, { type: 'pick', flagId: 'mistake-list' });
-        const auto = step(one, { type: 'idle-timeout', seed: 7 });
-        expect(auto.phase).toBe('reveal');
-        expect(auto.picked[0]).toBe('mistake-list');
-        expect(new Set(auto.picked).size).toBe(3);
-        expect(step(one, { type: 'idle-timeout', seed: 7 })).toEqual(auto);
+        const waited = Array.from({ length: 6000 }).reduce<SessionState>(
+            (state) => step(state, { type: 'tick', ms: 100 }),
+            one,
+        );
+        expect(waited).toBe(one);
+        expect(step(waited, { type: 'pick', flagId: 'hot-and-cold' }).picked).toEqual(['mistake-list', 'hot-and-cold']);
     });
 });
 

@@ -1,7 +1,5 @@
 // How long each screen waits, in milliseconds. The reducer decides what happens; these decide when the screen asks.
 
-/** Without input in the picker, the page picks the rest of the flags. */
-export const IDLE_PICK_MS = 6000;
 /** A hit stop holds the picture for this long on impact. The spec allows 20 to 50 ms. */
 export const HIT_STOP_MS = 40;
 /** A shake is this many steps of this long, each to the other side. The spec keeps a shake under 150 ms. */

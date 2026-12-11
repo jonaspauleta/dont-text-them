@@ -8,7 +8,7 @@ import type { GameStore } from './store.ts';
 
 /** How the test hooks see into a game that is mostly in a chunk of its own. */
 export interface Bridge {
-    /** The picker's flags so far, and a way to act on them: `pick` and `idle-timeout`. */
+    /** The picker's flags so far, and a way to act on them: `pick`. */
     picking: (picked: readonly string[], act: (action: Action) => void) => void;
     /** The fight's store while there is one, and null when it goes. */
     playing: (store: GameStore | null) => void;

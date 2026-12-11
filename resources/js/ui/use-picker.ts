@@ -1,18 +1,13 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 
-import { addFlag, completePicks, FLAGS_TO_PICK } from '../game/picking.ts';
+import { addFlag, FLAGS_TO_PICK } from '../game/picking.ts';
 import { buildSeedKey } from '../sprite/seed.ts';
 import { type Entry, showAddress } from './address.ts';
-import { idleTimer } from './idle.ts';
 import type { Setup } from './setup.ts';
-import { IDLE_PICK_MS } from './timing.ts';
-
-/** What counts as the visitor still being there while they pick. Scrolling does not bubble, so it is caught on the way down. */
-const SIGNS = ['pointerdown', 'keydown', 'focusin'] as const;
 
 export interface Picker {
     readonly picked: readonly string[];
-    /** How many of them the visitor tapped, rather than the address or the idle timer chose: each earned a coin. */
+    /** How many of them the visitor tapped, rather than the address chose: each earned a coin. */
     readonly tapped: number;
     /** The part of the address that was not a monster, until the visitor picks or plays again. */
     readonly unknown: string | null;
@@ -22,13 +17,13 @@ export interface Picker {
 }
 
 /**
- * The flags picked so far. Six seconds without a tap, a key, a focus move or a scroll pick the rest of them, counted
- * from the moment the flags can be tapped (`ready`). The address follows the monster once the last flag is in.
+ * The flags picked so far, chosen only by the visitor's taps or by the address. The address follows the monster once the
+ * last flag is in.
  *
- * For a friend (`forFriend`) the visitor is building someone else's monster, so nothing is picked for them and the
- * address stays where it is: the link they are making is not the page they are on.
+ * For a friend (`forFriend`) the visitor is building someone else's monster, so the address stays where it is: the link
+ * they are making is not the page they are on.
  */
-export function usePicker({ clock, random, bridge }: Setup, entry: Entry, ready: boolean, forFriend: boolean): Picker {
+export function usePicker({ bridge }: Setup, entry: Entry, forFriend: boolean): Picker {
     const [picked, setPicked] = useState<readonly string[]>(entry.picks);
     const [unknown, setUnknown] = useState(entry.unknown);
     const [tapped, setTapped] = useState(0);
@@ -56,30 +51,10 @@ export function usePicker({ clock, random, bridge }: Setup, entry: Entry, ready:
     );
 
     useEffect(() => {
-        if (!ready || forFriend || picked.length === FLAGS_TO_PICK) return;
-        const idle = idleTimer(clock, IDLE_PICK_MS, () =>
-            choose(completePicks(picked, Math.floor(random() * 2 ** 32))),
-        );
-        const restart = () => idle.restart();
-        idle.restart();
-        SIGNS.forEach((sign) => window.addEventListener(sign, restart));
-        window.addEventListener('scroll', restart, true);
-
-        return () => {
-            idle.stop();
-            SIGNS.forEach((sign) => window.removeEventListener(sign, restart));
-            window.removeEventListener('scroll', restart, true);
-        };
-    }, [ready, forFriend, picked, clock, random, choose]);
-
-    useEffect(() => {
         bridge?.picking(picked, (action) => {
             if (action.type === 'pick') pick(action.flagId);
-            if (action.type === 'idle-timeout' && latest.current.length < FLAGS_TO_PICK) {
-                choose(completePicks(latest.current, action.seed));
-            }
         });
-    }, [bridge, picked, pick, choose]);
+    }, [bridge, picked, pick]);
 
     const reset = useCallback(() => {
         latest.current = [];

@@ -16,7 +16,7 @@ import {
 } from './battle.ts';
 import { copy, enemyMoves, type Flag, flags, type PlayerMove, playerMoves } from './data.ts';
 import { drawMoveset } from './moveset.ts';
-import { addFlag, completePicks, FLAGS_TO_PICK } from './picking.ts';
+import { addFlag, FLAGS_TO_PICK } from './picking.ts';
 
 /** The randomness stream the fights draw from (see `seedFrom`). */
 export const BATTLE_STREAM = 'battle';
@@ -42,8 +42,6 @@ export type Phase =
 
 export type Action =
     | { readonly type: 'pick'; readonly flagId: string }
-    /** The visitor sat idle: the rest of the flags are drawn from `seed`. */
-    | { readonly type: 'idle-timeout'; readonly seed: number }
     /** Moves past a screen that only shows something: reveal, twist, quote and the losing screens. */
     | { readonly type: 'continue' }
     | { readonly type: 'move'; readonly moveId: string }
@@ -111,7 +109,6 @@ function transition(state: SessionState, action: Action): SessionState {
     switch (state.phase) {
         case 'picking':
             if (action.type === 'pick') return pick(state, action.flagId);
-            if (action.type === 'idle-timeout') return autoPick(state, action.seed);
             return state;
         case 'reveal':
             return action.type === 'continue' ? startExFight(state) : state;
@@ -144,10 +141,6 @@ function pick(state: SessionState, flagId: string): SessionState {
     const picked = addFlag(state.picked, flagId);
 
     return picked === state.picked ? state : withPicked(state, picked);
-}
-
-function autoPick(state: SessionState, seed: number): SessionState {
-    return withPicked(state, completePicks(state.picked, seed));
 }
 
 function withPicked(state: SessionState, picked: readonly string[]): SessionState {

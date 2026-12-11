@@ -354,16 +354,14 @@ test('the reveal holds 700 ms before the name card and the Start button', async 
     expect((await sessionState(page)).phase).toBe('ex-fight');
 });
 
-test('the picker keeps waiting while someone moves between the flags with the keyboard', async ({ page }) => {
+test('the picker waits for the visitor however long they read, and picks nothing for them', async ({ page }) => {
     await openGame(page);
-    // The wait starts when the flags can be tapped, so the clock moves only from then.
     await expect(page.getByLabel('Controls').locator('button.chip').first()).toBeEnabled();
-    await advance(page, 5000);
-    await page.keyboard.press('Tab');
-    await advance(page, 5000);
+    await advance(page, 10 * 60_000);
+    expect((await sessionState(page)).picked).toEqual([]);
     expect((await sessionState(page)).phase).toBe('picking');
 
-    await advance(page, 1000);
+    await pickFlags(page);
     await landLastPart(page);
     await page.waitForFunction(() => window.__game!.state.phase === 'reveal');
 });
