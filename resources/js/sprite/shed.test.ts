@@ -1,65 +1,67 @@
 import { describe, expect, it } from 'vite-plus/test';
 
-import { sprite, type Frame, type Point, type Rows } from './data.ts';
-import { generateSprite } from './generate.ts';
+import { pixelIndex, type Point, type Rows, sprite } from './data.ts';
+import { generateSprite, SPRITE_STREAM } from './generate.ts';
+import { Prng, seedFrom } from './prng.ts';
 import { InvalidSeedKey, parseSeedKey } from './seed.ts';
 import { shedSprite } from './shed.ts';
-import { shows } from './test-helpers.ts';
 
 const SEED_KEY = 'closure-coffee.likes-2019-photo.mistake-list';
 const [TOP, HELD, BACK] = parseSeedKey(SEED_KEY).map((flag) => flag.id) as [string, string, string];
 // The three flags have different types, so the body is the first flag's.
-const HAND = sprite.bodies[parseSeedKey(SEED_KEY)[0]!.type].hand;
+const BODY = sprite.bodies[parseSeedKey(SEED_KEY)[0]!.type];
 
-interface Box {
-    readonly rows: Rows;
-    readonly at: Point;
+/** The monster composed by hand, layer by layer, with the parts of `remaining` only. */
+function composed(remaining: readonly string[]): Uint8Array {
+    const pixels = new Uint8Array(32 * 32);
+    const stamp = (rows: Rows, [left, top]: Point) =>
+        rows.forEach((row, y) =>
+            row.split('').forEach((character, x) => {
+                if (character !== '.') pixels[(top + y) * 32 + left + x] = pixelIndex(character);
+            }),
+        );
+    const random = new Prng(seedFrom(SEED_KEY, sprite.version, SPRITE_STREAM));
+    const eyes = sprite.eyes[random.below(sprite.eyes.length)]!;
+    const mouth = sprite.mouths[random.below(sprite.mouths.length)]!;
+    const { top, back } = sprite.frames;
+
+    if (remaining.includes(BACK)) {
+        stamp(back.bitmap, [back.x, back.y]);
+        stamp(sprite.icons[BACK]!, back.icon);
+    }
+    stamp(BODY.bitmap, [BODY.x, BODY.y]);
+    stamp(eyes, BODY.eyes);
+    stamp(mouth, BODY.mouth);
+    if (remaining.includes(HELD)) stamp(sprite.icons[HELD]!, BODY.hand);
+    if (remaining.includes(TOP)) {
+        stamp(top.bitmap, [top.x, top.y]);
+        stamp(sprite.icons[TOP]!, top.icon);
+    }
+
+    return pixels;
 }
-
-const frameBox = (frame: Frame): Box => ({ rows: frame.bitmap, at: [frame.x, frame.y] });
-const iconBox = (id: string, at: Point): Box => ({ rows: sprite.icons[id]!, at });
-
-/** The pixels of `after` that differ from `before`, as [x, y] pairs. */
-function changed(before: Uint8Array, after: Uint8Array): Point[] {
-    const points: Point[] = [];
-    before.forEach((index, pixel) => {
-        if (after[pixel] !== index) points.push([pixel % 32, Math.floor(pixel / 32)]);
-    });
-
-    return points;
-}
-
-const inside = ([x, y]: Point, boxes: readonly Box[]) =>
-    boxes.some(
-        ({ rows, at: [left, top] }) => x >= left && y >= top && y < top + rows.length && x < left + rows[0]!.length,
-    );
 
 describe('shedSprite', () => {
     it('draws the whole monster while every flag remains', () => {
         expect(shedSprite(SEED_KEY, [TOP, HELD, BACK])).toEqual(generateSprite(SEED_KEY));
+        expect(generateSprite(SEED_KEY).pixels).toEqual(composed([TOP, HELD, BACK]));
     });
 
     it.each([
-        ['top', TOP, () => [frameBox(sprite.frames.top), iconBox(TOP, sprite.frames.top.icon)]],
-        ['held', HELD, () => [iconBox(HELD, HAND)]],
-        ['back', BACK, () => [frameBox(sprite.frames.back), iconBox(BACK, sprite.frames.back.icon)]],
-    ])('removes the %s part of a shed flag and nothing else', (_, shed, partOf) => {
+        ['top', [HELD, BACK]],
+        ['held', [TOP, BACK]],
+        ['back', [TOP, HELD]],
+        ['top and held', [BACK]],
+        ['held and back', [TOP]],
+        ['top and back', [HELD]],
+        ['every', []],
+    ])('removes the %s part, showing what was under it, and nothing else', (_, remaining) => {
         const whole = generateSprite(SEED_KEY);
-        const remaining = [TOP, HELD, BACK].filter((id) => id !== shed);
         const after = shedSprite(SEED_KEY, remaining);
-        const differences = changed(whole.pixels, after.pixels);
 
-        expect(differences.length).toBeGreaterThan(0);
-        expect(differences.filter((point) => !inside(point, partOf()))).toEqual([]);
+        expect(after.pixels).not.toEqual(whole.pixels);
+        expect(after.pixels).toEqual(composed(remaining));
         expect(after.palette).toEqual(whole.palette);
-    });
-
-    it('keeps the parts of the flags that remain', () => {
-        const after = shedSprite(SEED_KEY, [HELD]);
-
-        expect(shows(after, sprite.icons[HELD]!, HAND)).toBe(true);
-        expect(shows(after, sprite.icons[TOP]!, sprite.frames.top.icon)).toBe(false);
-        expect(shows(after, sprite.icons[BACK]!, sprite.frames.back.icon)).toBe(false);
     });
 
     it('rejects a flag that is not on the monster', () => {
