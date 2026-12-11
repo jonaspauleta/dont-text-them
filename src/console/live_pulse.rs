@@ -23,22 +23,21 @@ pub async fn live_pulse(
     console.info(format!("Sending {total} pulses on `live` at {rate} a second..."));
 
     for seq in 1..=total {
-        Pulse {
+        // A publish that runs into the next slot would bunch pulses up or stretch the run, so it must end before it.
+        let next = started + period * seq;
+        let pulse = Pulse {
             seq: u64::from(seq),
             sent_at_ms: laravel::now().timestamp().as_millisecond(),
-        }
-        .dispatch()
-        .await?;
+        };
+        task::timeout(next.saturating_duration_since(Instant::now()), pulse.dispatch())
+            .await
+            .map_err(|_| {
+                laravel::Error::msg(format!(
+                    "Fell behind {rate} pulses a second at pulse {seq}; the proof would not hold."
+                ))
+            })??;
 
-        // A publish that runs past the next slot would bunch pulses up or stretch the run, so stop instead.
-        let next = started + period * seq;
-        let now = Instant::now();
-        if now > next + period {
-            return Err(laravel::Error::msg(format!(
-                "Fell behind {rate} pulses a second at pulse {seq}; the proof would not hold."
-            )));
-        }
-        task::sleep(next.saturating_duration_since(now)).await;
+        task::sleep(next.saturating_duration_since(Instant::now())).await;
     }
 
     console.success(format!("Sent {total} pulses."));

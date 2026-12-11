@@ -57,34 +57,54 @@ describe('summarize', () => {
     it('reports counts, rates and latency percentiles', () => {
         const summary = summarize({
             clients: 4,
+            opened: 4,
             subscribed: 4,
             failed: 0,
             dropped: 1,
             protocol_errors: 0,
-            expected: 10,
+            expected: 5,
             latencies: [30, 10, 20, 40],
         });
 
         expect(summary).toEqual({
             clients: 4,
+            opened: 4,
             subscribed: 4,
             failed: 0,
             dropped: 1,
             drop_rate: 0.25,
             protocol_errors: 0,
-            expected: 10,
+            expected: 5,
             received: 4,
-            loss_rate: 0.6,
-            p50_ms: 20,
-            p95_ms: 40,
-            p99_ms: 40,
+            loss_rate: 0.2,
+            p50_ms: 30,
+            p95_ms: null,
+            p99_ms: null,
         });
+    });
+
+    it('ranks lost messages as never arriving, so loss counts against the latency percentiles', () => {
+        const summary = summarize({
+            clients: 1,
+            opened: 1,
+            subscribed: 1,
+            failed: 0,
+            dropped: 0,
+            protocol_errors: 0,
+            expected: 1000,
+            latencies: Array.from({ length: 990 }, (_, i) => (i < 941 ? 100 : 600)),
+        });
+
+        expect(summary.p50_ms).toBe(100);
+        expect(summary.p95_ms).toBe(600);
+        expect(failures(summary)).toEqual(['p95 600 ms > 500 ms']);
     });
 });
 
 describe('failures', () => {
     const passing = summarize({
         clients: 200,
+        opened: 200,
         subscribed: 200,
         failed: 0,
         dropped: 2,
@@ -112,11 +132,17 @@ describe('failures', () => {
     it('fails on connections that never subscribed and on protocol errors', () => {
         expect(failures({ ...passing, subscribed: 150, failed: 50, protocol_errors: 2 })).toEqual([
             'subscribed 150 of 200 connections (50 failed)',
-            '2 malformed frames',
+            '2 malformed or repeated frames',
         ]);
     });
 
     it('fails when no message arrived', () => {
         expect(failures({ ...passing, received: 0, loss_rate: 1, p95_ms: null })).toContain('no messages received');
+    });
+
+    it('fails when more than 5% of scheduled messages never arrived in time to rank', () => {
+        expect(failures({ ...passing, received: 90, loss_rate: 0.1, p95_ms: null })).toContain(
+            'p95 not reached: over 5% of messages never arrived',
+        );
     });
 });

@@ -4,7 +4,7 @@
 // started first and run longer than this test) for --seconds, against the publisher's schedule of --rate a second.
 // Prints progress to stderr and one JSON summary line to stdout.
 // Exit code: 0 on a pass; 1 when connections failed, drops or lost messages are above 1%, p95 latency is above
-// 500 ms or a frame was malformed; 2 on bad usage.
+// 500 ms (lost messages rank as never arriving) or a frame was malformed or repeated; 2 on bad usage.
 import { parseArgs } from 'node:util';
 
 import { expectedDeliveries, failures, readPulse, summarize } from './stats.ts';
@@ -13,7 +13,7 @@ const USAGE =
     'Usage: npm run loadtest -- --url <ws url> --key <app key> [--clients 2000] [--seconds 300] [--ramp 100] [--rate 4]';
 // Pulses sent near the end of the window still get this long to arrive.
 const DELIVERY_GRACE_MS = 2000;
-// Connections that have not subscribed this long after the ramp count as failed.
+// Connections that have not subscribed this long after the ramp count as failed, as do any that subscribe later.
 const SETUP_GRACE_MS = 30_000;
 
 let options;
@@ -58,7 +58,8 @@ console.error(
 await sleep(windowEnd + DELIVERY_GRACE_MS - Date.now());
 clearInterval(progress);
 
-const subscribed = clients.filter((client) => client.subscribedAt !== null);
+const opened = clients.filter((client) => client.openedAt !== null);
+const subscribed = clients.filter(measured);
 for (const client of clients) {
     client.finishing = true;
     client.socket.close();
@@ -66,6 +67,7 @@ for (const client of clients) {
 
 const summary = summarize({
     clients: options.clients,
+    opened: opened.length,
     subscribed: subscribed.length,
     failed: options.clients - subscribed.length,
     dropped: subscribed.filter((client) => client.closedAt !== null && client.closedAt <= windowEnd).length,
@@ -83,10 +85,20 @@ await new Promise((resolve) => process.stdout.write(`${JSON.stringify(summary)}\
 process.exit(reasons.length === 0 ? 0 : 1);
 
 function connect() {
-    const client = { socket: null, subscribedAt: null, closedAt: null, finishing: false };
+    const client = {
+        socket: null,
+        openedAt: null,
+        subscribedAt: null,
+        closedAt: null,
+        finishing: false,
+        seen: new Set(),
+    };
     const url = `${options.url}/app/${encodeURIComponent(options.key)}?protocol=7&client=js&version=8.6.0`;
 
     client.socket = new WebSocket(url);
+    client.socket.addEventListener('open', () => {
+        client.openedAt = Date.now();
+    });
     client.socket.addEventListener('message', ({ data }) => handle(client, data));
     client.socket.addEventListener('close', () => {
         if (!client.finishing && client.closedAt === null) {
@@ -99,6 +111,11 @@ function connect() {
 
 function settled(client) {
     return client.subscribedAt !== null || client.closedAt !== null;
+}
+
+// Only a connection subscribed before the window opened was under load for all of it.
+function measured(client) {
+    return client.subscribedAt !== null && client.subscribedAt <= windowStart;
 }
 
 function handle(client, frame) {
@@ -121,17 +138,18 @@ function handle(client, frame) {
             send(client, 'pusher:pong', {});
             break;
         case 'Pulse':
-            record(readPulse(frame));
+            record(client, readPulse(frame));
             break;
     }
 }
 
-function record(pulse) {
-    if (pulse === null) {
+function record(client, pulse) {
+    if (pulse === null || client.seen.has(pulse.seq)) {
         protocolErrors++;
         return;
     }
-    if (pulse.sent_at_ms >= windowStart && pulse.sent_at_ms < windowEnd) {
+    client.seen.add(pulse.seq);
+    if (measured(client) && pulse.sent_at_ms >= windowStart && pulse.sent_at_ms < windowEnd) {
         latencies.push(Date.now() - pulse.sent_at_ms);
     }
 }
@@ -157,8 +175,9 @@ function readOptions(args) {
         },
     });
 
-    if (!URL.canParse(values.url ?? '') || !['ws:', 'wss:'].includes(new URL(values.url).protocol) || !values.key) {
-        throw new Error('--url (ws:// or wss://) and --key are required.');
+    const url = URL.canParse(values.url ?? '') ? new URL(values.url) : null;
+    if (!url || !['ws:', 'wss:'].includes(url.protocol) || url.hash || !values.key) {
+        throw new Error('--url (ws:// or wss://, no #fragment) and --key are required.');
     }
 
     return {

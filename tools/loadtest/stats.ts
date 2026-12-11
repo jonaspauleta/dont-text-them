@@ -16,6 +16,7 @@ export interface Pulse {
 
 export interface Measurements {
     clients: number;
+    opened: number;
     subscribed: number;
     failed: number;
     dropped: number;
@@ -26,6 +27,7 @@ export interface Measurements {
 
 export interface Summary {
     clients: number;
+    opened: number;
     subscribed: number;
     failed: number;
     dropped: number;
@@ -67,8 +69,10 @@ export function readPulse(frame: string): Pulse | null {
     }
 }
 
+/** Lost messages rank as never arriving, so a percentile only counts messages that came in time. */
 export function summarize({
     clients,
+    opened,
     subscribed,
     failed,
     dropped,
@@ -76,21 +80,25 @@ export function summarize({
     expected,
     latencies,
 }: Measurements): Summary {
-    const sorted = [...latencies].sort((a, b) => a - b);
+    const received = latencies.length;
+    const lost = Math.max(0, expected - received);
+    const ranked = [...latencies].sort((a, b) => a - b).concat(Array.from({ length: lost }, () => Infinity));
+    const finite = (value: number | null) => (value === null || value === Infinity ? null : value);
 
     return {
         clients,
+        opened,
         subscribed,
         failed,
         dropped,
         drop_rate: clients === 0 ? 0 : dropped / clients,
         protocol_errors,
         expected,
-        received: sorted.length,
-        loss_rate: expected === 0 ? 0 : Math.max(0, expected - sorted.length) / expected,
-        p50_ms: percentile(sorted, 50),
-        p95_ms: percentile(sorted, 95),
-        p99_ms: percentile(sorted, 99),
+        received,
+        loss_rate: expected === 0 ? 0 : lost / expected,
+        p50_ms: finite(percentile(ranked, 50)),
+        p95_ms: finite(percentile(ranked, 95)),
+        p99_ms: finite(percentile(ranked, 99)),
     };
 }
 
@@ -104,15 +112,17 @@ export function failures(summary: Summary): string[] {
         reasons.push(`drops ${(summary.drop_rate * 100).toFixed(1)}% > ${MAX_DROP_RATE * 100}%`);
     }
     if (summary.protocol_errors > 0) {
-        reasons.push(`${summary.protocol_errors} malformed frames`);
+        reasons.push(`${summary.protocol_errors} malformed or repeated frames`);
     }
     if (summary.loss_rate > MAX_LOSS_RATE) {
         reasons.push(
             `lost ${(summary.loss_rate * 100).toFixed(1)}% of ${summary.expected} messages > ${MAX_LOSS_RATE * 100}%`,
         );
     }
-    if (summary.p95_ms === null) {
+    if (summary.received === 0) {
         reasons.push('no messages received');
+    } else if (summary.p95_ms === null) {
+        reasons.push('p95 not reached: over 5% of messages never arrived');
     } else if (summary.p95_ms > MAX_P95_MS) {
         reasons.push(`p95 ${summary.p95_ms} ms > ${MAX_P95_MS} ms`);
     }
