@@ -1,6 +1,6 @@
 import { SectionHeading } from './SectionHeading.tsx';
 import { grouped } from './format.ts';
-import { onGitHub } from './links.ts';
+import { BUILD_FACTS, onGitHub } from './links.ts';
 import type { Facts } from './types.ts';
 
 const link = 'underline underline-offset-2';
@@ -27,7 +27,7 @@ export function HowItWasMade({ facts }: { facts: Facts }) {
             'Messages',
             `${grouped(proof.messages_expected)} expected, ${grouped(proof.messages_received)} received, ${grouped(proof.dropped)} connections dropped`,
         ],
-        ['Delay', `${grouped(proof.p95_ms)} ms, slower than only one message in twenty`],
+        ['p95 latency', `${grouped(proof.p95_ms)} ms`],
     ];
 
     return (
@@ -62,7 +62,7 @@ export function HowItWasMade({ facts }: { facts: Facts }) {
                     the ledger
                 </a>{' '}
                 and{' '}
-                <a className={link} href={onGitHub('slop/build.json')} target="_blank" rel="noopener noreferrer">
+                <a className={link} href={BUILD_FACTS}>
                     the build facts
                 </a>
                 .

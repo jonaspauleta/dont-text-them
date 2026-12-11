@@ -2,7 +2,22 @@ import inertia from '@inertiajs/vite';
 import tailwindcss from '@tailwindcss/vite';
 import react from '@vitejs/plugin-react';
 import laravel from 'laravel-vite-plugin';
-import { defineConfig, lazyPlugins } from 'vite-plus';
+import { type Plugin, defineConfig, lazyPlugins } from 'vite-plus';
+
+// The server fills in the slop lines and sends them with the receipts page, so the game's bundle leaves them out.
+const withoutSlopCopy = (): Plugin => ({
+    name: 'without-slop-copy',
+    apply: 'build',
+    enforce: 'pre',
+    transform(code, id) {
+        if (!id.endsWith('/resources/data/copy.json')) return null;
+
+        const copy = JSON.parse(code);
+        delete copy.slop;
+
+        return JSON.stringify(copy);
+    },
+});
 
 export default defineConfig({
     lint: {
@@ -31,6 +46,7 @@ export default defineConfig({
                       detectTls: false,
                   }),
               ]),
+        withoutSlopCopy(),
         inertia(),
         react(),
         tailwindcss(),

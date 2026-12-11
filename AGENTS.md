@@ -12,7 +12,8 @@ application; the spec is `docs/spec.md`, the plan `docs/plan.md` (the spec wins)
 - Frontend: `npm run check` (format and lint, `check:fix` repairs), `npm run types:check`, `npm test` (Vitest).
 - Assets and size: `npm run build`, then `npm run budget`.
 - The numbers on `/slop`: `slop/ledger.json` is kept by the build, and `npm run slop:stats` rewrites `slop/build.json` (it runs every
-  test suite, so build first: `npm run build` and `cargo build --release`). Both files are compiled into the binary.
+  test suite, so build first: `npm run build` and `cargo build --release`, and run it on a clean checkout: the file names
+  the revision it measured). Both files are compiled into the binary and served at `/slop` and `/slop/build.json`.
 - Browser tests: `npm run e2e`. They start `target/release/dont-text-them`, so run `cargo build --release` first. They open
   the game at `?test=1`, which gives them `window.__game` and a clock that moves only when they say so (`resources/js/ui/test-hooks.ts`);
   `fire` and `stats` there drive the effects and read the governor, `played` reads the time the fights took and `now` the game's clock. `#debug` in the address shows the governor's numbers.

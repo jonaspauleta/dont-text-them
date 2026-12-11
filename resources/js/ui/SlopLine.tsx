@@ -1,7 +1,7 @@
 import { usePage } from '@inertiajs/react';
 
 /**
- * The line every page carries: one of the footer lines of slop.json, which the server fills in. It links to the receipts with a full page
+ * The line every page carries: one of the footer lines of copy.json, which the server fills in. It links to the receipts with a full page
  * load, so leaving the game also leaves its timers and its live connection behind. It has a file of its own so the
  * picker, which is part of the first load, does not take the rest of the footer with it.
  */

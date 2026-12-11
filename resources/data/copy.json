@@ -303,5 +303,31 @@
             "This site uses 0 cookies. We just like the drama.",
             "Your data stays on this device. Unlike your ex, it does not come back."
         ]
+    },
+    "slop": {
+        "footer": [
+            "Built by AI agents. Approved by a human who typed 'yes'.",
+            "No humans were harmed in the writing of this code. One typed \"yes\" repeatedly.",
+            "Made with love, lint rules, and {tokens} tokens. The love was a hallucination.",
+            "All AI slop. Receipts available. Code is public. Beautifully typed, shamelessly generated."
+        ],
+        "lines": [
+            "Built by {agents} AI agents. Approved by one human, in {human_messages} messages, a few of which began with \"yes\".",
+            "This page is AI slop. It has {tests} passing tests. Your ex has none.",
+            "Code quality: immaculate. Purpose: indefensible.",
+            "README.md: Known issues: your ex. Won't fix.",
+            "Credits: Executive producer: a person who sent {human_messages} messages. Two of them said \"go for it\".",
+            "How this was made: Step one, a human said \"make a game\". Step two, a human said \"yes\". Step three through {commits}, see step two.",
+            "How this was made: {agents} agents researched heartbreak. None have felt it. All wrote a changelog.",
+            "commit: refactor: extract closure into a pure function, closure still not found",
+            "commit: test: ensure the phone is put down. Test passed. Phone was not.",
+            "commit: fix: cookie banner is now a boss. Issue closed. Issue reopened. Issue is a boss.",
+            "commit: chore: bump the boss's HP, we have {tests} tests and no friends",
+            "Console: error, closure not found. Retrying with more confidence.",
+            "Console: all {tests} tests green. The player is not.",
+            "Console: warning, this page contains {tokens} tokens of unsolicited advice.",
+            "Credits: Special thanks to the context window, which forgot everything twice.",
+            "Peer review: the agents said the code was elegant. The agents wrote the code. Check."
+        ]
     }
 }

@@ -39,11 +39,11 @@ export function Helpline({ className = '' }: { className?: string }) {
     );
 }
 
-/** The foot of a page: the slop line, who built it, and the helpline. */
-export function Footer() {
+/** The foot of a page: who built it, the helpline and the slop line. The receipts page leaves out the credit. */
+export function Footer({ credited = true }: { credited?: boolean }) {
     return (
         <footer className="mt-auto flex flex-col items-center gap-2 pt-4 text-center">
-            <Credit />
+            {credited && <Credit />}
             <Helpline />
             <SlopLine className="text-dust" />
         </footer>

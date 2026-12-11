@@ -2,7 +2,7 @@
 export interface SlopProps {
     origin: string;
     receipts: Receipts;
-    /** The lines of slop.json, with their numbers filled in. */
+    /** The slop lines of copy.json, with their numbers filled in. */
     lines: string[];
     ledger: Ledger;
     facts: Facts;
@@ -44,6 +44,8 @@ export interface Ledger {
 }
 
 export interface Facts {
+    /** The commit the facts were measured at. */
+    revision: string;
     commits: number;
     tests: { rust: number; unit: number; browser: number; total: number };
     first_load: { bytes: number; budget_bytes: number };

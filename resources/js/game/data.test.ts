@@ -1,10 +1,8 @@
 import { describe, expect, it } from 'vite-plus/test';
 
-import slopJson from '../../data/slop.json' with { type: 'json' };
-import { copy as gameCopy, enemyMoves, flags, playerMoves, typeChart, types } from './data.ts';
-
-// The slop lines are read by the server and the /slop page, so the game's copy leaves them out. The rules cover them too.
-const copy = { ...gameCopy, slop: slopJson };
+// The game's bundle leaves the slop lines out of copy.json, so the rules read the file itself to cover them too.
+import copy from '../../data/copy.json' with { type: 'json' };
+import { enemyMoves, flags, playerMoves, typeChart, types } from './data.ts';
 
 const PREMISE = 'Your ex is a pixel monster. Beat it before you text it.';
 

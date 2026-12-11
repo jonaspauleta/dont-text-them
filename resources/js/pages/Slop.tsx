@@ -5,7 +5,7 @@ import { HowItWasMade } from '../ui/slop/HowItWasMade.tsx';
 import { HumanMessages } from '../ui/slop/HumanMessages.tsx';
 import { Origin } from '../ui/slop/Origin.tsx';
 import { Receipts } from '../ui/slop/Receipts.tsx';
-import { onGitHub } from '../ui/slop/links.ts';
+import { BUILD_FACTS, onGitHub } from '../ui/slop/links.ts';
 import { TITLE } from '../ui/slop/titles.ts';
 import type { SlopProps } from '../ui/slop/types.ts';
 
@@ -32,26 +32,21 @@ export default function Slop({ origin, receipts, lines, ledger, facts }: SlopPro
                         one file
                     </a>{' '}
                     or{' '}
-                    <a
-                        className="underline underline-offset-2"
-                        href={onGitHub('slop/build.json')}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                    >
+                    <a className="underline underline-offset-2" href={BUILD_FACTS}>
                         another
                     </a>
                     .
                 </p>
             </header>
             <Origin story={origin} />
-            <Receipts receipts={receipts} lines={lines} ledger={ledger} />
+            <Receipts receipts={receipts} revision={facts.revision} lines={lines} ledger={ledger} />
             <HumanMessages
                 messages={ledger.human_messages.messages}
                 approved={ledger.human_messages.approved_for_publication}
             />
             <HowItWasMade facts={facts} />
             <FinePrint />
-            <Footer />
+            <Footer credited={false} />
         </main>
     );
 }

@@ -3,6 +3,8 @@ use serde::{Deserialize, Serialize};
 /// `slop/build.json`, written by `tools/slop-stats.mjs`: measurements of the build itself.
 #[derive(Debug, Deserialize, Serialize)]
 pub struct Facts {
+    /// The commit the measures were taken at, so the commit count says which revision it counts.
+    pub revision: String,
     pub commits: u64,
     pub tests: Tests,
     pub first_load: FirstLoad,
@@ -54,7 +56,7 @@ mod tests {
 
     #[test]
     fn the_test_total_is_the_sum_of_the_kinds() {
-        let facts = Facts::parse(include_str!("../../slop/build.json")).expect("build.json is valid");
+        let facts = Facts::parse(crate::slop::BUILD_FACTS).expect("build.json is valid");
 
         assert_eq!(
             facts.tests.total,

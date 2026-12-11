@@ -1,4 +1,5 @@
 {
+    "revision": "0c4f3c7",
     "commits": 99,
     "tests": {
         "rust": 83,

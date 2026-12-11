@@ -78,6 +78,33 @@ async fn every_line_has_its_numbers_filled_in(app: Application) {
 }
 
 #[laravel::test]
+async fn the_build_facts_are_served_as_this_build_has_them(app: Application) {
+    let response = app.get("/slop/build.json").await;
+
+    response
+        .assert_ok()
+        .assert_header("content-type", "application/json")
+        .assert_header_missing("set-cookie");
+    assert_eq!(
+        response.json(),
+        serde_json::from_str::<Value>(include_str!("../slop/build.json")).expect("build.json is valid")
+    );
+}
+
+#[laravel::test]
+async fn the_error_page_carries_a_filled_footer_line_too(app: Application) {
+    app.get("/no-such-page")
+        .await
+        .assert_not_found()
+        .assert_inertia()
+        .component("Error")
+        .satisfies("slop_footer", |line: String| {
+            !line.is_empty() && !line.contains('{') && !line.contains('}')
+        })
+        .etc();
+}
+
+#[laravel::test]
 async fn every_page_carries_a_filled_footer_line(app: Application) {
     for path in ["/", "/slop"] {
         app.get(path)

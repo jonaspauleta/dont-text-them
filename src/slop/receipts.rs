@@ -3,7 +3,7 @@ use serde::Serialize;
 use super::facts::Facts;
 use super::ledger::Ledger;
 
-/// The numbers that the lines of `slop.json` quote, and that the page's receipts lead with.
+/// The numbers that the slop lines of `copy.json` quote, and that the page's receipts lead with.
 #[derive(Debug, PartialEq, Eq, Serialize)]
 pub struct Receipts {
     pub agents: u64,

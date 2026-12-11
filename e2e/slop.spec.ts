@@ -3,31 +3,35 @@ import { readFileSync } from 'node:fs';
 import { expect, type Page, test } from '@playwright/test';
 
 import { entryAssets } from '../tools/entry-assets.ts';
+import { advance, landLastPart, openGame, pickFlags, playUntil, sessionState } from './play.ts';
 
 const ledger = JSON.parse(readFileSync('slop/ledger.json', 'utf8'));
 const facts = JSON.parse(readFileSync('slop/build.json', 'utf8'));
-const lines = JSON.parse(readFileSync('resources/data/slop.json', 'utf8'));
+const { slop } = JSON.parse(readFileSync('resources/data/copy.json', 'utf8')) as {
+    slop: { footer: string[]; lines: string[] };
+};
 const manifest = JSON.parse(readFileSync('public/build/manifest.json', 'utf8'));
 
 const messages: string[] = ledger.human_messages.messages;
 const both = (measure: string): number => ledger.planning.totals[measure] + ledger.build.totals[measure];
+const grouped = (number: number) => number.toLocaleString('en-US');
 
-/** The numbers in a text, with thousands separators taken out: "4,383,250" is 4383250. */
+/** The numbers in a text, with thousands separators taken out: "4,383,250" is 4383250. A name such as "p95" holds none. */
 const numbersIn = (text: string): string[] =>
-    (text.match(/\d{1,3}(?:,\d{3})+|\d+/g) ?? []).map((number) => number.replaceAll(',', ''));
+    (text.match(/\b\d{1,3}(?:,\d{3})+\b|\b\d+\b/g) ?? []).map((number) => number.replaceAll(',', ''));
 
-/**
- * Every number the two files hold, and what is made from them: the planning and the build added together, how many
- * messages there are, and the place of each message in the list. The lines of slop.json may write a number of
- * their own (an error code, a step), so those count too.
- */
-const knownNumbers = new Set([
-    ...numbersIn(JSON.stringify(ledger)),
-    ...numbersIn(JSON.stringify(facts)),
-    ...numbersIn(JSON.stringify(lines.lines)),
-    ...['agents', 'subagent_tokens', 'tool_calls'].map((measure) => String(both(measure))),
-    ...messages.map((_, position) => String(position + 1)),
-]);
+/** Every number the two files hold. Nothing else may appear on the page, except where a number is made from them. */
+const knownNumbers = new Set([...numbersIn(JSON.stringify(ledger)), ...numbersIn(JSON.stringify(facts))]);
+
+/** The numbers the lines and the footer quote, made from the two files: the planning and the build added together. */
+const derived: Record<string, number> = {
+    agents: both('agents'),
+    tokens: both('subagent_tokens'),
+    commits: facts.commits,
+    tests: facts.tests.total,
+    human_messages: messages.length,
+};
+const filled = (line: string) => line.replace(/\{(\w+)\}/g, (_, name: string) => grouped(derived[name]!));
 
 const storage = (page: Page) =>
     page.evaluate(async () => ({
@@ -42,7 +46,6 @@ test('the receipts are the numbers in the ledger', async ({ page }) => {
     const receipts = page.locator('#receipts + dl');
     const shown = async (label: string) =>
         (await receipts.locator('div', { hasText: label }).locator('dd').textContent())!;
-    const grouped = (number: number) => number.toLocaleString('en-US');
 
     expect(await shown('Agents')).toBe(grouped(both('agents')));
     expect(await shown('Tokens')).toBe(grouped(both('subagent_tokens')));
@@ -52,14 +55,63 @@ test('the receipts are the numbers in the ledger', async ({ page }) => {
     expect(await shown('Human messages')).toBe(grouped(messages.length));
 });
 
+test('the commit count says which revision it counts', async ({ page }) => {
+    await page.goto('/slop');
+
+    await expect(page.locator('#receipts + dl dt', { hasText: 'Commits' })).toHaveText(`Commits at ${facts.revision}`, {
+        ignoreCase: true,
+    });
+});
+
+test('every line quotes its numbers from the two files', async ({ page }) => {
+    await page.goto('/slop');
+
+    expect(await page.locator('section[aria-labelledby="receipts"] > ul > li').allTextContents()).toEqual(
+        slop.lines.map(filled),
+    );
+});
+
 test('every number on the page is in the ledger or the build facts', async ({ page }) => {
     await page.goto('/slop');
     await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+    // What is made from the numbers is checked where it shows: the tiles, the lines, the footer, the message count and places.
+    await page.evaluate(() =>
+        document
+            .querySelectorAll(
+                '#receipts + dl, section[aria-labelledby="receipts"] > ul, footer, section[aria-labelledby="human"] > p, section[aria-labelledby="human"] ol > li > span',
+            )
+            .forEach((element) => element.remove()),
+    );
 
     const shown = numbersIn(await page.locator('main').innerText());
 
     expect(shown.length).toBeGreaterThan(50);
     expect(shown.filter((number) => !knownNumbers.has(number))).toEqual([]);
+});
+
+test('the messages are counted and numbered in order', async ({ page }) => {
+    await page.goto('/slop');
+    const human = page.locator('section[aria-labelledby="human"]');
+
+    await expect(human.locator('> p')).toContainText(`${grouped(messages.length)} messages`);
+    expect(await human.locator('ol > li > span').allTextContents()).toEqual(
+        messages.map((_, place) => String(place + 1)),
+    );
+});
+
+test('the latency is labelled for what it measures', async ({ page }) => {
+    await page.goto('/slop');
+    const row = page.locator('dt', { hasText: 'p95 latency' }).locator('..');
+
+    await expect(row.locator('dd')).toHaveText(`${facts.stack_proof.p95_ms} ms`);
+});
+
+test('the build facts link serves the facts this build was compiled with', async ({ page }) => {
+    await page.goto('/slop');
+    const link = page.getByRole('link', { name: 'the build facts' });
+
+    await expect(link).toHaveAttribute('href', '/slop/build.json');
+    expect(await (await page.request.get('/slop/build.json')).json()).toEqual(facts);
 });
 
 test('the origin comes first and the sections follow in order', async ({ page }) => {
@@ -128,10 +180,61 @@ test('the game page links to the receipts with a line from the footer', async ({
     await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
 });
 
-test('the receipts page ends with the same line and the way back', async ({ page }) => {
+test('the receipts page ends with a line from the footer and the way back, and names no one', async ({ page }) => {
     await page.goto('/slop');
+    const footer = page.locator('footer');
+    const line = footer.locator('a[href="/slop"]');
 
-    await expect(page.locator('footer').getByRole('link', { name: /\S/ }).last()).toHaveAttribute('href', '/slop');
+    expect(slop.footer.map(filled)).toContain(await line.textContent());
+    await expect(footer.locator('a[href^="https://instagram.com"], a[href^="https://x.com"]')).toHaveCount(0);
+    await expect(footer).not.toContainText(/jonaspauleta|João/);
     await page.getByRole('link', { name: 'The game' }).click();
     await expect(page).toHaveURL('/');
+});
+
+test.describe('the line that links to the receipts is on every screen of the game', () => {
+    const present = async (page: Page) => {
+        const line = page.getByLabel('Controls').locator('a[href="/slop"]');
+
+        await expect(line).toBeVisible();
+        expect(slop.footer.map(filled)).toContain(await line.textContent());
+    };
+
+    test("on the picker, and on the one that builds a friend's ex", async ({ page }) => {
+        await openGame(page);
+        await present(page);
+        await pickFlags(page);
+        await playUntil(page, 'result-win', 'best');
+        await page.getByRole('button', { name: "Build your friend's ex" }).click();
+        await pickFlags(page);
+        await advance(page, 400);
+        await expect(page.getByRole('textbox', { name: "Link to your friend's ex" })).toBeVisible();
+        await present(page);
+    });
+
+    test('on the screen for a fight that failed to download', async ({ page }) => {
+        await page.route('**/FightGame*', (route) => route.abort());
+        await page.goto('/');
+        await expect(page.getByRole('alert')).toBeVisible();
+        await present(page);
+    });
+
+    test('through the reveal and the fight', async ({ page }) => {
+        await openGame(page);
+        await pickFlags(page);
+        await landLastPart(page);
+        await expect.poll(async () => (await sessionState(page)).phase).toBe('reveal');
+        await present(page);
+        await playUntil(page, 'ex-fight', 'best');
+        await present(page);
+    });
+
+    test('on the error page, which leads to the receipts', async ({ page }) => {
+        await page.goto('/no-such-page');
+        const line = page.locator('a[href="/slop"]');
+
+        await expect(line).toBeVisible();
+        await line.click();
+        await expect(page).toHaveURL('/slop');
+    });
 });

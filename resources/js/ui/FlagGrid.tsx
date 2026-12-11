@@ -3,7 +3,6 @@ import type { CSSProperties } from 'react';
 import { flags } from '../game/data.ts';
 import { FLAGS_TO_PICK } from '../game/picking.ts';
 import { sprite } from '../sprite/data.ts';
-import { SlopLine } from './SlopLine.tsx';
 
 interface Props {
     picked: readonly string[];
@@ -52,7 +51,6 @@ export function FlagGrid({ picked, onPick, disabled }: Props) {
                     );
                 })}
             </ul>
-            <SlopLine className="shrink-0 border-t border-ink/15 px-3 py-1.5 text-center text-[0.6875rem] text-muted" />
         </>
     );
 }
