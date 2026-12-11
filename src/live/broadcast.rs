@@ -12,10 +12,16 @@ use serde::{Deserialize, Serialize};
 use super::{band, boss};
 use crate::events::UupHealth;
 
-/// The least time between two messages to a band.
+/// The least time between two messages to a band, from when the last one was delivered.
 const INTERVAL_MS: i64 = 1_000;
 
-/// The last message a band heard: when it went, and the boss's hits in it.
+/// How long one sender may hold the band.
+const LEASE_SECONDS: i64 = 5;
+
+/// How long a sender may take, well inside its lease, so the lease never ends under a send still in flight.
+const SENDING_SECONDS: i64 = 3;
+
+/// The last message a band heard: when it was delivered, and the boss's hits in it.
 #[derive(Serialize, Deserialize)]
 struct Sent {
     at_ms: i64,
@@ -42,8 +48,8 @@ pub async fn publish(offset: i32) -> laravel::Result<()> {
 /// Sends the boss if it is due, holding the band so nobody else sends at the same time. A sender already holding it may
 /// have read the boss before this change, so that is a try again later too.
 async fn attempt(offset: i32) -> laravel::Result<Outcome> {
-    let outcome = cache::lock(&format!("live:uup:{offset}:sending"), 5.seconds())?
-        .get(async || send_if_due(offset).await)
+    let outcome = cache::lock(&format!("live:uup:{offset}:sending"), LEASE_SECONDS.seconds())?
+        .get(async || task::timeout(SENDING_SECONDS.seconds(), send_if_due(offset)).await?)
         .await?;
 
     Ok(outcome.unwrap_or(Outcome::Later(INTERVAL_MS)))
@@ -66,11 +72,12 @@ async fn send_if_due(offset: i32) -> laravel::Result<Outcome> {
         }
     }
 
-    let sent = Sent {
-        at_ms: now.as_millisecond(),
-        hits: boss.hits,
-    };
+    let hits = boss.hits;
     UupHealth::from(boss).dispatch().await?;
+    let sent = Sent {
+        at_ms: laravel::now().timestamp().as_millisecond(),
+        hits,
+    };
     cache::put(&key, sent, 2.hours()).await?;
 
     Ok(Outcome::Done)
