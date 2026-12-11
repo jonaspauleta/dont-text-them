@@ -28,7 +28,8 @@ three red flags in the sprite, so the same three flags must always give the same
 - Changing the generator or the data means raising the version and running `npm run golden`. The golden file also
   holds a SHA-256 of the shared data without its version, so a font change counts, and one SHA-256 over all 2,024
   sprites, so a change outside the 200 seeds counts. `npm run golden` compares with the committed file and refuses to
-  write a changed file at the same version.
+  write a changed file at the same version. On a pull request, CI runs `npm run golden:check`, which compares
+  the golden file with the one on the base branch and fails when it changed without a higher version.
 
 ## Consequences
 
@@ -37,4 +38,5 @@ three red flags in the sprite, so the same three flags must always give the same
 - 24 flags give 2,024 possible monsters, and no two share pixels: a unit test draws all of them.
 - A link keeps the same three flags across deploys, but a version bump changes the monster they draw, so it should happen
   only when the art or the generator changes on purpose. Share images at the same address change with it, so they are
-  cached for one day and not marked immutable, and every deployment purges the edge cache.
+  cached for one day and not marked immutable. Nothing in this repository purges the edge cache, so a new monster at an
+  old address can take a day to reach everyone.

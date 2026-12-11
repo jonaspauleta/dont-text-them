@@ -1,6 +1,9 @@
 # 0004. A live layer with no identity and no scheduler
 
-Status: accepted, and built in Task 10 of `docs/plan.md`. The transport passed its local proof (`docs/stack-proof.md`).
+Status: accepted and built: the server side is `src/live/` and `src/http/handlers/live/`, the page's side is
+`resources/js/live/`. Tests: `tests/live_*.rs` and `tests/uup_*.rs`, the unit tests beside the client, and
+`e2e/live.spec.ts`. The transport passed a local proof (`docs/stack-proof.md`); no real Reverb cluster or Valkey cache
+has run it yet, so the fight is tested against a fake server and the polling path.
 
 ## Context
 
@@ -28,9 +31,9 @@ and managed Reverb that may not be attached at all.
   people who never join the fight, so the boss must stay beatable by the few who do: one visitor tapping four times a
   second brings down a boss sized for 40 awake in about 8 minutes, and the largest boss in under 17, well inside the
   hour it lives. Later arrivals make it fall faster, never grow it.
-- Hits are batched by the client every 250 ms, capped at 20 a batch, and limited to 480 a minute for each page, the id its beats carry. Page ids come from
-  the client, so an address also has a ceiling of 2,400 a minute, five pages tapping flat out, which leaves room for a few
-  visitors behind one carrier address. One
+- Hits are batched by the client every 250 ms, capped at 20 a batch, and limited to 480 batches a minute for each page,
+  the id its beats carry. Page ids come from the client, so an address also has a ceiling of 2,400 batches a minute, five
+  pages tapping flat out, which leaves room for a few visitors behind one carrier address. One
   atomic increment takes each batch, and a batch lands only what the boss had left before it, so batches that finish
   the boss together never overshoot it, and the echoes hold only hits that landed.
 - The boss is broadcast on the public channel `uup.{offset}` at most about once a second per band, and only when it

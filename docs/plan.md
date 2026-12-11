@@ -1,5 +1,8 @@
 # DON'T TEXT THEM — implementation plan
 
+> This is the plan as approved on 2026-12-11, before the build, kept as it was. It is history: the code differs in
+> places, and [docs/shipped.md](shipped.md) says where.
+
 Spec: `docs/spec.md` (binding). This plan argues from it. Where they disagree, the spec wins.
 
 Branch: `build/v1`. Each task is implemented, reviewed and fixed before the next starts.

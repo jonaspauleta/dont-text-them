@@ -1,7 +1,8 @@
 # 0006. Originality rules for the genre
 
-Status: accepted. Partly built: the rules are written down (here, in `AGENTS.md` and in the plan). Not built yet: the
-automated banned-term test comes with the game data in Task 3 of `docs/plan.md`.
+Status: accepted and built. The rules are written down here and in `AGENTS.md`, and `resources/js/game/data.test.ts`
+(`banned terms`) checks the game's data and copy for gendered pronouns, partner words, franchise terms and the genre's
+catchphrases. `content/jokes.json` is not covered by it.
 
 ## Context
 
@@ -21,6 +22,6 @@ research, not legal advice.
 ## Consequences
 
 - There is no way to collect a monster. The loop is a fight, then a fight against yourself.
-- A unit test over all copy (Task 3) will reject gendered pronouns and the franchise terms of the genre. It is a net, not a review.
+- A unit test over the game's data and copy rejects gendered pronouns and the franchise terms of the genre. It is a net, not a review.
 - A person still reads the copy: a word list cannot judge a joke.
 - Someone with a legal question about this project should ask a lawyer. These rules lower the risk and do not remove it.

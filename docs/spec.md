@@ -1,5 +1,8 @@
 # DON'T TEXT THEM — product and build spec
 
+> This is the design as approved on 2026-12-11, before the build, kept as it was. It is history: the code differs in
+> places, and [docs/shipped.md](shipped.md) says where.
+
 Status: draft for owner approval, written 2026-12-11. Nothing here is built yet.
 
 ## 1. What it is

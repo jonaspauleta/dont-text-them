@@ -1,6 +1,8 @@
 # 0003. Plain TypeScript and canvas, not WebAssembly or WebGL
 
-Status: accepted, and in force for all code so far. The game itself is not built yet (Tasks 4 to 9 in `docs/plan.md`).
+Status: accepted and in force. The game is built this way: sprites in `resources/js/sprite/`, effects and sound in
+`resources/js/chaos/`, the governor's rules in `resources/js/chaos/governor.test.ts` and, in a browser, `e2e/chaos.spec.ts`.
+Nothing in the app imports WebAssembly or WebGL.
 
 ## Context
 
@@ -22,5 +24,6 @@ phone. A slower-looking page that always runs beats a faster one that sometimes 
 - Sharing sprite code between server and browser through WebAssembly was possible and is not used. The cost is the second
   generator, held in line by the golden vectors in 0002.
 - Visual effects are limited to what 2D canvas and CSS do well. The mess comes from layering many small effects.
-- The frame guard and a test on a real phone cover performance. The spec lists that real-phone check as an open item.
-- Saving an image inside the Instagram and X browsers is still unconfirmed by research.
+- The frame guard covers performance, and the governor sheds effects when frames stall. A test on a real phone is still
+  open: the browser tests use a phone-sized Chromium.
+- Saving an image inside the Instagram and X browsers is still unconfirmed by research and by a real device.

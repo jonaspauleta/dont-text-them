@@ -1,7 +1,9 @@
 # 0001. Zero storage and no database
 
-Status: accepted. Built: the skeleton has no database, session or cookie middleware, and a test covers `/`.
-Not built yet: the full-session storage test (Task 7) and the typed-name test (Task 9) in `docs/plan.md`.
+Status: accepted and built. The app has no database, session or cookie middleware. Tests: `the_game_page_sets_no_cookie` in
+`tests/game.rs`; in a browser, `a full session leaves no cookie and no stored data, and replay returns to the picker`
+in `e2e/game.spec.ts` and `never leaves the browser: not in the address, a request, a cookie or storage` (the typed
+name) in `e2e/endings.spec.ts`.
 
 ## Context
 
@@ -21,6 +23,6 @@ name is nobody's business. The only shared state the product needs is a few coun
 - Nothing needs a database to build, test or run, and CI has no service containers.
 - There are no leaderboards, saved progress or logins (spec section 17). A feature that needs identity is out of scope.
 - A result is a link, so it is shareable and cannot be lost.
-- The claim is tested rather than promised: a Rust feature test asserts `GET /` has no `Set-Cookie` header, and a
-  browser test asserts cookies and all three storage APIs are empty after load.
+- The claim is tested rather than promised: a Rust feature test asserts `GET /` has no `Set-Cookie` header, and the browser tests
+  record every `Set-Cookie` header of a whole session and assert that cookies and all three storage APIs stay empty.
 - Shared counters are estimates, because the cache is the only place they live (see 0004).

@@ -21,10 +21,12 @@ browser game at [donttextthem.lol](https://donttextthem.lol), and every line of 
 - **The live layer.** Pages beat every 30 seconds with a random id kept only in memory; the server counts them under a
   hashed key in the cache. Between 02:00 and 02:59 local time a shared boss comes up for everyone in the same time zone,
   over Reverb. The game works without any of it.
-- **Zero storage.** No database, no session, no cookies, nothing in localStorage, sessionStorage or IndexedDB. Your
-  typed name never leaves the browser. Tests check all of this.
+- **Zero storage.** No database, no session, nothing in localStorage, sessionStorage or IndexedDB. Cookies: the app sets
+  none, and the hosting edge may add one bot-check cookie of its own. Your typed name never leaves the browser. Tests
+  check all of this.
 
-The reasons are in [docs/decisions/](docs/decisions).
+The reasons are in [docs/decisions/](docs/decisions). The original [spec](docs/spec.md) and [plan](docs/plan.md) are
+history now: [docs/shipped.md](docs/shipped.md) says where the build differs from them.
 
 ## Stack
 
@@ -81,6 +83,8 @@ on 2026-12-11 against a local release build, as the median of three runs: perfor
 AI agents wrote it, from the plan to this file. [/slop](https://donttextthem.lol/slop) shows the receipts: which models,
 how many tokens, and what the human said. [harness/](harness) holds the scripts and prompts they ran, and
 [CONTRIBUTING.md](CONTRIBUTING.md) says how to work on it.
+
+Released under the [MIT licence](LICENSE.md).
 
 Built by João (@jonaspauleta): [Instagram](https://instagram.com/jonaspauleta), [X](https://x.com/jonaspauleta).
 Source at [github.com/jonaspauleta/dont-text-them](https://github.com/jonaspauleta/dont-text-them).
