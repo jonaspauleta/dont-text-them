@@ -14,6 +14,7 @@
         "lighthouse": "node tools/lighthouse.mjs",
         "budget": "node tools/check-budget.mjs",
         "golden": "node tools/golden.mjs",
+        "golden:check": "node tools/golden-check.mjs",
         "loadtest": "node tools/loadtest/run.mjs",
         "slop:stats": "node tools/slop-stats.mjs",
         "verify": "node tools/verify.mjs",

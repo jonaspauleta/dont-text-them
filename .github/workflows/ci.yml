@@ -69,6 +69,15 @@ jobs:
             - name: Unit tests
               run: npm test
 
+            # Not part of `npm run verify`: it needs the branch the pull request merges into.
+            - name: Sprite version against the base
+              if: github.event_name == 'pull_request'
+              env:
+                  BASE: ${{ github.base_ref }}
+              run: |
+                  git fetch --no-tags --depth=1 origin "+refs/heads/$BASE:refs/remotes/origin/$BASE"
+                  npm run golden:check -- "origin/$BASE"
+
     browser:
         name: Build and browser tests
         runs-on: ubuntu-latest
