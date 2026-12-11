@@ -1,14 +1,14 @@
 use super::layout::{Ink, Layout};
 use crate::sprite::{Rgb, Sprite, text_bitmap};
 
-/// An opaque RGBA image, row by row from the top left.
+/// An RGBA image, row by row from the top left. A share image is opaque; an icon may not be.
 pub struct Canvas {
     pub width: usize,
     pub height: usize,
     pub rgba: Vec<u8>,
 }
 
-const BACKGROUND: Rgb = [0x17, 0x12, 0x1f];
+pub(crate) const BACKGROUND: Rgb = [0x17, 0x12, 0x1f];
 
 /// Draws `layout` with `sprite` on a fresh canvas.
 pub fn paint(layout: &Layout, sprite: &Sprite) -> Canvas {

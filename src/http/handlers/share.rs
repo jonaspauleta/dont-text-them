@@ -23,8 +23,8 @@ pub struct ShareQuery {
 /// The times a share image writes: up to 99:59.
 const SECONDS: std::ops::RangeInclusive<u32> = 1..=5999;
 
-/// How long the edge and browsers keep an image, or the move to its address.
-const CACHED: &str = "public, max-age=86400";
+/// How long the edge and browsers keep an image, or the move to its address. The site's icons are kept as long.
+pub(crate) const CACHED: &str = "public, max-age=86400";
 
 /// When a client turned away for want of a place to draw in may ask again, in seconds.
 const RETRY_AFTER: &str = "5";

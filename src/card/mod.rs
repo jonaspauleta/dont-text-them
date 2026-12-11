@@ -5,6 +5,8 @@ mod encode;
 mod layout;
 mod verdict;
 
+pub(crate) use canvas::{BACKGROUND, Canvas};
+pub(crate) use encode::png;
 pub use layout::{CREDIT, Format, Ink, Layout, ShareText, TextLine, layout, site_address};
 pub use verdict::{Outcome, verdict};
 

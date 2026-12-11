@@ -13,8 +13,8 @@ use crate::sprite::{monster_name, parse_seed_key};
 const CARD_WIDTH: u32 = 1200;
 const CARD_HEIGHT: u32 = 630;
 
-/// The monster that stands for the game wherever no monster was asked for.
-const DEFAULT_SEED_KEY: &str = "always-busy.brings-up-2019.closure-coffee";
+/// The monster that stands for the game wherever no monster was asked for, the site's icons included.
+pub(crate) const DEFAULT_SEED_KEY: &str = "always-busy.brings-up-2019.closure-coffee";
 
 #[derive(Deserialize)]
 struct Copy {

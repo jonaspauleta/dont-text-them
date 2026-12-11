@@ -4,6 +4,7 @@ mod config;
 mod console;
 pub mod events;
 pub mod http;
+pub mod icon;
 pub mod live;
 mod preview;
 pub mod routes;
