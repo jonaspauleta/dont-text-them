@@ -123,15 +123,17 @@ fn expected(size: usize, scale: usize, background: [u8; 4]) -> Vec<u8> {
     let portrait = generate_portrait("always-busy.brings-up-2019.closure-coffee").unwrap();
     let margin = (size - portrait.width * scale) / 2;
     let mut rgba = background.repeat(size * size);
-    for y in 0..size {
-        for x in 0..size {
-            let (px, py) = (x.wrapping_sub(margin) / scale, y.wrapping_sub(margin) / scale);
-            if x < margin || y < margin || px >= portrait.width || py >= portrait.height {
-                continue;
-            }
-            let index = portrait.pixels[py * portrait.width + px];
-            if index != 0 {
-                let [r, g, b] = portrait.palette[usize::from(index)];
+    for (position, &index) in portrait.pixels.iter().enumerate() {
+        if index == 0 {
+            continue;
+        }
+        let [r, g, b] = portrait.palette[usize::from(index)];
+        let (left, top) = (
+            margin + position % portrait.width * scale,
+            margin + position / portrait.width * scale,
+        );
+        for y in top..top + scale {
+            for x in left..left + scale {
                 rgba[(y * size + x) * 4..][..4].copy_from_slice(&[r, g, b, 255]);
             }
         }
