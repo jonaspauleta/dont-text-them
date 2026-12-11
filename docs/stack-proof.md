@@ -11,11 +11,13 @@ The file-descriptor limit was already 1,048,576, so nothing had to be raised.
 
 | Measure | Result |
 | --- | --- |
-| Connections opened | 2,000 of 2,000 |
+| Connections subscribed | 2,000 of 2,000 (0 failed) |
 | Connections dropped | 0 (0%) |
-| Messages expected | 2,314,000 |
-| Messages received | 2,314,000 |
-| Latency p50 | 21 ms |
+| Messages expected | 2,400,000 |
+| Messages received | 2,400,000 |
+| Messages lost | 0 (0%) |
+| Malformed frames | 0 |
+| Latency p50 | 20 ms |
 | Latency p95 | 35 ms |
 | Latency p99 | 38 ms |
 | Verdict | Pass |
@@ -23,7 +25,7 @@ The file-descriptor limit was already 1,048,576, so nothing had to be raised.
 The summary line the load test printed:
 
 ```json
-{"clients":2000,"opened":2000,"dropped":0,"drop_rate":0,"expected":2314000,"received":2314000,"p50_ms":21,"p95_ms":35,"p99_ms":38}
+{"clients":2000,"subscribed":2000,"failed":0,"dropped":0,"drop_rate":0,"protocol_errors":0,"expected":2400000,"received":2400000,"loss_rate":0,"p50_ms":20,"p95_ms":35,"p99_ms":38}
 ```
 
 The commands, each in its own terminal, with the Reverb credentials from `.env.example` and `SERVER_PORT=8787`
@@ -32,10 +34,11 @@ in the environment:
 ```shell
 cargo build --release
 ./target/release/dont-text-them reverb:start
-./target/release/dont-text-them
-npm run loadtest -- --url ws://127.0.0.1:8080 --key local-key --clients 2000 --seconds 300
-./target/release/dont-text-them live:pulse --rate=4 --seconds=300
+./target/release/dont-text-them live:pulse --rate=4 --seconds=360
+npm run loadtest -- --url ws://127.0.0.1:8080 --key local-key --clients 2000 --seconds 300 --rate 4
 ```
 
-The load test opens 100 connections a second, so it reaches 2,000 after 20 seconds, and its 300 seconds include that
-ramp. Messages expected counts every pulse sent while each connection was subscribed.
+The publisher starts first and runs longer than the test. The load test opens 100 connections a second and starts its
+300-second window only once all 2,000 have subscribed, so every connection was held for the full 5 minutes. Messages
+expected comes from the publisher's schedule (4 a second for each connection's time in the window), not from what
+arrived, and pulses sent in the window get 2 seconds after it to arrive.
