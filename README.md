@@ -62,21 +62,21 @@ command on its own.
 
 ## Numbers
 
-Measured on 2026-12-11. The build numbers come from [slop/build.json](slop/build.json), which `npm run slop:stats`
+Measured on 2026-12-11, at revision `9646d29`. The build numbers come from [slop/build.json](slop/build.json), which `npm run slop:stats`
 writes; the live numbers from [docs/stack-proof.md](docs/stack-proof.md).
 
 | Measure | Result |
 | --- | --- |
-| Tests | 711: 97 Rust, 495 unit, 119 in a browser |
-| First load | 136,700 bytes of gzipped JavaScript and CSS, of a 150,000 budget |
-| Loaded later | fight and cookie boss 14,282 bytes, chaos 6,666, live 2,603, debug 579 |
-| Code | 3,848 lines of Rust, 16,018 of TypeScript |
-| Live proof | 2,000 simulated visitors for 5 minutes at 4 broadcasts a second |
+| Tests | 820: 112 Rust, 562 unit, 146 in a browser |
+| First load | 136,517 bytes of gzipped JavaScript and CSS, of a 150,000 budget |
+| Loaded later | fight and cookie boss 15,399 bytes, chaos 6,814, live 2,806, debug 579 |
+| Code | 4,511 lines of Rust, 17,790 of TypeScript |
+| Live proof | 2,000 simulated visitors for 5 minutes at 4 broadcasts a second, the worst case (the game sends about one a second) |
 | Messages | 2,400,000 expected, 2,400,000 received, 0 connections dropped |
 | p95 latency | 36 ms, on one machine |
 
 Lighthouse's mobile profile must score at least 90 for performance and 95 for accessibility on every CI run. Measured
-on 2026-12-11 against a local release build, as the median of three runs: performance 97, accessibility 100.
+on 2026-12-11 against a local release build, as the median of three runs: performance 99, accessibility 100.
 
 ## How it was made
 
