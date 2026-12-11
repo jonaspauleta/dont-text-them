@@ -11,6 +11,8 @@ import { THRESHOLDS, medianScores, scoresOf, shortfalls } from './lighthouse-sco
 import { ORIGIN, startReleaseServer } from './release-server.mjs';
 
 const RUNS = 3;
+// GitHub's Linux runners forbid the user namespaces Chrome's sandbox needs. Playwright launches without it there too.
+const CHROME_FLAGS = ['--headless=new', ...(process.env.CI ? ['--no-sandbox'] : [])].join(' ');
 
 function audit(run) {
     console.log(`lighthouse: run ${run} of ${RUNS}`);
@@ -23,7 +25,7 @@ function audit(run) {
             '--output=json',
             '--output-path=stdout',
             '--quiet',
-            '--chrome-flags=--headless=new',
+            `--chrome-flags=${CHROME_FLAGS}`,
         ],
         { encoding: 'utf8', maxBuffer: 1 << 28, env: { ...process.env, CHROME_PATH: chromium.executablePath() } },
     );
