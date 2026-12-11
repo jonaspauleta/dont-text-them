@@ -116,10 +116,6 @@ export interface Copy {
         readonly offline: readonly string[];
         readonly privacy: readonly string[];
     };
-    readonly slop: {
-        readonly footer: readonly string[];
-        readonly lines: readonly string[];
-    };
 }
 
 export const types: readonly MonsterType[] = typesJson.types as readonly MonsterType[];

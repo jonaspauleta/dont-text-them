@@ -1,4 +1,5 @@
 @import 'tailwindcss';
+@import './theme.css';
 
 @source '../js';
 
@@ -6,20 +7,9 @@
 @source not '../../storage';
 @source not '../../target';
 
-/* The palette is the sprite palette's shared colours (resources/data/sprite.json), so the page and the monsters match. */
-@theme {
-    --color-ink: #17121f;
-    --color-paper: #f4f1ea;
-    --color-flag: #e0333f;
-    --color-flag-deep: #8c1d2c;
-    --color-blush: #ff8fa6;
-    --color-gold: #ffd23f;
-    --color-sand: #f2dfb4;
-    --color-dust: #8b8fa3;
-    /* Grey text for paper: 6.6 to 1 against it, where dust is 2.9 to 1. */
-    --color-muted: #5a5468;
-    --font-mono: ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, 'Liberation Mono', monospace;
-}
+/* The /slop page's styles load with that page alone (slop.css), so the first load carries none of them. */
+@source not '../js/ui/slop';
+@source not '../js/pages/Slop.tsx';
 
 @layer base {
     html {

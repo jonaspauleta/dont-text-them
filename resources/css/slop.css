@@ -1,0 +1,8 @@
+/* The utilities of the /slop page. The page loads app.css as well, so this file brings no reset and no components. */
+@layer theme, base, components, utilities;
+@import 'tailwindcss/theme.css' layer(theme);
+@import './theme.css';
+@import 'tailwindcss/utilities.css' layer(utilities) source(none);
+
+@source '../js/ui/slop';
+@source '../js/pages/Slop.tsx';

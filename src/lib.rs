@@ -6,6 +6,7 @@ pub mod events;
 pub mod http;
 pub mod live;
 pub mod routes;
+pub mod slop;
 pub mod sprite;
 pub mod testing;
 

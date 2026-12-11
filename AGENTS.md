@@ -11,6 +11,8 @@ application; the spec is `docs/spec.md`, the plan `docs/plan.md` (the spec wins)
 - Rust: `cargo fmt`, `cargo clippy --all-targets -- -D warnings`, `cargo test` (filter by name: `cargo test game`).
 - Frontend: `npm run check` (format and lint, `check:fix` repairs), `npm run types:check`, `npm test` (Vitest).
 - Assets and size: `npm run build`, then `npm run budget`.
+- The numbers on `/slop`: `slop/ledger.json` is kept by the build, and `npm run slop:stats` rewrites `slop/build.json` (it runs every
+  test suite, so build first: `npm run build` and `cargo build --release`). Both files are compiled into the binary.
 - Browser tests: `npm run e2e`. They start `target/release/dont-text-them`, so run `cargo build --release` first. They open
   the game at `?test=1`, which gives them `window.__game` and a clock that moves only when they say so (`resources/js/ui/test-hooks.ts`);
   `fire` and `stats` there drive the effects and read the governor, `played` reads the time the fights took and `now` the game's clock. `#debug` in the address shows the governor's numbers.
@@ -28,6 +30,7 @@ Directories appear as the plan reaches them.
 - `resources/js/game/` is pure battle rules and the session state machine. `sprite/`, `chaos/`, `live/` and `ui/`
   sit beside it; `pages/` holds Inertia pages.
 - `tests/` holds Rust tests, `resources/js/**/*.test.ts` unit tests, `e2e/` browser tests.
+- `slop/` holds the numbers the `/slop` page prints, and `src/slop/` reads them.
 - `tools/` holds developer scripts. `harness/` records how agents built the project. `docs/decisions/` holds decision records.
 
 ## Rules you must not break

@@ -24,5 +24,7 @@ Every feature that is not needed to reach the flag picker competes with that.
 
 - A new dependency has to earn its bytes. Heavy client code is loaded lazily or not at all.
 - The budget counts gzip, because that is what a server can promise without knowing the visitor's browser.
-- The size of the first load is a number the `/slop` page can quote, because the script measures it.
+- The size of the first load is a number the `/slop` page can quote, because the script measures it (`npm run slop:stats`).
+- The `/slop` page has a chunk and a stylesheet (`resources/css/slop.css`) of its own, so it adds nothing to the first load.
+  The one line the picker shows, which links to it, is part of the first load.
 - A budget failure blocks a merge like a failing test, so there is no quiet drift.

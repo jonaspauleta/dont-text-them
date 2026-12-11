@@ -1,3 +1,5 @@
+import { SlopLine } from './SlopLine.tsx';
+
 const INSTAGRAM = 'https://instagram.com/jonaspauleta';
 const X = 'https://x.com/jonaspauleta';
 const HELPLINES = 'https://findahelpline.com';
@@ -37,12 +39,13 @@ export function Helpline({ className = '' }: { className?: string }) {
     );
 }
 
-/** The foot of an ending: who built it, and the helpline. */
+/** The foot of a page: the slop line, who built it, and the helpline. */
 export function Footer() {
     return (
-        <footer className="mt-auto flex flex-col items-center gap-2 pt-4">
+        <footer className="mt-auto flex flex-col items-center gap-2 pt-4 text-center">
             <Credit />
             <Helpline />
+            <SlopLine className="text-dust" />
         </footer>
     );
 }

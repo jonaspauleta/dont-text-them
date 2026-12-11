@@ -1,0 +1,26 @@
+{
+    "commits": 97,
+    "tests": {
+        "rust": 69,
+        "unit": 456,
+        "browser": 80,
+        "total": 605
+    },
+    "first_load": {
+        "bytes": 136628,
+        "budget_bytes": 150000
+    },
+    "lines": {
+        "rust": 2934,
+        "typescript": 14122
+    },
+    "stack_proof": {
+        "clients": 2000,
+        "seconds": 300,
+        "broadcasts_per_second": 4,
+        "messages_expected": 2400000,
+        "messages_received": 2400000,
+        "dropped": 0,
+        "p95_ms": 36
+    }
+}

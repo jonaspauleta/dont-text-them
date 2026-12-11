@@ -2,11 +2,11 @@ import { readFileSync } from 'node:fs';
 
 import { describe, expect, it } from 'vite-plus/test';
 
-const css = readFileSync('resources/css/app.css', 'utf8');
+const css = readFileSync('resources/css/theme.css', 'utf8');
 
 function colour(name: string): [number, number, number] {
     const hex = new RegExp(`--color-${name}: #([0-9a-f]{6});`).exec(css)?.[1];
-    if (hex === undefined) throw new Error(`No colour named ${name} in app.css.`);
+    if (hex === undefined) throw new Error(`No colour named ${name} in theme.css.`);
 
     return [0, 2, 4].map((start) => Number.parseInt(hex.slice(start, start + 2), 16)) as [number, number, number];
 }
