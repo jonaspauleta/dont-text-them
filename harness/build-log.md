@@ -13,3 +13,4 @@ One row per plan task in [`docs/plan.md`](../docs/plan.md), filled in when the t
 | --- | --- | --- | --- | --- |
 | 1. Lean, cookie-free skeleton with test harness | Opus, low | 2 | 7 | The reviewer could not confirm the local run from the diff, so the controller re-ran every check. One minor item deferred to the final review: the premise can show twice for one frame. |
 | 14. Engineering and agent harness | Sonnet, high | 3 | 8 | Added on the owner's instruction after Task 1. One finding was about the commit trailer naming the wrong model; the rule now says each commit names the model that made it. |
+| 2. Realtime proof and load-test tool | Opus, low | 4 | 12 | The reviewer rejected the first load test for measuring against what arrived, not what was sent. The final run held 2,000 clients for 300 seconds with no drops and a 95th-percentile delay of 36 ms. |
