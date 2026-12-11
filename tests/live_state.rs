@@ -1,0 +1,113 @@
+use laravel::testing::prelude::*;
+use laravel::time::Timestamp;
+
+fn at(text: &str) -> Timestamp {
+    text.parse().unwrap()
+}
+
+async fn beats(app: &Application, pages: u32, offset: i32) {
+    for page in 0..pages {
+        app.post("/api/live/beat")
+            .json(json!({ "id": format!("{page:016x}"), "offset": offset }))
+            .await
+            .assert_ok();
+    }
+}
+
+#[laravel::test]
+async fn the_state_is_who_is_awake_and_the_urges_resisted_today(app: Application) {
+    app.travel_to(at("2026-12-11T10:00:05Z"));
+    beats(&app, 3, 60).await;
+    app.post("/api/live/resisted").await.assert_ok();
+
+    app.get("/api/live/state?offset=60")
+        .await
+        .assert_ok()
+        .assert_header_missing("set-cookie")
+        .assert_exact_json(json!({ "awake": 3, "resisted": 1, "boss": null }));
+}
+
+#[laravel::test]
+async fn no_shared_cache_may_keep_one_bands_state_for_another(app: Application) {
+    app.get("/api/live/state?offset=60")
+        .await
+        .assert_ok()
+        .assert_header("cache-control", "private, no-store");
+}
+
+#[laravel::test]
+async fn the_boss_shows_only_during_the_bands_2am_hour(app: Application) {
+    app.travel_to(at("2026-12-11T01:30:00Z"));
+    beats(&app, 6, 60).await;
+
+    app.get("/api/live/state?offset=60")
+        .await
+        .assert_ok()
+        .assert_json(json!({
+            "boss": { "offset": 60, "awake": 6, "health": 2_400, "max_health": 2_400, "hits": 0, "echoes": null }
+        }));
+    app.get("/api/live/state?offset=0")
+        .await
+        .assert_json_path("boss", json!(null));
+    app.get("/api/live/state?offset=330")
+        .await
+        .assert_json_path("boss", json!(null));
+}
+
+#[laravel::test]
+async fn a_quiet_night_hears_the_night_befores_echoes(app: Application) {
+    app.travel_to(at("2026-12-10T20:44:31Z"));
+    for count in [3, 4] {
+        app.post("/api/live/uup/330/hits")
+            .json(json!({ "count": count }))
+            .await
+            .assert_ok();
+    }
+    app.travel_to(at("2026-12-10T21:01:02Z"));
+    app.post("/api/live/uup/330/hits")
+        .json(json!({ "count": 5 }))
+        .await
+        .assert_ok();
+
+    app.travel_to(at("2026-12-11T20:35:00Z"));
+    app.get("/api/live/state?offset=330")
+        .await
+        .assert_ok()
+        .assert_json_path("boss.echoes", json!({ "total": 12, "hits": [[870, 7], [1_860, 5]] }));
+}
+
+#[laravel::test]
+async fn a_busy_night_has_no_echoes(app: Application) {
+    app.travel_to(at("2026-12-10T20:44:31Z"));
+    app.post("/api/live/uup/330/hits")
+        .json(json!({ "count": 3 }))
+        .await
+        .assert_ok();
+
+    app.travel_to(at("2026-12-11T20:35:00Z"));
+    beats(&app, 5, 330).await;
+    app.get("/api/live/state?offset=330")
+        .await
+        .assert_json_path("boss.echoes", json!(null));
+}
+
+#[laravel::test]
+async fn the_state_needs_a_real_offset(app: Application) {
+    app.get("/api/live/state").await.assert_status(400);
+    app.get("/api/live/state?offset=soon").await.assert_status(400);
+    for offset in ["7", "-735", "855"] {
+        app.get(format!("/api/live/state?offset={offset}"))
+            .await
+            .assert_status(422)
+            .assert_invalid(&["offset"]);
+    }
+}
+
+#[laravel::test]
+async fn the_state_is_rate_limited_per_client(app: Application) {
+    for _ in 0..60 {
+        app.get("/api/live/state?offset=0").await.assert_ok();
+    }
+
+    app.get("/api/live/state?offset=0").await.assert_status(429);
+}
