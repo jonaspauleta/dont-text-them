@@ -21,13 +21,14 @@ const LEASE_SECONDS: i64 = 5;
 /// How long a sender may take, well inside its lease, so the lease never ends under a send still in flight.
 const SENDING_SECONDS: i64 = 3;
 
-/// The last message a band heard: when it was delivered, and the boss's hits in it. While a message is on its way, or
-/// after one was cut off, `at_ms` is the latest moment it could have been delivered and `hits` are the ones known to
-/// have gone before it, so the next sender keeps its distance and still sends the change.
+/// The last message a band heard.
 #[derive(Serialize, Deserialize)]
-struct Sent {
-    at_ms: i64,
-    hits: Option<u64>,
+enum Sent {
+    /// Reverb answered it at `at_ms`, and it carried the boss's `hits`.
+    Delivered { at_ms: i64, hits: u64 },
+    /// On its way, or cut off before Reverb answered. Reverb may still publish it at any later moment, so no message can
+    /// safely follow it: the band hears nothing more that night, and its fight runs on hit answers and the poll.
+    Unanswered,
 }
 
 /// What became of a band's boss when it was due to be sent.
@@ -64,30 +65,26 @@ async fn send_if_due(offset: i32) -> laravel::Result<Outcome> {
     let now = laravel::now().timestamp();
     let key = format!("live:uup:{offset}:{}:sent", band::night(offset, now));
 
-    let last = cache::get::<Sent>(&key).await?;
-    if let Some(last) = &last {
-        if last.hits == Some(boss.hits) {
-            return Ok(Outcome::Done);
+    match cache::get::<Sent>(&key).await? {
+        Some(Sent::Unanswered) => return Ok(Outcome::Done),
+        Some(Sent::Delivered { hits, .. }) if hits == boss.hits => return Ok(Outcome::Done),
+        Some(Sent::Delivered { at_ms, .. }) => {
+            let since = now.as_millisecond() - at_ms;
+            if since < INTERVAL_MS {
+                return Ok(Outcome::Later(INTERVAL_MS - since));
+            }
         }
-        let since = now.as_millisecond() - last.at_ms;
-        if since < INTERVAL_MS {
-            return Ok(Outcome::Later(INTERVAL_MS - since));
-        }
+        None => {}
     }
 
-    let in_flight = Sent {
-        at_ms: now.as_millisecond() + SENDING_SECONDS * 1_000,
-        hits: last.and_then(|last| last.hits),
-    };
-    cache::put(&key, in_flight, 2.hours()).await?;
-
+    cache::put(&key, Sent::Unanswered, 2.hours()).await?;
     let hits = boss.hits;
     UupHealth::from(boss).dispatch().await?;
-    let sent = Sent {
+    let delivered = Sent::Delivered {
         at_ms: laravel::now().timestamp().as_millisecond(),
-        hits: Some(hits),
+        hits,
     };
-    cache::put(&key, sent, 2.hours()).await?;
+    cache::put(&key, delivered, 2.hours()).await?;
 
     Ok(Outcome::Done)
 }
