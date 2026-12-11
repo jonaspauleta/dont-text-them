@@ -42,6 +42,18 @@ async fn each_page_resists_one_urge_a_day_and_the_count_starts_again_each_utc_da
 }
 
 #[laravel::test]
+async fn a_win_reported_across_midnight_counts_on_the_day_it_was_read(app: Application) {
+    app.travel_to(at("2026-12-12T00:00:00Z"));
+    let yesterday = "2026-12-11".parse().unwrap();
+
+    assert_eq!(app::live::resisted::add_on(PAGE, yesterday).await.unwrap(), 1);
+    assert_eq!(app::live::resisted::add_on(PAGE, yesterday).await.unwrap(), 1);
+    app.get("/api/live/state?offset=0")
+        .await
+        .assert_json_path("resisted", 0);
+}
+
+#[laravel::test]
 async fn a_win_needs_the_pages_id(app: Application) {
     for body in [
         json!({}),
