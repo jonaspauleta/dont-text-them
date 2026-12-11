@@ -192,14 +192,23 @@
         "tool_calls": 283,
         "review_rounds": 4,
         "findings_fixed": 9
+      },
+      {
+        "task": "13. Performance, accessibility and the README",
+        "implementer": "Opus, low, then medium",
+        "agents": 12,
+        "subagent_tokens": 706635,
+        "tool_calls": 433,
+        "review_rounds": 6,
+        "findings_fixed": 9
       }
     ],
     "totals": {
-      "agents": 116,
-      "subagent_tokens": 8531133,
-      "tool_calls": 5500,
-      "review_rounds": 55,
-      "findings_fixed": 140
+      "agents": 128,
+      "subagent_tokens": 9237768,
+      "tool_calls": 5933,
+      "review_rounds": 61,
+      "findings_fixed": 149
     },
     "not_counted": "tokens used by the controller session and by the reviewer"
   }
