@@ -102,7 +102,7 @@ Hard rules:
 ## 7. The cookie boss
 
 - A consent banner with its own health bar. Its toggles and partner counts are absurd. Its reject button runs from the thumb and is caught after 7 taps.
-- The punchline is true: **the site sets zero cookies.** "This site uses 0 cookies. We just like the drama."
+- The punchline is true: **the banner sets zero cookies.** "This banner sets zero cookies. It just likes the drama." It says nothing about the site, because the hosting edge may set a bot-check cookie the app does not control.
 - This is backed by a test (section 10).
 
 ## 8. Sharing

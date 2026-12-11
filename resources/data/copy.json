@@ -133,14 +133,7 @@
         "Same three red flags. Different thumbs. Same typing indicator.",
         "Those were yours."
     ],
-    "selfNames": [
-        "YOU, AT 2 AM",
-        "YOU, MINUS THE SCREENSHOTS",
-        "YOU 2.0 (NO NEW FEATURES)",
-        "YOU, AFTER A WALK",
-        "YOU, BUT SLEPT",
-        "YOU, BUT HYDRATED"
-    ],
+    "selfNames": ["YOU, MINUS THE SCREENSHOTS", "YOU 2.0 (NO NEW FEATURES)", "YOU, BUT HYDRATED"],
     "relief": [
         "You won. You feel clear. The urge to text is down by half.",
         "You are the calm after the storm. The storm was a notification.",
@@ -300,7 +293,7 @@
             "Signal lost. Somewhere, a stranger is typing 'hey' and failing too."
         ],
         "privacy": [
-            "This site uses 0 cookies. We just like the drama.",
+            "This banner sets zero cookies. It just likes the drama.",
             "Your data stays on this device. Unlike your ex, it does not come back."
         ]
     },
@@ -317,7 +310,7 @@
             "Code quality: immaculate. Purpose: indefensible.",
             "README.md: Known issues: your ex. Won't fix.",
             "Credits: Executive producer: a person who sent {human_messages} messages. Two of them said \"go for it\".",
-            "How this was made: Step one, a human said \"make a game\". Step two, a human said \"yes\". Step three through {commits}, see step two.",
+            "How this was made: Step one, a human said \"picture like something really, really stupid\". Step two, a human said \"yes\". Step three through {commits}, see step two.",
             "How this was made: {agents} agents researched heartbreak. None have felt it. All wrote a changelog.",
             "commit: refactor: extract closure into a pure function, closure still not found",
             "commit: test: ensure the phone is put down. Test passed. Phone was not.",

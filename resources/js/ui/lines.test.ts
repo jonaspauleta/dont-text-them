@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'vite-plus/test';
 
 import { copy } from '../game/data.ts';
+import { sprite } from '../sprite/data.ts';
+import { Prng, seedFrom } from '../sprite/prng.ts';
 import { sampleSeedKeys } from '../sprite/seed.ts';
 import {
     attackLine,
@@ -19,8 +21,9 @@ import {
 const keys = sampleSeedKeys(40);
 
 describe('lineFor', () => {
-    it('says the same thing for the same monster, and varies across monsters', () => {
-        expect(lineFor(copy.reveal, keys[0]!, 'reveal')).toBe(lineFor(copy.reveal, keys[0]!, 'reveal'));
+    it('says the line the seed draws, and varies across monsters', () => {
+        const drawn = new Prng(seedFrom(keys[0]!, sprite.version, 'reveal:0')).below(copy.reveal.length);
+        expect(lineFor(copy.reveal, keys[0]!, 'reveal')).toBe(copy.reveal[drawn]);
         expect(new Set(keys.map((key) => lineFor(copy.reveal, key, 'reveal'))).size).toBeGreaterThan(1);
     });
 
@@ -94,9 +97,9 @@ describe('the cookie boss lines', () => {
         expect(rejectLine(keys[0]!, 5)).toBe(rejects[0]);
     });
 
-    it('ends on a defeat line and then the true one: the site sets no cookie', () => {
+    it('ends on a defeat line and then the true one: the banner sets no cookie', () => {
         expect(copy.cookieBoss.defeat).toContain(defeatLine(keys[0]!));
-        expect(NO_COOKIES_LINE).toBe('This site uses 0 cookies. We just like the drama.');
+        expect(NO_COOKIES_LINE).toBe('This banner sets zero cookies. It just likes the drama.');
     });
 });
 

@@ -5,7 +5,8 @@ Not built yet: the full-session storage test (Task 7) and the typed-name test (T
 
 ## Context
 
-The cookie-consent boss ends on a true line: this site sets zero cookies. A visitor may type their ex's name, and that
+The cookie-consent boss ends on a true line: the banner sets zero cookies. It claims nothing for the site as a whole,
+since the hosting edge may set a bot-check cookie the app does not control. A visitor may type their ex's name, and that
 name is nobody's business. The only shared state the product needs is a few counters.
 
 ## Decision

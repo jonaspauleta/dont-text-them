@@ -2,6 +2,8 @@ import { describe, expect, it } from 'vite-plus/test';
 
 // The game's bundle leaves the slop lines out of copy.json, so the rules read the file itself to cover them too.
 import copy from '../../data/copy.json' with { type: 'json' };
+import bank from '../../../content/jokes.json' with { type: 'json' };
+import ledger from '../../../slop/ledger.json' with { type: 'json' };
 import { enemyMoves, flags, playerMoves, typeChart, types } from './data.ts';
 
 const PREMISE = 'Your ex is a pixel monster. Beat it before you text it.';
@@ -33,7 +35,7 @@ const MINIMUM_LINES: Record<string, number> = {
     'cookieBoss.reject': 4,
     'cookieBoss.defeat': 3,
     twist: 4,
-    selfNames: 6,
+    selfNames: 3,
     shed: 6,
     'countdown.prompt': 3,
     'countdown.reset': 8,
@@ -195,14 +197,6 @@ describe('flags', () => {
         }
         expect(new Set(flags.map((flag) => flag.enemyMove)).size).toBe(24);
     });
-
-    it('gives each flag one deadpan line', () => {
-        for (const flag of flags) {
-            expect(flag.effect.trim()).not.toBe('');
-            expect(flag.effect).not.toMatch(/[\r\n]/);
-            expect(flag.effect.length).toBeLessThanOrEqual(100);
-        }
-    });
 });
 
 describe('player moves', () => {
@@ -312,6 +306,29 @@ describe('copy', () => {
         for (const [path, minimum] of Object.entries(MINIMUM_LINES)) {
             expect(slotLines(path).length, path).toBeGreaterThanOrEqual(minimum);
         }
+    });
+
+    it('uses no self name the joke bank scored below the bar', () => {
+        const lines = bank.categories.flatMap((category) => category.lines);
+        for (const name of copy.selfNames) {
+            for (const line of lines.filter((candidate) => candidate.text === name)) {
+                expect(line.laugh, name).toBeGreaterThanOrEqual(4);
+                expect(line.flag, name).toBe('');
+            }
+        }
+    });
+
+    it('quotes only what the owner really typed when a slop line says a human said it', () => {
+        const typed = ledger.human_messages.messages;
+        const quoted = copy.slop.lines.flatMap((line) =>
+            [...line.matchAll(/a human said "([^"]+)"/g)].map((m) => m[1]!),
+        );
+        expect(quoted.length).toBeGreaterThan(0);
+        for (const words of quoted)
+            expect(
+                typed.some((message) => message.includes(words)),
+                words,
+            ).toBe(true);
     });
 
     it('keeps the premise line exact', () => {

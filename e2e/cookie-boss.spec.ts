@@ -17,7 +17,7 @@ import {
 
 const copy = JSON.parse(readFileSync('resources/data/copy.json', 'utf8'));
 
-const NO_COOKIES = 'This site uses 0 cookies. We just like the drama.';
+const NO_COOKIES = 'This banner sets zero cookies. It just likes the drama.';
 
 test('the banner slides over the stage with its health bar, an entrance line and every choice switched on', async ({
     page,

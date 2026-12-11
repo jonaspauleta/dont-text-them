@@ -190,7 +190,7 @@ describe('the twist and the self rounds', () => {
         expect(twist).toMatchObject({ phase: 'twist', chaosLevel: 5 });
         const round = step(twist, { type: 'continue' });
         expect(round).toMatchObject({ phase: 'self-round', round: 1, chaosLevel: 5, waitingFor: 'player' });
-        expect(round.enemy).toMatchObject({ name: copy.selfNames[1], maxHp: SELF_ROUND_HP[0] });
+        expect(round.enemy).toMatchObject({ name: copy.selfNames[0], maxHp: SELF_ROUND_HP[0] });
         expect(round.fight!.urge).toBe(twist.fight!.urge);
         expect(round.moves).toHaveLength(4);
     });
@@ -230,6 +230,15 @@ describe('the twist and the self rounds', () => {
         expect(done).toMatchObject({ phase: 'countdown', chaosLevel: 0, countdownMs: COUNTDOWN_MS });
     });
 
+    it('names the three rounds with the three self names, in order', () => {
+        const first = selfRound();
+        const second = winRound(first);
+        const third = winRound(second);
+
+        expect(copy.selfNames).toHaveLength(SELF_ROUND_HP.length);
+        expect([first, second, third].map((state) => state.enemy!.name)).toEqual(copy.selfNames);
+        expect(second.enemy!.name).toBe('YOU 2.0 (NO NEW FEATURES)');
+    });
 });
 
 describe('the countdown and the win', () => {

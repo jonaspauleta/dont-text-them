@@ -25,7 +25,6 @@ export interface Flag {
     readonly adjective: string;
     readonly archetype: string;
     readonly enemyMove: string;
-    readonly effect: string;
 }
 
 export interface PlayerMove {

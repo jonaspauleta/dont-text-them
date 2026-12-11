@@ -126,9 +126,7 @@ test.describe('the twist', () => {
                 `round ${round}`,
             );
             expect((await sessionState(page)).flagsRemaining).toEqual(carried(round));
-            await expect(
-                page.getByLabel('Stage').getByText(copy.selfNames[round * 2 - 1], { exact: true }),
-            ).toBeVisible();
+            await expect(page.getByLabel('Stage').getByText(copy.selfNames[round - 1], { exact: true })).toBeVisible();
             // Each picture is taken with the monster at rest, in the same pose, so only its parts can differ.
             await atRest(page);
             shown.push(await stagePixels(page));

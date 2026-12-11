@@ -237,8 +237,8 @@ function winRound(state: SessionState): SessionState {
 
 function startSelfRound(state: SessionState, round: number, events: readonly SessionEvent[]): SessionState {
     const remaining = state.flagsRemaining.map((id) => flagsById.get(id)!);
-    // The self names run from the roughest to the best: each round takes the better of its pair.
-    const name = copy.selfNames[Math.min(copy.selfNames.length - 1, round * 2 - 1)]!;
+    // The three self names run from the roughest to the best, one to a round.
+    const name = copy.selfNames[round - 1]!;
     const allFlags = parseSeedKey(state.seedKey!);
     const enemy = { ...opponent(name, allFlags, SELF_ROUND_HP[round - 1]!), moves: movesOf(remaining) };
     const fight = startFight(enemy, state.fight!.urge, state.fight!.rngState);
