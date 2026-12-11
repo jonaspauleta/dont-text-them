@@ -34,7 +34,7 @@ Directories appear as the plan reaches them.
 
 - `src/` is the Rust application. `src/http/handlers/` holds handlers, `src/routes/` routes, `src/config/` configuration.
 - `src/sprite/` and `src/card/` render sprites and share images, drawn off the request threads `SHARE_RENDERS` at a time
-  (2 by default; a request that finds every place taken gets `503`). `src/live/` holds live-layer state.
+  (2 by default; a request that finds every place taken gets `503`). `src/live/` holds live-layer state, and `src/icon.rs` the site's icons.
 - `resources/data/` is game data and copy as JSON, read by both TypeScript and Rust.
 - `resources/js/game/` is pure battle rules and the session state machine. `sprite/`, `chaos/`, `live/` and `ui/`
   sit beside it; `pages/` holds Inertia pages.

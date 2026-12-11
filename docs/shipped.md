@@ -20,6 +20,7 @@ were. This page lists where what was built differs from them. Where they disagre
 | Stack proof | A first build step, pass or fail, on staging, with a scheduled task on one instance | The staging build and `/up` passed. The transport proof ran locally only: 2,000 visitors, 5 minutes, p95 36 ms on one machine. The managed Reverb cluster and Valkey cache were attached to staging on 2026-12-11, and a browser at its own 2am fought the boss over the socket there. The 2,000-visitor run is still local only. Nothing is scheduled, so that check was dropped. |
 | The repository | A private repository | Public, as of 2026-12-11. The staging environment serves `donttextthem.lol`, and it sends `noindex` until the owner allows indexing |
 | Picking for the visitor | If the visitor does nothing for 6 seconds, the page picks for them | Removed on 2026-12-11 after the owner played it, because it fired on visitors who were still reading the flags. Only the visitor's taps or a friend's link choose the flags |
+| Favicon | Not planned | The page shipped with an empty icon. On 2026-12-11 the owner asked for a favicon: `/favicon.ico`, `/icon.png` and `/apple-touch-icon.png` are drawn by the sprite renderer from the link-preview monster, with no image file added |
 | Research verdicts | A checker's verdict on each claim in `docs/research/` | 116 of the 163 claims in `sweep-general.json` and every claim in the other two files. The 47 claims found by filling gaps were not checked |
 
 ## Limits added after the final review
