@@ -1,18 +1,25 @@
 // Usage: npm run slop:stats
 // Gathers the build facts that the /slop page quotes and writes them to slop/build.json: the revision it measured and
 // the commits up to it, the tests that passed (by running the Rust, unit and browser suites), the first load's size and
-// the size of each part that loads later,
-// the lines of Rust and TypeScript and the stack proof's measures. It reads the build in public/build and starts the
-// release binary for the browser tests, so run `npm run build` and `cargo build --release` first, and build again
-// afterwards: the binary has the file compiled in. Run it on a clean checkout of the revision to measure. The test
+// the size of each part that loads later, the lines of Rust and TypeScript and the stack proof's measures.
+// It names the revision first and refuses a working tree with changes, then builds the assets (npm run build) and the
+// release binary from that checkout and measures those builds, so the numbers cannot describe other code than the
+// revision. Commit the file, then run `cargo build --release` again: the binary has the file compiled in. The test
 // reports go to a scratch directory under node_modules, which git ignores, and are removed afterwards.
-// Exit code: 0 when the file is written, 1 when a suite fails or a source is missing.
+// Exit code: 0 when the file is written, 1 when the tree has changes, a build or suite fails or a source is missing.
 import { execSync, spawnSync } from 'node:child_process';
 import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 import { BUDGET_BYTES, firstLoadBytes, laterParts } from './first-load.mjs';
-import { countLines, parseStackProof, passedByCargo, passedByPlaywright, passedByVitest } from './slop-facts.ts';
+import {
+    countLines,
+    dirtyTreeError,
+    parseStackProof,
+    passedByCargo,
+    passedByPlaywright,
+    passedByVitest,
+} from './slop-facts.ts';
 
 const OUTPUT = 'slop/build.json';
 const SCRATCH_PARENT = 'node_modules/.cache';
@@ -36,6 +43,14 @@ function run(command, env = {}) {
 }
 
 const read = (path) => readFileSync(path, 'utf8');
+const git = (command) => execSync(`git ${command}`, { encoding: 'utf8' }).trim();
+
+function assertCleanTree() {
+    const error = dirtyTreeError(execSync('git status --porcelain', { encoding: 'utf8' }));
+    if (error !== undefined) {
+        throw new Error(error);
+    }
+}
 
 /** The lines of every tracked file whose path matches, so nothing ignored or vendored is counted. */
 function linesOf(paths) {
@@ -45,6 +60,14 @@ function linesOf(paths) {
 }
 
 try {
+    const head = git('rev-parse HEAD');
+    const revision = git('rev-parse --short HEAD');
+    const commits = Number(git('rev-list --count HEAD'));
+    assertCleanTree();
+
+    run('npm run build');
+    run('cargo build --release');
+
     const vitestReport = join(scratch, 'vitest.json');
     const playwrightReport = join(scratch, 'playwright.json');
 
@@ -61,8 +84,8 @@ try {
     }
 
     const facts = {
-        revision: execSync('git rev-parse --short HEAD', { encoding: 'utf8' }).trim(),
-        commits: Number(execSync('git rev-list --count HEAD', { encoding: 'utf8' })),
+        revision,
+        commits,
         tests: { rust, unit, browser, total: rust + unit + browser },
         first_load: {
             bytes: firstLoadBytes(),
@@ -75,6 +98,12 @@ try {
         },
         stack_proof: parseStackProof(read('docs/stack-proof.md')),
     };
+
+    // The builds and the suites ran for a while: it must still be the same revision, untouched.
+    if (git('rev-parse HEAD') !== head) {
+        throw new Error(`HEAD moved from ${revision} while the numbers were measured.`);
+    }
+    assertCleanTree();
 
     writeFileSync(OUTPUT, `${JSON.stringify(facts, null, 4)}\n`);
     console.log(`slop-stats: wrote ${OUTPUT}.`);

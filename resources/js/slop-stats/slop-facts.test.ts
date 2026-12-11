@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vite-plus/test';
 
 import {
     countLines,
+    dirtyTreeError,
     parseStackProof,
     passedByCargo,
     passedByPlaywright,
@@ -100,5 +101,28 @@ describe('countLines', () => {
         expect(countLines('a\nb\n')).toBe(2);
         expect(countLines('a\nb')).toBe(2);
         expect(countLines('')).toBe(0);
+    });
+});
+
+describe('dirtyTreeError', () => {
+    it('accepts a clean tree', () => {
+        expect(dirtyTreeError('')).toBeUndefined();
+        expect(dirtyTreeError('\n')).toBeUndefined();
+    });
+
+    it('names the changed and the untracked files, and says what to do', () => {
+        const error = dirtyTreeError(' M src/main.rs\n?? notes.txt\n');
+
+        expect(error).toMatch(/src\/main\.rs/);
+        expect(error).toMatch(/notes\.txt/);
+        expect(error).toMatch(/commit or stash/i);
+    });
+
+    it('names the first five files and counts the rest', () => {
+        const error = dirtyTreeError(Array.from({ length: 8 }, (_, i) => ` M file-${i}.ts`).join('\n'))!;
+
+        expect(error).toMatch(/file-4\.ts/);
+        expect(error).not.toMatch(/file-5\.ts/);
+        expect(error).toMatch(/and 3 more/);
     });
 });

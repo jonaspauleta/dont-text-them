@@ -1,4 +1,5 @@
-// The pure parts of tools/slop-stats.mjs: reading the stack proof and the test runners' reports.
+// The pure parts of tools/slop-stats.mjs: reading the stack proof and the test runners' reports, and judging whether the
+// working tree is fit to measure.
 
 export interface StackProof {
     clients: number;
@@ -83,4 +84,22 @@ export function countLines(text: string): number {
     }
 
     return text.endsWith('\n') ? text.split('\n').length - 1 : text.split('\n').length;
+}
+
+const SHOWN_FILES = 5;
+
+/** Why a tree whose `git status --porcelain` is `porcelain` cannot be measured, or undefined when it is clean. */
+export function dirtyTreeError(porcelain: string): string | undefined {
+    const files = porcelain
+        .split('\n')
+        .filter((line) => line !== '')
+        .map((line) => line.slice(3));
+    if (files.length === 0) {
+        return undefined;
+    }
+
+    const rest = files.length - SHOWN_FILES;
+    const named = files.slice(0, SHOWN_FILES).join(', ') + (rest > 0 ? ` and ${rest} more` : '');
+
+    return `the working tree has changes (${named}). The numbers must describe a revision, so commit or stash them first.`;
 }
