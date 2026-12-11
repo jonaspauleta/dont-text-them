@@ -243,6 +243,21 @@ describe('the other events', () => {
         ]);
     });
 
+    it('keeps the damage, the urge and the relief of one move well apart, whatever the dice say', () => {
+        const spots = (random: number) => {
+            const { hands, shown } = stageAt(1, { random: () => random });
+            play([hit(40), { kind: 'urge', amount: 8 }, { kind: 'relief', amount: 20 }], hands);
+
+            return shown.map((item) => (item.kind === 'number' ? item.x : NaN));
+        };
+        const [low, high] = [spots(0), spots(0.999999)];
+        const [damage, urge, relief] = [0, 1, 2].map((n) => ({ from: low[n]!, to: high[n]! }));
+
+        // Far enough that the widest number on either side cannot reach the next: a fifth of the stage.
+        expect(damage!.from - urge!.to).toBeGreaterThanOrEqual(20);
+        expect(relief!.from - damage!.to).toBeGreaterThanOrEqual(20);
+    });
+
     it('gives a picked flag a coin pop and a short shake from level 1', () => {
         const { hands, punches, bursts, sounds } = stageAt(1);
         play([{ kind: 'pick' }], hands);

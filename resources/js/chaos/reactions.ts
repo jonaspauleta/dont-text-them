@@ -31,6 +31,16 @@ export interface Stagehands {
     readonly vibrate: (ms: number) => void;
 }
 
+/**
+ * Where a number may appear, from `from` to `to` of the way across the stage. One move's damage, urge and relief each
+ * have a lane of their own, a fifth of the stage apart, so none of them lands on another.
+ */
+const LANE = {
+    damage: [0.45, 0.55],
+    urge: [0.16, 0.2],
+    relief: [0.8, 0.84],
+} as const;
+
 /** What the reels of the slot show. */
 export const SLOT_SYMBOLS = ['7', '$', '?', '#', '*'];
 
@@ -50,13 +60,13 @@ export function react(event: EffectEvent, before: Tally, after: Tally, hands: St
             return rejected(hands);
         case 'heal':
             hands.play('heal');
-            return number(`+${event.amount}`, 'heal', hands, 0.35, 0.65);
+            return number(`+${event.amount}`, 'heal', hands, LANE.damage);
         case 'urge':
             hands.play('urge');
-            return number(`${event.amount > 0 ? '+' : ''}${event.amount} urge`, 'urge', hands, 0.12, 0.3);
+            return number(`${event.amount > 0 ? '+' : ''}${event.amount} urge`, 'urge', hands, LANE.urge);
         case 'relief':
             hands.play('relief');
-            return number(`-${event.amount} urge`, 'relief', hands, 0.12, 0.3);
+            return number(`-${event.amount} urge`, 'relief', hands, LANE.relief);
         default:
             return undefined;
     }
@@ -96,7 +106,7 @@ function hit(amount: number, strength: 0.5 | 1 | 2, before: Tally, after: Tally,
 
     if (layers.numbers) {
         const tone = strength === 2 ? 'super' : strength === 0.5 ? 'weak' : 'damage';
-        number(`-${amount}${strength === 2 ? '!' : ''}`, tone, hands, 0.35, 0.65);
+        number(`-${amount}${strength === 2 ? '!' : ''}`, tone, hands, LANE.damage);
     }
     if (layers.coins) {
         burst({ kind: 'coins', x: width / 2, y: height * 0.45, count: 6 }, calm);
@@ -133,7 +143,7 @@ function jolt({ layers, governor }: Stagehands): Pick<Feel, 'knock' | 'shake' | 
 function rejected(hands: Stagehands): void {
     const { layers, calm, stage, width, height, burst, play, vibrate } = hands;
     stage?.punch({ ...jolt(hands), knock: false, flash: 'none' });
-    number('-1', 'damage', hands, 0.35, 0.65);
+    number('-1', 'damage', hands, LANE.damage);
     if (layers.coins) {
         burst({ kind: 'coins', x: width / 2, y: height * 0.45, count: 3 }, calm);
         play('coin');
@@ -142,13 +152,12 @@ function rejected(hands: Stagehands): void {
     if (!calm) vibrate(20);
 }
 
-/** A number popup, somewhere from `from` to `to` of the way across the stage, if the numbers layer is on. */
+/** A number popup, somewhere in `lane`, if the numbers layer is on. */
 function number(
     text: string,
     tone: Extract<Item, { kind: 'number' }>['tone'],
     { layers, governor, show, random }: Stagehands,
-    from: number,
-    to: number,
+    [from, to]: readonly [number, number],
 ): void {
     if (layers.numbers && governor.allow('number')) {
         show({ kind: 'number', tone, text, x: (from + random() * (to - from)) * 100 }, NUMBER_MS);
