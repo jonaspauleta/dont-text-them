@@ -10,7 +10,7 @@ publish = false
 name = "app"
 
 [dependencies]
-laravel-rust = { version = "=0.3.0", features = ["redis"] }
+laravel-rust = { version = "=0.3.0", features = ["redis", "reverb"] }
 mimalloc = "0.1"
 
 # Line tables keep panic and backtrace locations while making builds faster and binaries smaller.
