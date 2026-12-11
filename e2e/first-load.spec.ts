@@ -14,16 +14,21 @@ const laterFiles = LATER_CHUNKS.map(fileOf);
 test('the browser asks for no later part before the picker has painted', async ({ page }) => {
     expect(laterFiles).not.toContain(undefined);
 
-    // Every request the page starts, noted as it starts, so one still in flight later is counted too.
-    const requested: { url: string; at: number }[] = [];
-    page.on('request', (request) => requested.push({ url: new URL(request.url()).pathname, at: Date.now() }));
-    // The picker's paint, not the server-rendered premise's: the frame that first draws the flag chips.
+    // Every request the page starts, so one still in flight is waited for below rather than missed.
+    const requested: string[] = [];
+    page.on('request', (request) => requested.push(new URL(request.url()).href));
+    // The picker's paint, not the server-rendered premise's: a task queued from the frame that first draws the flag
+    // chips runs only after that frame's rendering, so the browser's clock then is past the paint.
     await page.addInitScript(() => {
         new MutationObserver((_, observer) => {
             if (document.querySelector('[aria-label=Controls] button.chip') === null) return;
             observer.disconnect();
             requestAnimationFrame(() => {
-                (window as { pickerPainted?: number }).pickerPainted = performance.timeOrigin + performance.now();
+                const channel = new MessageChannel();
+                channel.port1.onmessage = () => {
+                    (window as { pickerPainted?: number }).pickerPainted = performance.now();
+                };
+                channel.port2.postMessage(null);
             });
         }).observe(document, { childList: true, subtree: true });
     });
@@ -38,8 +43,24 @@ test('the browser asks for no later part before the picker has painted', async (
         )
         .not.toBeNull();
 
-    const later = requested.filter(({ url }) => laterFiles.some((file) => url.endsWith(file!)));
-    expect(later.filter(({ at }) => at < painted!)).toEqual([]);
+    const laterUrls = requested.filter((url) => laterFiles.some((file) => url.endsWith(file!)));
+    // When each started, by the browser's own clock: wait until every one has finished and has its timing entry.
+    let later: { url: string; startTime: number }[] = [];
+    await expect
+        .poll(async () => {
+            later = await page.evaluate(
+                (urls) =>
+                    performance
+                        .getEntriesByType('resource')
+                        .filter((entry) => urls.includes(entry.name))
+                        .map(({ name, startTime }) => ({ url: name, startTime })),
+                laterUrls,
+            );
+            return new Set(later.map(({ url }) => url)).size;
+        })
+        .toBe(new Set(laterUrls).size);
+
+    expect(later.filter(({ startTime }) => startTime < painted!)).toEqual([]);
     // The fight's code has arrived by the time its chips can be tapped.
     expect(later.some(({ url }) => url.endsWith(fileOf('FightGame')!))).toBe(true);
 });
