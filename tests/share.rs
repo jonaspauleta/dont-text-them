@@ -33,7 +33,7 @@ async fn the_card_is_a_1200_by_630_png(app: Application) {
     response
         .assert_ok()
         .assert_header("content-type", "image/png")
-        .assert_header("cache-control", "public, max-age=31536000, immutable")
+        .assert_header("cache-control", "public, max-age=86400")
         .assert_header_missing("set-cookie");
     assert_eq!(
         png_size(&body(&app, &format!("/card/{KEY}/win.png?t=65")).await),
@@ -48,7 +48,7 @@ async fn the_story_is_a_1080_by_1920_png(app: Application) {
     response
         .assert_ok()
         .assert_header("content-type", "image/png")
-        .assert_header("cache-control", "public, max-age=31536000, immutable")
+        .assert_header("cache-control", "public, max-age=86400")
         .assert_header_missing("set-cookie");
     assert_eq!(
         png_size(&body(&app, &format!("/story/{KEY}/lose.png")).await),

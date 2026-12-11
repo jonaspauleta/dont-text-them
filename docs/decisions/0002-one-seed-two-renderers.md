@@ -36,4 +36,5 @@ three red flags in the sprite, so the same three flags must always give the same
   difference.
 - 24 flags give 2,024 possible monsters, and no two share pixels: a unit test draws all of them.
 - A link keeps the same three flags across deploys, but a version bump changes the monster they draw, so it should happen
-  only when the art or the generator changes on purpose.
+  only when the art or the generator changes on purpose. Share images at the same address change with it, so they are
+  cached for one day and not marked immutable, and every deployment purges the edge cache.

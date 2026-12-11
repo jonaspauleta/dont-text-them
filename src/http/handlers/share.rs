@@ -68,6 +68,6 @@ fn render(format: Format, (seed_key, image): (String, ShareImage), query: ShareQ
 
     Ok(png.with_headers([
         ("content-type", "image/png"),
-        ("cache-control", "public, max-age=31536000, immutable"),
+        ("cache-control", "public, max-age=86400"),
     ]))
 }
