@@ -11,7 +11,8 @@ application; the spec is `docs/spec.md`, the plan `docs/plan.md` (the spec wins)
 - Rust: `cargo fmt`, `cargo clippy --all-targets -- -D warnings`, `cargo test` (filter by name: `cargo test game`).
 - Frontend: `npm run check` (format and lint, `check:fix` repairs), `npm run types:check`, `npm test` (Vitest).
 - Assets and size: `npm run build`, then `npm run budget`.
-- Browser tests: `npm run e2e`. They start `target/release/dont-text-them`, so run `cargo build --release` first.
+- Browser tests: `npm run e2e`. They start `target/release/dont-text-them`, so run `cargo build --release` first. They open
+  the game at `?test=1`, which gives them `window.__game` and a clock that moves only when they say so (`resources/js/ui/test-hooks.ts`).
 - Sprites: `npm run golden` rewrites `tests/golden/sprites.json`. Run it only after raising `version` in
   `resources/data/sprite.json`. With `APP_ENV=local`, `/debug/sprites` shows 60 monsters for judging the art.
 - Development server: `npm run dev`. Framework commands: `cargo run -- <command>` (for example `route:list`).

@@ -13,8 +13,9 @@ Every feature that is not needed to reach the flag picker competes with that.
 - First load is everything needed to reach the flag picker: at most 150 KB of gzipped JavaScript and CSS.
 - The budget script reads the build manifest, follows static imports from the entry pages, gzips each file, and fails the
   build above the limit. Dynamic imports are not counted, which is the point of them.
-- Everything after the picker is split into chunks and may be prefetched after first paint: the fight, the chaos layers,
-  the live client and the debug panel. The test hooks and `#debug` never enter the first load.
+- Everything after the picker is split into chunks and may be prefetched after first paint: the fight (every screen
+  after the picker, `resources/js/ui/FightScreen.tsx`, fetched once the picker has painted), the chaos layers, the live
+  client and the debug panel. The test hooks and `#debug` never enter the first load.
 
 ## Consequences
 

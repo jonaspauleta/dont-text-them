@@ -5,3 +5,127 @@
 @source not '../../src';
 @source not '../../storage';
 @source not '../../target';
+
+/* The palette is the sprite palette's shared colours (resources/data/sprite.json), so the page and the monsters match. */
+@theme {
+    --color-ink: #17121f;
+    --color-paper: #f4f1ea;
+    --color-flag: #e0333f;
+    --color-flag-deep: #8c1d2c;
+    --color-blush: #ff8fa6;
+    --color-gold: #ffd23f;
+    --color-sand: #f2dfb4;
+    --color-dust: #8b8fa3;
+    /* Grey text for paper: 6.6 to 1 against it, where dust is 2.9 to 1. */
+    --color-muted: #5a5468;
+    --font-mono: ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, 'Liberation Mono', monospace;
+}
+
+@layer base {
+    html {
+        background: var(--color-ink);
+        color: var(--color-paper);
+        font-family: var(--font-mono);
+        -webkit-text-size-adjust: 100%;
+        overscroll-behavior: none;
+    }
+
+    button {
+        font: inherit;
+        touch-action: manipulation;
+    }
+
+    :focus-visible {
+        outline: 3px solid var(--color-gold);
+        outline-offset: 2px;
+    }
+}
+
+@layer components {
+    /* Pixel text is a canvas with one canvas pixel per font pixel; --px sets how big each one is on the page. */
+    .pixel-text {
+        display: inline-block;
+        image-rendering: pixelated;
+        width: calc(var(--cols) * var(--px, 0.25rem));
+        aspect-ratio: calc(var(--cols) / var(--rows));
+        max-width: 100%;
+        height: auto;
+    }
+
+    /* A flat button that sinks into its own shadow when pressed. */
+    .chip {
+        position: relative;
+        display: flex;
+        min-height: 2.75rem;
+        min-width: 2.75rem;
+        flex-direction: column;
+        justify-content: center;
+        border: 2px solid var(--color-ink);
+        border-left-width: 0.5rem;
+        border-left-color: var(--chip-accent, var(--color-flag));
+        background: var(--color-ink);
+        color: var(--color-paper);
+        padding: 0.25rem 0.625rem;
+        text-align: left;
+        font-size: 0.8125rem;
+        font-weight: 700;
+        line-height: 1.15;
+        box-shadow: 0 0.25rem 0 var(--color-flag-deep);
+        transition:
+            transform 60ms steps(1),
+            box-shadow 60ms steps(1);
+    }
+
+    .chip:active:not([aria-disabled='true']) {
+        transform: translateY(0.25rem);
+        box-shadow: 0 0 0 var(--color-flag-deep);
+    }
+
+    .chip[aria-disabled='true'] {
+        background: #d8d2c4;
+        color: var(--color-muted);
+        border-color: #bdb6a6;
+        border-left-color: #bdb6a6;
+        box-shadow: none;
+        transform: none;
+    }
+
+    .chip[aria-pressed='true'] {
+        background: var(--color-gold);
+        color: var(--color-ink);
+        box-shadow: 0 0 0 var(--color-flag-deep);
+        transform: translateY(0.25rem);
+    }
+
+    /* A bar of 20 chunks: the fill underneath, the gaps drawn on top. */
+    .meter {
+        position: relative;
+        height: 0.875rem;
+        border: 2px solid var(--color-ink);
+        background: #d8d2c4;
+    }
+
+    .meter::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: repeating-linear-gradient(
+            90deg,
+            transparent 0 calc(5% - 2px),
+            var(--color-paper) calc(5% - 2px) 5%
+        );
+    }
+
+    .meter > span {
+        display: block;
+        height: 100%;
+        transition: width 280ms steps(8);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .meter > span,
+        .chip {
+            transition: none;
+        }
+    }
+}

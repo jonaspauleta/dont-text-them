@@ -1,0 +1,33 @@
+import type { ReactNode } from 'react';
+
+const WIDTH = 'mx-auto w-full max-w-[max(20rem,calc(100dvh*0.56))]';
+
+interface Props {
+    stage: ReactNode;
+    panel: ReactNode;
+}
+
+/**
+ * The game's frame: a phone-shaped column with the stage on the top 60% and the panel on the bottom 40%. Where the window
+ * is wider than a phone, the column keeps a phone's shape in the middle.
+ */
+export function Shell({ stage, panel }: Props) {
+    return (
+        <main className={`${WIDTH} grid h-dvh grid-rows-[minmax(0,3fr)_minmax(0,2fr)] overflow-hidden bg-ink`}>
+            <section aria-label="Stage" className="relative min-h-0 overflow-hidden">
+                {stage}
+            </section>
+            <section
+                aria-label="Controls"
+                className="relative flex min-h-0 flex-col overflow-hidden border-t-4 border-flag bg-paper text-ink"
+            >
+                {panel}
+            </section>
+        </main>
+    );
+}
+
+/** A screen with no stage and no panel, in the same phone-shaped column. */
+export function Column({ children, className = '' }: { children: ReactNode; className?: string }) {
+    return <main className={`${WIDTH} flex min-h-dvh flex-col overflow-y-auto bg-ink ${className}`}>{children}</main>;
+}
