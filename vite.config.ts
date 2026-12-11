@@ -6,14 +6,15 @@ import { defineConfig, lazyPlugins } from 'vite-plus';
 
 export default defineConfig({
     lint: {
-        ignorePatterns: ['public/**', 'bootstrap/ssr/**', 'storage/**', 'target/**'],
+        // The workflow scripts are kept exactly as they ran: they use globals only the workflow runner provides.
+        ignorePatterns: ['public/**', 'storage/**', 'target/**', 'harness/workflows/**'],
         options: { denyWarnings: true, typeAware: true, typeCheck: true },
     },
     fmt: {
         printWidth: 120,
         tabWidth: 4,
         singleQuote: true,
-        ignorePatterns: ['**/*.md', 'resources/views/**', 'content/**', 'docs/**', 'slop/**'],
+        ignorePatterns: ['**/*.md', 'resources/views/**', 'content/**', 'docs/**', 'slop/**', 'harness/workflows/**'],
     },
     test: {
         include: ['resources/js/**/*.test.ts'],

@@ -6,14 +6,14 @@
         "dev:server": "nodemon --watch src --watch Cargo.toml --watch Cargo.lock --watch .env --ext rs,toml,lock,env --delay 300ms --signal SIGTERM --exec \"cargo run\"",
         "dev:vite": "vp dev",
         "build": "vp build",
-        "build:ssr": "vp build && vp build --ssr",
-        "ssr": "node bootstrap/ssr/app.js",
         "types:check": "tsc --noEmit",
         "check": "vp check",
         "check:fix": "vp check --fix",
         "test": "vp test run",
         "e2e": "playwright test",
-        "budget": "node tools/check-budget.mjs"
+        "budget": "node tools/check-budget.mjs",
+        "verify": "node tools/verify.mjs",
+        "prepare": "node tools/install-hooks.mjs"
     },
     "dependencies": {
         "@inertiajs/react": "^3.8.0",
