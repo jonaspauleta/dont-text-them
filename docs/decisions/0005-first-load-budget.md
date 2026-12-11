@@ -1,7 +1,6 @@
 # 0005. The 150 KB first-load budget
 
-Status: accepted and built. `tools/check-budget.mjs` runs in `npm run verify` and in CI.
-Not built yet: the Lighthouse score check (Task 13 in `docs/plan.md`).
+Status: accepted and built. `tools/check-budget.mjs` and `tools/lighthouse.mjs` run in `npm run verify` and in CI.
 
 ## Context
 
@@ -12,7 +11,10 @@ Every feature that is not needed to reach the flag picker competes with that.
 
 - First load is everything needed to reach the flag picker: at most 150 KB of gzipped JavaScript and CSS.
 - The budget script reads the build manifest, follows static imports from the entry pages, gzips each file, and fails the
-  build above the limit. Dynamic imports are not counted, which is the point of them.
+  build above the limit. Dynamic imports are not counted, which is the point of them. It also fails when the first load
+  carries the fight, the chaos, the live client or the debug panel, and prints what each of them adds when it loads.
+- Lighthouse's mobile profile must score at least 90 for performance and 95 for accessibility on `/`, as the median of
+  three runs against the release build. The server compresses its responses, which this needed.
 - Everything after the picker is split into chunks and may be prefetched after first paint: the fight (every screen
   after the picker, `resources/js/ui/FightScreen.tsx`) and the chaos layers with the sound code
   (`resources/js/chaos/Chaos.tsx`), fetched together once the picker has painted and awaited together before the flags
