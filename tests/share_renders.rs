@@ -35,22 +35,21 @@ fn ask_for_story(app: &Application, seconds: u32) -> JoinHandle<(u16, Option<Str
 #[laravel::test(app = one_render_at_a_time)]
 async fn the_site_answers_while_more_stories_are_asked_for_than_can_be_drawn(app: Application) {
     let renders = laravel::resolve::<Renders>().await.unwrap();
+    // The one place draws on the blocking pool until the test lets it finish, so it is still drawing when /up answers.
+    let (finish, finished) = std::sync::mpsc::channel::<()>();
+    let place = renders.admit().await.expect("a free place");
+    let drawing = task::spawn(place.draw(move || finished.recv()));
     let stories: Vec<_> = (1..=4).map(|seconds| ask_for_story(&app, seconds)).collect();
-    task::timeout(10.seconds(), async {
-        while renders.drawing() == 0 {
-            task::sleep(1.milliseconds()).await;
-        }
-    })
-    .await
-    .expect("a story is drawing");
 
     let started = Instant::now();
     app.get("/up").await.assert_ok();
     let took = started.elapsed();
 
     assert!(took < Duration::from_millis(250), "/up took {took:?}");
-    assert_eq!(renders.drawing(), 1, "the story was drawn before /up answered");
-    assert!(stories.iter().all(|story| !story.is_finished()));
+    assert_eq!(renders.drawing(), 1);
+    assert!(!drawing.is_finished());
+    finish.send(()).unwrap();
+    drawing.await.unwrap().unwrap().unwrap();
     for story in stories {
         let (status, _) = story.await.unwrap();
         assert!(status == 200 || status == 503, "{status}");
