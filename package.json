@@ -3,7 +3,7 @@
     "type": "module",
     "scripts": {
         "dev": "concurrently --kill-others --names server,vite --prefix-colors blue,magenta \"npm run dev:server\" \"npm run dev:vite\"",
-        "dev:server": "nodemon --watch src --watch Cargo.toml --watch Cargo.lock --watch .env --ext rs,toml,lock,env --delay 300ms --signal SIGTERM --exec \"cargo run\"",
+        "dev:server": "nodemon --watch src --watch Cargo.toml --watch Cargo.lock --watch .env --watch resources/data --watch slop --ext rs,toml,lock,env,json --delay 300ms --signal SIGTERM --exec \"cargo run\"",
         "dev:vite": "vp dev",
         "build": "vp build",
         "types:check": "tsc --noEmit",
