@@ -102,40 +102,40 @@ export function spritePixelsChanged(before: Sprite, after: Sprite): number[] {
     return changedPixels([...spriteRgba(before)], [...spriteRgba(after)]);
 }
 
-const corners = (indexes: readonly number[], width: number) => {
-    const across = indexes.map((index) => index % width);
-    const down = indexes.map((index) => Math.floor(index / width));
+/**
+ * Where the visitor's own monster stands on the stage's canvas when it is at rest and full size: the whole number each
+ * sprite pixel is magnified by, and the corner of the picture. This is the stage's layout (MonsterStage.tsx) worked out
+ * again, so a test knows where the pixels of a part ought to be and does not take it from where they turned up.
+ */
+export function standingOn(sprite: Sprite, canvas: { width: number; height: number }) {
+    const scale = Math.max(1, Math.floor(Math.min(canvas.width * 0.78, canvas.height * 0.6) / sprite.width));
+    const unit = Math.max(2, Math.floor(scale / 2));
+    const floorY = Math.round((canvas.height * 0.8) / unit) * unit;
+    const size = sprite.width * scale;
 
-    return { left: Math.min(...across), top: Math.min(...down), right: Math.max(...across), bottom: Math.max(...down) };
-};
+    return { scale, left: Math.round((canvas.width - size) / 2), top: floorY - size + 2 * scale };
+}
 
 /**
- * The whole number each sprite pixel is magnified by if the pixels that changed on the stage (`drawn`, on a canvas
- * `canvasWidth` wide) are exactly the sprite pixels that changed (`changed`, in a sprite `spriteWidth` wide) as the
- * visitor's monster draws them, turned to face the other way, each one a square. Null when they are not.
+ * The pixels of a canvas `canvasWidth` wide that show the sprite pixels `changed` (indexes into the sprite) when the
+ * monster stands as `standing` says, turned to face the other way: each sprite pixel is a square of `scale`.
  */
-export function magnification(
+export function pixelsShowing(
     changed: readonly number[],
     spriteWidth: number,
-    drawn: readonly number[],
+    standing: ReturnType<typeof standingOn>,
     canvasWidth: number,
-): number | null {
-    if (changed.length === 0 || drawn.length === 0) return null;
-    // Facing the other way: the sprite's left is the screen's right.
-    const turned = changed.map((index) => index - (index % spriteWidth) + (spriteWidth - 1 - (index % spriteWidth)));
-    const [small, large] = [corners(turned, spriteWidth), corners(drawn, canvasWidth)];
-    const scale = (large.right - large.left + 1) / (small.right - small.left + 1);
-    if (!Number.isInteger(scale) || scale < 1) return null;
-
-    const expected = new Set<number>();
-    for (const index of turned) {
-        const across = large.left + ((index % spriteWidth) - small.left) * scale;
-        const down = large.top + (Math.floor(index / spriteWidth) - small.top) * scale;
-        for (let y = 0; y < scale; y++)
-            for (let x = 0; x < scale; x++) expected.add((down + y) * canvasWidth + across + x);
+): number[] {
+    const shown = new Set<number>();
+    for (const index of changed) {
+        // Facing the other way: the sprite's left is the screen's right.
+        const across = standing.left + (spriteWidth - 1 - (index % spriteWidth)) * standing.scale;
+        const down = standing.top + Math.floor(index / spriteWidth) * standing.scale;
+        for (let y = 0; y < standing.scale; y++)
+            for (let x = 0; x < standing.scale; x++) shown.add((down + y) * canvasWidth + across + x);
     }
 
-    return expected.size === drawn.length && drawn.every((index) => expected.has(index)) ? scale : null;
+    return [...shown].sort((a, b) => a - b);
 }
 
 /** The points of the bottom 40% of the screen, in a 24 pixel grid, where something other than the controls is on top. */

@@ -434,19 +434,24 @@ test('the cookie banner can be beaten on a small phone at 200% zoom', async ({ p
         expect((await sessionState(page)).cookieBoss.taps).toBe(taps);
         if (taps === 7) break;
 
-        // Every escape is a real one: nothing is scrolled yet, and the place the thumb tapped, with all of the button
-        // that was there, is no longer part of the button.
+        // Every escape is a real one, and the visitor does not have to look for the button: with nothing scrolled, it
+        // stands whole in the part of the banner that shows, and the place the thumb tapped is no longer on it.
         await page.evaluate(() => new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done))));
         const moved = (await reject.boundingBox())!;
-        const apartAcross = moved.x >= box.x + box.width || moved.x + moved.width <= box.x;
-        const apartDown = moved.y >= box.y + box.height || moved.y + moved.height <= box.y;
-        expect(apartAcross || apartDown, `tap ${taps}: ${JSON.stringify({ box, moved })}`).toBe(true);
-        const hits = (point: { x: number; y: number }) =>
-            point.x >= moved.x &&
-            point.x <= moved.x + moved.width &&
-            point.y >= moved.y &&
-            point.y <= moved.y + moved.height;
-        expect(hits(thumb), `tap ${taps}: the thumb is still on the button`).toBe(false);
+        const shown = await banner.evaluate((element) => {
+            const { top } = element.getBoundingClientRect();
+
+            return { top: top + element.clientTop, bottom: top + element.clientTop + element.clientHeight };
+        });
+        const where = `tap ${taps}: ${JSON.stringify({ box, moved, shown })}`;
+        expect(moved.y, where).toBeGreaterThanOrEqual(shown.top - 0.5);
+        expect(moved.y + moved.height, where).toBeLessThanOrEqual(shown.bottom + 0.5);
+        const onIt =
+            thumb.x >= moved.x &&
+            thumb.x <= moved.x + moved.width &&
+            thumb.y >= moved.y &&
+            thumb.y <= moved.y + moved.height;
+        expect(onIt, `${where}: the thumb is still on the button`).toBe(false);
     }
     expect((await sessionState(page)).phase).toBe('ex-fight');
 });

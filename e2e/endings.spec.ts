@@ -2,6 +2,7 @@ import { readFileSync } from 'node:fs';
 
 import { expect, test } from '@playwright/test';
 
+import type { Sprite } from '../resources/js/sprite/generate.ts';
 import { shedSprite } from '../resources/js/sprite/shed.ts';
 import {
     FAKE_SEND_MS,
@@ -20,7 +21,7 @@ import {
     changedPixels,
     FLAG_LABELS,
     landLastPart,
-    magnification,
+    pixelsShowing,
     openGame,
     pickFlags,
     playUntil,
@@ -30,6 +31,7 @@ import {
     spritePixelsChanged,
     stageImage,
     stagePixels,
+    standingOn,
     TWIST_MS,
 } from './play.ts';
 
@@ -133,17 +135,19 @@ test.describe('the twist', () => {
         }
 
         // What the stage draws changes by the parts of the flag that went and by nothing else: the pixels that differ
-        // are where the sprite's differing pixels are, turned to face the other way, each one as big as the others.
-        const scales = [1, 2].map((round) => {
+        // are exactly where the sprite's differing pixels stand on the stage, turned to face the other way.
+        for (const round of [1, 2]) {
             const [before, after] = [shown[round - 1]!, shown[round]!];
-            const [was, now] = [round, round + 1].map((n) => shedSprite(SEED_KEY, carried(n)));
-            const gone = spritePixelsChanged(was!, now!);
+            const [was, now] = [round, round + 1].map((n) => shedSprite(SEED_KEY, carried(n))) as [Sprite, Sprite];
+            const gone = spritePixelsChanged(was, now);
             expect(gone.length, `round ${round} to ${round + 1}`).toBeGreaterThan(0);
 
-            return magnification(gone, was!.width, changedPixels(before.pixels, after.pixels), before.width);
-        });
-        expect(scales[0], 'round 1 to 2').not.toBeNull();
-        expect(scales[1], 'round 2 to 3').toBe(scales[0]);
+            const height = before.pixels.length / 4 / before.width;
+            const standing = standingOn(was, { width: before.width, height });
+            expect(changedPixels(before.pixels, after.pixels), `round ${round} to ${round + 1}`).toEqual(
+                pixelsShowing(gone, was.width, standing, before.width),
+            );
+        }
     });
 });
 
