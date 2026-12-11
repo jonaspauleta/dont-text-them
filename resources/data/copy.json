@@ -1,0 +1,323 @@
+{
+    "premise": ["Your ex is a pixel monster. Beat it before you text it."],
+    "reveal": [
+        "{monster} arrives. Nobody is surprised, least of all you.",
+        "{monster} has been located. It was exactly where you left it.",
+        "This is your ex. Not the real one. The real one is worse at pixels.",
+        "{monster} blinks. It has never been so honest.",
+        "It was assembled from three red flags and several of your bad decisions.",
+        "{monster} is here. It has been typing since you opened this page."
+    ],
+    "combo": [
+        "COMBO! Your thumb is winning. You are not.",
+        "COMBO BROKEN. You looked at the phone.",
+        "CRITICAL HIT! The number went up. That's the whole feature.",
+        "COMBO! Nothing changed, but louder.",
+        "COMBO CONTINUES. So does the problem.",
+        "COMBO! You are very good at this one thing.",
+        "COMBO! Please enjoy this unrelated number.",
+        "COMBO! Your ex cannot see it. Neither can anyone.",
+        "COMBO! Faster. Nothing happens faster.",
+        "COMBO! The streak is real. The reward is not."
+    ],
+    "currencies": ["Closure Coins", "Regret Points", "Maybe Bucks", "Tiny Victories"],
+    "achievements": [
+        "ACHIEVEMENT: Lost to a pixel. Shared with most players.",
+        "ACHIEVEMENT: Tapped a button. The button noticed.",
+        "ACHIEVEMENT: Read the whole log. Nobody does.",
+        "ACHIEVEMENT: Did not text. Yet.",
+        "ACHIEVEMENT: Picked a red flag on purpose.",
+        "ACHIEVEMENT: Opened this page at a bad hour. Welcome.",
+        "ACHIEVEMENT: Survived a turn. The turn was not impressed.",
+        "ACHIEVEMENT: Took advice from a pixel.",
+        "ACHIEVEMENT: Felt something. Unlocked: more of it.",
+        "ACHIEVEMENT: Won a fight against nothing real.",
+        "ACHIEVEMENT: Read an achievement. Rare.",
+        "ACHIEVEMENT: Attention given. Attention not returned."
+    ],
+    "levelUp": [
+        "LEVEL UP! Stats unchanged. Confidence unearned.",
+        "LEVEL UP. You've grown. In the app only.",
+        "New rank: Sensible Adult (Trial). Trial ends at midnight.",
+        "New rank: Mostly Fine. Terms apply.",
+        "LEVEL UP! New ability: the same one, but louder.",
+        "RANK UP: Reasonable Person (Provisional). Pending a review nobody will do."
+    ],
+    "slot": [
+        "SLOT SPIN: Heart, Heart, Phone. You lose. You always lose on phone.",
+        "SLOT SPIN: Cherry, Cherry, Their Name. Jackpot of nothing.",
+        "Near miss! Two matches. Same as your last relationship.",
+        "JACKPOT! You win a 4% discount on a feeling.",
+        "Free spin! Cost: your attention. Same as every spin.",
+        "SLOT SPIN: Phone, Phone, Phone. Jackpot. The jackpot is the phone.",
+        "SLOT SPIN: Heart, Moon, Typing Bubble. It is 2 AM somewhere. It is always somewhere.",
+        "SLOT SPIN: Bar, Bar, Regret. The house wins. The house is your thumb."
+    ],
+    "ticker": [
+        "BREAKING: Local player taps button. Sources confirm: button.",
+        "BREAKING: Player is fine. Player insists. Markets unconvinced.",
+        "LIVE: A great many people almost texted. Condolences.",
+        "MARKETS: Closure down 40%. Delusion at all-time high.",
+        "ALERT: Someone you know is typing. It is not them. It is you.",
+        "UPDATE: This fight has lasted minutes. You've been sad for years.",
+        "BREAKING: Phone found in hand. Experts blame the hand.",
+        "WEATHER: Mild regret, clearing to bad ideas by midnight.",
+        "SPORTS: Thumb 1, Judgment 0. Rematch tonight.",
+        "MARKETS: Maybe Bucks flat. Closure Coins still imaginary.",
+        "TRAFFIC: Thoughts heavy near the phone. Take the long way round.",
+        "BREAKING: Study finds studies are not why you stayed."
+    ],
+    "notifications": [
+        "1 new message from: nobody. Again.",
+        "Reminder: you were doing something else.",
+        "Your screen time is up. Congratulations.",
+        "Your coins are ready. Nothing else is.",
+        "A friend viewed your restraint.",
+        "Daily reward available. It is one coin. It is also worthless.",
+        "Update available: the same you, version 2.",
+        "You have unread feelings.",
+        "Battery low. Judgment lower.",
+        "Someone liked something. It was not about you."
+    ],
+    "ads": [
+        "CLOSURE PRO: Now with 30% more closure. Closure not included.",
+        "CLOSURE PRO: Try free for 7 days. Forget for 6.",
+        "UPGRADE: Get over it faster. Terms: you will not.",
+        "This ad knows who you almost texted. It does not exist either.",
+        "SUBSCRIBE: Unlimited coping, billed monthly. Cancel anytime. Not anytime.",
+        "CLOSURE PRO MAX: A bigger number for the same feeling."
+    ],
+    "cookieBoss": {
+        "entrance": [
+            "A BANNER APPROACHES. IT WANTS YOUR CHOICES. IT WILL NOT ACCEPT 'NO' AS A CHOICE.",
+            "THE COOKIE BANNER HAS ENTERED THE CHAT. NOBODY INVITED IT. IT LOGGED THE ATTENDANCE ANYWAY.",
+            "WE VALUE YOUR PRIVACY. WE VALUE IT AT 1,247 PARTNERS' WORTH."
+        ],
+        "toggles": [
+            "Measure Your Heartbreak",
+            "Share Data With Your Ex",
+            "Remember This For Next Time",
+            "Manage Preferences",
+            "Manage Those Too",
+            "Personalized Regret",
+            "Partners Who Miss You",
+            "Tell Your Friends We Said Hi",
+            "Remember Your Worst Hour",
+            "Analyze Your Typing Speed",
+            "Predict What You Will Do",
+            "Sell Your 2 AM"
+        ],
+        "attacks": [
+            "The banner used ACCEPT ALL. You didn't tap it. Your thumb did. Different thing.",
+            "The banner used MISCLICK. It moved the button 6 pixels just as you tapped. It was very effective.",
+            "THE BANNER HEALED ITSELF BY ASKING AGAIN.",
+            "The banner reopens itself after you close it. It says this is a new session. It is the same session.",
+            "The banner shrank to a corner. It left a smaller banner. The smaller banner is also a banner.",
+            "The banner used PARTNER LIST. It is 1,247 names long. You scrolled it. It counted that as consent."
+        ],
+        "reject": [
+            "Reject All moved. It was in plain sight. Then it left.",
+            "Reject All (Takes 11 Steps). This was step one. You missed it.",
+            "Accept Some (Same As All). Reject All is over there now.",
+            "Maybe Later (Never). Reject All left again."
+        ],
+        "defeat": [
+            "The banner admits it: 'I am the only thing here that sets nothing. I just like being asked.'",
+            "The banner fades. Last words: 'You can change your mind later.' You can't. It's gone.",
+            "Your choice was saved. It was saved nowhere. That is the entire privacy policy."
+        ]
+    },
+    "twist": [
+        "Your ex is defeated. A new challenger appears. It has your profile picture.",
+        "You checked the three red flags. You never checked the sender.",
+        "Same three red flags. Different thumbs. Same typing indicator.",
+        "Those were yours."
+    ],
+    "selfNames": [
+        "YOU, AT 2 AM",
+        "YOU, MINUS THE SCREENSHOTS",
+        "YOU 2.0 (NO NEW FEATURES)",
+        "YOU, AFTER A WALK",
+        "YOU, BUT SLEPT",
+        "YOU, BUT HYDRATED"
+    ],
+    "shed": [
+        "One flag gone. You feel lighter. Your phone feels exactly the same.",
+        "You stopped defending the flag. It fell over. You were the only thing holding it up.",
+        "Flag shed. The coins did not notice. The coins were never involved.",
+        "Red flag removed. Visible improvement: unclear. Self-reported improvement: sure.",
+        "The combo counter drops to 0. You were never in a combo.",
+        "The last flag is gone. What remains is you. Please do not go looking for more."
+    ],
+    "countdown": {
+        "prompt": [
+            "Put the phone down. We will wait.",
+            "They are not typing. They have never been typing.",
+            "Do nothing for five seconds. It is the hardest move in the game."
+        ],
+        "reset": [
+            "Countdown paused. Your thumb hovered. We saw.",
+            "Reset. You touched the screen. Of course you did.",
+            "Reset. The phone is warm. Put it down.",
+            "You touched it. Starting over. Nobody is judging. The countdown is.",
+            "Reset. Your thumb has a plan. The plan is bad.",
+            "Back to the start. The screen remembers every touch.",
+            "Touch detected. Patience reset.",
+            "Reset. Five seconds feels long because it is."
+        ]
+    },
+    "quotes": [
+        {
+            "text": "You will lose friends, you will lose lovers, you will lose comfort, but if in losing them you find yourself, you have gained more than kings.",
+            "attribution": "Marcus Aurelius, probably. Unverified, like your ex's apology."
+        },
+        {
+            "text": "The obstacle is the group chat.",
+            "attribution": "A Roman with Wi-Fi."
+        },
+        {
+            "text": "Be like the rock that the waves keep crashing over. Do not reply to waves.",
+            "attribution": "Someone Roman."
+        },
+        {
+            "text": "We suffer more in imagination than in reality.",
+            "attribution": "A calendar, probably. The rest of this page is not verified either."
+        },
+        {
+            "text": "Peace comes from within.",
+            "attribution": "A tea bag, citing a philosopher."
+        },
+        {
+            "text": "Silence is a true friend who never betrays.",
+            "attribution": "A poster in a dentist's office."
+        },
+        {
+            "text": "It is not what happens to you, it is what you type.",
+            "attribution": "A stoic. Maybe a podcast."
+        },
+        {
+            "text": "You are the calm after the storm. The storm was a notification.",
+            "attribution": "A fridge magnet."
+        }
+    ],
+    "undercut": [
+        "+0 XP. Wisdom is not a currency here.",
+        "+0 Closure Coins. You still have the phone.",
+        "Achievement unlocked: nothing. Rare.",
+        "You are free now. Anyway, drink some water.",
+        "Healing is not linear. Neither is this ending.",
+        "Let it go. They already did. Years ago. During a weekend."
+    ],
+    "lose": {
+        "draft": ["hey stranger", "hey. random thought. how are you", "hi. no reason. just checking you still exist"],
+        "reveal": [
+            "Just kidding. Nothing was sent. You are still the one who wanted to.",
+            "Nothing was sent. This page cannot send messages. Dignity restored. Warranty void.",
+            "Nothing was sent. That was you, typing. You are the typing indicator.",
+            "Nothing was sent. 'hey stranger' took 0.4 seconds to draft. You had been rehearsing for months."
+        ]
+    },
+    "share": {
+        "win": [
+            "I beat {monster} in {time}. Then I beat me. Then I put the phone down.",
+            "{monster} went down in {time}. Longest streak without texting: ongoing. Seeking sponsors.",
+            "Won the fight against {monster} in {time}. Lost the argument. Still did not text.",
+            "{monster} fell in {time}. The final boss was me. Won on points.",
+            "Not texting took {time}, and {monster} was in the way. Screen time is proud of me.",
+            "{time} to beat {monster}. My red flags were bigger. We do not discuss this.",
+            "Defeated {monster} in {time}. Nearly typed 'hey'. Did not.",
+            "{monster} lost in {time}. I lost a lot to the app. Worth it."
+        ],
+        "lose": [
+            "I lost and the game wrote 'hey stranger' for me. Then it said it was kidding. Growth.",
+            "{monster} won. Nothing was sent. I am counting that as a draw.",
+            "Lost to {monster}. The draft was perfect. Nobody saw it. Not even them.",
+            "Lost to a pixel monster built from three red flags. The flags were mine.",
+            "The game sent nothing. I wanted it to. We are not discussing that.",
+            "Rehearsed 'hey stranger' for months. The game wrote it in 0.4 seconds. Sent: nothing."
+        ]
+    },
+    "live": {
+        "awake": [
+            "{count} people are awake and not texting. You are one. For now.",
+            "{count} awake. 0 replies sent. A strong night for restraint.",
+            "Live: {count} thumbs hovering. Most of them will do nothing. That is the goal.",
+            "{count} awake. Someone just chose peace. Or fell asleep.",
+            "{count} people are in the middle of not texting someone. Right now.",
+            "{count} here. Each one has a number saved that they should not."
+        ],
+        "quiet": [
+            "Hardly anyone is online. All of them are you at different ages.",
+            "Almost nobody is here. Not even your ex. Especially not your ex.",
+            "Quiet hours. The monster is asleep. Be like the monster.",
+            "Nearly nobody is online. This is not a leaderboard. It is a wellness check.",
+            "Almost nobody is awake. You and a handful of bad ideas.",
+            "The counter is shy at this hour. So is everyone with sense."
+        ],
+        "uup": [
+            "U UP? used 2AM. Your judgment fell sharply.",
+            "U UP? is only strong from 2:00 to 2:59. Like most bad ideas.",
+            "U UP? asks for nothing. It just stands there, typing.",
+            "Defeat U UP? and sleep. Lose, and wake up to a \"lol\".",
+            "U UP? is not a monster. It is a time of night with a face.",
+            "U UP? has one weakness: sleep. Nobody uses it. Everyone is here instead.",
+            "Hit U UP? together. Nobody has to text anybody. That is the whole plan.",
+            "U UP? is here. Everyone awake gets a turn. Nobody has a good reason."
+        ]
+    },
+    "system": {
+        "loading": [
+            "Loading. Please hold. Your ex is being assembled from your own bad decisions.",
+            "Loading... Still faster than their reply time.",
+            "Generating monster. Estimated time: one red flag per regret.",
+            "Loading... Do not refresh. Refreshing is just texting with extra steps.",
+            "Loading... compiling feelings. 0 errors, 0 warnings, 14 red flags.",
+            "Loading... the type checker passed. Your love life has not been checked."
+        ],
+        "notFound": [
+            "404. This page does not exist. Neither does closure.",
+            "404. We looked everywhere. Same place you looked for answers: nowhere.",
+            "404. The page left you on read."
+        ],
+        "rateLimit": [
+            "Too many taps. You are rate limited. Their inbox is safe. So are you.",
+            "You are going too fast. This is also how the last thing went wrong.",
+            "Slow down. The servers are tired. The servers have also been in this relationship."
+        ],
+        "offline": [
+            "You are offline. Finally, a healthy boundary.",
+            "No connection. Nothing can be sent. Please enjoy this accidental victory.",
+            "Signal lost. Somewhere, a stranger is typing 'hey' and failing too."
+        ],
+        "privacy": [
+            "This site uses 0 cookies. We just like the drama.",
+            "Your data stays on this device. Unlike your ex, it does not come back."
+        ]
+    },
+    "slop": {
+        "footer": [
+            "Built by AI agents. Approved by a human who typed 'yes'.",
+            "No humans were harmed in the writing of this code. One typed \"yes\" repeatedly.",
+            "Made with love, lint rules, and {tokens} tokens. The love was a hallucination.",
+            "100% AI slop. Receipts available. Code is public. Beautifully typed, shamelessly generated."
+        ],
+        "lines": [
+            "Built by {agents} AI agents. Reviewed by {agents} other AI agents. Approved by one human typing \"yes\".",
+            "This page is AI slop. It has {tests} passing tests. Your ex has none.",
+            "Code quality: immaculate. Purpose: indefensible.",
+            "README.md: Known issues: your ex. Won't fix.",
+            "Credits: Executive producer: a person who typed \"yes\" {human_messages} times.",
+            "How this was made: Step 1, a human said \"make a game\". Step 2, a human said \"yes\". Step 3 through {commits}, see Step 2.",
+            "How this was made: {agents} agents researched heartbreak. None have felt it. All wrote a changelog.",
+            "commit: refactor: extract closure into a pure function, closure still not found",
+            "commit: test: ensure the phone is put down. Test passed. Phone was not.",
+            "commit: fix: cookie banner is now a boss. Issue closed. Issue reopened. Issue is a boss.",
+            "commit: chore: bump the boss's HP, we have {tests} tests and no friends",
+            "Console: error 404, closure not found. Retrying with more confidence.",
+            "Console: all {tests} tests green. The player is not.",
+            "Console: warning, this page contains {tokens} tokens of unsolicited advice.",
+            "Credits: Special thanks to the context window, which forgot everything twice.",
+            "Peer review: the agents said the code was elegant. The agents wrote the code. Check."
+        ]
+    }
+}

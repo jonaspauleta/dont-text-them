@@ -1,0 +1,79 @@
+{
+    "types": [
+        {
+            "id": "gaslight",
+            "name": "Gaslight"
+        },
+        {
+            "id": "therapy",
+            "name": "Therapy"
+        },
+        {
+            "id": "hot",
+            "name": "Hot and Cold"
+        },
+        {
+            "id": "self-esteem",
+            "name": "Self-Esteem"
+        },
+        {
+            "id": "nostalgia",
+            "name": "Nostalgia"
+        },
+        {
+            "id": "group-chat",
+            "name": "Group Chat"
+        },
+        {
+            "id": "ambiguity",
+            "name": "Ambiguity"
+        }
+    ],
+    "chart": [
+        {
+            "attacker": "gaslight",
+            "defender": "self-esteem",
+            "reason": "Your self-esteem was fine until someone said you imagined it."
+        },
+        {
+            "attacker": "therapy",
+            "defender": "gaslight",
+            "reason": "A professional asked what actually happened. The fog had no notes."
+        },
+        {
+            "attacker": "hot",
+            "defender": "therapy",
+            "reason": "Eleven sessions of progress. Then they were warm on a Tuesday."
+        },
+        {
+            "attacker": "self-esteem",
+            "defender": "hot",
+            "reason": "You stopped checking the weather. The weather noticed."
+        },
+        {
+            "attacker": "nostalgia",
+            "defender": "self-esteem",
+            "reason": "2019 had good lighting. Self-esteem was not consulted."
+        },
+        {
+            "attacker": "group-chat",
+            "defender": "nostalgia",
+            "reason": "Forty people replied to the memory. It stopped being yours."
+        },
+        {
+            "attacker": "ambiguity",
+            "defender": "group-chat",
+            "reason": "Nobody in the chat knows what \"it's complicated\" means. They are still asking."
+        },
+        {
+            "attacker": "therapy",
+            "defender": "ambiguity",
+            "reason": "Asked to define \"it's complicated\" out loud, it ran out of words in four minutes."
+        },
+        {
+            "attacker": "gaslight",
+            "defender": "group-chat",
+            "reason": "Forty screenshots exist. It said they were edited. Somehow that worked."
+        }
+    ]
+}

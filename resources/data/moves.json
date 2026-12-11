@@ -1,0 +1,364 @@
+{
+    "player": [
+        {
+            "id": "im-fine",
+            "name": "I'M FINE",
+            "type": "gaslight",
+            "power": 0,
+            "urge": 0,
+            "log": "You used I'M FINE. The monster believed you. You did not. Net damage: zero."
+        },
+        {
+            "id": "no-closure-needed",
+            "name": "NO CLOSURE NEEDED",
+            "type": "gaslight",
+            "power": 14,
+            "urge": 5,
+            "log": "You used NO CLOSURE NEEDED. You needed closure. Your voice cracked. It landed, barely."
+        },
+        {
+            "id": "delete-number",
+            "name": "DELETE NUMBER",
+            "type": "gaslight",
+            "power": 0,
+            "urge": 6,
+            "log": "You used DELETE NUMBER. You know it by heart. The move failed."
+        },
+        {
+            "id": "therapy",
+            "name": "THERAPY",
+            "type": "therapy",
+            "power": 35,
+            "urge": -10,
+            "log": "You used THERAPY. It costs money. It works slowly. It hit hard and keeps hitting."
+        },
+        {
+            "id": "healthy-boundary",
+            "name": "HEALTHY BOUNDARY",
+            "type": "therapy",
+            "power": 26,
+            "urge": -6,
+            "log": "You used HEALTHY BOUNDARY. The monster respected it. This is very rare. Please enjoy it."
+        },
+        {
+            "id": "walk-around-the-block",
+            "name": "WALK AROUND THE BLOCK",
+            "type": "therapy",
+            "power": 8,
+            "urge": -12,
+            "log": "You used WALK AROUND THE BLOCK. You came back. The monster did not move. Neither did the problem."
+        },
+        {
+            "id": "proof-of-life",
+            "name": "PROOF OF LIFE",
+            "type": "hot",
+            "power": 20,
+            "urge": 4,
+            "log": "You used PROOF OF LIFE. You posted a sunset. The sunset did the damage, not you."
+        },
+        {
+            "id": "social-media-stalk",
+            "name": "SOCIAL MEDIA STALK",
+            "type": "hot",
+            "power": 6,
+            "urge": 14,
+            "log": "You used SOCIAL MEDIA STALK. You learned things. None of them helped."
+        },
+        {
+            "id": "cold-shower",
+            "name": "COLD SHOWER",
+            "type": "hot",
+            "power": 4,
+            "urge": -14,
+            "log": "You used COLD SHOWER. You feel clear. The urge to text is down."
+        },
+        {
+            "id": "drunk-draft",
+            "name": "DRUNK DRAFT",
+            "type": "hot",
+            "power": 10,
+            "urge": 12,
+            "selfDamage": 15,
+            "log": "You used DRUNK DRAFT. Your aim was poor. You hit yourself."
+        },
+        {
+            "id": "self-respect",
+            "name": "SELF-RESPECT",
+            "type": "self-esteem",
+            "power": 40,
+            "urge": -4,
+            "log": "You used SELF-RESPECT. It is rarely used. It hit hard."
+        },
+        {
+            "id": "sleep",
+            "name": "SLEEP",
+            "type": "self-esteem",
+            "power": 0,
+            "urge": -20,
+            "log": "You used SLEEP. Eight hours later the urge is down. The best move in the game. Nobody picks it."
+        },
+        {
+            "id": "grey-rock",
+            "name": "GREY ROCK",
+            "type": "self-esteem",
+            "power": 18,
+            "urge": -6,
+            "log": "You used GREY ROCK. You became boring. The monster hates boring."
+        },
+        {
+            "id": "reread-old-chats",
+            "name": "REREAD OLD CHATS",
+            "type": "nostalgia",
+            "power": 10,
+            "urge": 6,
+            "selfDamage": 12,
+            "log": "You used REREAD OLD CHATS. You found the exact moment it went wrong. It was you."
+        },
+        {
+            "id": "move-on",
+            "name": "MOVE ON",
+            "type": "nostalgia",
+            "power": 12,
+            "urge": 2,
+            "log": "You used MOVE ON. The monster is waiting where you left it."
+        },
+        {
+            "id": "spreadsheet-of-grievances",
+            "name": "SPREADSHEET OF GRIEVANCES",
+            "type": "nostalgia",
+            "power": 16,
+            "urge": 4,
+            "log": "You used SPREADSHEET OF GRIEVANCES. It had 4 tabs. The monster has no tabs."
+        },
+        {
+            "id": "screenshot",
+            "name": "SCREENSHOT",
+            "type": "group-chat",
+            "power": 12,
+            "urge": 4,
+            "log": "You used SCREENSHOT. You showed it to 4 friends. Nothing happened to the monster. Friends are tired."
+        },
+        {
+            "id": "call-a-friend",
+            "name": "CALL A FRIEND",
+            "type": "group-chat",
+            "power": 14,
+            "urge": -12,
+            "log": "You used CALL A FRIEND. They said 'again?' It was fair."
+        },
+        {
+            "id": "we-need-to-talk",
+            "name": "WE NEED TO TALK",
+            "type": "group-chat",
+            "power": 24,
+            "urge": 8,
+            "selfDamage": 5,
+            "log": "You used WE NEED TO TALK. The monster was already typing. Both of you took damage."
+        },
+        {
+            "id": "k",
+            "name": "K.",
+            "type": "ambiguity",
+            "power": 30,
+            "urge": 2,
+            "log": "You used K. One letter, one period. Critical hit."
+        },
+        {
+            "id": "typing-bubble",
+            "name": "TYPING...",
+            "type": "ambiguity",
+            "power": 4,
+            "urge": 10,
+            "log": "You used TYPING... The bubble appeared and vanished 11 times. The monster is confused. So are you."
+        },
+        {
+            "id": "hope-youre-well",
+            "name": "HOPE YOU'RE WELL",
+            "type": "ambiguity",
+            "power": 22,
+            "urge": 6,
+            "log": "You used HOPE YOU'RE WELL. The monster smelled the lie. It still hurt."
+        },
+        {
+            "id": "block",
+            "name": "BLOCK",
+            "type": "self-esteem",
+            "power": 0,
+            "urge": 0,
+            "disabled": true,
+            "log": "You're not ready."
+        }
+    ],
+    "enemy": [
+        {
+            "id": "never-happened",
+            "name": "THAT'S NOT WHAT HAPPENED",
+            "type": "gaslight",
+            "urge": 14,
+            "log": "{monster} used THAT'S NOT WHAT HAPPENED. The past is now a draft."
+        },
+        {
+            "id": "youre-angry",
+            "name": "YOU'RE THE ONE WHO'S ANGRY",
+            "type": "gaslight",
+            "urge": 16,
+            "log": "{monster} used YOU'RE THE ONE WHO'S ANGRY. It is shouting. The room agrees with it."
+        },
+        {
+            "id": "but-you-once",
+            "name": "BUT YOU ONCE...",
+            "type": "gaslight",
+            "urge": 12,
+            "log": "{monster} used BUT YOU ONCE... It was your fault. Somehow. Since 2019."
+        },
+        {
+            "id": "sudden-apology",
+            "name": "A SUDDEN APOLOGY",
+            "type": "gaslight",
+            "urge": 10,
+            "log": "{monster} used A SUDDEN APOLOGY. It was not an apology. It was a sentence with \"but\" in it."
+        },
+        {
+            "id": "my-boundary",
+            "name": "THAT'S MY BOUNDARY",
+            "type": "therapy",
+            "urge": 13,
+            "log": "{monster} used THAT'S MY BOUNDARY. It was not a boundary. It was a wall with your name on it."
+        },
+        {
+            "id": "new-person",
+            "name": "I'M A NEW PERSON",
+            "type": "therapy",
+            "urge": 9,
+            "heal": 8,
+            "log": "{monster} used I'M A NEW PERSON. It has changed. It has a podcast now."
+        },
+        {
+            "id": "one-last-coffee",
+            "name": "ONE LAST COFFEE",
+            "type": "therapy",
+            "urge": 15,
+            "log": "{monster} used ONE LAST COFFEE. It offers closure. The closure is a coffee. There is no closure."
+        },
+        {
+            "id": "sudden-climate",
+            "name": "SUDDEN CLIMATE",
+            "type": "hot",
+            "urge": 17,
+            "log": "{monster} used WARMTH. Then used SUDDEN CLIMATE. Your urge is now a weather report."
+        },
+        {
+            "id": "nine-heart-emojis",
+            "name": "9 HEART EMOJIS",
+            "type": "hot",
+            "urge": 20,
+            "log": "{monster} used 9 HEART EMOJIS. Your guard dropped. Nobody asked it to."
+        },
+        {
+            "id": "wyd",
+            "name": "WYD",
+            "type": "hot",
+            "urge": 18,
+            "log": "{monster} used WYD. Two letters. Enormous urge."
+        },
+        {
+            "id": "what-did-i-do",
+            "name": "WHAT DID I DO?",
+            "type": "self-esteem",
+            "urge": 11,
+            "log": "{monster} used WHAT DID I DO? It knows. It is asking for a small, useful audience."
+        },
+        {
+            "id": "one-word-reply",
+            "name": "ONE-WORD REPLY",
+            "type": "self-esteem",
+            "urge": 19,
+            "log": "{monster} used ONE-WORD REPLY. The word was \"ok.\" You wrote four paragraphs."
+        },
+        {
+            "id": "list-of-mistakes",
+            "name": "LIST OF YOUR MISTAKES",
+            "type": "self-esteem",
+            "urge": 22,
+            "log": "{monster} used LIST OF YOUR MISTAKES. It has been keeping it since 2022. It is laminated."
+        },
+        {
+            "id": "our-song",
+            "name": "OUR SONG",
+            "type": "nostalgia",
+            "urge": 21,
+            "log": "{monster} used OUR SONG. It played in a grocery store. You stood in aisle 4 for ten minutes."
+        },
+        {
+            "id": "its-been-a-while",
+            "name": "IT'S BEEN A WHILE",
+            "type": "nostalgia",
+            "urge": 14,
+            "log": "{monster} used IT'S BEEN A WHILE. It has been 14 months. It did not apologize."
+        },
+        {
+            "id": "ive-been-thinking",
+            "name": "I'VE BEEN THINKING",
+            "type": "nostalgia",
+            "urge": 17,
+            "log": "{monster} used I'VE BEEN THINKING. It has not been thinking. It has been awake at 11 PM."
+        },
+        {
+            "id": "quote-about-someone",
+            "name": "A QUOTE ABOUT SOMEONE",
+            "type": "group-chat",
+            "urge": 12,
+            "log": "{monster} used A QUOTE ABOUT SOMEONE. It hit you and 40 strangers. It denies it. It still hit."
+        },
+        {
+            "id": "viewed-by",
+            "name": "VIEWED BY",
+            "type": "group-chat",
+            "urge": 8,
+            "log": "{monster} used VIEWED BY. It has seen your story. All of it. Four times."
+        },
+        {
+            "id": "liking-a-meme",
+            "name": "LIKING A MEME",
+            "type": "group-chat",
+            "urge": 10,
+            "log": "{monster} used LIKING A MEME. The meme was about you. It was a coincidence. It was not."
+        },
+        {
+            "id": "itemized-receipt",
+            "name": "ITEMIZED RECEIPT",
+            "type": "group-chat",
+            "urge": 7,
+            "log": "{monster} used ITEMIZED RECEIPT. Exactly $4.17 of damage. Precision is its love language."
+        },
+        {
+            "id": "no-label-needed",
+            "name": "WE DON'T NEED A LABEL",
+            "type": "ambiguity",
+            "urge": 13,
+            "log": "{monster} used WE DON'T NEED A LABEL. It cannot be pinned down. It dodged the word \"us\"."
+        },
+        {
+            "id": "labels-are-limiting",
+            "name": "I JUST THINK LABELS ARE LIMITING",
+            "type": "ambiguity",
+            "urge": 16,
+            "log": "{monster} used I JUST THINK LABELS ARE LIMITING. Commitment fell to zero."
+        },
+        {
+            "id": "typing-dots",
+            "name": "TYPING...",
+            "type": "ambiguity",
+            "urge": 23,
+            "log": "{monster} used TYPING... It stopped. It started again. It has been typing since March."
+        },
+        {
+            "id": "vanish",
+            "name": "VANISH",
+            "type": "ambiguity",
+            "urge": 6,
+            "heal": 12,
+            "log": "{monster} used VANISH. It left mid-sentence and came back healed with \"hey!!\""
+        }
+    ]
+}

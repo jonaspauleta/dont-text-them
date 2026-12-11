@@ -1,0 +1,218 @@
+[
+    {
+        "id": "never-happened",
+        "label": "\"That never happened\"",
+        "type": "gaslight",
+        "adjective": "REVISIONIST",
+        "archetype": "THE REWRITER",
+        "enemyMove": "never-happened",
+        "effect": "Edits the past. Your memory is now the draft."
+    },
+    {
+        "id": "youre-angry",
+        "label": "\"You're the one who's angry\"",
+        "type": "gaslight",
+        "adjective": "PROJECTING",
+        "archetype": "THE PROJECTOR",
+        "enemyMove": "youre-angry",
+        "effect": "Raises its voice, then points at yours."
+    },
+    {
+        "id": "brings-up-2019",
+        "label": "Brings up 2019 mid-argument",
+        "type": "gaslight",
+        "adjective": "DEFLECTING",
+        "archetype": "THE WHATABOUTER",
+        "enemyMove": "but-you-once",
+        "effect": "Reflects your grievance. Adds one from 2019."
+    },
+    {
+        "id": "sorry-with-but",
+        "label": "Apology with a \"but\" in it",
+        "type": "gaslight",
+        "adjective": "CONDITIONAL",
+        "archetype": "THE SORRY-NOT-SORRY",
+        "enemyMove": "sudden-apology",
+        "effect": "Apologizes, then qualifies. Nothing is restored."
+    },
+    {
+        "id": "weaponized-boundary",
+        "label": "Uses \"boundaries\" as a weapon",
+        "type": "therapy",
+        "adjective": "CLINICAL",
+        "archetype": "THE BOUNDARY-SETTER",
+        "enemyMove": "my-boundary",
+        "effect": "Builds a wall. Calls it a boundary. Your name is on it."
+    },
+    {
+        "id": "healing-podcast",
+        "label": "Started a podcast about healing",
+        "type": "therapy",
+        "adjective": "ENLIGHTENED",
+        "archetype": "THE SELF-IMPROVER",
+        "enemyMove": "new-person",
+        "effect": "Becomes a new person. Episode one is about you."
+    },
+    {
+        "id": "closure-coffee",
+        "label": "Offers \"one last coffee\" for closure",
+        "type": "therapy",
+        "adjective": "CAFFEINATED",
+        "archetype": "THE CLOSURE SALESMAN",
+        "enemyMove": "one-last-coffee",
+        "effect": "Offers closure in a cup. The cup is empty."
+    },
+    {
+        "id": "hot-and-cold",
+        "label": "Warm on Monday, ice cold on Tuesday",
+        "type": "hot",
+        "adjective": "FLUCTUATING",
+        "archetype": "THE HOT-AND-COLD",
+        "enemyMove": "sudden-climate",
+        "effect": "Warm on Monday. Weather warning by Tuesday."
+    },
+    {
+        "id": "love-bombing",
+        "label": "Love-bombs you for 3 weeks",
+        "type": "hot",
+        "adjective": "LOVEBOMBING",
+        "archetype": "THE LOVEBOMBER",
+        "enemyMove": "nine-heart-emojis",
+        "effect": "Three weeks of everything. Then nothing. The invoice is emotional."
+    },
+    {
+        "id": "wyd-every-11-days",
+        "label": "Sends \"wyd\" every 11 days",
+        "type": "hot",
+        "adjective": "BREADCRUMBING",
+        "archetype": "THE BREADCRUMBER",
+        "enemyMove": "wyd",
+        "effect": "Appears every 11 days. Asks one question. Needs no answer."
+    },
+    {
+        "id": "never-says-name",
+        "label": "Never says your name",
+        "type": "self-esteem",
+        "adjective": "NAMELESS",
+        "archetype": "THE FORGETTER",
+        "enemyMove": "what-did-i-do",
+        "effect": "Never says your name. Some of your attacks hit the furniture."
+    },
+    {
+        "id": "replies-k",
+        "label": "Replies \"k\" to four paragraphs",
+        "type": "self-esteem",
+        "adjective": "MONOSYLLABIC",
+        "archetype": "THE ONE-WORD",
+        "enemyMove": "one-word-reply",
+        "effect": "Answers four paragraphs with one letter. The letter is enough."
+    },
+    {
+        "id": "mistake-list",
+        "label": "Keeps a list of your mistakes",
+        "type": "self-esteem",
+        "adjective": "LAMINATED",
+        "archetype": "THE AUDITOR",
+        "enemyMove": "list-of-mistakes",
+        "effect": "Keeps receipts. Yours. Laminated."
+    },
+    {
+        "id": "likes-2019-photo",
+        "label": "Likes your photo from 2019",
+        "type": "nostalgia",
+        "adjective": "SENTIMENTAL",
+        "archetype": "THE NOSTALGIC",
+        "enemyMove": "our-song",
+        "effect": "Sneak attack from behind. Always lands. Nobody explains why."
+    },
+    {
+        "id": "just-seeing-this",
+        "label": "\"Sorry, just seeing this\" (9 months)",
+        "type": "nostalgia",
+        "adjective": "BELATED",
+        "archetype": "THE TIME TRAVELER",
+        "enemyMove": "its-been-a-while",
+        "effect": "Rises from the dead. Was never dead. Was just rude."
+    },
+    {
+        "id": "ive-been-thinking",
+        "label": "\"I've been thinking\" at 11 PM",
+        "type": "nostalgia",
+        "adjective": "NOCTURNAL",
+        "archetype": "THE MIRROR",
+        "enemyMove": "ive-been-thinking",
+        "effect": "Thinks at 11 PM. Acts on it at 11:04."
+    },
+    {
+        "id": "vague-quote",
+        "label": "Posts a vague quote about \"someone\"",
+        "type": "group-chat",
+        "adjective": "VAGUE",
+        "archetype": "THE VAGUEPOSTER",
+        "enemyMove": "quote-about-someone",
+        "effect": "Area attack. Hits you and 40 strangers. Denies it. Still hits."
+    },
+    {
+        "id": "story-viewer",
+        "label": "Viewed your story 4 times",
+        "type": "group-chat",
+        "adjective": "WATCHFUL",
+        "archetype": "THE GROUP-CHAT SPY",
+        "enemyMove": "viewed-by",
+        "effect": "Sees everything. Says nothing. Counts as a view."
+    },
+    {
+        "id": "likes-the-meme",
+        "label": "Likes a meme that is about you",
+        "type": "group-chat",
+        "adjective": "INNOCENT",
+        "archetype": "THE BYSTANDER",
+        "enemyMove": "liking-a-meme",
+        "effect": "Likes it quietly. It is a coincidence. It is not."
+    },
+    {
+        "id": "splits-the-bill",
+        "label": "Splits the bill by item",
+        "type": "group-chat",
+        "adjective": "ITEMIZED",
+        "archetype": "THE ACCOUNTANT",
+        "enemyMove": "itemized-receipt",
+        "effect": "Deals exactly $4.17 of damage. Precision is its love language."
+    },
+    {
+        "id": "situationship",
+        "label": "Calls it a \"situationship\"",
+        "type": "ambiguity",
+        "adjective": "UNLABELED",
+        "archetype": "THE SITUATIONSHIP",
+        "enemyMove": "no-label-needed",
+        "effect": "Cannot be pinned down. Dodges any move containing the word \"us\"."
+    },
+    {
+        "id": "not-ready",
+        "label": "\"Not ready for a relationship\"",
+        "type": "ambiguity",
+        "adjective": "NONCOMMITTAL",
+        "archetype": "THE PHILOSOPHER",
+        "enemyMove": "labels-are-limiting",
+        "effect": "Not ready for this one. Ready for a different one next month."
+    },
+    {
+        "id": "typing-since-march",
+        "label": "\"Typing...\" since March",
+        "type": "ambiguity",
+        "adjective": "UNSENT",
+        "archetype": "THE DRAFT FOLDER",
+        "enemyMove": "typing-dots",
+        "effect": "Typing. Stopped. Typing. This is the whole attack."
+    },
+    {
+        "id": "always-busy",
+        "label": "Always \"so busy\"",
+        "type": "ambiguity",
+        "adjective": "VANISHING",
+        "archetype": "THE GHOSTER",
+        "enemyMove": "vanish",
+        "effect": "Dodges everything. Has 14 free hours a day. Dodges those too."
+    }
+]
