@@ -132,22 +132,18 @@ fn asked_for(request: &Request) -> String {
 /// The seconds a share image writes for `t`, a whole number however far outside `SECONDS`. Less than a second reads as
 /// one, and a fight longer than the image can write gets no time at all (`Some(None)`), never a wrong one. Like the
 /// framework's integer query values, it allows surrounding whitespace and a leading `+`. Anything that is not a whole
-/// number is `None`.
+/// number, a negative one included, is `None`.
 fn written_seconds(t: &str) -> Option<Option<u32>> {
     let t = t.trim();
-    let (negative, digits) = match t.strip_prefix('-') {
-        Some(digits) => (true, digits),
-        None => (false, t.strip_prefix('+').unwrap_or(t)),
-    };
+    let digits = t.strip_prefix('+').unwrap_or(t);
     if digits.is_empty() || !digits.bytes().all(|byte| byte.is_ascii_digit()) {
         return None;
     }
 
-    Some(match (negative, digits.parse::<u32>()) {
-        (false, Ok(seconds)) if seconds > *SECONDS.end() => None,
-        (false, Ok(seconds)) => Some(seconds.max(*SECONDS.start())),
-        (false, Err(_)) => None,
-        (true, _) => Some(*SECONDS.start()),
+    Some(match digits.parse::<u32>() {
+        Ok(seconds) if seconds > *SECONDS.end() => None,
+        Ok(seconds) => Some(seconds.max(*SECONDS.start())),
+        Err(_) => None,
     })
 }
 

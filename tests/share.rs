@@ -102,7 +102,7 @@ async fn each_picture_has_one_address(app: Application) {
 
 #[laravel::test]
 async fn a_time_under_a_second_reads_as_one_second(app: Application) {
-    for t in ["0", "-1", "-99999999999999999999999"] {
+    for t in ["0", "+0", "000"] {
         assert_moved(
             &app,
             &format!("/card/{KEY}/win.png?t={t}"),
@@ -160,6 +160,9 @@ async fn bad_seed_keys_and_outcomes_are_not_found(app: Application) {
         "/card/closure-coffee.brings-up-2019.always-busy/win.png".to_owned(),
         "/story/always-busy.brings-up-2019.no-such-flag/lose.png".to_owned(),
         format!("/card/{KEY}/win.png?t=soon"),
+        format!("/card/{KEY}/win.png?t=-1"),
+        format!("/card/{KEY}/win.png?t=-0"),
+        format!("/story/{KEY}/win.png?t=-99999999999999999999999"),
     ] {
         app.get(path).await.assert_not_found();
     }
