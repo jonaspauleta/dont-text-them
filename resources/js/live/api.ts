@@ -44,7 +44,8 @@ export interface LiveApi {
     state: (offset: number) => Promise<Answer<LiveState>>;
     /** Counts a win once a day for the page with `id`, the id its beats carry. */
     resisted: (id: string) => Promise<Answer<{ resisted: number }>>;
-    hits: (offset: number, count: number) => Promise<Answer<Boss>>;
+    /** Lands a batch of taps from the page with `id` on the boss of the band at `offset`. */
+    hits: (id: string, offset: number, count: number) => Promise<Answer<Boss>>;
 }
 
 /** A request that has not answered in this long has failed. */
@@ -77,6 +78,6 @@ export function createApi(fetcher: typeof fetch = (input, init) => fetch(input, 
         beat: (id, offset) => call(readAwake, 'beat', { id, offset }),
         state: (offset) => call(readState, `state?offset=${offset}`),
         resisted: (id) => call(readResisted, 'resisted', { id }),
-        hits: (offset, count) => call(readBoss, `uup/${offset}/hits`, { count }),
+        hits: (id, offset, count) => call(readBoss, `uup/${offset}/hits`, { id, count }),
     };
 }

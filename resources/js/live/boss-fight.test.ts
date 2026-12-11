@@ -9,13 +9,15 @@ import { boss, fakeApi, ok, settle, state, testWallClock } from './test-helpers.
 /** 02:14:30 in the +1:00 band. */
 const START = '2026-12-11T01:14:30Z';
 
+const PAGE = '0123456789abcdef';
+
 /** A fight whose socket the test controls: it broadcasts with `socket.send` and fails with `socket.drop`. */
 function fight({ busy = true, echoes = null as Echoes | null } = {}) {
     const clock = testWallClock(START);
     const server = fakeApi();
     const socket = { handlers: null as SocketHandlers | null, closed: false };
     server.answer('state', ok(state({ boss: { ...boss(400), awake: busy ? 9 : 2, echoes } })));
-    const fight = enterBossFight(60, server.api, clock, (_, handlers) => {
+    const fight = enterBossFight(60, PAGE, server.api, clock, (_, handlers) => {
         socket.handlers = handlers;
 
         return () => void (socket.closed = true);
@@ -134,7 +136,7 @@ it('sends the taps in batches and shows the boss the server sends back', async (
     clock.advance(BATCH_MS);
     await settle();
 
-    expect(server.callsTo('hits').map((call) => call.args)).toEqual([[60, 3]]);
+    expect(server.callsTo('hits').map((call) => call.args)).toEqual([[PAGE, 60, 3]]);
     expect(bossFight.view().boss).toEqual(boss(397, 3));
 });
 
@@ -203,7 +205,7 @@ it('leaves with its last taps sent, its socket closed and nothing more asked', a
     clock.advance(10 * POLL_MS);
     await settle();
 
-    expect(server.callsTo('hits').map((call) => call.args)).toEqual([[60, 1]]);
+    expect(server.callsTo('hits').map((call) => call.args)).toEqual([[PAGE, 60, 1]]);
     expect(server.callsTo('state')).toHaveLength(1);
     expect(socket.closed()).toBe(true);
 });

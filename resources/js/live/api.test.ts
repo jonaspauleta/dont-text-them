@@ -20,13 +20,13 @@ it('sends each call to its endpoint', async () => {
     await api.beat('0123456789abcdef', -330);
     await api.state(345);
     await api.resisted('0123456789abcdef');
-    await api.hits(-60, 4);
+    await api.hits('0123456789abcdef', -60, 4);
 
     expect(sent).toEqual([
         { url: '/api/live/beat', method: 'POST', body: { id: '0123456789abcdef', offset: -330 } },
         { url: '/api/live/state?offset=345', method: 'GET', body: null },
         { url: '/api/live/resisted', method: 'POST', body: { id: '0123456789abcdef' } },
-        { url: '/api/live/uup/-60/hits', method: 'POST', body: { count: 4 } },
+        { url: '/api/live/uup/-60/hits', method: 'POST', body: { id: '0123456789abcdef', count: 4 } },
     ]);
 });
 
@@ -35,12 +35,12 @@ it('answers with the body, the refusal line, or nothing', async () => {
         ok: true,
         value: { awake: 3 },
     });
-    expect(await createApi(respond(429, { message: 'Slow down.' })).hits(0, 1)).toEqual({
+    expect(await createApi(respond(429, { message: 'Slow down.' })).hits('0123456789abcdef', 0, 1)).toEqual({
         ok: false,
         status: 429,
         message: 'Slow down.',
     });
-    expect(await createApi(respond(404, { message: 404 })).hits(0, 1)).toEqual({
+    expect(await createApi(respond(404, { message: 404 })).hits('0123456789abcdef', 0, 1)).toEqual({
         ok: false,
         status: 404,
         message: undefined,
@@ -62,7 +62,10 @@ it('treats a body that is not what the endpoint sends as no answer', async () =>
         ok: false,
         status: 200,
     });
-    expect(await createApi(respond(200, { health: 397 })).hits(60, 3)).toEqual({ ok: false, status: 200 });
+    expect(await createApi(respond(200, { health: 397 })).hits('0123456789abcdef', 60, 3)).toEqual({
+        ok: false,
+        status: 200,
+    });
     expect(await createApi(respond(200, null)).resisted('0123456789abcdef')).toEqual({ ok: false, status: 200 });
 });
 
@@ -77,5 +80,5 @@ it('reads a whole state, the boss and its echoes included', async () => {
     });
     const halfAnEcho = { ...state, boss: { ...state.boss, echoes: { total: 7, hits: [[870]] } } };
     expect(await createApi(respond(200, halfAnEcho)).state(330)).toEqual({ ok: false, status: 200 });
-    expect(await createApi(respond(200, boss)).hits(330, 10)).toEqual({ ok: true, value: boss });
+    expect(await createApi(respond(200, boss)).hits('0123456789abcdef', 330, 10)).toEqual({ ok: true, value: boss });
 });

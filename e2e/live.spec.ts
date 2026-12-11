@@ -14,11 +14,17 @@ const boss = (offset: number, health = 2_400) => ({
 
 /**
  * Answers the live endpoints in the browser, so a test decides who is awake and what the boss is, and the page's clock
- * and time zone decide whether it is 2am. Returns the hits the page sends, as `path body`.
+ * and time zone decide whether it is 2am. Returns the hits the page sends, as `path count`, each checked to carry the id
+ * the page beats with.
  */
 async function fakeLive(page: Page, { awake = 1_204, band = null as number | null, echoes = null as object | null }) {
     const hits: string[] = [];
-    await page.route('**/api/live/beat', (route) => route.fulfill({ json: { awake } }));
+    let beatId: unknown = null;
+    await page.route('**/api/live/beat', (route) => {
+        beatId = (route.request().postDataJSON() as { id: unknown }).id;
+
+        return route.fulfill({ json: { awake } });
+    });
     await page.route('**/api/live/resisted', (route) => route.fulfill({ json: { resisted: 1 } }));
     await page.route('**/api/live/state?*', (route) => {
         const offset = Number(new URL(route.request().url()).searchParams.get('offset'));
@@ -30,7 +36,8 @@ async function fakeLive(page: Page, { awake = 1_204, band = null as number | nul
     });
     await page.route('**/api/live/uup/*/hits', (route) => {
         const request = route.request();
-        hits.push(`${new URL(request.url()).pathname} ${request.postData()}`);
+        const { id, count } = request.postDataJSON() as { id: unknown; count: unknown };
+        hits.push(`${new URL(request.url()).pathname} ${id === beatId ? count : `another id: ${String(id)}`}`);
 
         return route.fulfill({ json: boss(Number(request.url().split('/').at(-2)), 2_390) });
     });
@@ -104,7 +111,7 @@ test.describe('at 02:30 in +5:30', () => {
         await page.getByRole('button', { name: 'Hit' }).click();
         await page.getByRole('button', { name: 'Hit' }).click();
 
-        await expect.poll(() => hits).toEqual(['/api/live/uup/330/hits {"count":2}']);
+        await expect.poll(() => hits).toEqual(['/api/live/uup/330/hits 2']);
         await expect(page.getByRole('progressbar', { name: 'U UP? HP' })).toHaveAttribute('aria-valuenow', '2390');
         // The build has no Reverb, so the fight goes straight to polling, and says nothing about it.
         expect(errors).toEqual([]);
@@ -131,7 +138,7 @@ test.describe('in Lisbon, across the daylight saving changes', () => {
         await page.clock.setFixedTime('2026-03-29T01:30:00Z');
         await fight.click();
         await page.getByRole('button', { name: 'Hit' }).click();
-        await expect.poll(() => hits).toEqual(['/api/live/uup/60/hits {"count":1}']);
+        await expect.poll(() => hits).toEqual(['/api/live/uup/60/hits 1']);
         await page.getByRole('button', { name: 'Leave' }).click();
 
         // 01:30 in winter time again, after the clocks went back: 2am is still half an hour away.

@@ -56,6 +56,6 @@ function createClient(): LiveClient {
             resisted = true;
             void api.resisted(id);
         },
-        enterBossFight: () => enterBossFight(band(), api, clock),
+        enterBossFight: () => enterBossFight(band(), id, api, clock),
     };
 }

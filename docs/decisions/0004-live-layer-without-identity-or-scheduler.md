@@ -25,7 +25,9 @@ and managed Reverb that may not be attached at all.
 - Health is set once, by the first hit of the band's night: **400 hit points for each person awake in the band, and never
   less than 400**. A band whose people all tap four times a second brings it down in about 100 seconds, however many
   they are; later arrivals make it fall faster, never grow it.
-- Hits are batched by the client every 250 ms, capped at 20 a batch, and limited to 480 a minute for each address. One
+- Hits are batched by the client every 250 ms, capped at 20 a batch, and limited to 480 a minute for each page, the id its beats carry. Page ids come from
+  the client, so an address also has a ceiling of 2,400 a minute, five pages tapping flat out, which leaves room for a few
+  visitors behind one carrier address. One
   atomic increment takes each batch, and a batch lands only what the boss had left before it, so batches that finish
   the boss together never overshoot it, and the echoes hold only hits that landed.
 - The boss is broadcast on the public channel `uup.{offset}` at most about once a second per band, and only when it

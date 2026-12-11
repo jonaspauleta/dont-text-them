@@ -45,7 +45,7 @@ async fn without_reverb_the_app_runs_and_broadcasting_sends_nothing(app: Applica
 
     app.travel_to("2026-12-11T01:30:00Z".parse::<Timestamp>().unwrap());
     app.post("/api/live/uup/60/hits")
-        .json(json!({ "count": 1 }))
+        .json(json!({ "id": "0123456789abcdef", "count": 1 }))
         .await
         .assert_ok();
 }

@@ -64,7 +64,7 @@ async fn a_boss_the_cache_lost_comes_back_as_a_later_generation(app: Application
     app.travel_to(at("2026-12-11T01:30:00Z"));
     for _ in 0..20 {
         app.post("/api/live/uup/60/hits")
-            .json(json!({ "count": 20 }))
+            .json(json!({ "id": "0123456789abcdef", "count": 20 }))
             .await
             .assert_ok();
     }
@@ -78,7 +78,7 @@ async fn a_boss_the_cache_lost_comes_back_as_a_later_generation(app: Application
         .assert_json_path("boss.health", 400);
     app.travel_to(at("2026-12-11T01:32:00Z"));
     app.post("/api/live/uup/60/hits")
-        .json(json!({ "count": 1 }))
+        .json(json!({ "id": "0123456789abcdef", "count": 1 }))
         .await
         .assert_json_path("generation", 1_796_952_660_000_i64);
 }
@@ -88,13 +88,13 @@ async fn a_quiet_night_hears_the_night_befores_echoes(app: Application) {
     app.travel_to(at("2026-12-10T20:44:31Z"));
     for count in [3, 4] {
         app.post("/api/live/uup/330/hits")
-            .json(json!({ "count": count }))
+            .json(json!({ "id": "0123456789abcdef", "count": count }))
             .await
             .assert_ok();
     }
     app.travel_to(at("2026-12-10T21:01:02Z"));
     app.post("/api/live/uup/330/hits")
-        .json(json!({ "count": 5 }))
+        .json(json!({ "id": "0123456789abcdef", "count": 5 }))
         .await
         .assert_ok();
 
@@ -109,7 +109,7 @@ async fn a_quiet_night_hears_the_night_befores_echoes(app: Application) {
 async fn a_busy_night_has_no_echoes(app: Application) {
     app.travel_to(at("2026-12-10T20:44:31Z"));
     app.post("/api/live/uup/330/hits")
-        .json(json!({ "count": 3 }))
+        .json(json!({ "id": "0123456789abcdef", "count": 3 }))
         .await
         .assert_ok();
 

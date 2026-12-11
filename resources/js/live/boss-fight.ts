@@ -60,10 +60,12 @@ export const ENTERING: BossFightView = {
  * The boss fight's connection to the server: a socket while it lasts, the state every ten seconds, and the visitor's
  * taps in batches. The boss comes from all three, so an answer that left the server before one already shown is
  * dropped: the hits only ever grow within a boss's life, and a boss born later (the next night's, or one the server's
- * cache lost and began again) replaces it.
+ * cache lost and began again) replaces it. The taps go with `page`, the id the page's beats carry: the server holds each
+ * page to its own pace.
  */
 export function enterBossFight(
     offset: number,
+    page: string,
     api: LiveApi,
     clock: WallClock,
     openSocket: typeof openBossSocket = openBossSocket,
@@ -117,7 +119,7 @@ export function enterBossFight(
 
     const close = openSocket(offset, { onBoss: heard, onDown: () => update({ link: 'polling' }) }, clock);
     const batcher = createBatcher(clock, (count) => {
-        void api.hits(offset, count).then((answer) => {
+        void api.hits(page, offset, count).then((answer) => {
             if (answer.ok) {
                 heard(answer.value);
                 update({ refused: null });

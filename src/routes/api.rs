@@ -21,10 +21,11 @@ pub fn routes(route: &mut Router) {
         route
             .post("/resisted", resisted::store)
             .middleware((small_json(), Throttle::per_hour(5).bucket("live-resisted")));
-        // A page in the boss fight sends a batch of taps at most every 250 milliseconds.
+        // A page in the boss fight sends a batch of taps at most every 250 milliseconds, and the handler holds each page
+        // to that. Page ids come from the client, so this ceiling is what holds an address: five pages tapping flat out.
         route
             .post("/uup/{offset}/hits", hits::store)
-            .middleware((small_json(), Throttle::per_minute(480).bucket("live-hits")));
+            .middleware((small_json(), Throttle::per_minute(2_400).bucket("live-hits")));
     });
 }
 

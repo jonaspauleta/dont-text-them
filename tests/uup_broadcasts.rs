@@ -99,7 +99,7 @@ async fn a_send_that_never_comes_back_does_not_block_the_next_one(app: Applicati
     app.travel_to(start);
     let started = Instant::now();
     app.post("/api/live/uup/60/hits")
-        .json(json!({ "count": 1 }))
+        .json(json!({ "id": "0123456789abcdef", "count": 1 }))
         .await
         .assert_ok();
     assert_eq!(SILENT.heard(), 1);
@@ -111,7 +111,7 @@ async fn a_send_that_never_comes_back_does_not_block_the_next_one(app: Applicati
 
     app.travel_to(start + 10.seconds());
     app.post("/api/live/uup/60/hits")
-        .json(json!({ "count": 1 }))
+        .json(json!({ "id": "0123456789abcdef", "count": 1 }))
         .await
         .assert_ok();
     assert_eq!(SILENT.heard(), 2);
@@ -126,14 +126,14 @@ async fn a_send_reverb_refused_does_not_block_the_next_one(app: Application) {
     let start = at(TWO_THIRTY_IN_PLUS_ONE);
     app.travel_to(start);
     app.post("/api/live/uup/60/hits")
-        .json(json!({ "count": 1 }))
+        .json(json!({ "id": "0123456789abcdef", "count": 1 }))
         .await
         .assert_ok();
     reverb.assert_sent_count(1);
 
     app.travel_to(start + 10.seconds());
     app.post("/api/live/uup/60/hits")
-        .json(json!({ "count": 1 }))
+        .json(json!({ "id": "0123456789abcdef", "count": 1 }))
         .await
         .assert_ok();
     reverb.assert_sent_count(2);
