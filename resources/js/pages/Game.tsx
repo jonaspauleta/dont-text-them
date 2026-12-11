@@ -1,7 +1,7 @@
-import { useEffect } from 'react';
+import { useLayoutEffect } from 'react';
 
 export default function Game() {
-    useEffect(() => {
+    useLayoutEffect(() => {
         document.getElementById('premise')?.remove();
     }, []);
 

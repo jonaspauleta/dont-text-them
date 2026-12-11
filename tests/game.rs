@@ -13,6 +13,14 @@ async fn the_game_page_sets_no_cookie(app: Application) {
 }
 
 #[laravel::test]
+async fn other_pages_do_not_render_the_premise(app: Application) {
+    app.get("/no-such-page")
+        .await
+        .assert_not_found()
+        .assert_dont_see(PREMISE);
+}
+
+#[laravel::test]
 async fn the_health_check_is_up(app: Application) {
     app.get("/up").await.assert_ok();
 }

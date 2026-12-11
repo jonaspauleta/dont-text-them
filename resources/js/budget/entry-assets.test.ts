@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vite-plus/test';
 
-import { entryAssets } from './entry-assets.ts';
+import { entryAssets } from '../../../tools/entry-assets.ts';
 
 describe('entryAssets', () => {
     it('follows static imports and collects each file and stylesheet once', () => {

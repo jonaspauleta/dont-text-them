@@ -16,7 +16,7 @@ export default defineConfig({
         ignorePatterns: ['**/*.md', 'resources/views/**', 'content/**', 'docs/**', 'slop/**'],
     },
     test: {
-        include: ['resources/js/**/*.test.ts', 'tools/**/*.test.ts'],
+        include: ['resources/js/**/*.test.ts'],
     },
     plugins: lazyPlugins(() => [
         laravel({

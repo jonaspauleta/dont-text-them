@@ -9,7 +9,9 @@
         {{ inertia_head }}
     </head>
     <body class="antialiased">
+        {% if page.component == "Game" %}
         <p id="premise">Your ex is a pixel monster. Beat it before you text it.</p>
+        {% endif %}
         {{ inertia }}
     </body>
 </html>

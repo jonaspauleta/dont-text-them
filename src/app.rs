@@ -4,7 +4,7 @@ use laravel::http::middleware::PreventRequestForgery;
 use laravel::session::StartSession;
 use laravel::{Application, inertia};
 
-use crate::http::middleware::{HandleInertiaRequests, example_middleware};
+use crate::http::middleware::HandleInertiaRequests;
 use crate::routes;
 
 pub fn configure() -> ApplicationBuilder {
@@ -20,8 +20,7 @@ pub fn configure() -> ApplicationBuilder {
                 .remove::<EncryptCookies>();
 
             middleware.web(|web| {
-                web.append(inertia::middleware(HandleInertiaRequests))
-                    .append(example_middleware);
+                web.append(inertia::middleware(HandleInertiaRequests));
             });
         })
 }
