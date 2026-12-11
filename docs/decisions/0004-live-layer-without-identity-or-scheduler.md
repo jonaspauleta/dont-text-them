@@ -1,6 +1,6 @@
 # 0004. A live layer with no identity and no scheduler
 
-Status: accepted. Not built yet: the transport proof is Task 2 and the live layer is Task 10 in `docs/plan.md`.
+Status: accepted. The transport passed its local proof (`docs/stack-proof.md`); the live layer is Task 10 in `docs/plan.md`.
 
 ## Context
 
