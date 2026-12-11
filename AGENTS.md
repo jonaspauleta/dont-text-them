@@ -38,7 +38,7 @@ Directories appear as the plan reaches them.
 - **The browser game is plain TypeScript, a 2D canvas and the DOM.** No WebAssembly, no WebGL, no runtime AI calls, no
   image files for monsters.
 - **The bottom 40% of the game screen is never covered.** At most 3 flashes per second, enforced by one governor. The game
-  never misreports the visitor's own numbers. The single-player game works with the network blocked after load.
+  never misreports the visitor's own numbers. The single-player game works with the network blocked once the flag chips can be tapped.
 - **First load is at most 150 KB gzipped** of JavaScript and CSS. `npm run budget` enforces it. Later screens are code-split.
 - **Content rules for all visible copy.** Deadpan, and it never explains the joke. It aims at behaviours, at the visitor,
   at the game and at the absurd. Exes are "they" or "your ex", never gendered. No slurs, and no jokes about bodies, looks,

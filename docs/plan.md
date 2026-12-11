@@ -27,7 +27,7 @@ These bind every task.
 - The bottom 40% of the game screen (bars, log, move chips) is never covered by anything. All chaos lives in the top 60%.
 - At most 3 flashes per second, always, enforced by one governor.
 - The game never misreports the visitor's own numbers.
-- The single-player game works with every network request after page load blocked.
+- The single-player game works with every network request blocked from the moment the flag chips can be tapped. The chips stay disabled until the fight code has arrived, so a visitor can never start a session that cannot finish.
 - First load (everything needed to reach the flag picker) is at most 150 KB of gzipped JavaScript and CSS. Later screens are code-split and may be prefetched after first paint.
 - No image files for monsters. Sprites are drawn by code.
 
@@ -186,8 +186,8 @@ These bind every task.
 
 **Requirements**
 1. Layout: the stage fills the top 60% of the viewport and the panel the bottom 40%, on any phone size in portrait. In landscape or on desktop, centre a phone-shaped column. This is an original layout: not a copy of any handheld game screen or messaging app.
-2. Picker: the premise line and the 24 flag chips in a scrollable grid with touch targets of at least 44 px. Each pick snaps one part of the monster into place on the stage. The third pick starts the reveal. Six seconds without input auto-picks.
-3. Reveal: a 700 ms hold, then the name card with name and level.
+2. Picker: the premise line and the 24 flag chips in a scrollable grid with touch targets of at least 44 px. Each pick snaps one part of the monster into the next free slot, in pick order. The third pick starts the reveal. Six seconds without input auto-picks. The chips can be tapped only once the fight code has arrived.
+3. Reveal: the stage goes dark for a 700 ms hold, then the monster returns in its canonical form (the one its address and its share image show) with the name card: name and level. A part may sit in a different slot than it did in the picker, because canonical slots follow the sorted seed key. This is intended: the dark hold is the cut between the two.
 4. Fight: the monster drawn on a canvas in the stage with idle, lunge and hit animations; in the panel, the enemy health bar, the TEXT URGE bar, the last two log lines, four move chips and the greyed BLOCK chip. The enemy answers after a 600 ms pause. All behaviour comes from the Task 6 reducer.
 5. Cookie boss, twist, self rounds, countdown, quote and result phases each render a plain, complete version driven by the reducer, using copy from `copy.json`. The countdown shows a large PUT THE PHONE DOWN button and a visible 5-second ring; touching the screen resets it with a line from `countdown.reset`. The lose path shows the draft, a fake send of at most 3 seconds, then a line from `lose.reveal`.
 6. Addresses: picking flags moves the address to `/m/{seedKey}` with the history API. Loading `/m/{seedKey}` directly opens on that monster's reveal. An unknown seed key shows the picker and a line from `system.notFound`. The server route for `/m/{seedKey}` renders the same page (link-preview tags come in Task 12).
