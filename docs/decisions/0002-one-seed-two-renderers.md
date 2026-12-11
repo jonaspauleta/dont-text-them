@@ -25,7 +25,9 @@ three red flags in the sprite, so the same three flags must always give the same
 - TypeScript draws in the browser. Rust draws on the server. A golden file, `tests/golden/sprites.json`, holds the
   SHA-256 of the pixels followed by the palette, plus the monster name and level, for 200 seeds spread evenly over all
   2,024, and both test suites compare against it.
-- Changing the generator or the data means raising the version and running `npm run golden`.
+- Changing the generator or the data means raising the version and running `npm run golden`. The golden file also
+  holds a SHA-256 of the shared data without its version, so a font change counts, and `npm run golden` refuses to write
+  a changed file at the same version.
 
 ## Consequences
 
