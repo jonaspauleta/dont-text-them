@@ -51,6 +51,13 @@ These bind every task.
   `Claude-Session: https://claude.ai/code/session_01T3AsPgLKM2jE5zdJfzJNHa`
 - Commit on `build/v1`. Do not push, merge or switch branches.
 
+**Harness craft** (the owner called this "dead important")
+- Everything committed is part of the product and is held to the same bar as application code: CI workflows, tool scripts, test setup, agent instructions (AGENTS.md, skills), configuration and docs.
+- Nothing stock or leftover: every file, config entry, dependency and script is there for a reason and says what it is for.
+- Tool scripts are small, start with a short usage comment, return meaningful exit codes and print output a person can read.
+- CI fails closed and runs the same commands a developer runs locally.
+- Docs are short, accurate and current. A reader who knows Laravel should feel at home.
+
 **Directory map** (create as tasks need them)
 - `resources/data/` — game data and copy as JSON, read by both TypeScript and Rust.
 - `resources/js/game/` — pure battle rules and the session state machine.
@@ -62,6 +69,8 @@ These bind every task.
 - `src/live/` — live layer state. `src/http/handlers/` — request handlers.
 - `tests/` — Rust tests. `resources/js/**/*.test.ts` — unit tests. `e2e/` — browser tests.
 - `tools/` — developer scripts (load test, budget check, golden vectors).
+- `harness/` — how the project was built by agents: orchestration scripts, prompts, routing and the build log.
+- `docs/decisions/` — short decision records.
 
 ---
 
@@ -293,3 +302,22 @@ These bind every task.
 6. Remove anything unused: dead code, stock skeleton leftovers, unused dependencies.
 
 **Done when:** the Global Constraints checks pass, plus `npm run lighthouse`.
+
+---
+
+### Task 14: Engineering and agent harness
+
+**Runs right after Task 1.** The joke is slop. The engineering is not. This task makes the repository's harness something a senior Laravel developer would hold up as an example.
+
+**Requirements**
+1. **One command:** `npm run verify` runs every check in the Global Constraints in a sensible order (formatting, lint, types, unit tests, Rust tests, build, budget, release build, browser tests), prints a clear heading per step, stops at the first failure with that step's name, and ends with a one-line summary. Implement it as `tools/verify.mjs` with a usage comment and a `--skip-e2e` flag. Any logic it holds gets a unit test.
+2. **CI:** rewrite `.github/workflows/ci.yml` so it runs the same steps as `npm run verify`, split into jobs that can run in parallel where that saves time. Use: `permissions: contents: read`; a concurrency group that cancels superseded runs; cargo and npm caching; every third-party action pinned to a full commit hash with the version in a comment; a timeout on every job; and the Playwright report uploaded as an artefact on failure. It runs on pushes to `main` and on pull requests, plus manual dispatch. No secrets are needed.
+3. **Dependency updates:** `.github/dependabot.yml` for cargo, npm and GitHub Actions, weekly, grouped so minor and patch updates arrive as one pull request per ecosystem.
+4. **Git hooks without a dependency:** `.githooks/pre-commit` runs the fast checks (formatting and lint) and `.githooks/pre-push` runs `npm run verify -- --skip-e2e`. An npm `prepare` script points `core.hooksPath` at `.githooks` and does nothing outside a git checkout. Document how to bypass a hook once.
+5. **AGENTS.md:** rewrite it for this project. It says what the project is in two sentences, lists the real commands (`npm run verify` first), gives the directory map, states the rules an agent must not break (zero storage, no database, the content rules, the framework-docs rule, the craft rules), and defines "done" as verify passing plus a clean self-review. Keep it under 120 lines. Keep `CLAUDE.md` as the one-line import. Under `.agents/skills/`, keep only the generated skills that still apply to this codebase and delete the rest (for example authentication and database skills, now that neither exists).
+6. **Decision records:** `docs/decisions/` with one short file per decision (context, decision, consequences, at most 40 lines each) and an index: zero storage and no database; one seed and two renderers checked by golden vectors; plain TypeScript and canvas instead of WebAssembly or WebGL; a live layer with no identity and no scheduler; the 150 KB first-load budget; the originality rules for the genre. Take the facts from `docs/spec.md` and `docs/plan.md`. State plainly where a decision is not built yet.
+7. **`harness/`:** the controller has placed the raw material in `harness/workflows/` (the orchestration scripts actually used) and `harness/prompts/` (the review prompt templates). Organise it and write `harness/README.md`: how the project was made, in order (research sweeps with claim checking, a four-angle design panel with judges, a writers' room with two judges per line, the spec, the plan, then one task at a time: implement, independent review, fix, re-review), which model did which kind of work and why (take the table from `harness/routing.md`, also supplied), and how to read the scripts. Do not change what the scripts do. You may add a header comment to each saying what it was used for. Add `harness/build-log.md` with a "Tasks" table that the controller will fill in; give it the columns task, implementer, review rounds, findings fixed, and notes.
+8. **Repository hygiene:** an `.editorconfig` that matches the formatters; a short `CONTRIBUTING.md` (how to run, the definition of done, the content rules); a pull-request template with the verify checklist; and a check that `LICENSE.md` is the MIT licence in the owner's name ("João Santos"), fixing it if it is stock text. Remove anything in the repository that is stock skeleton content with no job in this project, and list what you removed in the report.
+9. Everything in this task follows the Harness craft rules: nothing here is decoration.
+
+**Done when:** `npm run verify` passes, `git commit` in a scratch clone triggers the pre-commit hook, and the workflow file passes `actionlint` if it is available through `npx` (say so in the report if it is not).
