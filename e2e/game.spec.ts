@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 
-import { expect, type Page, test } from '@playwright/test';
+import { expect, type Locator, type Page, test } from '@playwright/test';
 
 import { LAST_SNAP_MS } from '../resources/js/ui/timing.ts';
 import {
@@ -408,52 +408,48 @@ test('playing again after an unknown address does not bring its warning back', a
     await expect(page.getByRole('status').filter({ hasText: /^404/ })).toHaveCount(0);
 });
 
-test('the cookie banner can be beaten on a small phone at 200% zoom', async ({ page }) => {
-    // 320 by 568 CSS pixels at 200% leaves a viewport of 160 by 284.
-    await page.setViewportSize({ width: 160, height: 284 });
-    await openGame(page);
-    await pickFlags(page);
-    await playUntil(page, 'cookie-boss', 'best');
+// Where on REJECT ALL the thumb lands, as shares of its width and height: its edges as well as its middle.
+const TOUCHES = [
+    [0.5, 0.5],
+    [0, 0],
+    [1, 1],
+    [1, 0],
+    [0, 1],
+    [0.5, 0],
+    [0.5, 1],
+] as const;
 
+/**
+ * Taps REJECT ALL seven times on a small screen, on its middle, corners and edges. Before each tap `reach` does what the
+ * visitor does to see the button; the button must then stand whole in the part of the banner that shows. After each
+ * escape, with nothing scrolled, it must still stand there, and the place the thumb tapped must be off it.
+ */
+async function catchTheBanner(page: Page, reach: (banner: Locator, taps: number) => Promise<void>) {
+    const width = page.viewportSize()!.width;
     const banner = page.getByRole('region', { name: 'Cookie banner' });
     const reject = banner.getByRole('button', { name: 'Reject all' });
-    await expect(banner).toHaveCSS('overflow-y', 'auto');
-    await animationsDone(banner);
     const shown = () =>
         banner.evaluate((element) => {
             const { top } = element.getBoundingClientRect();
 
             return { top: top + element.clientTop, bottom: top + element.clientTop + element.clientHeight };
         });
-    // Where on the button the thumb lands, as shares of its width and height: its edges as well as its middle.
-    const touches = [
-        [0.5, 0.5],
-        [0, 0],
-        [1, 1],
-        [1, 0],
-        [0, 1],
-        [0.5, 0],
-        [0.5, 1],
-    ] as const;
     for (let taps = 1; taps <= 7; taps++) {
-        // However far the visitor has scrolled the banner back, the button stands whole in the part of it that shows.
-        await banner.evaluate((element, top) => element.scrollTo(0, top), taps % 2 === 0 ? 0 : 12);
+        await reach(banner, taps);
         const box = (await reject.boundingBox())!;
         const before = await shown();
         expect(box.x).toBeGreaterThanOrEqual(0);
-        expect(box.x + box.width).toBeLessThanOrEqual(160);
+        expect(box.x + box.width).toBeLessThanOrEqual(width);
         expect(box.y, `tap ${taps}`).toBeGreaterThanOrEqual(before.top - 0.5);
         expect(box.y + box.height, `tap ${taps}`).toBeLessThanOrEqual(before.bottom + 0.5);
 
-        const [across, down] = touches[taps - 1]!;
+        const [across, down] = TOUCHES[taps - 1]!;
         // A pixel inside the edge, so the tap is on the button and not beside it.
         const thumb = { x: box.x + 1 + across * (box.width - 2), y: box.y + 1 + down * (box.height - 2) };
         await page.touchscreen.tap(thumb.x, thumb.y);
         expect((await sessionState(page)).cookieBoss.taps).toBe(taps);
         if (taps === 7) break;
 
-        // Every escape is a real one, and the visitor does not have to look for the button: with nothing scrolled, it
-        // stands whole in the part of the banner that shows, and the place the thumb tapped is no longer on it.
         await page.evaluate(() => new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done))));
         const moved = (await reject.boundingBox())!;
         const after = await shown();
@@ -468,6 +464,56 @@ test('the cookie banner can be beaten on a small phone at 200% zoom', async ({ p
         expect(onIt, `${where}: the thumb is still on the button`).toBe(false);
     }
     expect((await sessionState(page)).phase).toBe('ex-fight');
+}
+
+const bringTheBanner = async (page: Page, width: number, height: number) => {
+    await page.setViewportSize({ width, height });
+    await openGame(page);
+    await pickFlags(page);
+    await playUntil(page, 'cookie-boss', 'best');
+    const banner = page.getByRole('region', { name: 'Cookie banner' });
+    await expect(banner).toHaveCSS('overflow-y', 'auto');
+    await animationsDone(banner);
+
+    return banner;
+};
+
+// 320 by 568 CSS pixels at 200% leaves a viewport of 160 by 284; a 280 px wide phone at 200% leaves 140 across.
+for (const [width, height] of [
+    [160, 284],
+    [140, 400],
+] as const) {
+    test(`the cookie banner can be beaten at ${width} by ${height}, however far it is scrolled`, async ({ page }) => {
+        await bringTheBanner(page, width, height);
+        // However far the visitor has scrolled the banner back, the button stands whole in the part of it that shows.
+        await catchTheBanner(page, (banner, taps) =>
+            banner.evaluate((element, top) => element.scrollTo(0, top), taps % 2 === 0 ? 0 : 12),
+        );
+    });
+}
+
+test('on a screen too short for the button and a line at once, the banner can still be read and beaten', async ({
+    page,
+}) => {
+    const banner = await bringTheBanner(page, 160, 240);
+    // Scrolled to, the entrance line and the list of choices are not hidden behind the room the button runs in.
+    for (const part of [banner.locator('p[aria-live]'), banner.getByRole('list', { name: 'Choices, all on' })]) {
+        const hidden = await part.evaluate((element) => {
+            element.scrollIntoView({ block: 'nearest' });
+            const { left, right, top, bottom } = element.getBoundingClientRect();
+            const shown = element.closest('section')!.getBoundingClientRect();
+            const middle = {
+                x: (left + right) / 2,
+                y: (Math.max(top, shown.top) + Math.min(bottom, shown.bottom)) / 2,
+            };
+
+            return !element.contains(document.elementFromPoint(middle.x, middle.y));
+        });
+        expect(hidden).toBe(false);
+    }
+    await catchTheBanner(page, async (banner) => {
+        await banner.getByRole('button', { name: 'Reject all' }).scrollIntoViewIfNeeded();
+    });
 });
 
 test('nothing covers the bottom 40% of the screen in a fight', async ({ page, viewport }) => {

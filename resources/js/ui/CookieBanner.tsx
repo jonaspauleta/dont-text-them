@@ -16,9 +16,11 @@ interface Props {
 /**
  * The cookie banner, its health bar, its list of choices (all on) and REJECT ALL, which runs from the thumb until it has
  * been caught 7 times. The banner scrolls inside the stage, so at a large text size or on a small screen the button is
- * still within reach: the room the button runs in sticks to the bottom of the part that shows, so however far the banner
- * is scrolled, wherever the button runs it stays in view. It stops above the stage's two switches (2rem up, 2.75rem
- * high) and leaves them clear. The ex waits below it, in the corner: the banner leaves the lower part of the stage alone.
+ * still within reach. Where the banner shows more than the room the button runs in, that room sticks to the bottom of
+ * the part that shows, so however far the banner is scrolled the button stays in view. On a screen shorter than that
+ * the room scrolls with the rest, or it would hide the lines and the list; it is one button tall, so the button runs
+ * only across and stays as much in view as it was. It stops above the stage's two switches (2rem up, 2.75rem high) and
+ * leaves them clear. The ex waits below it, in the corner: the banner leaves the lower part of the stage alone.
  */
 export function CookieBanner({ taps, seedKey, onTap }: Props) {
     const calm = useCalm();
@@ -64,9 +66,17 @@ export function CookieBanner({ taps, seedKey, onTap }: Props) {
                     />
                 </div>
             </div>
-            <p className="m-0 mt-1 text-xs leading-snug" aria-live="polite">
-                {said}
-            </p>
+            {/* Every line it can say takes the same place, unseen, so a longer line never pushes the button down. */}
+            <div className="mt-1 grid text-xs leading-snug">
+                {[entranceLine(seedKey), ...copy.cookieBoss.reject].map((line, n) => (
+                    <span key={n} aria-hidden className="invisible col-start-1 row-start-1">
+                        {line}
+                    </span>
+                ))}
+                <p className="col-start-1 row-start-1 m-0" aria-live="polite">
+                    {said}
+                </p>
+            </div>
             <ul
                 aria-label="Choices, all on"
                 // The list scrolls on its own, and takes the keyboard's arrows once it has focus.
@@ -80,7 +90,10 @@ export function CookieBanner({ taps, seedKey, onTap }: Props) {
                     </li>
                 ))}
             </ul>
-            <div ref={arena} className="sticky bottom-0 mt-2 h-11 bg-paper [@media(min-height:48rem)]:h-[4.5rem]">
+            <div
+                ref={arena}
+                className="relative bottom-0 mt-2 h-11 bg-paper [@media(min-height:17.5rem)]:sticky [@media(min-height:48rem)]:h-[4.5rem]"
+            >
                 <button
                     type="button"
                     className="chip reject items-center text-center"

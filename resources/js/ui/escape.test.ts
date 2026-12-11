@@ -43,30 +43,40 @@ describe('where REJECT ALL runs', () => {
         }
     });
 
-    it('never lands on the place a thumb tapped, in the room of a small phone at 200% zoom', () => {
-        // 128 px across the arena, a 56 px button, and one button of height.
-        const small: Room = { width: 72, height: 0, button: { width: 56, height: 44 } };
-        const covers = (spot: number, thumb: { x: number; y: number }) => {
-            const { x, y } = middleOf(spot, small);
+    // 128 px across the arena on a 320 px phone at 200% zoom, 108 px on a 280 px one. The button is 56 px wide at most,
+    // and never wider than 2 px short of half the room (banner.css); the room is one button tall.
+    it.each([128, 108])(
+        'never lands on the place a thumb tapped, in a room %i px across and one button tall',
+        (across) => {
+            const width = Math.min(56, across / 2 - 2);
+            const small: Room = { width: across - width, height: 0, button: { width, height: 44 } };
+            const covers = (spot: number, thumb: { x: number; y: number }) => {
+                const { x, y } = middleOf(spot, small);
 
-            return Math.abs(thumb.x - x) <= small.button.width / 2 && Math.abs(thumb.y - y) <= small.button.height / 2;
-        };
-        for (let before = 0; before < SPOTS.length; before++) {
-            for (let from = 0; from < SPOTS.length; from++) {
-                if (before === from) continue;
-                const { x, y } = middleOf(from, small);
-                // The thumb may have tapped anywhere on the button, its edges included.
-                for (const dx of [-1, -0.5, 0, 0.5, 1]) {
-                    for (const dy of [-1, 0, 1]) {
-                        const thumb = { x: x + (dx * small.button.width) / 2, y: y + (dy * small.button.height) / 2 };
-                        const to = escapeFrom(thumb, [before, from], small);
+                return (
+                    Math.abs(thumb.x - x) <= small.button.width / 2 && Math.abs(thumb.y - y) <= small.button.height / 2
+                );
+            };
+            for (let before = 0; before < SPOTS.length; before++) {
+                for (let from = 0; from < SPOTS.length; from++) {
+                    if (before === from) continue;
+                    const { x, y } = middleOf(from, small);
+                    // The thumb may have tapped anywhere on the button, its edges included.
+                    for (const dx of [-1, -0.5, 0, 0.5, 1]) {
+                        for (const dy of [-1, 0, 1]) {
+                            const thumb = {
+                                x: x + (dx * small.button.width) / 2,
+                                y: y + (dy * small.button.height) / 2,
+                            };
+                            const to = escapeFrom(thumb, [before, from], small);
 
-                        expect(covers(to, thumb), `from ${from} after ${before}, thumb ${dx} ${dy}`).toBe(false);
+                            expect(covers(to, thumb), `from ${from} after ${before}, thumb ${dx} ${dy}`).toBe(false);
+                        }
                     }
                 }
             }
-        }
-    });
+        },
+    );
 
     it('keeps clear of a thumb on the edge of the button, though a spot that overlaps it is farther away', () => {
         const wide: Room = { width: 80, height: 10, button: { width: 80, height: 44 } };
