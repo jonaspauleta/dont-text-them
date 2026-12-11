@@ -19,6 +19,7 @@ export function HowItWasMade({ facts }: { facts: Facts }) {
             'First load',
             `${grouped(first_load.bytes)} bytes gzipped, of a budget of ${grouped(first_load.budget_bytes)}`,
         ],
+        ['Loaded later', first_load.later.map(({ part, bytes }) => `${part} ${grouped(bytes)} bytes`).join(', ')],
         [
             'Live proof',
             `${grouped(proof.clients)} simulated visitors held for ${grouped(proof.seconds)} seconds, at ${grouped(proof.broadcasts_per_second)} broadcasts a second`,

@@ -106,6 +106,15 @@ test('the latency is labelled for what it measures', async ({ page }) => {
     await expect(row.locator('dd')).toHaveText(`${facts.stack_proof.p95_ms} ms`);
 });
 
+test('each part kept out of the first load is listed with its size', async ({ page }) => {
+    await page.goto('/slop');
+    const row = page.locator('dt', { hasText: 'Loaded later' }).locator('..');
+
+    for (const { part, bytes } of facts.first_load.later) {
+        await expect(row.locator('dd')).toContainText(`${part} ${grouped(bytes)} bytes`);
+    }
+});
+
 test('the build facts link serves the facts this build was compiled with', async ({ page }) => {
     await page.goto('/slop');
     const link = page.getByRole('link', { name: 'the build facts' });

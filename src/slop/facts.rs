@@ -24,6 +24,14 @@ pub struct Tests {
 pub struct FirstLoad {
     pub bytes: u64,
     pub budget_bytes: u64,
+    /// The parts kept out of the first load, each with the gzipped bytes it adds when it loads.
+    pub later: Vec<LaterPart>,
+}
+
+#[derive(Debug, Deserialize, Serialize)]
+pub struct LaterPart {
+    pub part: String,
+    pub bytes: u64,
 }
 
 #[derive(Debug, Deserialize, Serialize)]

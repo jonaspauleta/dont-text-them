@@ -48,7 +48,7 @@ export interface Facts {
     revision: string;
     commits: number;
     tests: { rust: number; unit: number; browser: number; total: number };
-    first_load: { bytes: number; budget_bytes: number };
+    first_load: { bytes: number; budget_bytes: number; later: { part: string; bytes: number }[] };
     lines: { rust: number; typescript: number };
     stack_proof: {
         clients: number;

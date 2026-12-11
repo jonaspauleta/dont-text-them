@@ -9,7 +9,25 @@
     },
     "first_load": {
         "bytes": 136459,
-        "budget_bytes": 150000
+        "budget_bytes": 150000,
+        "later": [
+            {
+                "part": "fight and cookie boss",
+                "bytes": 14283
+            },
+            {
+                "part": "chaos",
+                "bytes": 6671
+            },
+            {
+                "part": "live",
+                "bytes": 2603
+            },
+            {
+                "part": "debug",
+                "bytes": 580
+            }
+        ]
     },
     "lines": {
         "rust": 3450,
