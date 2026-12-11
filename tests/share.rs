@@ -56,15 +56,59 @@ async fn the_story_is_a_1080_by_1920_png(app: Application) {
     );
 }
 
+/// Asks for `path` and checks that it is sent, for good, to `address`: the one address that draws the same picture.
+async fn assert_moved(app: &Application, path: &str, address: &str) {
+    app.get(path)
+        .await
+        .assert_status(301)
+        .assert_header("location", address)
+        .assert_header("cache-control", "public, max-age=86400");
+}
+
+#[laravel::test]
+async fn each_picture_has_one_address(app: Application) {
+    let card = format!("/card/{KEY}");
+    let story = format!("/story/{KEY}");
+
+    // Whatever a time says, it is written the one way.
+    assert_moved(
+        &app,
+        &format!("{card}/win.png?t=%2B65"),
+        &format!("{card}/win.png?t=65"),
+    )
+    .await;
+    assert_moved(
+        &app,
+        &format!("{card}/win.png?t=%2065%20"),
+        &format!("{card}/win.png?t=65"),
+    )
+    .await;
+    assert_moved(&app, &format!("{card}/win.png?t=065"), &format!("{card}/win.png?t=65")).await;
+    // Anything else in the query draws nothing.
+    assert_moved(
+        &app,
+        &format!("{card}/win.png?t=65&ref=x"),
+        &format!("{card}/win.png?t=65"),
+    )
+    .await;
+    assert_moved(&app, &format!("{card}/win.png?"), &format!("{card}/win.png")).await;
+    // A loss never names a time.
+    assert_moved(&app, &format!("{story}/lose.png?t=65"), &format!("{story}/lose.png")).await;
+    assert_moved(&app, &format!("{story}/lose.png?t=soon"), &format!("{story}/lose.png")).await;
+
+    app.get(format!("{card}/win.png?t=65")).await.assert_ok();
+    app.get(format!("{story}/lose.png")).await.assert_ok();
+}
+
 #[laravel::test]
 async fn a_time_under_a_second_reads_as_one_second(app: Application) {
-    let shortest = body(&app, &format!("/card/{KEY}/win.png?t=1")).await;
-
     for t in ["0", "-1", "-99999999999999999999999"] {
-        assert!(
-            body(&app, &format!("/card/{KEY}/win.png?t={t}")).await == shortest,
-            "t={t}"
-        );
+        assert_moved(
+            &app,
+            &format!("/card/{KEY}/win.png?t={t}"),
+            &format!("/card/{KEY}/win.png?t=1"),
+        )
+        .await;
     }
 }
 
@@ -75,23 +119,26 @@ async fn a_win_longer_than_99_59_gets_the_untimed_verdict(app: Application) {
 
     assert!(untimed != longest, "the longest time is drawn as no time");
     for t in ["6000", "4294967296", "99999999999999999999999"] {
-        assert!(
-            body(&app, &format!("/card/{KEY}/win.png?t={t}")).await == untimed,
-            "t={t}"
-        );
+        assert_moved(
+            &app,
+            &format!("/card/{KEY}/win.png?t={t}"),
+            &format!("/card/{KEY}/win.png"),
+        )
+        .await;
     }
 }
 
 #[laravel::test]
-async fn the_time_may_carry_a_plus_sign_and_surrounding_spaces(app: Application) {
-    let plain = body(&app, &format!("/card/{KEY}/win.png?t=65")).await;
-
-    for t in ["%2B65", "%2065%20"] {
-        assert!(
-            body(&app, &format!("/card/{KEY}/win.png?t={t}")).await == plain,
-            "t={t}"
-        );
+async fn share_images_are_rate_limited_per_client(app: Application) {
+    // Moving a request on costs nothing to draw, but it still counts.
+    let moved = format!("/card/{KEY}/lose.png?t=1");
+    for _ in 0..60 {
+        app.get(&moved).await.assert_status(301);
     }
+
+    app.get(&moved).await.assert_status(429);
+    app.get(format!("/story/{KEY}/lose.png")).await.assert_status(429);
+    app.get(&moved).with_ip([203, 0, 113, 7]).await.assert_status(301);
 }
 
 #[laravel::test]
