@@ -1,4 +1,5 @@
 mod app;
+pub mod card;
 mod console;
 pub mod events;
 pub mod http;
