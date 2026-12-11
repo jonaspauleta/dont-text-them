@@ -1,27 +1,27 @@
 {
-    "revision": "9646d29",
-    "commits": 174,
+    "revision": "b0bb242",
+    "commits": 192,
     "tests": {
-        "rust": 112,
-        "unit": 562,
-        "browser": 146,
-        "total": 820
+        "rust": 113,
+        "unit": 577,
+        "browser": 147,
+        "total": 837
     },
     "first_load": {
-        "bytes": 136517,
+        "bytes": 136237,
         "budget_bytes": 150000,
         "later": [
             {
                 "part": "fight and cookie boss",
-                "bytes": 15399
+                "bytes": 15482
             },
             {
                 "part": "chaos",
-                "bytes": 6814
+                "bytes": 6886
             },
             {
                 "part": "live",
-                "bytes": 2806
+                "bytes": 2857
             },
             {
                 "part": "debug",
@@ -30,8 +30,8 @@
         ]
     },
     "lines": {
-        "rust": 4511,
-        "typescript": 17790
+        "rust": 4532,
+        "typescript": 17956
     },
     "stack_proof": {
         "clients": 2000,
