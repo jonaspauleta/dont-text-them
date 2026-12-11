@@ -28,16 +28,16 @@ and managed Reverb that may not be attached at all.
 - Hits are batched by the client every 250 ms, capped at 20 a batch, and limited to 480 a minute for each address. One
   atomic increment takes each batch, and a batch lands only what the boss had left before it, so batches that finish
   the boss together never overshoot it, and the echoes hold only hits that landed.
-- The boss is broadcast on the public channel `uup.{offset}` at most once a second per band, and only when it has
-  changed. A cache lock per band lets one sender decide at a time: it compares the boss with the last message sent, and
-  the second counts from when that message was delivered. A sender gives up after 3 seconds, well inside its 5-second
-  lock, so a slow Reverb can never let two senders overlap. Before it sends, it marks the message unanswered, and once
-  Reverb answers it stamps the record with the delivery time and the hits sent. Reverb may still publish a message whose
-  answer never came back, at any later moment, so a band left with an unanswered message hears nothing more that
-  night: its fight runs on hit responses and the 10-second poll, as it does without Reverb. A 4xx answer is a refusal:
-  Reverb published nothing, so the record goes back to what it was and the next change is sent as usual. A change that
-  cannot go yet, because the band heard a message less than a second ago or another sender holds the lock, leaves one
-  follow-up behind that tries again until it does, so the last hits of a burst are still sent.
+- The boss is broadcast on the public channel `uup.{offset}` at most about once a second per band, and only when it
+  has changed. This is a guard on Reverb's bill, not a rule the fight depends on, so it is kept best effort. Before each
+  send the server stamps the band with the time and the hits it sends, and it skips a change that arrives within a second
+  of that stamp or carries the same hits. A skipped change is not sent later on its own: it goes out with the band's next
+  change. A cache lock per band lets one sender decide at a time, and a change that finds the band held is skipped too.
+  A send gives up after 3 seconds, well inside its 5-second lock. A send that fails, is refused or times out is dropped:
+  the stamp it left still spaces the next change, and nothing waits on it or silences the band. Reverb may still publish
+  a send that timed out after the next one, and a lost cache forgets the stamp, so a rare extra message, or two messages
+  closer than a second, can happen after a failure or a lost cache. Hit responses and the 10-second poll carry the truth
+  either way, and the page drops a boss older than the one it shows.
 - Each boss carries its generation: when the server first saw it, in milliseconds. The page takes the boss from its
   socket, its hit responses and its polls, and drops any of the same generation that has fewer hits than the one it
   shows, so a slow answer never brings a beaten boss back. A later generation always replaces it: the next night's
@@ -77,7 +77,7 @@ own hit responses and the 10-second poll, which run whatever the socket does.
 | Urges resisted per UTC day | `live:resisted:{date}` | 2 days |
 | A band's boss: generation, health and hits | `live:uup:{offset}:{night}:…` | 2 hours |
 | Hits per 10 seconds of a band's hour | `live:echoes:{offset}:{night}:…` | 2 days |
-| Broadcast bookkeeping: the band's lock, its follow-up and its last message | `live:uup:{offset}:…` | 2 seconds to 2 hours |
+| Broadcast bookkeeping: the band's lock and the stamp of its last message | `live:uup:{offset}:…` | 5 seconds to 2 hours |
 | The rate limiter's bucket | `rate_limit:` and 16 bytes of a SHA-256 of the bucket and the address | until the bucket is full again, at most a minute |
 
 The address comes from the framework's proxy-aware client address and is never stored as it is: only that truncated

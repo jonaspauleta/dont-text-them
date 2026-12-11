@@ -224,7 +224,7 @@ async fn batches_that_finish_the_boss_together_land_only_what_it_had_left(app: A
 }
 
 #[laravel::test]
-async fn a_band_hears_at_most_one_message_a_second_and_only_of_a_change(app: Application) {
+async fn a_change_inside_the_second_is_skipped_and_goes_out_with_the_next(app: Application) {
     let sent = broadcasts::fake();
     app.travel_to(at(TWO_THIRTY_IN_PLUS_ONE));
 
@@ -237,17 +237,13 @@ async fn a_band_hears_at_most_one_message_a_second_and_only_of_a_change(app: App
     sent.assert_broadcasted_times::<UupHealth>(1);
     sent.assert_broadcasted_where::<UupHealth>(|event| event.payload["hits"] == 1);
 
-    // The follow-up the held-back hits left goes out once a second has passed.
     app.travel_to(at("2026-12-11T01:30:01Z"));
-    task::sleep(1_500.milliseconds()).await;
+    app.post("/api/live/uup/60/hits")
+        .json(json!({ "count": 1 }))
+        .await
+        .assert_ok();
     sent.assert_broadcasted_times::<UupHealth>(2);
-    sent.assert_broadcasted_where::<UupHealth>(|event| event.payload["hits"] == 3);
-
-    // Nothing changed since, so nothing more is sent.
-    app.travel_to(at("2026-12-11T01:30:05Z"));
-    app.get("/api/live/state?offset=60").await.assert_ok();
-    task::sleep(1_500.milliseconds()).await;
-    sent.assert_broadcasted_times::<UupHealth>(2);
+    sent.assert_broadcasted_where::<UupHealth>(|event| event.payload["hits"] == 4);
 }
 
 #[laravel::test]
