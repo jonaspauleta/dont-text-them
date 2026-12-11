@@ -52,8 +52,9 @@ and managed Reverb that may not be attached at all.
   boss, or a fresh one after the cache was lost.
 - With fewer than 5 people present the page says so and replays anonymous "echoes" of the night before: the count of
   hits in each 10 seconds of the band's hour, kept for two days. They are drawn faint and labelled as what they are.
-- A won session counts one urge resisted. The page sends its id with the win, the server counts each id at most once
-  per UTC day under the same kind of digest presence uses, and an address may report 5 wins an hour.
+- A won session counts one urge resisted. The page sends its id with its first win and no report after that in the same
+  page load, the server counts each id at most once per UTC day under the same kind of digest presence uses, and an
+  address may report 5 wins an hour.
 - No names, no chat and no free text between visitors, so there is nothing to moderate.
 - The socket opens only on the boss fight and closes on leaving it. Every fight in a page load shares one Echo connection
   (each client Pusher makes stays in memory), which each fight takes its own channel and callbacks off when it leaves, and

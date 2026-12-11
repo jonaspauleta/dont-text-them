@@ -19,8 +19,9 @@ share images are drawn at once, 2) and `TEST_HOOKS`. The README lists the build 
 
 ## Checks and hooks
 
-`npm run verify` runs every check CI runs and stops at the first failure. `npm run verify -- --skip-e2e` leaves out
-the browser tests, which need a release build and Chromium. On a pull request CI also runs `npm run golden:check`: a change
+`npm run verify` runs every check CI runs on every push and stops at the first failure. `npm run verify -- --skip-e2e`
+leaves out the browser tests, which need a release build and Chromium. CI adds one check on pull requests only, `npm run
+golden:check` against the pull request's base commit: a change
 to the sprite art needs a higher `version` in `resources/data/sprite.json` and a fresh `npm run golden`.
 
 The browser tests (`npm run e2e`) start the release binary with `TEST_HOOKS=true`, which lets `?test=1` and `#debug` in

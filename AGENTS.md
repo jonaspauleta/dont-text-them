@@ -7,8 +7,8 @@ design as approved before the build, kept as history; `docs/shipped.md` says whe
 
 ## Commands
 
-- `npm run verify` runs every check CI runs, in order, and stops at the first failure. Run it before you say anything is done.
-  CI also runs `npm run golden:check -- origin/<base>` on pull requests, which needs the base branch.
+- `npm run verify` runs, in order, every check CI runs on every push, and stops at the first failure. Run it before you say
+  anything is done. CI adds one check on pull requests only: `npm run golden:check` against the pull request's base commit.
 - `npm run verify -- --skip-e2e` leaves out the browser tests and Lighthouse. The pre-push hook runs this.
 - Rust: `cargo fmt`, `cargo clippy --all-targets -- -D warnings`, `cargo test` (filter by name: `cargo test game`).
 - Frontend: `npm run check` (format and lint, `check:fix` repairs), `npm run types:check`, `npm test` (Vitest).
