@@ -199,6 +199,17 @@ for (const { name, width, height } of PHONES) {
             expect(await scrolling(page, '[aria-label=Controls]')).toEqual([]);
         });
 
+        test("a friend's link opens on its greeting, whole and without scrolling", async ({ page }) => {
+            await openGame(page, `/m/${WORDIEST}?from=friend`);
+            const greeting = page.getByRole('status');
+
+            await expect(greeting).toHaveText('Someone built your ex. Beat it.');
+            await expectInWindow(page, greeting, 'the greeting');
+            expect(
+                await page.evaluate(() => document.documentElement.scrollHeight - window.innerHeight),
+            ).toBeLessThanOrEqual(0);
+        });
+
         test.describe('at 02:30 in +5:30', () => {
             test.use({ timezoneId: 'Asia/Kolkata' });
 
