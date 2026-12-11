@@ -7,7 +7,7 @@ export const MAX_URGE = 100;
 /** Added to every move with power, so a weak move on a weak spot still beats a strong move on a resisting one. */
 export const BASE_POWER = 60;
 /** The player's damage roll, in percent of the move's base damage. */
-const DAMAGE_ROLL = { min: 90, max: 110 };
+export const DAMAGE_ROLL = { min: 90, max: 110 };
 /** The enemy's urge roll, in percent of the move's urge. */
 const URGE_ROLL = { min: 20, max: 40 };
 

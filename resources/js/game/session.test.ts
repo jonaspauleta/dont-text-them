@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vite-plus/test';
 
+import { BASE_POWER, DAMAGE_ROLL } from './battle.ts';
 import { copy, playerMoves } from './data.ts';
 import {
     type Action,
@@ -108,9 +109,9 @@ describe('the ex fight', () => {
         expect(blocked.fight!.turn).toBe(0);
     });
 
-    it('raises the chaos level from 1 to 4 before the ex falls to half health', () => {
-        const levels = [1, 0.85, 0.7, 0.55].map(
-            (share) => run(setFight(exFight(), { enemyHp: EX_MAX_HP * share }), ...blocks(3)).chaosLevel,
+    it('raises the chaos level from 1 to 4 by the time a third of the ex is gone', () => {
+        const levels = [1, 8 / 9, 7 / 9, 2 / 3].map(
+            (share) => run(setFight(exFight(), { enemyHp: Math.floor(EX_MAX_HP * share) }), ...blocks(3)).chaosLevel,
         );
         expect(levels).toEqual([1, 2, 3, 4]);
     });
@@ -124,7 +125,7 @@ describe('the ex fight', () => {
     });
 
     it('reaches each level through moves and keeps the highest one through heals', () => {
-        const before = run(setFight(exFight(), { enemyHp: (EX_MAX_HP * 5) / 8 + 1 }), ...blocks(2));
+        const before = run(setFight(exFight(), { enemyHp: (EX_MAX_HP * 2) / 3 + 1 }), ...blocks(2));
         expect(before.chaosLevel).toBe(3);
         // COLD SHOWER hits for at most 140, so the ex stays above half health and the cookie boss waits.
         const shower = playerMoves.find((move) => move.id === 'cold-shower')!;
@@ -139,9 +140,7 @@ describe('the ex fight', () => {
 });
 
 describe('the cookie boss', () => {
-    const atChaos = (chaosLevel: number) =>
-        hit(setFight({ ...exFight(), chaosLevel }, { enemyHp: EX_MAX_HP / 2 + 1, urge: 30 }));
-    const atHalf = () => atChaos(4);
+    const atHalf = () => hit(setFight({ ...exFight(), chaosLevel: 4 }, { enemyHp: EX_MAX_HP / 2 + 1, urge: 30 }));
 
     it('interrupts the ex fight once, when the ex first falls to half health', () => {
         const state = atHalf();
@@ -149,8 +148,13 @@ describe('the cookie boss', () => {
         expect(hit(state)).toBe(state);
     });
 
-    it('interrupts on the first crossing even before chaos reaches level 4, stepping up to it', () => {
-        expect(atChaos(3)).toMatchObject({ phase: 'cookie-boss', chaosLevel: 4, cookieBoss: { seen: true, taps: 0 } });
+    it('arrives after level 4, because no hit reaches from a third of the ex lost to half', () => {
+        const biggestHit = Math.max(
+            ...playerMoves
+                .filter((move) => !move.disabled && move.power > 0)
+                .map((move) => Math.floor(((move.power + BASE_POWER) * 2 * DAMAGE_ROLL.max) / 100)),
+        );
+        expect(biggestHit).toBeLessThan(EX_MAX_HP / 2 - EX_MAX_HP / 3);
     });
 
     it('falls after seven taps and gives the ex fight back exactly as it was', () => {

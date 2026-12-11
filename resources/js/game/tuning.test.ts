@@ -69,6 +69,9 @@ function play(seedKey: string, choose: typeof strongest): Outcome {
         if (state.phase === 'ex-fight' && next.chaosLevel > state.chaosLevel + 1) {
             chaosBreaks.push(`${seedKey}: chaos ${state.chaosLevel} to ${next.chaosLevel}`);
         }
+        if (next.phase === 'cookie-boss' && state.chaosLevel !== 4) {
+            chaosBreaks.push(`${seedKey}: cookie boss at chaos ${state.chaosLevel}`);
+        }
         if (next.phase === 'twist' && !next.cookieBoss.seen) chaosBreaks.push(`${seedKey}: no cookie boss`);
         state = next;
     }
@@ -93,7 +96,7 @@ describe(`tuning over ${SESSIONS} seeded sessions`, () => {
         expect(outside).toEqual([]);
     });
 
-    it('switches chaos levels on one at a time, up to level 4 at the cookie boss', () => {
+    it('switches chaos levels on one at a time, up to level 4 before the cookie boss', () => {
         expect([...strong, ...weak].flatMap((outcome) => outcome.chaosBreaks)).toEqual([]);
     });
 

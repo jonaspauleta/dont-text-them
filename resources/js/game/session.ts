@@ -268,7 +268,8 @@ function movesOf(keyFlags: readonly Flag[]) {
 
 /**
  * The spec's session table: 1 while picking, 1 to 4 across the ex fight, 4 for the cookie boss, then 5, 3, 1, 0. In the ex
- * fight the level follows each eighth of health lost, one level per action so none is skipped, and a heal never lowers it.
+ * fight the level follows each ninth of health lost, one level per action so none is skipped, and a heal never lowers it.
+ * Level 4 comes with a third lost, more than one hit before the ex can fall to half and bring on the cookie boss.
  */
 function chaosLevel(state: SessionState, previous: number): number {
     switch (state.phase) {
@@ -279,8 +280,8 @@ function chaosLevel(state: SessionState, previous: number): number {
         case 'ex-fight': {
             if (state.cookieBoss.taps >= COOKIE_TAPS) return 5;
             const fight = state.fight!;
-            const eighthsLost = Math.floor(((fight.enemyMaxHp - fight.enemyHp) * 8) / fight.enemyMaxHp);
-            const target = Math.min(4, 1 + eighthsLost);
+            const ninthsLost = Math.floor(((fight.enemyMaxHp - fight.enemyHp) * 9) / fight.enemyMaxHp);
+            const target = Math.min(4, 1 + ninthsLost);
             return target > previous ? previous + 1 : previous;
         }
         case 'cookie-boss':
