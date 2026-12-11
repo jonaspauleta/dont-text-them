@@ -81,7 +81,7 @@ export function drawMonster(seedKey: string, shown: (flag: Flag) => boolean): Sp
     return { width: sprite.width, height: sprite.height, pixels, palette: palette(minor) };
 }
 
-function dominantTypes(types: readonly TypeId[]): [dominant: TypeId, minor: TypeId] {
+export function dominantTypes(types: readonly TypeId[]): [dominant: TypeId, minor: TypeId] {
     const dominant = types.find((type) => types.filter((other) => other === type).length > 1) ?? types[0]!;
 
     return [dominant, types.find((type) => type !== dominant) ?? dominant];

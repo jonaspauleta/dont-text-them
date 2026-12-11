@@ -1,0 +1,229 @@
+import { describe, expect, it } from 'vite-plus/test';
+
+import { copy, playerMoves } from './data.ts';
+import {
+    type Action,
+    COOKIE_TAPS,
+    COUNTDOWN_MS,
+    EX_MAX_HP,
+    initialSession,
+    SELF_ROUND_HP,
+    type SessionState,
+    step,
+} from './session.ts';
+
+const KEY = ['youre-angry', 'love-bombing', 'situationship'];
+
+const run = (state: SessionState, ...actions: Action[]) => actions.reduce(step, state);
+const picked = () => run(initialSession, ...KEY.map((flagId) => ({ type: 'pick', flagId }) as const));
+const exFight = () => run(picked(), { type: 'continue' });
+
+const setFight = (state: SessionState, changes: Partial<NonNullable<SessionState['fight']>>): SessionState => ({
+    ...state,
+    fight: { ...state.fight!, ...changes },
+});
+
+/** The visitor's first offered move that does damage. */
+const hit = (state: SessionState) =>
+    step(state, { type: 'move', moveId: state.moves.find((move) => move.power > 0)!.id });
+
+/** BLOCK changes nothing but the log, so it shows the derived fields for a hand-made state. */
+const settle = (state: SessionState) => step(state, { type: 'move', moveId: 'block' });
+
+const finishExFight = (state: SessionState) => run(hit(setFight(state, { enemyHp: 1 })), { type: 'continue' });
+const winRound = (state: SessionState) => hit(setFight(state, { enemyHp: 1 }));
+const tapCookieBoss = (state: SessionState) =>
+    run(state, ...Array.from({ length: COOKIE_TAPS }, () => ({ type: 'cookie-tap' }) as const));
+const selfRound = () => finishExFight(exFight());
+const countdown = () => winRound(winRound(winRound(selfRound())));
+
+describe('picking', () => {
+    it('starts calm and takes three different known flags', () => {
+        expect(initialSession).toMatchObject({ phase: 'picking', chaosLevel: 0 });
+        const one = step(initialSession, { type: 'pick', flagId: 'love-bombing' });
+        expect(one).toMatchObject({ phase: 'picking', picked: ['love-bombing'], chaosLevel: 1 });
+        expect(step(one, { type: 'pick', flagId: 'love-bombing' })).toBe(one);
+        expect(step(one, { type: 'pick', flagId: 'no-such-flag' })).toBe(one);
+    });
+
+    it('reveals the monster after the third flag, keyed and named from the flags', () => {
+        const state = picked();
+        expect(state).toMatchObject({
+            phase: 'reveal',
+            seedKey: 'love-bombing.situationship.youre-angry',
+            flagsRemaining: ['love-bombing', 'situationship', 'youre-angry'],
+            chaosLevel: 1,
+        });
+        expect(state.enemy).toMatchObject({ maxHp: EX_MAX_HP });
+        expect(state.enemy!.name).toMatch(/^THE [A-Z]+ [A-Z-]+$/);
+        expect(state.enemy!.moves.map((move) => move.id)).toEqual([
+            'nine-heart-emojis',
+            'no-label-needed',
+            'youre-angry',
+        ]);
+    });
+
+    it('fills the rest from the seed after an idle timeout, the same way every time', () => {
+        const one = step(initialSession, { type: 'pick', flagId: 'mistake-list' });
+        const auto = step(one, { type: 'idle-timeout', seed: 7 });
+        expect(auto.phase).toBe('reveal');
+        expect(auto.picked[0]).toBe('mistake-list');
+        expect(new Set(auto.picked).size).toBe(3);
+        expect(step(one, { type: 'idle-timeout', seed: 7 })).toEqual(auto);
+    });
+});
+
+describe('the ex fight', () => {
+    it('starts after the reveal with four moves on offer and the urge at zero', () => {
+        const state = exFight();
+        expect(state).toMatchObject({ phase: 'ex-fight', waitingFor: 'player', chaosLevel: 1 });
+        expect(state.moves).toHaveLength(4);
+        expect(state.fight).toMatchObject({ enemyHp: EX_MAX_HP, urge: 0, turn: 0 });
+    });
+
+    it('alternates turns and ignores actions out of turn', () => {
+        const state = exFight();
+        expect(step(state, { type: 'enemy-turn' })).toBe(state);
+        const moved = hit(state);
+        expect(moved.waitingFor).toBe('enemy');
+        expect(moved.fight!.enemyHp).toBeLessThan(EX_MAX_HP);
+        expect(hit(moved)).toBe(moved);
+        const answered = step(moved, { type: 'enemy-turn' });
+        expect(answered.waitingFor).toBe('player');
+        expect(answered.events.at(-1)).toMatchObject({ kind: 'log' });
+    });
+
+    it('refuses a move that is not on offer, and lets BLOCK only say its line', () => {
+        const state = exFight();
+        const offered = new Set(state.moves.map((move) => move.id));
+        const absent = ['therapy', 'sleep', 'k', 'self-respect', 'grey-rock'].find((id) => !offered.has(id))!;
+        expect(step(state, { type: 'move', moveId: absent })).toBe(state);
+        const blocked = settle(state);
+        expect(blocked).toMatchObject({ waitingFor: 'player', events: [{ kind: 'log', line: "You're not ready." }] });
+        expect(blocked.fight!.turn).toBe(0);
+    });
+
+    it('raises the chaos level from 1 to 4 as the ex loses half its health', () => {
+        const levels = [1, 0.8, 0.7, 0.55].map(
+            (share) => settle(setFight(exFight(), { enemyHp: EX_MAX_HP * share })).chaosLevel,
+        );
+        expect(levels).toEqual([1, 2, 2, 3]);
+        expect(settle(setFight(exFight(), { enemyHp: EX_MAX_HP / 2 + 10 })).chaosLevel).toBe(3);
+    });
+});
+
+describe('the cookie boss', () => {
+    const atHalf = () => hit(setFight(exFight(), { enemyHp: EX_MAX_HP / 2 + 1, urge: 30 }));
+
+    it('interrupts the ex fight once, when the ex first falls to half health', () => {
+        const state = atHalf();
+        expect(state).toMatchObject({ phase: 'cookie-boss', chaosLevel: 4, cookieBoss: { seen: true, taps: 0 } });
+        expect(hit(state)).toBe(state);
+    });
+
+    it('falls after seven taps and gives the ex fight back exactly as it was', () => {
+        const state = atHalf();
+        const sixTaps = run(state, ...Array.from({ length: COOKIE_TAPS - 1 }, () => ({ type: 'cookie-tap' }) as const));
+        expect(sixTaps).toMatchObject({ phase: 'cookie-boss', cookieBoss: { taps: 6 } });
+        const resumed = step(sixTaps, { type: 'cookie-tap' });
+        expect(resumed).toMatchObject({ phase: 'ex-fight', waitingFor: 'enemy', chaosLevel: 5 });
+        expect(resumed.fight).toEqual(state.fight);
+        expect(resumed.moves).toEqual(state.moves);
+    });
+
+    it('does not come back for the rest of the fight', () => {
+        const resumed = run(tapCookieBoss(atHalf()), { type: 'enemy-turn' });
+        const lower = hit(setFight(resumed, { enemyHp: EX_MAX_HP / 4 }));
+        expect(lower.phase).toBe('ex-fight');
+    });
+});
+
+describe('the twist and the self rounds', () => {
+    it('shows the twist when the ex falls, then fights the visitor with the urge carried over', () => {
+        const twist = hit(setFight(exFight(), { enemyHp: 1, urge: 40 }));
+        expect(twist).toMatchObject({ phase: 'twist', chaosLevel: 5 });
+        const round = step(twist, { type: 'continue' });
+        expect(round).toMatchObject({ phase: 'self-round', round: 1, chaosLevel: 5, waitingFor: 'player' });
+        expect(round.enemy).toMatchObject({ name: copy.selfNames[1], maxHp: SELF_ROUND_HP[0] });
+        expect(round.fight!.urge).toBe(twist.fight!.urge);
+        expect(round.moves).toHaveLength(4);
+    });
+
+    it('sheds one flag per win in seed order, with weaker opponents and less chaos each round', () => {
+        const first = selfRound();
+        const second = winRound(first);
+        const third = winRound(second);
+        const done = winRound(third);
+
+        expect([first, second, third].map((state) => state.round)).toEqual([1, 2, 3]);
+        expect([first, second, third].map((state) => state.chaosLevel)).toEqual([5, 3, 1]);
+        expect([first, second, third].map((state) => state.enemy!.maxHp)).toEqual([...SELF_ROUND_HP]);
+        expect(SELF_ROUND_HP[0]).toBeGreaterThan(SELF_ROUND_HP[1]);
+        expect(SELF_ROUND_HP[1]).toBeGreaterThan(SELF_ROUND_HP[2]);
+        expect([first, second, third, done].map((state) => state.flagsRemaining)).toEqual([
+            ['love-bombing', 'situationship', 'youre-angry'],
+            ['situationship', 'youre-angry'],
+            ['youre-angry'],
+            [],
+        ]);
+        expect(second.events.at(-1)).toEqual({ kind: 'shed', flagId: 'love-bombing' });
+        expect(third.enemy!.moves.map((move) => move.id)).toEqual(['youre-angry']);
+        expect(done).toMatchObject({ phase: 'countdown', chaosLevel: 0, countdownMs: COUNTDOWN_MS });
+    });
+});
+
+describe('the countdown and the win', () => {
+    it('counts down on ticks and resets on input', () => {
+        const ticked = step(countdown(), { type: 'tick', ms: 3000 });
+        expect(ticked).toMatchObject({ phase: 'countdown', countdownMs: 2000 });
+        expect(step(ticked, { type: 'input' })).toMatchObject({ phase: 'countdown', countdownMs: COUNTDOWN_MS });
+    });
+
+    it('moves to the quote after five seconds and to the result after it', () => {
+        const quote = run(countdown(), { type: 'tick', ms: 4999 }, { type: 'tick', ms: 1 });
+        expect(quote).toMatchObject({ phase: 'quote', chaosLevel: 0 });
+        const result = step(quote, { type: 'continue' });
+        expect(result).toMatchObject({ phase: 'result-win', chaosLevel: 0 });
+        expect(step(result, { type: 'continue' })).toBe(result);
+    });
+});
+
+describe('losing', () => {
+    const urgeUp = (state: SessionState) => step(setFight(state, { urge: 99 }), { type: 'enemy-turn' });
+
+    it('drafts, reveals and ends from the ex fight when the urge reaches 100', () => {
+        const draft = urgeUp(hit(exFight()));
+        expect(draft).toMatchObject({ phase: 'lose-draft', chaosLevel: 0 });
+        expect(draft.fight!.urge).toBe(100);
+        const reveal = step(draft, { type: 'continue' });
+        expect(reveal.phase).toBe('lose-reveal');
+        expect(step(reveal, { type: 'continue' }).phase).toBe('result-lose');
+    });
+
+    it('loses from a self round too', () => {
+        expect(urgeUp(hit(selfRound())).phase).toBe('lose-draft');
+    });
+
+    it("loses on the visitor's own move when it pushes the urge to 100", () => {
+        const fight = setFight(exFight(), { urge: 90 });
+        const draft = playerMoves.find((move) => move.id === 'drunk-draft')!;
+        const state = { ...fight, moves: [draft, ...fight.moves.slice(1)] };
+        expect(step(state, { type: 'move', moveId: draft.id })).toMatchObject({
+            phase: 'lose-draft',
+            fight: { urge: 100 },
+        });
+    });
+});
+
+describe('determinism', () => {
+    it('replays the same session from the same flags and actions', () => {
+        const play = () => {
+            let state = exFight();
+            for (let i = 0; i < 6 && state.phase === 'ex-fight'; i++) {
+                state = run(state, { type: 'move', moveId: state.moves[i % 4]!.id }, { type: 'enemy-turn' });
+            }
+            return state;
+        };
+        expect(play()).toEqual(play());
+    });
+});
