@@ -17,18 +17,15 @@ test('the browser asks for no later part before the picker has painted', async (
     // Every request the page starts, so one still in flight is waited for below rather than missed.
     const requested: string[] = [];
     page.on('request', (request) => requested.push(new URL(request.url()).href));
-    // The picker's paint, not the server-rendered premise's: a task queued from the frame that first draws the flag
-    // chips runs only after that frame's rendering, so the browser's clock then is past the paint.
+    // The start of the frame that first draws the flag chips (not the server-rendered premise), by the browser's clock.
+    // Every animation frame callback in that frame gets the same timestamp, so it marks the picker's render itself:
+    // anything asked for while the picker was mounting starts before it, anything asked for after its paint starts after.
     await page.addInitScript(() => {
         new MutationObserver((_, observer) => {
             if (document.querySelector('[aria-label=Controls] button.chip') === null) return;
             observer.disconnect();
-            requestAnimationFrame(() => {
-                const channel = new MessageChannel();
-                channel.port1.onmessage = () => {
-                    (window as { pickerPainted?: number }).pickerPainted = performance.now();
-                };
-                channel.port2.postMessage(null);
+            requestAnimationFrame((frameStart) => {
+                (window as { pickerPainted?: number }).pickerPainted = frameStart;
             });
         }).observe(document, { childList: true, subtree: true });
     });
