@@ -1,5 +1,6 @@
 # Runs the same commands as `npm run verify` (see tools/verify-steps.ts), split into jobs that run in parallel.
-# resources/js/verify/ci-parity.test.ts fails when the two drift apart.
+# resources/js/verify/ci-parity.test.ts fails when the two drift apart, or when a job or step that runs one of them has a
+# condition, may fail without failing the run, or sets its own shell.
 name: CI
 
 on:

@@ -2,19 +2,16 @@ import { readFileSync } from 'node:fs';
 
 import { describe, expect, it } from 'vite-plus/test';
 
+import { workflowProblems } from '../../../tools/ci-workflow.ts';
 import { STEPS } from '../../../tools/verify-steps.ts';
 
 const read = (path: string): string => readFileSync(path, 'utf8');
 
 describe('CI and the git hooks run what npm run verify runs', () => {
-    it('has a CI step for every verify command', () => {
-        const runs = read('.github/workflows/ci.yml')
-            .split('\n')
-            .map((line) => /^\s*(?:- )?run: (.+)$/.exec(line)?.[1]);
+    it('has a CI step for every verify command, and nothing that could skip or forgive one', () => {
+        const commands = STEPS.map(({ command }) => command);
 
-        for (const { command } of STEPS) {
-            expect(runs, command).toContain(command);
-        }
+        expect(workflowProblems(read('.github/workflows/ci.yml'), commands)).toEqual([]);
     });
 
     it('runs verify without the browser tests before a push', () => {
