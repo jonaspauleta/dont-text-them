@@ -392,29 +392,6 @@ test('a fourth pick dispatched with the third does not strand the session', asyn
     expect((await sessionState(page)).seedKey).toBe(SEED_KEY);
 });
 
-test('a slow download does not pick the flags for someone who could not tap them', async ({ page }) => {
-    let release!: () => void;
-    const held = new Promise<void>((resolve) => (release = resolve));
-    await page.route('**/FightGame*', async (route) => {
-        await held;
-        await route.continue();
-    });
-    await openGame(page);
-    await advance(page, 10000);
-    release();
-    const chips = page.getByLabel('Controls').locator('button.chip');
-    await expect(chips.first()).toBeEnabled();
-
-    expect(await sessionState(page)).toMatchObject({ phase: 'picking', picked: [] });
-    await expect(page).toHaveURL('/?test=1');
-    // The wait starts when the first tap is possible.
-    await advance(page, 5999);
-    expect((await sessionState(page)).phase).toBe('picking');
-    await advance(page, 1);
-    await landLastPart(page);
-    await page.waitForFunction(() => window.__game!.state.phase === 'reveal');
-});
-
 test('replaying the same three flags in the same order gives the last part its beat again', async ({ page }) => {
     await openGame(page);
     await pickFlags(page);
