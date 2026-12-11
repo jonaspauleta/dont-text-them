@@ -33,6 +33,11 @@ export function textBitmap(text: string): TextBitmap {
     return { width, height: font.height, pixels };
 }
 
+/** Whether every character of `text` has a glyph of its own, so none of them would draw as the fallback. */
+export function hasGlyphs(text: string): boolean {
+    return Array.from(text).every((character) => glyphOf(character) !== undefined);
+}
+
 /** Draws `text` with its top left corner at (x, y), each font pixel a `scale` by `scale` square. */
 export function drawText(
     context: CanvasRenderingContext2D,
@@ -53,9 +58,13 @@ export function drawText(
     }
 }
 
-function glyphFor(character: string): Rows {
+function glyphOf(character: string): Rows | undefined {
     const code = character.codePointAt(0)!;
     const upper = code >= 0x61 && code <= 0x7a ? String.fromCodePoint(code - 0x20) : character;
 
-    return font.glyphs[upper] ?? font.glyphs[font.fallback]!;
+    return font.glyphs[upper];
+}
+
+function glyphFor(character: string): Rows {
+    return glyphOf(character) ?? font.glyphs[font.fallback]!;
 }

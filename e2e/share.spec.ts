@@ -2,6 +2,8 @@ import { readFileSync } from 'node:fs';
 
 import { expect, type Page, test } from '@playwright/test';
 
+import { monsterName } from '../resources/js/sprite/name.ts';
+import { playedTime } from '../resources/js/ui/played.ts';
 import { REVEAL_HOLD_MS } from '../resources/js/ui/timing.ts';
 import { advance, landLastPart, openGame, pickFlags, playUntil, SEED_KEY } from './play.ts';
 
@@ -53,8 +55,18 @@ const stubShare = (page: Page, refuse?: string) =>
 declare global {
     interface Window {
         __shared: { files: { name: string; type: string; size: number }[]; text?: string; url?: string }[];
+        __release: () => void;
     }
 }
+
+/** What the share sheet is handed as words: a line of the outcome's share lines, with the monster and the time filled in. */
+const verdicts = (outcome: 'win' | 'lose', time: string): string[] => {
+    const { name } = monsterName(SEED_KEY);
+    const lines: string[] =
+        outcome === 'win' ? copy.share.win.filter((line: string) => line.includes('{time}')) : copy.share.lose;
+
+    return lines.map((line) => line.replaceAll('{monster}', name).replaceAll('{time}', time));
+};
 
 test.describe('the story image', () => {
     test('a win shows it as an ordinary picture, loaded from the server, with a way to save it and a link to copy', async ({
@@ -73,6 +85,26 @@ test.describe('the story image', () => {
         await page.getByRole('button', { name: 'Copy link' }).click();
         await expect(page.getByRole('button', { name: 'Copied' })).toBeVisible();
         expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(`${SITE}/m/${SEED_KEY}`);
+    });
+
+    test('a browser that will not copy leaves the link ready to select', async ({ page }) => {
+        await page.addInitScript(() =>
+            Object.defineProperty(navigator, 'clipboard', {
+                configurable: true,
+                value: { writeText: () => Promise.reject(new DOMException('No.', 'NotAllowedError')) },
+            }),
+        );
+        await finish(page, 'win');
+
+        await page.getByRole('button', { name: 'Copy link' }).click();
+
+        await expect(page.getByRole('button', { name: 'Not copied' })).toBeVisible();
+        const field = page.getByLabel('Link to this monster');
+        await expect(field).toHaveValue(`${SITE}/m/${SEED_KEY}`);
+        await expect(field).toBeFocused();
+        expect(await field.evaluate((input: HTMLInputElement) => input.selectionEnd! - input.selectionStart!)).toBe(
+            `${SITE}/m/${SEED_KEY}`.length,
+        );
     });
 
     test('a loss shows the lost story', async ({ page }) => {
@@ -114,8 +146,18 @@ test.describe('the share button', () => {
         expect(shared!.files[0]).toMatchObject({ name: 'story.png', type: 'image/png' });
         expect(shared!.files[0]!.size).toBeGreaterThan(1000);
         expect(shared!.url).toBe(`${SITE}/m/${SEED_KEY}`);
-        const lines = copy.share.win.map((line: string) => line.split('{')[0]);
-        expect(lines.some((start: string) => shared!.text!.startsWith(start))).toBe(true);
+        const played = await page.evaluate(() => window.__game!.played);
+        expect(verdicts('win', playedTime(played!))).toContain(shared!.text);
+    });
+
+    test('hands over the words of a loss, with the monster filled in', async ({ page }) => {
+        await stubShare(page);
+        await finish(page, 'lose');
+        await page.getByRole('button', { name: 'Share', exact: true }).click();
+
+        const [shared] = await page.evaluate(() => window.__shared.slice(-1));
+        expect(verdicts('lose', '')).toContain(shared!.text);
+        expect(shared!.url).toBe(`${SITE}/m/${SEED_KEY}`);
     });
 
     test('goes quietly when the visitor closes the share sheet', async ({ page }) => {
@@ -140,10 +182,13 @@ test.describe('the name on the story', () => {
     const goldInTheNameSpot = (page: Page) =>
         page.evaluate(async () => {
             const image = document.querySelector<HTMLImageElement>('img[alt^="The story image"]')!;
-            const bitmap = await createImageBitmap(await (await fetch(image.src)).blob());
-            const canvas = new OffscreenCanvas(bitmap.width, bitmap.height);
+            // Decoded by an image element, since a test may take `createImageBitmap` away.
+            const picture = new Image();
+            picture.src = image.src;
+            await picture.decode();
+            const canvas = new OffscreenCanvas(picture.naturalWidth, picture.naturalHeight);
             const context = canvas.getContext('2d')!;
-            context.drawImage(bitmap, 0, 0);
+            context.drawImage(picture, 0, 0);
             const { data } = context.getImageData(72, 1560, 900, 60);
             let gold = 0;
             for (let at = 0; at < data.length; at += 4) {
@@ -195,18 +240,84 @@ test.describe('the name on the story', () => {
         }
     });
 
-    test('leaves the plain story when the picture cannot be drawn', async ({ page }) => {
+    test('is drawn through an image element where the browser cannot make a bitmap', async ({ page }) => {
         await page.addInitScript(() =>
             Object.defineProperty(window, 'createImageBitmap', { value: () => Promise.reject(new Error('no')) }),
         );
         await finish(page, 'win', NAME);
-        const plain = (await story(page).getAttribute('src'))!;
 
         await page.getByLabel('Put the name on it').check();
-        await advance(page, 500);
 
+        await expect(story(page)).toHaveAttribute('src', /^blob:/);
+        expect(await goldInTheNameSpot(page)).toBeGreaterThan(500);
+    });
+
+    test('is drawn as typed when the pixel font cannot spell it', async ({ page }) => {
+        await finish(page, 'win', 'José');
+
+        await page.getByLabel('Put the name on it').check();
+
+        await expect(story(page)).toHaveAttribute('src', /^blob:/);
+        expect(await goldInTheNameSpot(page)).toBeGreaterThan(200);
+    });
+
+    test('holds the share button until the copy with the name is drawn', async ({ page }) => {
+        await page.addInitScript(() => {
+            const toBlob = Object.getOwnPropertyDescriptor(HTMLCanvasElement.prototype, 'toBlob')!
+                .value as HTMLCanvasElement['toBlob'];
+            const held: (() => void)[] = [];
+            Object.defineProperty(window, '__release', { value: () => held.splice(0).forEach((release) => release()) });
+            HTMLCanvasElement.prototype.toBlob = function (done, type, quality) {
+                held.push(() => toBlob.call(this, done, type, quality));
+            };
+        });
+        await stubShare(page);
+        await finish(page, 'win', NAME);
+        const share = page.getByRole('button', { name: 'Share', exact: true });
+        await expect(share).toBeEnabled();
+
+        await page.getByLabel('Put the name on it').check();
+        await expect(share).toBeDisabled();
+        expect(await page.evaluate(() => window.__shared.length)).toBe(0);
+
+        // The drawing starts once its chunk is in, so the release is repeated until it has something to let go.
+        await expect
+            .poll(async () => {
+                await page.evaluate(() => window.__release());
+                return story(page).getAttribute('src');
+            })
+            .toMatch(/^blob:/);
+        await expect(share).toBeEnabled();
+        const shownSize = await story(page).evaluate(
+            async (image: HTMLImageElement) => (await (await fetch(image.src)).blob()).size,
+        );
+        await share.click();
+        expect(await page.evaluate(() => window.__shared.at(-1)?.files[0]?.size)).toBe(shownSize);
+    });
+
+    test('says so and shares the plain story when the picture cannot be drawn', async ({ page }) => {
+        await page.addInitScript(() => {
+            HTMLCanvasElement.prototype.toBlob = (done) => done(null);
+        });
+        await stubShare(page);
+        await finish(page, 'win', NAME);
+        const plain = (await story(page).getAttribute('src'))!;
+        const plainSize = await story(page).evaluate(
+            async (image: HTMLImageElement) => (await (await fetch(image.src)).blob()).size,
+        );
+
+        await page.getByLabel('Put the name on it').check();
+
+        await expect(page.getByText('The name would not go on. This is the plain picture.')).toBeVisible();
         await expect(story(page)).toHaveAttribute('src', plain);
-        await expect(story(page)).toBeVisible();
+        const share = page.getByRole('button', { name: 'Share', exact: true });
+        await expect(share).toBeEnabled();
+        await share.click();
+        expect(await page.evaluate(() => window.__shared.at(-1)?.files[0]?.size)).toBe(plainSize);
+
+        // Taking the tick off clears the note.
+        await page.getByLabel('Put the name on it').uncheck();
+        await expect(page.getByText('The name would not go on.')).toHaveCount(0);
     });
 });
 

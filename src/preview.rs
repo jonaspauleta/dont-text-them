@@ -40,13 +40,7 @@ pub fn monster(app_url: &str, seed_key: &str) -> Head {
     }
     let name = monster_name(seed_key).expect("a valid seed key has a name").name;
 
-    page(
-        app_url,
-        &format!("/m/{seed_key}"),
-        Some(&name),
-        "Someone built your ex. Beat it before you text it.",
-        seed_key,
-    )
+    page(app_url, &format!("/m/{seed_key}"), Some(&name), &PREMISE, seed_key)
 }
 
 /// The receipts page.

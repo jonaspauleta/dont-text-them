@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vite-plus/test';
 
 import { copy, enemyMoves, flags, playerMoves, typeChart, types } from '../game/data.ts';
 import { sprite } from './data.ts';
-import { drawText, textBitmap } from './font.ts';
+import { drawText, hasGlyphs, textBitmap } from './font.ts';
 
 const rowsOf = (bitmap: ReturnType<typeof textBitmap>) =>
     Array.from({ length: bitmap.height }, (_, y) =>
@@ -54,6 +54,20 @@ describe('textBitmap', () => {
         expect(textBitmap('wyd')).toEqual(textBitmap('WYD'));
         expect(textBitmap('é')).toEqual(textBitmap('?'));
         expect(textBitmap('')).toEqual({ width: 0, height: 7, pixels: new Uint8Array(0) });
+    });
+});
+
+describe('hasGlyphs', () => {
+    it('is true for text the font draws as written, in either case', () => {
+        expect(hasGlyphs('Zorblax Q')).toBe(true);
+        expect(hasGlyphs('Who? 007')).toBe(true);
+        expect(hasGlyphs('')).toBe(true);
+    });
+
+    it('is false as soon as one character would draw as the fallback', () => {
+        expect(hasGlyphs('José')).toBe(false);
+        expect(hasGlyphs('Zoë')).toBe(false);
+        expect(hasGlyphs('Ana 🙂')).toBe(false);
     });
 });
 

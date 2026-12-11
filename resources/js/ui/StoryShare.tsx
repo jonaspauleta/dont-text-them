@@ -18,10 +18,16 @@ interface Props {
     siteUrl: string;
 }
 
+/** Selects the link, so a browser that will not copy it leaves it ready for a long press. */
+function selectLink(field: HTMLInputElement | null): void {
+    field?.focus();
+    field?.select();
+}
+
 /**
  * The story image as an ordinary picture, so a long press saves it, with the ways to send it on: the share sheet where the
- * browser has one, and the link to copy. A visitor who gave a name can put it on the picture (drawn in their browser, never
- * sent). Inside another app's browser, which cannot do much of this, the way out is to open the site in a real one.
+ * browser has one, and the link to copy (shown to select where the browser will not copy it). A visitor who gave a
+ * name can put it on the picture (drawn in their browser, never sent), and what is shared waits for that picture. Inside another app's browser, which cannot do much of this, the way out is to open the site in a real one.
  */
 export function StoryShare({ seedKey, won, playedMs, siteUrl }: Props) {
     const { name: monster } = monsterName(seedKey);
@@ -70,11 +76,17 @@ export function StoryShare({ seedKey, won, playedMs, siteUrl }: Props) {
                     Put the name on it
                 </label>
             )}
+            {withName && story.failed && (
+                <p role="status" className="m-0 text-xs text-gold">
+                    The name would not go on. This is the plain picture.
+                </p>
+            )}
             <div className="flex w-full gap-2">
                 {payload !== null && (
                     <button
                         type="button"
                         className="chip flex-1 items-center text-center text-base"
+                        disabled={story.preparing}
                         onClick={() => void shareStory(payload)}
                     >
                         Share
@@ -88,6 +100,16 @@ export function StoryShare({ seedKey, won, playedMs, siteUrl }: Props) {
                     {copied === 'copied' ? 'Copied' : copied === 'failed' ? 'Not copied' : 'Copy link'}
                 </button>
             </div>
+            {copied === 'failed' && (
+                <input
+                    ref={selectLink}
+                    readOnly
+                    value={link}
+                    aria-label="Link to this monster"
+                    className="min-h-11 w-full border-2 border-ink bg-paper px-2 text-base"
+                    onFocus={(event) => event.currentTarget.select()}
+                />
+            )}
             {isInAppBrowser(navigator.userAgent) && (
                 <div className="flex w-full flex-col gap-1 border-2 border-gold p-2 text-xs" data-testid="in-app-hint">
                     <p className="m-0 font-bold text-gold">Open in your browser</p>
