@@ -8,6 +8,7 @@ import { shedSprite } from '../sprite/shed.ts';
 import { CookieBanner } from './CookieBanner.tsx';
 import { CountdownRing } from './CountdownRing.tsx';
 import { EnemyTag } from './EnemyTag.tsx';
+import { LiveStrip } from './LiveStrip.tsx';
 import { LoseCard } from './LoseCard.tsx';
 import { type Cue, MonsterStage, type StageHandle } from './MonsterStage.tsx';
 import { MoveChips } from './MoveChips.tsx';
@@ -89,6 +90,9 @@ function Arena() {
                     ghost={phase === 'countdown'}
                     dark={phase === 'reveal' && !revealed}
                 >
+                    {(phase === 'ex-fight' || phase === 'self-round' || phase === 'cookie-boss') && (
+                        <LiveStrip seedKey={seedKey!} />
+                    )}
                     <Chaos
                         setup={setup}
                         level={hushed ? 0 : session.chaosLevel}

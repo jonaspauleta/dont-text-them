@@ -104,6 +104,10 @@ export interface Copy {
         readonly awake: readonly string[];
         readonly quiet: readonly string[];
         readonly uup: readonly string[];
+        /** The boss fight's label on a quiet night, replaying the night before. */
+        readonly echoes: readonly string[];
+        /** Outside the visitor's 2am: where the boss is, and how long until it is the visitor's turn. */
+        readonly elsewhere: readonly string[];
     };
     readonly system: {
         readonly loading: readonly string[];

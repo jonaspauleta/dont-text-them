@@ -1,0 +1,160 @@
+import { expect, it } from 'vite-plus/test';
+
+import type { Boss, Echoes } from './api.ts';
+import { BATCH_MS } from './batch.ts';
+import { ECHO_MS, enterBossFight, POLL_MS } from './boss-fight.ts';
+import type { SocketHandlers } from './socket.ts';
+import { boss, fakeApi, ok, settle, state, testWallClock } from './test-helpers.ts';
+
+/** 02:14:30 in the +1:00 band. */
+const START = '2026-12-11T01:14:30Z';
+
+/** A fight whose socket the test controls: it broadcasts with `socket.send` and fails with `socket.drop`. */
+function fight({ busy = true, echoes = null as Echoes | null } = {}) {
+    const clock = testWallClock(START);
+    const server = fakeApi();
+    const socket = { handlers: null as SocketHandlers | null, closed: false };
+    server.answer('state', ok(state({ boss: { ...boss(400), awake: busy ? 9 : 2, echoes } })));
+    const fight = enterBossFight(60, server.api, clock, (_, handlers) => {
+        socket.handlers = handlers;
+
+        return () => void (socket.closed = true);
+    });
+
+    return {
+        clock,
+        server,
+        fight,
+        socket: {
+            ...socket,
+            send: (b: Boss) => socket.handlers!.onBoss(b),
+            drop: () => socket.handlers!.onDown(),
+            closed: () => socket.closed,
+        },
+    };
+}
+
+it('starts from the state and follows the socket', async () => {
+    const { fight: bossFight, socket } = fight();
+    await settle();
+    expect(bossFight.view()).toMatchObject({ boss: { health: 400 }, awake: 9, quiet: false, link: 'socket' });
+
+    socket.send(boss(350, 50));
+
+    expect(bossFight.view().boss).toEqual(boss(350, 50));
+});
+
+it('asks for the state only after ten seconds without a word', async () => {
+    const { clock, server, socket } = fight();
+    await settle();
+
+    clock.advance(POLL_MS - 1000);
+    socket.send(boss(390, 10));
+    clock.advance(1000);
+    expect(server.callsTo('state')).toHaveLength(1);
+
+    clock.advance(POLL_MS);
+    await settle();
+    expect(server.callsTo('state')).toHaveLength(2);
+});
+
+it('polls without the socket, and says it is offline when polling fails too', async () => {
+    const { clock, server, fight: bossFight, socket } = fight();
+    await settle();
+    socket.drop();
+    expect(bossFight.view().link).toBe('polling');
+
+    clock.advance(POLL_MS);
+    await settle();
+    expect(bossFight.view().link).toBe('offline');
+
+    server.answer('state', ok(state({ boss: { ...boss(300, 100), awake: 9, echoes: null } })));
+    clock.advance(POLL_MS);
+    await settle();
+    expect(bossFight.view()).toMatchObject({ link: 'polling', boss: { health: 300 } });
+});
+
+it('sends the taps in batches and shows the boss the server sends back', async () => {
+    const { clock, server, fight: bossFight } = fight();
+    await settle();
+    server.answer('hits', ok(boss(397, 3)));
+
+    bossFight.tap();
+    bossFight.tap();
+    bossFight.tap();
+    clock.advance(BATCH_MS);
+    await settle();
+
+    expect(server.callsTo('hits').map((call) => call.args)).toEqual([[60, 3]]);
+    expect(bossFight.view().boss).toEqual(boss(397, 3));
+});
+
+it('shows the server’s line for taps that came too fast, until one goes through', async () => {
+    const { clock, server, fight: bossFight } = fight();
+    await settle();
+    server.answer('hits', { ok: false, status: 429, message: 'Slow down.' }, ok(boss(399, 1)));
+
+    bossFight.tap();
+    clock.advance(BATCH_MS);
+    await settle();
+    expect(bossFight.view().refused).toBe('Slow down.');
+
+    bossFight.tap();
+    clock.advance(BATCH_MS);
+    await settle();
+    expect(bossFight.view().refused).toBeNull();
+});
+
+it('is over when the server has no boss for the band any more', async () => {
+    const { clock, server, fight: bossFight } = fight();
+    await settle();
+    server.answer('hits', { ok: false, status: 404 });
+
+    bossFight.tap();
+    clock.advance(BATCH_MS);
+    await settle();
+
+    expect(bossFight.view().over).toBe(true);
+});
+
+it('replays the night before’s hits as they come due on a quiet night', async () => {
+    // 02:14:30 now: five hits from 02:14:30 to 02:14:40 the night before, and two at 02:31.
+    const echoes = {
+        total: 7,
+        hits: [
+            [870, 5],
+            [1860, 2],
+        ] as const,
+    };
+    const { clock, fight: bossFight } = fight({ busy: false, echoes });
+    await settle();
+    expect(bossFight.view()).toMatchObject({ quiet: true, echoes, echoed: 0 });
+
+    clock.advance(4 * ECHO_MS);
+    expect(bossFight.view().echoed).toBe(1);
+    clock.advance(9 * 1000);
+    expect(bossFight.view().echoed).toBe(5);
+});
+
+it('replays nothing on a busy night', async () => {
+    const { clock, fight: bossFight } = fight({ echoes: { total: 5, hits: [[870, 5]] } });
+    await settle();
+
+    clock.advance(10_000);
+
+    expect(bossFight.view()).toMatchObject({ quiet: false, echoes: null, echoed: 0 });
+});
+
+it('leaves with its last taps sent, its socket closed and nothing more asked', async () => {
+    const { clock, server, fight: bossFight, socket } = fight();
+    await settle();
+
+    bossFight.tap();
+    bossFight.leave();
+    clock.advance(10 * POLL_MS);
+    await settle();
+
+    expect(server.callsTo('hits').map((call) => call.args)).toEqual([[60, 1]]);
+    expect(server.callsTo('state')).toHaveLength(1);
+    expect(socket.closed()).toBe(true);
+});

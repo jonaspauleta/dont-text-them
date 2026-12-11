@@ -1,0 +1,44 @@
+/* The live layer's own look. It is in the fight's chunk, so none of it is in the first load. */
+
+/* Beside the stage's switches, and clear of the ticker under them. */
+.live-strip {
+    position: absolute;
+    right: 0.5rem;
+    bottom: 2rem;
+    left: 8.25rem;
+    display: flex;
+    min-height: 2.75rem;
+    align-items: center;
+    margin: 0;
+    font-size: 0.625rem;
+    line-height: 1.25;
+    color: var(--color-sand);
+    pointer-events: none;
+}
+
+.live-strip > span {
+    display: -webkit-box;
+    overflow: hidden;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+    padding-inline: 0.25rem;
+    background: rgb(23 18 31 / 0.8);
+}
+
+.boss-offer {
+    border: 4px solid var(--color-gold);
+}
+
+/* Room under the boss for the stage's switches. */
+.boss-stage {
+    padding-bottom: 5rem;
+}
+
+/* One of the night before's hits: faint, and gone where it lands. */
+.echo-mark {
+    position: absolute;
+    width: 1rem;
+    height: 1rem;
+    border: 2px solid rgb(244 241 234 / 0.4);
+    background: rgb(244 241 234 / 0.15);
+}

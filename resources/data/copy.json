@@ -271,7 +271,9 @@
             "U UP? has one weakness: sleep. Nobody uses it. Everyone is here instead.",
             "Hit U UP? together. Nobody has to text anybody. That is the whole plan.",
             "U UP? is here. Everyone awake gets a turn. Nobody has a good reason."
-        ]
+        ],
+        "echoes": ["{awake} awake, {echoes} echoes from last night."],
+        "elsewhere": ["U UP? is up in {band} right now. Yours starts in {wait}."]
     },
     "system": {
         "loading": [

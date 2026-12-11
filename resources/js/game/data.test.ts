@@ -45,6 +45,8 @@ const MINIMUM_LINES: Record<string, number> = {
     'live.awake': 6,
     'live.quiet': 6,
     'live.uup': 8,
+    'live.echoes': 1,
+    'live.elsewhere': 1,
     'system.loading': 6,
     'system.notFound': 3,
     'system.rateLimit': 3,
@@ -62,6 +64,8 @@ const ALLOWED_PLACEHOLDERS: Record<string, readonly string[]> = {
     'share.win': ['monster', 'time'],
     'share.lose': ['monster'],
     'live.awake': ['count'],
+    'live.echoes': ['awake', 'echoes'],
+    'live.elsewhere': ['band', 'wait'],
     'slop.footer': SLOP_PLACEHOLDERS,
     'slop.lines': SLOP_PLACEHOLDERS,
 };
@@ -347,6 +351,8 @@ describe('copy', () => {
         expect(timed.length).toBeGreaterThanOrEqual(8);
         expect(copy.share.win.length - timed.length).toBeGreaterThanOrEqual(3);
         for (const line of copy.live.awake) expect(line).toContain('{count}');
+        for (const line of copy.live.echoes) expect(placeholdersIn(line).sort()).toEqual(['awake', 'echoes']);
+        for (const line of copy.live.elsewhere) expect(placeholdersIn(line).sort()).toEqual(['band', 'wait']);
     });
 
     it('says plainly in every losing reveal that nothing was sent', () => {
