@@ -23,22 +23,26 @@ const STANCE: Partial<Record<Phase, 'small' | 'corner'>> = { reveal: 'small', tw
 /** The phases where the visitor's own monster is on the stage, not the ex. */
 const OWN_MONSTER: readonly Phase[] = ['twist', 'self-round', 'countdown'];
 
-/** Everything after the picker. It is its own chunk: the picker loads without it and fetches it once the page is up. */
-export default function FightScreen() {
-    const { store } = useGameContext();
+interface Props {
+    snap: boolean;
+    onReplay: () => void;
+}
+
+/** The screen for the game's current phase. */
+export function FightScreen({ snap, onReplay }: Props) {
     const { session } = useView();
 
     if (session.phase === 'quote') return <QuoteScreen seedKey={session.seedKey!} />;
     if (session.phase === 'result-win' || session.phase === 'result-lose') {
-        return <ResultScreen seedKey={session.seedKey!} won={session.phase === 'result-win'} onReplay={store.replay} />;
+        return <ResultScreen seedKey={session.seedKey!} won={session.phase === 'result-win'} onReplay={onReplay} />;
     }
 
-    return <Arena />;
+    return <Arena snap={snap} />;
 }
 
-function Arena() {
+function Arena({ snap }: { snap: boolean }) {
     const { store, clock } = useGameContext();
-    const { session, log, resets, version, lastAction } = useView();
+    const { session, log, resets, revealed, version, lastAction } = useView();
     const { phase, seedKey, events } = session;
     const own = OWN_MONSTER.includes(phase);
     const sprite = useMemo(
@@ -46,11 +50,12 @@ function Arena() {
         [own, seedKey, session.flagsRemaining],
     );
     const cue = useMemo<Cue | null>(() => {
+        if (snap && lastAction === 'pick') return { kind: 'snap', id: version };
         if (lastAction === 'enemy-turn') return { kind: 'lunge', id: version };
         const hurt = events.some((event) => event.kind === 'damage' && event.amount > 0);
 
         return lastAction === 'move' && hurt ? { kind: 'hit', id: version } : null;
-    }, [version, lastAction, events]);
+    }, [snap, version, lastAction, events]);
 
     const move = (moveId: string) => store.dispatch({ type: 'move', moveId });
     const waiting = session.waitingFor === 'enemy' || phase === 'cookie-boss';
@@ -66,7 +71,7 @@ function Arena() {
                     size={STANCE[phase] ?? 'full'}
                     ghost={phase === 'countdown'}
                 >
-                    {phase === 'reveal' && <RevealCard seedKey={seedKey!} />}
+                    {phase === 'reveal' && revealed && <RevealCard seedKey={seedKey!} />}
                     {(phase === 'ex-fight' || phase === 'self-round') && <EnemyTag session={session} />}
                     {phase === 'cookie-boss' && (
                         <CookieBanner
@@ -86,7 +91,7 @@ function Arena() {
             }
             panel={
                 <Panel session={session} log={log}>
-                    {phase === 'reveal' && (
+                    {phase === 'reveal' && revealed && (
                         <Action label="Start" onClick={() => store.dispatch({ type: 'continue' })} />
                     )}
                     {(phase === 'ex-fight' || phase === 'self-round' || phase === 'cookie-boss') && (

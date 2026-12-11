@@ -1,5 +1,5 @@
 import { copy } from '../game/data.ts';
-import { FLAGS_TO_PICK } from '../game/session.ts';
+import { FLAGS_TO_PICK } from '../game/picking.ts';
 import { lineFor } from './lines.ts';
 import type { Clock } from './clock.ts';
 import { type Cue, MonsterStage } from './MonsterStage.tsx';

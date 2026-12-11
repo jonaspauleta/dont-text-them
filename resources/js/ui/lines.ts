@@ -1,5 +1,5 @@
 import { copy, type Quote } from '../game/data.ts';
-import { FLAGS_TO_PICK } from '../game/session.ts';
+import { FLAGS_TO_PICK } from '../game/picking.ts';
 import { sprite } from '../sprite/data.ts';
 import { Prng, seedFrom } from '../sprite/prng.ts';
 

@@ -7,14 +7,14 @@ import { COOKIE_TAPS, COUNTDOWN_MS } from '../game/session.ts';
 import { parseSeedKey } from '../sprite/seed.ts';
 import { manualClock } from './manual-clock.ts';
 import { createGameStore, type GameStore } from './store.ts';
-import { ENEMY_PAUSE_MS, IDLE_PICK_MS, REVEAL_CARD_MS, REVEAL_HOLD_MS } from './timing.ts';
+import { ENEMY_PAUSE_MS, REVEAL_CARD_MS, REVEAL_HOLD_MS, TICK_MS } from './timing.ts';
 
 const SEED_KEY = 'healing-podcast.love-bombing.situationship';
 const FLAG_IDS = parseSeedKey(SEED_KEY).map((flag) => flag.id);
 
-function open(picks?: readonly string[]) {
+function open(picks: readonly string[] = FLAG_IDS) {
     const clock = manualClock();
-    const store = createGameStore({ clock, random: () => 0.5, picks });
+    const store = createGameStore({ clock, picks });
     store.start();
 
     return { clock, store };
@@ -57,37 +57,43 @@ function playTo(store: GameStore, clock: ReturnType<typeof manualClock>, phase: 
     }
 }
 
-describe('picking', () => {
-    it('picks the rest of the flags after 6 seconds without input', () => {
+describe('the clock behind each screen', () => {
+    it('opens on the reveal of the monster the flags make', () => {
+        const { store } = open();
+        expect(store.view().session).toMatchObject({ phase: 'reveal', seedKey: SEED_KEY });
+        expect(store.view()).toMatchObject({ revealed: false, lastAction: 'pick' });
+    });
+
+    it('holds the name card for 700 ms from the moment the screen starts', () => {
         const { clock, store } = open();
-        store.dispatch({ type: 'pick', flagId: FLAG_IDS[0]! });
-        clock.advance(IDLE_PICK_MS - 1);
-        expect(store.view().session.phase).toBe('picking');
+        clock.advance(REVEAL_HOLD_MS - 1);
+        expect(store.view().revealed).toBe(false);
 
         clock.advance(1);
-        expect(store.view().session).toMatchObject({ phase: 'reveal' });
-        expect(store.view().session.picked).toHaveLength(3);
-        expect(store.view().session.picked[0]).toBe(FLAG_IDS[0]);
+        expect(store.view().revealed).toBe(true);
     });
 
-    it('waits another 6 seconds after every pick and every nudge', () => {
+    it('does not count the hold before the screen starts', () => {
+        const clock = manualClock();
+        const store = createGameStore({ clock, picks: FLAG_IDS });
+        clock.advance(10_000);
+        store.start();
+        clock.advance(REVEAL_HOLD_MS - 1);
+
+        expect(store.view().revealed).toBe(false);
+        expect(store.view().session.phase).toBe('reveal');
+    });
+
+    it('does not repeat the pick when the card shows, so the screen does not snap twice', () => {
         const { clock, store } = open();
-        store.dispatch({ type: 'pick', flagId: FLAG_IDS[0]! });
-        clock.advance(IDLE_PICK_MS - 1000);
-        store.nudge();
-        clock.advance(IDLE_PICK_MS - 1000);
-        expect(store.view().session.phase).toBe('picking');
+        const { version } = store.view();
+        clock.advance(REVEAL_HOLD_MS);
+
+        expect(store.view().version).toBe(version);
     });
 
-    it('opens on the reveal of the monster the address names', () => {
-        const { store } = open(FLAG_IDS);
-        expect(store.view().session).toMatchObject({ phase: 'reveal', seedKey: SEED_KEY });
-    });
-});
-
-describe('the clock behind each screen', () => {
     it('starts the fight on its own after the name card has had its time', () => {
-        const { clock, store } = open(FLAG_IDS);
+        const { clock, store } = open();
         clock.advance(REVEAL_HOLD_MS + REVEAL_CARD_MS - 1);
         expect(store.view().session.phase).toBe('reveal');
 
@@ -96,7 +102,7 @@ describe('the clock behind each screen', () => {
     });
 
     it('answers the visitor 600 ms after their move, and not before', () => {
-        const { clock, store } = open(FLAG_IDS);
+        const { clock, store } = open();
         store.dispatch({ type: 'continue' });
         store.dispatch({ type: 'move', moveId: store.view().session.moves[0]!.id });
         expect(store.view().session.waitingFor).toBe('enemy');
@@ -108,7 +114,7 @@ describe('the clock behind each screen', () => {
     });
 
     it('stops every timer when the screen goes', () => {
-        const { clock, store } = open(FLAG_IDS);
+        const { clock, store } = open();
         store.stop();
         clock.advance(60_000);
         expect(store.view().session.phase).toBe('reveal');
@@ -117,7 +123,7 @@ describe('the clock behind each screen', () => {
 
 describe('a whole session', () => {
     it('wins through the cookie boss, the twist and three self rounds, and keeps every relief line in the log', () => {
-        const { clock, store } = open(FLAG_IDS);
+        const { clock, store } = open();
         playTo(store, clock, 'result-win', 'best');
 
         const { session, log } = store.view();
@@ -130,7 +136,7 @@ describe('a whole session', () => {
     });
 
     it('loses to the urge, sees the draft go and the reveal after it', () => {
-        const { clock, store } = open(FLAG_IDS);
+        const { clock, store } = open();
         playTo(store, clock, 'lose-draft', 'worst');
         expect(store.view().session.fight!.urge).toBe(100);
 
@@ -139,21 +145,11 @@ describe('a whole session', () => {
         clock.advance(4500);
         expect(store.view().session.phase).toBe('result-lose');
     });
-
-    it('returns to an empty picker on replay', () => {
-        const { clock, store } = open(FLAG_IDS);
-        playTo(store, clock, 'result-win', 'best');
-        store.replay();
-
-        expect(store.view()).toMatchObject({ session: { phase: 'picking', picked: [] }, log: [], resets: 0 });
-        clock.advance(IDLE_PICK_MS);
-        expect(store.view().session.phase).toBe('reveal');
-    });
 });
 
 describe('the countdown', () => {
     const countdown = () => {
-        const { clock, store } = open(FLAG_IDS);
+        const { clock, store } = open();
         playTo(store, clock, 'countdown', 'best');
 
         return { clock, store };
@@ -178,6 +174,17 @@ describe('the countdown', () => {
         clock.advance(COUNTDOWN_MS - 100);
         expect(store.view().session.phase).toBe('countdown');
         clock.advance(100);
+        expect(store.view().session.phase).toBe('quote');
+    });
+
+    it('counts the five seconds from a touch between two ticks, not from the tick before it', () => {
+        const { clock, store } = countdown();
+        clock.advance(3 * TICK_MS + TICK_MS / 2);
+        store.dispatch({ type: 'input' });
+
+        clock.advance(COUNTDOWN_MS - 1);
+        expect(store.view().session.phase).toBe('countdown');
+        clock.advance(1);
         expect(store.view().session.phase).toBe('quote');
     });
 

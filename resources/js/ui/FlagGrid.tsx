@@ -1,18 +1,16 @@
 import type { CSSProperties } from 'react';
 
 import { flags } from '../game/data.ts';
-import { FLAGS_TO_PICK } from '../game/session.ts';
+import { FLAGS_TO_PICK } from '../game/picking.ts';
 import { sprite } from '../sprite/data.ts';
 
 interface Props {
     picked: readonly string[];
     onPick: (flagId: string) => void;
-    /** The visitor is still looking: scrolled or touched the grid. */
-    onActivity: () => void;
 }
 
 /** The 24 red flags as chips in a scrolling grid. A picked chip stays where it is and shows its order. */
-export function FlagGrid({ picked, onPick, onActivity }: Props) {
+export function FlagGrid({ picked, onPick }: Props) {
     return (
         <>
             <div className="flex items-center justify-between px-3 pt-2 pb-1 text-[0.6875rem] font-bold tracking-widest uppercase">
@@ -26,11 +24,7 @@ export function FlagGrid({ picked, onPick, onActivity }: Props) {
                     ))}
                 </div>
             </div>
-            <ul
-                className="m-0 grid min-h-0 flex-1 list-none grid-cols-[repeat(auto-fill,minmax(10rem,1fr))] content-start gap-x-2 gap-y-2.5 overflow-y-auto overscroll-contain p-3 pt-1 pb-4 [touch-action:pan-y]"
-                onScroll={onActivity}
-                onPointerDown={onActivity}
-            >
+            <ul className="m-0 grid min-h-0 flex-1 list-none grid-cols-[repeat(auto-fill,minmax(10rem,1fr))] content-start gap-x-2 gap-y-2.5 overflow-y-auto overscroll-contain p-3 pt-1 pb-4 [touch-action:pan-y]">
                 {flags.map((flag) => {
                     const order = picked.indexOf(flag.id) + 1;
 
@@ -45,7 +39,7 @@ export function FlagGrid({ picked, onPick, onActivity }: Props) {
                             >
                                 <span>{flag.label}</span>
                                 {order > 0 && (
-                                    <span className="absolute -top-2 -right-1 grid size-5 place-items-center border-2 border-ink bg-flag text-[0.6875rem] text-paper">
+                                    <span className="absolute -top-2 -right-1 grid size-5 place-items-center border-2 border-ink bg-flag-deep text-[0.6875rem] text-paper">
                                         {order}
                                     </span>
                                 )}

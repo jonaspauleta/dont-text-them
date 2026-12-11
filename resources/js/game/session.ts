@@ -1,7 +1,7 @@
 import { sprite } from '../sprite/data.ts';
 import { dominantTypes } from '../sprite/generate.ts';
 import { monsterName } from '../sprite/name.ts';
-import { Prng, seedFrom } from '../sprite/prng.ts';
+import { seedFrom } from '../sprite/prng.ts';
 import { buildSeedKey, parseSeedKey } from '../sprite/seed.ts';
 import {
     type BattleEvent,
@@ -16,10 +16,10 @@ import {
 } from './battle.ts';
 import { copy, enemyMoves, type Flag, flags, type PlayerMove, playerMoves } from './data.ts';
 import { drawMoveset } from './moveset.ts';
+import { addFlag, completePicks, FLAGS_TO_PICK } from './picking.ts';
 
 /** The randomness stream the fights draw from (see `seedFrom`). */
 export const BATTLE_STREAM = 'battle';
-export const FLAGS_TO_PICK = 3;
 export const EX_MAX_HP = 1500;
 /** Each self round's opponent has less health than the last. */
 export const SELF_ROUND_HP = [440, 436, 424] as const;
@@ -135,20 +135,13 @@ function transition(state: SessionState, action: Action): SessionState {
 }
 
 function pick(state: SessionState, flagId: string): SessionState {
-    if (!flagsById.has(flagId) || state.picked.includes(flagId)) return state;
+    const picked = addFlag(state.picked, flagId);
 
-    return withPicked(state, [...state.picked, flagId]);
+    return picked === state.picked ? state : withPicked(state, picked);
 }
 
 function autoPick(state: SessionState, seed: number): SessionState {
-    const random = new Prng(seed);
-    const picked = [...state.picked];
-    while (picked.length < FLAGS_TO_PICK) {
-        const left = flags.filter((flag) => !picked.includes(flag.id));
-        picked.push(left[random.below(left.length)]!.id);
-    }
-
-    return withPicked(state, picked);
+    return withPicked(state, completePicks(state.picked, seed));
 }
 
 function withPicked(state: SessionState, picked: readonly string[]): SessionState {

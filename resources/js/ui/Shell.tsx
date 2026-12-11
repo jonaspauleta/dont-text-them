@@ -19,7 +19,7 @@ export function Shell({ stage, panel }: Props) {
             </section>
             <section
                 aria-label="Controls"
-                className="relative flex min-h-0 flex-col overflow-hidden border-t-4 border-flag bg-paper text-ink"
+                className="relative flex min-h-0 flex-col overflow-hidden border-t-4 border-flag bg-paper text-ink [--focus:var(--color-ink)]"
             >
                 {panel}
             </section>

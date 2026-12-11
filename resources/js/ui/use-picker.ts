@@ -1,0 +1,79 @@
+import { useCallback, useEffect, useState } from 'react';
+
+import { addFlag, completePicks, FLAGS_TO_PICK } from '../game/picking.ts';
+import { buildSeedKey } from '../sprite/seed.ts';
+import { type Entry, showAddress } from './address.ts';
+import { idleTimer } from './idle.ts';
+import type { Setup } from './setup.ts';
+import { IDLE_PICK_MS } from './timing.ts';
+
+/** What counts as the visitor still being there while they pick. Scrolling does not bubble, so it is caught on the way down. */
+const SIGNS = ['pointerdown', 'keydown', 'focusin'] as const;
+
+export interface Picker {
+    readonly picked: readonly string[];
+    /** The part of the address that was not a monster, until the visitor picks or plays again. */
+    readonly unknown: string | null;
+    /** The flags came by a tap or by the idle pick, and not by an address that named the monster. */
+    readonly byHand: boolean;
+    readonly pick: (flagId: string) => void;
+    /** Back to an empty picker, and the address back to the home page. */
+    readonly reset: () => void;
+}
+
+/**
+ * The flags picked so far. Six seconds without a tap, a key, a focus move or a scroll pick the rest of them. The
+ * address follows the monster once the last flag is in.
+ */
+export function usePicker({ clock, random, bridge }: Setup, entry: Entry): Picker {
+    const [picked, setPicked] = useState<readonly string[]>(entry.picks);
+    const [unknown, setUnknown] = useState(entry.unknown);
+    const [byHand, setByHand] = useState(false);
+
+    const choose = useCallback((next: readonly string[]) => {
+        setPicked(next);
+        setUnknown(null);
+        setByHand(true);
+        if (next.length === FLAGS_TO_PICK) showAddress(buildSeedKey(next));
+    }, []);
+
+    const pick = useCallback(
+        (flagId: string) => {
+            const next = addFlag(picked, flagId);
+            if (next !== picked) choose(next);
+        },
+        [picked, choose],
+    );
+
+    useEffect(() => {
+        if (picked.length === FLAGS_TO_PICK) return;
+        const idle = idleTimer(clock, IDLE_PICK_MS, () =>
+            choose(completePicks(picked, Math.floor(random() * 2 ** 32))),
+        );
+        const restart = () => idle.restart();
+        idle.restart();
+        SIGNS.forEach((sign) => window.addEventListener(sign, restart));
+        window.addEventListener('scroll', restart, true);
+
+        return () => {
+            idle.stop();
+            SIGNS.forEach((sign) => window.removeEventListener(sign, restart));
+            window.removeEventListener('scroll', restart, true);
+        };
+    }, [picked, clock, random, choose]);
+
+    useEffect(() => {
+        bridge?.picking(picked, (action) => {
+            if (action.type === 'pick') pick(action.flagId);
+            if (action.type === 'idle-timeout') choose(completePicks(picked, action.seed));
+        });
+    }, [bridge, picked, pick, choose]);
+
+    const reset = useCallback(() => {
+        setPicked([]);
+        setUnknown(null);
+        showAddress(null);
+    }, []);
+
+    return { picked, unknown, byHand, pick, reset };
+}

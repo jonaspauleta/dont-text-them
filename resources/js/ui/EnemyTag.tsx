@@ -1,4 +1,5 @@
-import { FLAGS_TO_PICK, type SessionState } from '../game/session.ts';
+import { FLAGS_TO_PICK } from '../game/picking.ts';
+import type { SessionState } from '../game/session.ts';
 import { monsterName } from '../sprite/name.ts';
 
 /** A plate in the stage's corner naming the opponent: the ex with its level, or the visitor's own round. */

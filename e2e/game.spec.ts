@@ -119,6 +119,19 @@ test('a scripted session loses, and says nothing was sent', async ({ page }) => 
     await expect(page.getByRole('status').filter({ hasText: 'Nothing was sent' })).toBeVisible();
 });
 
+test('the countdown gives the full 5 seconds after a touch between two ticks', async ({ page }) => {
+    await openGame(page);
+    await pickFlags(page);
+    await playUntil(page, 'countdown', 'best');
+
+    await advance(page, 3050);
+    await page.touchscreen.tap(200, 300);
+    await advance(page, 4999);
+    expect((await sessionState(page)).phase).toBe('countdown');
+    await advance(page, 1);
+    expect((await sessionState(page)).phase).toBe('quote');
+});
+
 test('the countdown starts over on a touch and finishes after 5 seconds', async ({ page }) => {
     await openGame(page);
     await pickFlags(page);
@@ -152,10 +165,13 @@ test('a full session leaves no cookie and no stored data, and replay returns to 
     expect((await sessionState(page)).phase).toBe('picking');
 });
 
-test('the whole session plays with every request blocked after the page has loaded', async ({ page, context }) => {
-    const fightChunk = page.waitForResponse((response) => response.url().includes('FightScreen'));
-    await openGame(page);
-    await fightChunk;
+test('the whole session plays with every request blocked the moment the page has loaded', async ({ page, context }) => {
+    const fetched: string[] = [];
+    page.on('response', (response) => fetched.push(response.url()));
+    await page.goto('/?test=1', { waitUntil: 'networkidle' });
+    await page.waitForFunction(() => window.__game !== undefined);
+    // The page has fetched the fight's code by the time it is idle: that is part of it having loaded.
+    expect(fetched.some((url) => url.includes('FightGame'))).toBe(true);
     await context.route('**/*', (route) => route.abort());
     const failures: string[] = [];
     page.on('pageerror', (error) => failures.push(error.message));
@@ -164,7 +180,87 @@ test('the whole session plays with every request blocked after the page has load
     await playUntil(page, 'result-win', 'best');
 
     await expect(page.getByRole('button', { name: 'New red flags, same you' })).toBeVisible();
+    // The share card cannot come, and the ending carries on without it.
+    await expect(page.getByRole('img', { name: /share card/i })).toHaveCount(0);
     expect(failures).toEqual([]);
+});
+
+test('a fight that fails to download says so, and plays on after another try', async ({ page }) => {
+    await page.route('**/FightGame*', (route) => route.abort());
+    await page.goto('/');
+    await pickFlags(page);
+
+    const line = await page.getByRole('alert').textContent();
+    expect(copy.system.offline).toContain(line);
+    await page.unroute('**/FightGame*');
+    await page.getByRole('button', { name: 'Try again' }).click();
+
+    await expect(page.getByTestId('monster-name')).toContainText(/^THE /);
+    await expect(page.getByRole('alert')).toHaveCount(0);
+});
+
+test('the reveal holds 700 ms before the name card and the Start button', async ({ page }) => {
+    await openGame(page, `/m/${SEED_KEY}`);
+    await page.waitForFunction(() => window.__game!.state.phase === 'reveal');
+    const start = page.getByLabel('Controls').getByRole('button', { name: 'Start' });
+
+    await advance(page, 699);
+    await expect(page.getByTestId('monster-name')).toHaveCount(0);
+    await expect(start).toHaveCount(0);
+
+    await advance(page, 1);
+    await expect(page.getByTestId('monster-name')).toBeVisible();
+    await expect(start).toBeVisible();
+    await advance(page, 3800);
+    expect((await sessionState(page)).phase).toBe('ex-fight');
+});
+
+test('the picker keeps waiting while someone moves between the flags with the keyboard', async ({ page }) => {
+    await openGame(page);
+    await advance(page, 5000);
+    await page.keyboard.press('Tab');
+    await advance(page, 5000);
+    expect((await sessionState(page)).phase).toBe('picking');
+
+    await advance(page, 1000);
+    await page.waitForFunction(() => window.__game!.state.phase === 'reveal');
+});
+
+test('playing again after an unknown address does not bring its warning back', async ({ page }) => {
+    await openGame(page, '/m/not-a-monster');
+    await expect(page.getByRole('status').filter({ hasText: /^404/ })).toHaveCount(1);
+    await pickFlags(page);
+    await playUntil(page, 'result-win', 'best');
+    await page.getByRole('button', { name: 'New red flags, same you' }).click();
+
+    await expect(page.getByLabel('Controls').locator('button.chip')).toHaveCount(24);
+    await expect(page.getByRole('status').filter({ hasText: /^404/ })).toHaveCount(0);
+});
+
+test('the cookie banner can be beaten on a small phone at 200% zoom', async ({ page }) => {
+    // 320 by 568 CSS pixels at 200% leaves a viewport of 160 by 284.
+    await page.setViewportSize({ width: 160, height: 284 });
+    await openGame(page);
+    await pickFlags(page);
+    await playUntil(page, 'cookie-boss', 'best');
+
+    const banner = page.getByRole('region', { name: 'Cookie banner' });
+    const reject = banner.getByRole('button', { name: 'Reject all' });
+    await expect(banner).toHaveCSS('overflow-y', 'auto');
+    for (let taps = 1; taps <= 7; taps++) {
+        // A visitor scrolls the banner to the button and touches where it is. Nothing here scrolls it into view for them.
+        await banner.evaluate((element) => element.scrollTo(0, element.scrollHeight));
+        const box = (await reject.boundingBox())!;
+        const stage = (await page.getByLabel('Stage').boundingBox())!;
+        expect(box.x).toBeGreaterThanOrEqual(0);
+        expect(box.x + box.width).toBeLessThanOrEqual(160);
+        expect(box.y).toBeGreaterThanOrEqual(stage.y);
+        expect(box.y + box.height).toBeLessThanOrEqual(stage.y + stage.height);
+
+        await page.touchscreen.tap(box.x + box.width / 2, box.y + box.height / 2);
+        expect((await sessionState(page)).cookieBoss.taps).toBe(taps);
+    }
+    expect((await sessionState(page)).phase).toBe('ex-fight');
 });
 
 test('nothing covers the bottom 40% of the screen in a fight', async ({ page, viewport }) => {

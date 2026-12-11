@@ -1,10 +1,13 @@
 import { Prng } from '../sprite/prng.ts';
-import type { Action, SessionState } from '../game/session.ts';
-import type { Game } from './game.ts';
+import { type Action, initialSession, type SessionState } from '../game/session.ts';
 import { manualClock } from './manual-clock.ts';
-import { createGameStore } from './store.ts';
+import type { Setup } from './setup.ts';
+import type { GameStore } from './store.ts';
 
-/** What a browser test can reach at `window.__game` when the address has `?test=1`. */
+/**
+ * What a browser test can reach at `window.__game` when the address has `?test=1`. The state is the picker's until the
+ * fight's code has arrived and started the session, so a test that wants the reveal waits for the phase to change.
+ */
 export interface TestHooks {
     readonly state: SessionState;
     /** Every log line so far. */
@@ -20,21 +23,39 @@ declare global {
     }
 }
 
-/** A game whose time stands still until a test moves it, and whose random draws repeat from run to run. */
-export function openTestGame(picks: readonly string[]): Game {
+/**
+ * A game whose time stands still until a test moves it, and whose random draws repeat from run to run. The hooks follow
+ * the game from the picker, through the fight's store once it exists, and back to the picker on replay.
+ */
+export function openTestSetup(): Setup {
     const clock = manualClock();
     const random = new Prng(1);
-    const store = createGameStore({ clock, random: () => random.next() / 2 ** 32, picks });
+    let picked: readonly string[] = [];
+    let act: (action: Action) => void = () => {};
+    let store: GameStore | null = null;
+
     window.__game = {
         get state() {
-            return store.view().session;
+            return store?.view().session ?? { ...initialSession, picked };
         },
         get log() {
-            return store.view().log;
+            return store?.view().log ?? [];
         },
-        dispatch: store.dispatch,
+        dispatch: (action) => (store?.dispatch ?? act)(action),
         advance: clock.advance,
     };
 
-    return { store, clock };
+    return {
+        clock,
+        random: () => random.next() / 2 ** 32,
+        bridge: {
+            picking(flags, actOn) {
+                picked = flags;
+                act = actOn;
+            },
+            playing(playing) {
+                store = playing;
+            },
+        },
+    };
 }

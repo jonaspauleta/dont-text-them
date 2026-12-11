@@ -40,7 +40,11 @@ export async function playUntil(page: Page, phase: Phase, player: 'best' | 'wors
         if (state.phase === phase) return;
 
         switch (state.phase) {
+            case 'picking':
+                await page.waitForFunction(() => window.__game!.state.phase !== 'picking');
+                break;
             case 'reveal':
+                await advance(page, 700);
                 await controls.getByRole('button', { name: 'Start' }).click();
                 break;
             case 'ex-fight':

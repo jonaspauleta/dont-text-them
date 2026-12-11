@@ -2,14 +2,9 @@ import { copy } from '../game/data.ts';
 import { monsterName } from '../sprite/name.ts';
 import { lineFor } from './lines.ts';
 import { PixelText } from './PixelText.tsx';
-import { REVEAL_HOLD_MS } from './timing.ts';
-import { useSteps } from './use-steps.ts';
 
-/** The name card: nothing for the hold, then the monster's name, its level and one line about it. */
+/** The name card: the monster's name, its level and one line about it. The screen shows it once the hold is over. */
 export function RevealCard({ seedKey }: { seedKey: string }) {
-    const shown = useSteps(2, REVEAL_HOLD_MS) > 1;
-    if (!shown) return null;
-
     const { name, level } = monsterName(seedKey);
 
     return (

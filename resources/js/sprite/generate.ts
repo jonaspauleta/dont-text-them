@@ -25,6 +25,9 @@ export function generateSprite(seedKey: string): Sprite {
  * Draws the monster of `seedKey` with the parts of the flags `shown` accepts. Body, palette and face never depend on
  * which flags are shown, so shedding a flag removes its part and nothing else.
  *
+ * `placed` is for a monster still being put together: it names the slot each flag fills, where the finished monster fills
+ * them by key position. Nothing else about the drawing changes.
+ *
  * The algorithm, which the Rust renderer repeats exactly:
  * 1. The body comes from the dominant type: the first type, in key order, held by two or more of the three flags, or
  *    else the first flag's type. The palette comes from the first type in key order that is not the dominant one, or
@@ -35,7 +38,11 @@ export function generateSprite(seedKey: string): Sprite {
  *    the back slot's frame and icon, the body, the eyes and mouth at the body's anchors, the held slot's icon at the
  *    body's hand, then the top slot's frame and icon. The flag at key position i fills `slots[i]`.
  */
-export function drawMonster(seedKey: string, shown: (flag: Flag) => boolean): Sprite {
+export function drawMonster(
+    seedKey: string,
+    shown: (flag: Flag) => boolean,
+    placed?: ReadonlyMap<string, Slot>,
+): Sprite {
     const flags = parseSeedKey(seedKey);
     const [dominant, minor] = dominantTypes(flags.map((flag) => flag.type));
     const body = sprite.bodies[dominant];
@@ -55,9 +62,12 @@ export function drawMonster(seedKey: string, shown: (flag: Flag) => boolean): Sp
         });
     };
     const iconIn = (slot: Slot) => {
-        const flag = flags[sprite.slots.indexOf(slot)]!;
+        const flag =
+            placed === undefined
+                ? flags[sprite.slots.indexOf(slot)]!
+                : flags.find((flag) => placed.get(flag.id) === slot);
 
-        return shown(flag) ? sprite.icons[flag.id] : undefined;
+        return flag !== undefined && shown(flag) ? sprite.icons[flag.id] : undefined;
     };
     const framed = (slot: 'top' | 'back') => {
         const icon = iconIn(slot);

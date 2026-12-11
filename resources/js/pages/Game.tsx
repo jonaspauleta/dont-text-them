@@ -1,89 +1,46 @@
 import { usePage } from '@inertiajs/react';
-import { lazy, Suspense, useEffect, useLayoutEffect, useMemo, useRef } from 'react';
+import { type ReactNode, useLayoutEffect, useMemo } from 'react';
 
+import { FLAGS_TO_PICK } from '../game/picking.ts';
+import { buildSeedKey } from '../sprite/seed.ts';
+import { FightFailed } from '../ui/FightFailed.tsx';
 import { FlagGrid } from '../ui/FlagGrid.tsx';
 import { type Cue } from '../ui/MonsterStage.tsx';
 import { PickerStage } from '../ui/PickerStage.tsx';
 import { Shell } from '../ui/Shell.tsx';
-import { parseEntry, showAddress } from '../ui/address.ts';
-import { GameProvider, useGame, useGameContext, useView } from '../ui/use-game.ts';
-
-const loadFightScreen = () => import('../ui/FightScreen.tsx');
-const FightScreen = lazy(loadFightScreen);
+import { type Entry, parseEntry } from '../ui/address.ts';
+import { type Setup, useSetup } from '../ui/setup.ts';
+import { useFight } from '../ui/use-fight.ts';
+import { usePicker } from '../ui/use-picker.ts';
 
 export default function Game() {
     const { url } = usePage();
     const entry = useMemo(() => parseEntry(url), [url]);
-    const game = useGame(entry);
+    const setup = useSetup(entry);
 
     useLayoutEffect(() => {
         document.getElementById('premise')?.remove();
     }, []);
 
-    return game === null ? null : (
-        <GameProvider value={game}>
-            <Screen unknown={entry.unknown} />
-        </GameProvider>
-    );
+    return setup === null ? null : <Session setup={setup} entry={entry} />;
 }
 
-function Screen({ unknown }: { unknown: string | null }) {
-    const { store, clock } = useGameContext();
-    const { session, version, lastAction } = useView();
-    const picking = session.phase === 'picking';
+/** The picker, and the fight once the flags are in. The picker is all the page needs until then. */
+function Session({ setup, entry }: { setup: Setup; entry: Entry }) {
+    const { picked, unknown, byHand, pick, reset } = usePicker(setup, entry);
+    const done = picked.length === FLAGS_TO_PICK;
+    const { Fight, failed, retry } = useFight(done);
     const cue = useMemo<Cue | null>(
-        () => (lastAction === 'pick' ? { kind: 'snap', id: version } : null),
-        [lastAction, version],
+        () => (picked.length === 0 ? null : { kind: 'snap', id: picked.length }),
+        [picked.length],
     );
 
-    // The address already says where the visitor came from. It moves only when the monster changes.
-    const shown = useRef(session.seedKey);
-    useEffect(() => {
-        if (shown.current === session.seedKey) return;
-        shown.current = session.seedKey;
-        showAddress(session.seedKey);
-    }, [session.seedKey]);
+    if (done && Fight !== null) return <Fight setup={setup} picks={picked} snap={byHand} onReplay={reset} />;
 
-    // The fight is a chunk of its own. Once the picker has painted, fetch it while the visitor reads the flags.
-    useEffect(() => {
-        const fetchFight = () => void loadFightScreen();
-        if ('requestIdleCallback' in window) {
-            const idle = window.requestIdleCallback(fetchFight);
-
-            return () => window.cancelIdleCallback(idle);
-        }
-        const timer = globalThis.setTimeout(fetchFight, 200);
-
-        return () => globalThis.clearTimeout(timer);
-    }, []);
-
-    const stage = (
-        <PickerStage
-            picked={session.picked}
-            clock={clock}
-            cue={cue}
-            unknown={session.picked.length === 0 ? unknown : null}
-        />
-    );
-
-    if (!picking) {
-        return (
-            <Suspense fallback={<Shell stage={stage} panel={null} />}>
-                <FightScreen />
-            </Suspense>
-        );
-    }
+    let panel: ReactNode = <FlagGrid picked={picked} onPick={pick} />;
+    if (done) panel = failed ? <FightFailed seedKey={buildSeedKey(picked)} onRetry={retry} /> : null;
 
     return (
-        <Shell
-            stage={stage}
-            panel={
-                <FlagGrid
-                    picked={session.picked}
-                    onPick={(flagId) => store.dispatch({ type: 'pick', flagId })}
-                    onActivity={store.nudge}
-                />
-            }
-        />
+        <Shell stage={<PickerStage picked={picked} clock={setup.clock} cue={cue} unknown={unknown} />} panel={panel} />
     );
 }

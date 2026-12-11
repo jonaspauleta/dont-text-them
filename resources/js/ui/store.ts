@@ -1,17 +1,10 @@
-import {
-    type Action,
-    FLAGS_TO_PICK,
-    initialSession,
-    type SessionEvent,
-    type SessionState,
-    step,
-} from '../game/session.ts';
+import { FLAGS_TO_PICK } from '../game/picking.ts';
+import { type Action, initialSession, type SessionEvent, type SessionState, step } from '../game/session.ts';
 import type { Clock } from './clock.ts';
 import { shedLine } from './lines.ts';
 import {
     ENEMY_PAUSE_MS,
     FAKE_SEND_MS,
-    IDLE_PICK_MS,
     LOSE_REVEAL_MS,
     QUOTE_MS,
     REVEAL_CARD_MS,
@@ -26,7 +19,9 @@ export interface GameView {
     readonly log: readonly string[];
     /** How many times the visitor touched the screen during the countdown. */
     readonly resets: number;
-    /** Counts every change, so a screen can tell a new action from the same state again. */
+    /** The reveal's hold is over: the name card and the Start button may show. */
+    readonly revealed: boolean;
+    /** Counts every action that changed the state, so a screen can tell a new action from the same state again. */
     readonly version: number;
     readonly lastAction: Action['type'] | null;
 }
@@ -35,10 +30,6 @@ export interface GameStore {
     view: () => GameView;
     subscribe: (listener: () => void) => () => void;
     dispatch: (action: Action) => void;
-    /** The visitor did something that is not a game action, such as scrolling the flags. */
-    nudge: () => void;
-    /** Back to the picker with nothing carried over. */
-    replay: () => void;
     /** Starts the timers the current screen needs. Call once when it appears, and `stop` when it goes. */
     start: () => void;
     stop: () => void;
@@ -46,20 +37,17 @@ export interface GameStore {
 
 export interface StoreOptions {
     readonly clock: Clock;
-    /** From 0 up to, not including, 1. */
-    readonly random: () => number;
-    /** Flags picked before the first screen, as when the address names a monster. */
-    readonly picks?: readonly string[];
+    /** The flags the monster is made of, picked before the game starts. */
+    readonly picks: readonly string[];
 }
 
-const fresh: GameView = { session: initialSession, log: [], resets: 0, version: 0, lastAction: null };
+const fresh: GameView = { session: initialSession, log: [], resets: 0, revealed: false, version: 0, lastAction: null };
 
-export function createGameStore({ clock, random, picks = [] }: StoreOptions): GameStore {
+export function createGameStore({ clock, picks }: StoreOptions): GameStore {
     let view = picks.reduce<GameView>((current, flagId) => apply(current, { type: 'pick', flagId }), fresh);
     const listeners = new Set<() => void>();
     const timers = new Set<number>();
     let screen = '';
-    let idle: number | null = null;
     let running = false;
 
     const later = (ms: number, callback: () => void) => {
@@ -79,10 +67,17 @@ export function createGameStore({ clock, random, picks = [] }: StoreOptions): Ga
         });
     };
 
+    const showCard = () => {
+        view = { ...view, revealed: true };
+        listeners.forEach((listener) => listener());
+    };
+
     const startScreen = (session: SessionState) => {
         const next = (ms: number) => later(ms, () => dispatch({ type: 'continue' }));
         switch (session.phase) {
             case 'reveal':
+                later(REVEAL_HOLD_MS, showCard);
+
                 return next(REVEAL_HOLD_MS + REVEAL_CARD_MS);
             case 'ex-fight':
             case 'self-round':
@@ -100,17 +95,14 @@ export function createGameStore({ clock, random, picks = [] }: StoreOptions): Ga
         }
     };
 
-    const restartIdle = () => {
-        if (idle !== null) clock.clearTimeout(idle);
-        idle = null;
-        if (view.session.phase !== 'picking') return;
-        idle = clock.setTimeout(() => {
-            idle = null;
-            dispatch({ type: 'idle-timeout', seed: Math.floor(random() * 2 ** 32) });
-        }, IDLE_PICK_MS);
+    /** A touch starts the five seconds over, so the ticks start over with it: none may count time from before the touch. */
+    const restartCountdown = () => {
+        timers.forEach((handle) => clock.clearTimeout(handle));
+        timers.clear();
+        tickLoop(clock.now());
     };
 
-    /** Brings the timers in line with the screen: new ones when the screen changed, a fresh idle wait while picking. */
+    /** Brings the timers in line with the screen: new ones when the screen changed. */
     const sync = () => {
         if (!running) return;
         const { phase, waitingFor, round } = view.session;
@@ -121,7 +113,6 @@ export function createGameStore({ clock, random, picks = [] }: StoreOptions): Ga
             timers.clear();
             startScreen(view.session);
         }
-        restartIdle();
     };
 
     const dispatch = (action: Action) => {
@@ -129,6 +120,7 @@ export function createGameStore({ clock, random, picks = [] }: StoreOptions): Ga
         if (next === view) return;
         view = next;
         sync();
+        if (action.type === 'input' && running && view.session.phase === 'countdown') restartCountdown();
         listeners.forEach((listener) => listener());
     };
 
@@ -140,12 +132,6 @@ export function createGameStore({ clock, random, picks = [] }: StoreOptions): Ga
             return () => void listeners.delete(listener);
         },
         dispatch,
-        nudge: restartIdle,
-        replay() {
-            view = { ...fresh, version: view.version + 1, lastAction: null };
-            sync();
-            listeners.forEach((listener) => listener());
-        },
         start() {
             running = true;
             screen = '';
@@ -155,8 +141,6 @@ export function createGameStore({ clock, random, picks = [] }: StoreOptions): Ga
             running = false;
             timers.forEach((handle) => clock.clearTimeout(handle));
             timers.clear();
-            if (idle !== null) clock.clearTimeout(idle);
-            idle = null;
         },
     };
 }
@@ -170,6 +154,7 @@ function apply(view: GameView, action: Action): GameView {
         session,
         log: [...view.log, ...newLines(session, session.events)],
         resets: action.type === 'input' && view.session.phase === 'countdown' ? view.resets + 1 : view.resets,
+        revealed: view.revealed,
         version: view.version + 1,
         lastAction: action.type,
     };

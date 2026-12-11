@@ -35,8 +35,9 @@
         touch-action: manipulation;
     }
 
+    /* Gold on the dark page. Where the surface is paper, gold is 1.3 to 1 against it, so those surfaces set --focus to ink. */
     :focus-visible {
-        outline: 3px solid var(--color-gold);
+        outline: 3px solid var(--focus, var(--color-gold));
         outline-offset: 2px;
     }
 }

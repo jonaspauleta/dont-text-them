@@ -20,8 +20,14 @@ export function CookieBanner({ taps, seedKey, onTap }: Props) {
             : lineFor(copy.cookieBoss.reject, seedKey, 'reject', taps);
 
     return (
-        <div className="absolute inset-x-3 top-3 border-4 border-ink bg-paper p-3 text-ink shadow-[0_0.375rem_0_var(--color-flag-deep)]">
-            <h2 className="m-0 text-sm font-bold uppercase">Cookie banner</h2>
+        <section
+            aria-labelledby="cookie-banner"
+            // It scrolls inside the stage, so at a large text size or a small screen the button is still within reach.
+            className="absolute inset-x-3 top-3 max-h-[calc(100%-1.5rem)] overflow-y-auto border-4 border-ink bg-paper p-3 text-ink shadow-[0_0.375rem_0_var(--color-flag-deep)] [--focus:var(--color-ink)]"
+        >
+            <h2 id="cookie-banner" className="m-0 text-sm font-bold uppercase">
+                Cookie banner
+            </h2>
             <p className="m-0 mt-1 text-xs leading-snug" aria-live="polite">
                 {said}
             </p>
@@ -51,13 +57,16 @@ export function CookieBanner({ taps, seedKey, onTap }: Props) {
             <div className="relative mt-3 h-11">
                 <button
                     type="button"
-                    className="chip absolute top-0 w-[11rem] items-center text-center"
-                    style={{ left: `calc((100% - 11rem) * ${RUN[taps % RUN.length]! / 100})` }}
+                    className="chip absolute top-0 items-center text-center"
+                    style={{
+                        width: 'min(11rem, 100%)',
+                        left: `calc((100% - min(11rem, 100%)) * ${RUN[taps % RUN.length]! / 100})`,
+                    }}
                     onClick={onTap}
                 >
                     Reject all
                 </button>
             </div>
-        </div>
+        </section>
     );
 }

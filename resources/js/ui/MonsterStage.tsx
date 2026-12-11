@@ -77,17 +77,13 @@ export function MonsterStage({
 
             let dx = 0;
             let dy = calm ? 0 : idleBob(time) * scale;
-            let flash = false;
             const current = motion.current;
             if (current !== null) {
                 const elapsed = time - current.start;
                 if (current.kind === 'lunge' && !calm) dy += attackLunge(elapsed) * scale;
                 if (current.kind === 'snap' && !calm && elapsed >= 0 && elapsed < SNAP_MS) dy += SNAP_HOP * scale;
-                if (current.kind === 'hit') {
-                    const hit = hitReaction(elapsed);
-                    dx = calm ? 0 : hit.dx * scale;
-                    flash = hit.flash;
-                }
+                // The hit is shown by knockback alone: a flash would need the governor that counts them, and that comes later.
+                if (current.kind === 'hit' && !calm) dx = hitReaction(elapsed).dx * scale;
             }
 
             const size = sprite.width * scale;
@@ -102,7 +98,7 @@ export function MonsterStage({
                 context.scale(-1, 1);
             }
             const x = mirrored ? width - left - size : left;
-            drawSprite(context, sprite, x + dx, floorY - size + 2 * scale + dy, scale, { flash });
+            drawSprite(context, sprite, x + dx, floorY - size + 2 * scale + dy, scale);
             context.restore();
 
             frame = requestAnimationFrame(draw);
