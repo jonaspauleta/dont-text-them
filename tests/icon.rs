@@ -58,18 +58,45 @@ fn every_body_has_a_square_portrait_of_its_body_alone() {
         let top_and_bottom = touches(&|x| (x, 0)) && touches(&|x| (x, side - 1));
         assert!(left_and_right || top_and_bottom, "{seed_key} fills its square one way");
 
-        // Frames and icons sit outside the body's rows and columns, so a portrait of the body alone is no larger than it.
         let body = &data().bodies[&body_type(&seed_key)];
-        let (body_width, body_height) = (
-            body.bitmap.iter().map(|row| row.chars().count()).max().unwrap(),
-            body.bitmap.len(),
-        );
-        let used = |along: &dyn Fn(usize) -> bool| (0..side).filter(|n| along(*n)).count();
-        let columns = used(&|x| (0..side).any(|y| filled(&portrait, x, y)));
-        let rows = used(&|y| (0..side).any(|x| filled(&portrait, x, y)));
+        let drawn: Vec<(usize, usize)> = body
+            .bitmap
+            .iter()
+            .enumerate()
+            .flat_map(|(y, row)| {
+                row.chars()
+                    .enumerate()
+                    .filter(|(_, c)| *c != '.')
+                    .map(move |(x, _)| (x, y))
+            })
+            .collect();
+        let width = drawn.iter().map(|(x, _)| x).max().unwrap() - drawn.iter().map(|(x, _)| x).min().unwrap() + 1;
+        let height = drawn.iter().map(|(_, y)| y).max().unwrap() - drawn.iter().map(|(_, y)| y).min().unwrap() + 1;
+        assert_eq!(side, width.max(height), "{seed_key} is as large as its body");
+        let (left, top) = ((side - width) / 2, (side - height) / 2);
+        let (right, bottom) = (left + width - 1, top + height - 1);
+        for y in 0..side {
+            for x in 0..side {
+                let inside = (left..=right).contains(&x) && (top..=bottom).contains(&y);
+                assert!(
+                    inside || !filled(&portrait, x, y),
+                    "{seed_key} draws ({x}, {y}) outside its body"
+                );
+            }
+        }
+        let holds = |points: Vec<(usize, usize)>| points.into_iter().any(|(x, y)| filled(&portrait, x, y));
+        assert!(holds((left..=right).map(|x| (x, top)).collect()), "{seed_key} top edge");
         assert!(
-            columns <= body_width && rows <= body_height,
-            "{seed_key} holds only its body"
+            holds((left..=right).map(|x| (x, bottom)).collect()),
+            "{seed_key} bottom edge"
+        );
+        assert!(
+            holds((top..=bottom).map(|y| (left, y)).collect()),
+            "{seed_key} left edge"
+        );
+        assert!(
+            holds((top..=bottom).map(|y| (right, y)).collect()),
+            "{seed_key} right edge"
         );
     }
 }
@@ -91,52 +118,48 @@ fn decode(png: &[u8]) -> (u32, u32, Vec<u8>) {
     (frame.width, frame.height, pixels)
 }
 
-fn pixel(pixels: &[u8], width: u32, x: u32, y: u32) -> &[u8] {
-    let at = ((y * width + x) * 4) as usize;
-    &pixels[at..at + 4]
-}
-
-/// Every `scale` by `scale` block that starts at `offset` is one colour.
-fn assert_blocks(pixels: &[u8], width: u32, scale: u32, offset: u32) {
-    for y in 0..width {
-        for x in 0..width {
-            let corner = |n: u32| offset + (n.saturating_sub(offset) / scale) * scale;
-            if x >= offset && y >= offset {
-                assert_eq!(
-                    pixel(pixels, width, x, y),
-                    pixel(pixels, width, corner(x), corner(y)),
-                    "({x}, {y})"
-                );
+/// The site monster's portrait at `scale`, centred on a `size` square of `background`, as RGBA.
+fn expected(size: usize, scale: usize, background: [u8; 4]) -> Vec<u8> {
+    let portrait = generate_portrait("always-busy.brings-up-2019.closure-coffee").unwrap();
+    let margin = (size - portrait.width * scale) / 2;
+    let mut rgba = background.repeat(size * size);
+    for y in 0..size {
+        for x in 0..size {
+            let (px, py) = (x.wrapping_sub(margin) / scale, y.wrapping_sub(margin) / scale);
+            if x < margin || y < margin || px >= portrait.width || py >= portrait.height {
+                continue;
+            }
+            let index = portrait.pixels[py * portrait.width + px];
+            if index != 0 {
+                let [r, g, b] = portrait.palette[usize::from(index)];
+                rgba[(y * size + x) * 4..][..4].copy_from_slice(&[r, g, b, 255]);
             }
         }
     }
-}
 
-fn corners(width: u32) -> [(u32, u32); 4] {
-    [(0, 0), (width - 1, 0), (0, width - 1), (width - 1, width - 1)]
+    rgba
 }
 
 #[test]
-fn the_tab_icon_is_192_pixels_on_nothing() {
+fn the_tab_icon_is_the_portrait_at_eight_times_on_nothing() {
     let (width, height, pixels) = decode(icon::tab());
 
     assert_eq!((width, height), (192, 192));
-    assert_blocks(&pixels, width, 8, 0);
-    for (x, y) in corners(width) {
-        assert_eq!(pixel(&pixels, width, x, y)[3], 0);
-    }
+    assert!(
+        pixels == expected(192, 8, [0; 4]),
+        "the tab icon differs from the portrait"
+    );
 }
 
 #[test]
-fn the_touch_icon_is_180_opaque_pixels_at_six_times() {
+fn the_touch_icon_is_the_portrait_at_six_times_on_the_card_background() {
     let (width, height, pixels) = decode(icon::touch());
 
     assert_eq!((width, height), (180, 180));
-    assert_blocks(&pixels, width, 6, (180 - 24 * 6) / 2);
-    for (x, y) in corners(width) {
-        assert_eq!(pixel(&pixels, width, x, y), [0x17, 0x12, 0x1f, 255]);
-    }
-    assert!(pixels.chunks(4).all(|rgba| rgba[3] == 255));
+    assert!(
+        pixels == expected(180, 6, [0x17, 0x12, 0x1f, 255]),
+        "the touch icon differs from the portrait"
+    );
 }
 
 #[test]
@@ -152,10 +175,10 @@ fn the_classic_icon_is_an_ico_holding_one_48_pixel_png() {
     assert!(png.starts_with(PNG_SIGNATURE));
     let (width, height, pixels) = decode(png);
     assert_eq!((width, height), (48, 48));
-    assert_blocks(&pixels, width, 2, 0);
-    for (x, y) in corners(width) {
-        assert_eq!(pixel(&pixels, width, x, y)[3], 0);
-    }
+    assert!(
+        pixels == expected(48, 2, [0; 4]),
+        "the classic icon differs from the portrait"
+    );
 }
 
 async fn body(app: &Application, path: &str) -> Vec<u8> {
