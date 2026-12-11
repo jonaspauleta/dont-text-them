@@ -11,7 +11,7 @@ questioned and reused. Nothing here runs in the product.
 | [`routing.md`](routing.md) | Which model did which kind of work, and why |
 | [`build-log.md`](build-log.md) | One row per plan task: who built it, how many review rounds, what the reviews found |
 | [`../slop/ledger.json`](../slop/ledger.json) | Token, agent and tool-call counts for the planning runs and each build task, and the human messages |
-| [`../slop/build.json`](../slop/build.json) | The revision measured and its commit count, tests, lines, first-load size and the live proof, written by `npm run slop:stats` |
+| [`../slop/build.json`](../slop/build.json) | The revision measured and its commit count, tests, lines, first-load size, the parts loaded later and the live proof, written by `npm run slop:stats` |
 
 ## The order of work
 

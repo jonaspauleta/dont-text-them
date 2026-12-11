@@ -1,61 +1,85 @@
 # Don't Text Them
 
-Your ex is a pixel monster. Beat it before you text it.
+Your ex is a pixel monster built from three red flags you pick, and you beat it before you text it. It is a one-page
+browser game at [donttextthem.lol](https://donttextthem.lol), and every line of its code was written by AI agents.
 
-A small browser game. The server is [Laravel for Rust](https://laravel.com/rust); the page is Inertia, React and TypeScript. It needs no database, sets no cookies and stores nothing in the browser.
+<p align="center"><img src="docs/game.png" width="300" alt="A fight against THE UNLABELED LOVEBOMBER: the monster on a dark stage, the two bars, the log and four moves."></p>
 
-## Install
+![Sixty monsters from the sprite generator, each with its name.](docs/sprites.png)
 
-Requires Rust 1.100.1 (pinned in `rust-toolchain.toml`) and Node 24. `npm ci` also enables the git hooks in `.githooks/`.
+## How it works
+
+- **The session.** The whole game is one state machine in `resources/js/game/session.ts`: pick, reveal, the fight
+  with the ex, the cookie boss, the rounds against yourself, the countdown and the result. The rules are pure functions;
+  the clock and the randomness come in as arguments, so a test can play a whole game.
+- **Two renderers and the golden test.** The three flags sorted make a seed key, and the seed key makes a 32 by 32
+  sprite. TypeScript draws it on a canvas in the browser and Rust draws it on the server for share images, from the
+  same `resources/data/sprite.json`. Both test suites compare their pixels with `tests/golden/sprites.json`, so the two
+  can never drift apart.
+- **The governor.** Every effect asks one governor before it starts. It allows at most 3 flashes in any second, drops
+  particles when frames slow down, and nothing is ever drawn over the bottom 40% of the screen.
+- **The live layer.** Pages beat every 30 seconds with a random id kept only in memory; the server counts them under a
+  hashed key in the cache. Between 02:00 and 02:59 local time a shared boss comes up for everyone in the same time zone,
+  over Reverb. The game works without any of it.
+- **Zero storage.** No database, no session, no cookies, nothing in localStorage, sessionStorage or IndexedDB. Your
+  typed name never leaves the browser. Tests check all of this.
+
+The reasons are in [docs/decisions/](docs/decisions).
+
+## Stack
+
+[Laravel for Rust](https://laravel.com/rust) 0.3 on the server, Inertia, React 19, TypeScript and Tailwind 4 in the
+browser, built with Vite Plus. Shared state lives in the cache: memory locally, Valkey in production.
+
+## Run it
+
+Needs Rust 1.100.1 (pinned in `rust-toolchain.toml`) and Node 24.
 
 ```sh
 npm ci
 cp .env.example .env
 cargo run -- key:generate
-npx playwright install chromium
-```
-
-## Build
-
-```sh
 npm run build
 cargo build --release
-```
-
-## Run
-
-```sh
 SERVER_PORT=8787 ./target/release/dont-text-them
 ```
 
-Then open http://127.0.0.1:8787. For development with hot reload, run `npm run dev`.
+Then open http://127.0.0.1:8787. `npm run dev` runs it with hot reload.
 
-## Test
+## Test it
 
-`npm run verify` runs every check below in order and stops at the first failure. `npm run verify -- --skip-e2e` leaves out
-the browser tests. CI runs the same commands.
+```sh
+npx playwright install chromium
+npm run verify
+```
 
-| Step | Command |
+`npm run verify` runs every check CI runs, in order, and stops at the first failure: Rust format, lint and tests,
+TypeScript format, lint, types and unit tests, the asset build, the first-load budget, the release build, the browser
+tests and Lighthouse. `npm run verify -- --skip-e2e` leaves out the last two. [AGENTS.md](AGENTS.md) lists each
+command on its own.
+
+## Numbers
+
+Measured on 2026-12-11. The build numbers come from [slop/build.json](slop/build.json), which `npm run slop:stats`
+writes; the live numbers from [docs/stack-proof.md](docs/stack-proof.md).
+
+| Measure | Result |
 | --- | --- |
-| Rust format | `cargo fmt --check` |
-| Rust lint | `cargo clippy --all-targets -- -D warnings` |
-| TypeScript lint and format | `npm run check` |
-| TypeScript types | `npm run types:check` |
-| TypeScript unit tests (Vitest) | `npm test` |
-| Rust feature tests | `cargo test` |
-| Asset build | `npm run build` |
-| First-load size budget | `npm run budget` |
-| Release build | `cargo build --release` |
-| Browser tests (Playwright) | `npm run e2e` |
+| Tests | 711: 97 Rust, 495 unit, 119 in a browser |
+| First load | 136,700 bytes of gzipped JavaScript and CSS, of a 150,000 budget |
+| Loaded later | fight and cookie boss 14,282 bytes, chaos 6,666, live 2,603, debug 579 |
+| Code | 3,848 lines of Rust, 16,018 of TypeScript |
+| Live proof | 2,000 simulated visitors for 5 minutes at 4 broadcasts a second |
+| Messages | 2,400,000 expected, 2,400,000 received, 0 connections dropped |
+| p95 latency | 36 ms, on one machine |
 
-The unit tests compare 200 sprites, a hash of all 2,024 and the sprite data against golden vectors in
-`tests/golden/sprites.json`, and draw all 2,024 to check that no two match. After changing the art or the generator on purpose, raise `version` in
-`resources/data/sprite.json` and run `npm run golden`. With `APP_ENV=local`, `/debug/sprites` shows 60 monsters at 6x,
-as in [docs/sprites.png](docs/sprites.png).
+Lighthouse's mobile profile must score at least 90 for performance and 95 for accessibility on every CI run.
 
-## More
+## How it was made
 
-- [CONTRIBUTING.md](CONTRIBUTING.md): how to work on it, the definition of done, the content rules.
-- [docs/decisions/](docs/decisions): why it is built this way.
-- [harness/](harness): how AI agents made it, with the scripts and prompts they ran.
-- [LICENSE.md](LICENSE.md): MIT.
+AI agents wrote it, from the plan to this file. [/slop](https://donttextthem.lol/slop) shows the receipts: which models,
+how many tokens, and what the human said. [harness/](harness) holds the scripts and prompts they ran, and
+[CONTRIBUTING.md](CONTRIBUTING.md) says how to work on it.
+
+Built by João (@jonaspauleta): [Instagram](https://instagram.com/jonaspauleta), [X](https://x.com/jonaspauleta).
+Source at [github.com/jonaspauleta/dont-text-them](https://github.com/jonaspauleta/dont-text-them).
