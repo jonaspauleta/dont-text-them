@@ -27,14 +27,14 @@ export default function Game() {
 /** The picker, and the fight once the flags are in. The picker is only usable once the fight's code is here. */
 function Session({ setup, entry }: { setup: Setup; entry: Entry }) {
     const { Fight, failed, retry } = useFight();
-    const { picked, unknown, byHand, pick, reset } = usePicker(setup, entry, Fight !== null);
+    const { picked, unknown, pick, reset } = usePicker(setup, entry, Fight !== null);
     const done = picked.length === FLAGS_TO_PICK;
     const cue = useMemo<Cue | null>(
         () => (picked.length === 0 ? null : { kind: 'snap', id: picked.length }),
         [picked.length],
     );
 
-    if (done && Fight !== null) return <Fight setup={setup} picks={picked} snap={byHand} onReplay={reset} />;
+    if (done && Fight !== null) return <Fight setup={setup} picks={picked} onReplay={reset} />;
 
     let panel: ReactNode = <FlagGrid picked={picked} onPick={pick} disabled={Fight === null} />;
     if (failed) panel = <FightFailed seed={picked.join('.')} onRetry={retry} />;

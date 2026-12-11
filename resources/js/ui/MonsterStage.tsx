@@ -3,7 +3,7 @@ import { type ReactNode, useEffect, useRef } from 'react';
 import { attackLunge, drawSprite, hitReaction, idleBob } from '../sprite/draw.ts';
 import type { Sprite } from '../sprite/generate.ts';
 import type { Clock } from './clock.ts';
-import { drawPlatform, drawScene } from './scene.ts';
+import { drawPlatform, drawScene, NIGHT } from './scene.ts';
 
 /** Something that just happened to the monster. A new `id` starts the motion again. */
 export interface Cue {
@@ -19,6 +19,8 @@ interface Props {
     mirrored?: boolean;
     /** Drawn faint, as the monster that is not yet put together. */
     ghost?: boolean;
+    /** The stage is empty and dark: the cut before the finished monster appears. */
+    dark?: boolean;
     /** How big the monster stands: small leaves room above it, corner puts it to one side, waiting. */
     size?: 'full' | 'small' | 'corner';
     children?: ReactNode;
@@ -36,13 +38,14 @@ export function MonsterStage({
     cue = null,
     mirrored = false,
     ghost = false,
+    dark = false,
     size = 'full',
     children,
 }: Props) {
     const canvas = useRef<HTMLCanvasElement>(null);
-    const look = useRef({ sprite, mirrored, ghost, size });
+    const look = useRef({ sprite, mirrored, ghost, dark, size });
     const motion = useRef<{ kind: Cue['kind']; start: number } | null>(null);
-    look.current = { sprite, mirrored, ghost, size };
+    look.current = { sprite, mirrored, ghost, dark, size };
 
     const cueId = cue?.id;
     const cueKind = cue?.kind;
@@ -64,8 +67,15 @@ export function MonsterStage({
         let frame = 0;
 
         const draw = () => {
-            const { sprite, mirrored, ghost, size: stance } = look.current;
+            const { sprite, mirrored, ghost, dark, size: stance } = look.current;
             const { width, height } = element;
+            if (dark) {
+                context.fillStyle = NIGHT;
+                context.fillRect(0, 0, width, height);
+                frame = requestAnimationFrame(draw);
+
+                return;
+            }
             const time = clock.now();
             const calm = reducedMotion();
             const full = Math.max(1, Math.floor(Math.min(width * 0.78, height * 0.6) / sprite.width));

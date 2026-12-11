@@ -14,8 +14,6 @@ export interface Picker {
     readonly picked: readonly string[];
     /** The part of the address that was not a monster, until the visitor picks or plays again. */
     readonly unknown: string | null;
-    /** The flags came by a tap or by the idle pick, and not by an address that named the monster. */
-    readonly byHand: boolean;
     readonly pick: (flagId: string) => void;
     /** Back to an empty picker, and the address back to the home page. */
     readonly reset: () => void;
@@ -28,7 +26,6 @@ export interface Picker {
 export function usePicker({ clock, random, bridge }: Setup, entry: Entry, ready: boolean): Picker {
     const [picked, setPicked] = useState<readonly string[]>(entry.picks);
     const [unknown, setUnknown] = useState(entry.unknown);
-    const [byHand, setByHand] = useState(false);
     // The latest picks, ahead of the render, so two picks made in one tick (a test's dispatches) both count.
     const latest = useRef(entry.picks);
 
@@ -36,7 +33,6 @@ export function usePicker({ clock, random, bridge }: Setup, entry: Entry, ready:
         latest.current = next;
         setPicked(next);
         setUnknown(null);
-        setByHand(true);
         if (next.length === FLAGS_TO_PICK) showAddress(buildSeedKey(next));
     }, []);
 
@@ -81,5 +77,5 @@ export function usePicker({ clock, random, bridge }: Setup, entry: Entry, ready:
         showAddress(null);
     }, []);
 
-    return { picked, unknown, byHand, pick, reset };
+    return { picked, unknown, pick, reset };
 }

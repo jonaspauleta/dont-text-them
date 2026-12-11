@@ -165,7 +165,10 @@ test('a full session leaves no cookie and no stored data, and replay returns to 
     expect((await sessionState(page)).phase).toBe('picking');
 });
 
-test('the whole session plays with every request blocked the moment the page has loaded', async ({ page, context }) => {
+test('the whole session plays with every request blocked from the moment the flags can be tapped', async ({
+    page,
+    context,
+}) => {
     const fetched: string[] = [];
     page.on('response', (response) => fetched.push(response.url()));
     await page.goto('/?test=1');
@@ -214,6 +217,68 @@ test('a fight that fails to download says so, and plays on after another try', a
 
     await expect(page.getByTestId('monster-name')).toContainText(/^THE /);
     await expect(page.getByRole('alert')).toHaveCount(0);
+});
+
+/** The colours on the stage's canvas, as one string per distinct pixel colour. */
+const stageColours = (page: Page) =>
+    page.evaluate(
+        () =>
+            new Promise<string[]>((resolve) =>
+                // Two frames on, so the canvas has been drawn since the clock last moved.
+                requestAnimationFrame(() =>
+                    requestAnimationFrame(() => {
+                        const canvas = document.querySelector('[aria-label=Stage] canvas') as HTMLCanvasElement;
+                        const { data } = canvas.getContext('2d')!.getImageData(0, 0, canvas.width, canvas.height);
+                        const colours = new Set<string>();
+                        for (let i = 0; i < data.length; i += 4)
+                            colours.add(`${data[i]},${data[i + 1]},${data[i + 2]}`);
+                        resolve([...colours]);
+                    }),
+                ),
+            ),
+    );
+
+const stageImage = (page: Page) =>
+    page.evaluate(
+        () =>
+            new Promise<string>((resolve) =>
+                requestAnimationFrame(() =>
+                    requestAnimationFrame(() =>
+                        resolve((document.querySelector('[aria-label=Stage] canvas') as HTMLCanvasElement).toDataURL()),
+                    ),
+                ),
+            ),
+    );
+
+test('the stage goes dark for the 700 ms hold and the monster comes back after it', async ({ page }) => {
+    await openGame(page, `/m/${SEED_KEY}`);
+    await page.waitForFunction(() => window.__game!.state.phase === 'reveal');
+
+    await advance(page, 699);
+    expect(await stageColours(page)).toHaveLength(1);
+
+    await advance(page, 1);
+    expect((await stageColours(page)).length).toBeGreaterThan(8);
+});
+
+test('the reveal shows the canonical monster, wherever the picks put its parts', async ({ page }) => {
+    // The same three flags, picked in the reverse of their sorted order, so the picker's slots are not the monster's.
+    await openGame(page);
+    await page.evaluate(() => {
+        for (const flagId of ['situationship', 'love-bombing', 'hot-and-cold'])
+            window.__game!.dispatch({ type: 'pick', flagId });
+    });
+    await page.waitForFunction(() => window.__game!.state.phase === 'reveal');
+    await advance(page, 700);
+    await expect(page.getByTestId('monster-name')).toBeVisible();
+    const picked = await stageImage(page);
+
+    await openGame(page, `/m/${SEED_KEY}`);
+    await page.waitForFunction(() => window.__game!.state.phase === 'reveal');
+    await advance(page, 700);
+    await expect(page.getByTestId('monster-name')).toBeVisible();
+
+    expect(picked).toBe(await stageImage(page));
 });
 
 test('the reveal holds 700 ms before the name card and the Start button', async ({ page }) => {

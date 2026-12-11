@@ -24,12 +24,11 @@ const STANCE: Partial<Record<Phase, 'small' | 'corner'>> = { reveal: 'small', tw
 const OWN_MONSTER: readonly Phase[] = ['twist', 'self-round', 'countdown'];
 
 interface Props {
-    snap: boolean;
     onReplay: () => void;
 }
 
 /** The screen for the game's current phase. */
-export function FightScreen({ snap, onReplay }: Props) {
+export function FightScreen({ onReplay }: Props) {
     const { session } = useView();
 
     if (session.phase === 'quote') return <QuoteScreen seedKey={session.seedKey!} />;
@@ -37,10 +36,10 @@ export function FightScreen({ snap, onReplay }: Props) {
         return <ResultScreen seedKey={session.seedKey!} won={session.phase === 'result-win'} onReplay={onReplay} />;
     }
 
-    return <Arena snap={snap} />;
+    return <Arena />;
 }
 
-function Arena({ snap }: { snap: boolean }) {
+function Arena() {
     const { store, clock } = useGameContext();
     const { session, log, resets, revealed, version, lastAction } = useView();
     const { phase, seedKey, events } = session;
@@ -50,12 +49,11 @@ function Arena({ snap }: { snap: boolean }) {
         [own, seedKey, session.flagsRemaining],
     );
     const cue = useMemo<Cue | null>(() => {
-        if (snap && lastAction === 'pick') return { kind: 'snap', id: version };
         if (lastAction === 'enemy-turn') return { kind: 'lunge', id: version };
         const hurt = events.some((event) => event.kind === 'damage' && event.amount > 0);
 
         return lastAction === 'move' && hurt ? { kind: 'hit', id: version } : null;
-    }, [snap, version, lastAction, events]);
+    }, [version, lastAction, events]);
 
     const move = (moveId: string) => store.dispatch({ type: 'move', moveId });
     const waiting = session.waitingFor === 'enemy' || phase === 'cookie-boss';
@@ -70,6 +68,7 @@ function Arena({ snap }: { snap: boolean }) {
                     mirrored={own}
                     size={STANCE[phase] ?? 'full'}
                     ghost={phase === 'countdown'}
+                    dark={phase === 'reveal' && !revealed}
                 >
                     {phase === 'reveal' && revealed && <RevealCard seedKey={seedKey!} />}
                     {(phase === 'ex-fight' || phase === 'self-round') && <EnemyTag session={session} />}

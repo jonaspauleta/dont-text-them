@@ -6,8 +6,8 @@ import { buildSeedKey } from '../sprite/seed.ts';
 
 /**
  * The monster as far as the visitor has built it. Each flag fills the next slot the moment it is picked and keeps it, so
- * a part never moves while the others arrive; the finished monster, with its parts where its key puts them, replaces
- * this at the last pick. Body and face need a whole key, so it is filled out with flags of the first pick's type.
+ * a part never moves while the others arrive. The reveal goes dark and then shows the canonical monster, whose parts sit
+ * where its sorted key puts them, so a part may change slot at that cut. Body and face need a whole key, so it is filled out with flags of the first pick's type.
  */
 export function previewSprite(picked: readonly string[]): Sprite {
     if (picked.length >= FLAGS_TO_PICK) return generateSprite(buildSeedKey(picked.slice(0, FLAGS_TO_PICK)));

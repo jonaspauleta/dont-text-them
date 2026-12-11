@@ -1,6 +1,8 @@
 import type { Rgb } from '../sprite/generate.ts';
 
 const INK: Rgb = [0x17, 0x12, 0x1f];
+/** The sky's colour before any band is laid over it, and the stage's colour when it is dark. */
+export const NIGHT = '#17121f';
 const BANDS = 7;
 const STARS = 26;
 
@@ -16,7 +18,7 @@ export function drawScene(
     tint: Rgb,
     floorY: number,
 ): void {
-    context.fillStyle = '#17121f';
+    context.fillStyle = NIGHT;
     context.fillRect(0, 0, width, height);
 
     const bandHeight = Math.ceil(floorY / BANDS / unit) * unit;
