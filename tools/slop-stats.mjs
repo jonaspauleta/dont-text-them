@@ -54,6 +54,12 @@ try {
     run('npx playwright test --reporter=json', { PLAYWRIGHT_JSON_OUTPUT_NAME: playwrightReport });
     const browser = passedByPlaywright(JSON.parse(read(playwrightReport)));
 
+    const parts = laterParts();
+    const early = parts.filter(({ inFirstLoad }) => inFirstLoad).map(({ part }) => part);
+    if (early.length > 0) {
+        throw new Error(`the first load carries ${early.join(', ')}, which must load later; run npm run budget.`);
+    }
+
     const facts = {
         revision: execSync('git rev-parse --short HEAD', { encoding: 'utf8' }).trim(),
         commits: Number(execSync('git rev-list --count HEAD', { encoding: 'utf8' })),
@@ -61,7 +67,7 @@ try {
         first_load: {
             bytes: firstLoadBytes(),
             budget_bytes: BUDGET_BYTES,
-            later: laterParts().map(({ part, bytes }) => ({ part, bytes })),
+            later: parts.map(({ part, bytes }) => ({ part, bytes })),
         },
         lines: {
             rust: linesOf((file) => /^(src|tests)\/.*\.rs$/.test(file)),
