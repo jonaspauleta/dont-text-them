@@ -36,8 +36,8 @@ async function fakeLive(page: Page, { awake = 1_204, band = null as number | nul
     });
     await page.route('**/api/live/uup/*/hits', (route) => {
         const request = route.request();
-        const { id, count } = request.postDataJSON() as { id: unknown; count: unknown };
-        hits.push(`${new URL(request.url()).pathname} ${id === beatId ? count : `another id: ${String(id)}`}`);
+        const { id, count } = request.postDataJSON() as { id: string; count: number };
+        hits.push(`${new URL(request.url()).pathname} ${id === beatId ? count : `another id: ${id}`}`);
 
         return route.fulfill({ json: boss(Number(request.url().split('/').at(-2)), 2_390) });
     });
