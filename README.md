@@ -62,15 +62,15 @@ command on its own.
 
 ## Numbers
 
-Measured on 2026-12-11, at revision `9646d29`. The build numbers come from [slop/build.json](slop/build.json), which `npm run slop:stats`
+Measured on 2026-12-11, at revision `b0bb242`. The build numbers come from [slop/build.json](slop/build.json), which `npm run slop:stats`
 writes; the live numbers from [docs/stack-proof.md](docs/stack-proof.md).
 
 | Measure | Result |
 | --- | --- |
-| Tests | 820: 112 Rust, 562 unit, 146 in a browser |
-| First load | 136,517 bytes of gzipped JavaScript and CSS, of a 150,000 budget |
-| Loaded later | fight and cookie boss 15,399 bytes, chaos 6,814, live 2,806, debug 579 |
-| Code | 4,511 lines of Rust, 17,790 of TypeScript |
+| Tests | 837: 113 Rust, 577 unit, 147 in a browser |
+| First load | 136,237 bytes of gzipped JavaScript and CSS, of a 150,000 budget |
+| Loaded later | fight and cookie boss 15,482 bytes, chaos 6,886, live 2,857, debug 579 |
+| Code | 4,532 lines of Rust, 17,956 of TypeScript |
 | Live proof | 2,000 simulated visitors for 5 minutes at 4 broadcasts a second, the worst case (the game sends about one a second) |
 | Messages | 2,400,000 expected, 2,400,000 received, 0 connections dropped |
 | p95 latency | 36 ms, on one machine |
