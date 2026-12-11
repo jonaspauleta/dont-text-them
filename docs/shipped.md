@@ -17,7 +17,7 @@ were. This page lists where what was built differs from them. Where they disagre
 | The footer | A footer line on the picker, the result, `/slop` and the 404 page | The picker, the failed-download screen and the 404 page carry the line to the receipts. The result screen carries the whole footer: credit, helpline and that line. `/slop` carries the helpline and that line, without the credit. The fights, the reveal, the countdown and the friend's link leave it out, so every in-game screen fits a phone at 390 by 844 and at 390 by 664 pixels without scrolling |
 | Helpline | Not chosen yet | [findahelpline.com](https://findahelpline.com), in the footer of the result and `/slop` and under a loss |
 | Test hooks | `?test=1` and `#debug` | They work only on a server started with `TEST_HOOKS=true`, so a copied test address plays like any other |
-| Stack proof | A first build step, pass or fail, on staging, with a scheduled task on one instance | The staging build and `/up` passed. The transport proof ran locally only: 2,000 visitors, 5 minutes, p95 36 ms on one machine. The managed Reverb cluster and Valkey cache were attached to staging on 2026-12-11, and a subscribed client received the boss broadcasts there. The 2,000-visitor run is still local only. Nothing is scheduled, so that check was dropped. |
+| Stack proof | A first build step, pass or fail, on staging, with a scheduled task on one instance | The staging build and `/up` passed. The transport proof ran locally only: 2,000 visitors, 5 minutes, p95 36 ms on one machine. The managed Reverb cluster and Valkey cache were attached to staging on 2026-12-11, and a browser at its own 2am fought the boss over the socket there. The 2,000-visitor run is still local only. Nothing is scheduled, so that check was dropped. |
 | The repository | A private repository | Public, as of 2026-12-11. The staging environment serves `donttextthem.lol`, and it sends `noindex` until the owner allows indexing |
 | Picking for the visitor | If the visitor does nothing for 6 seconds, the page picks for them | Removed on 2026-12-11 after the owner played it, because it fired on visitors who were still reading the flags. Only the visitor's taps or a friend's link choose the flags |
 | Research verdicts | A checker's verdict on each claim in `docs/research/` | 116 of the 163 claims in `sweep-general.json` and every claim in the other two files. The 47 claims found by filling gaps were not checked |
@@ -35,5 +35,5 @@ were. This page lists where what was built differs from them. Where they disagre
 
 - Playing it from an Instagram story and an X post on a real iPhone and a real Android phone. The browser tests use a
   phone-sized Chromium and a stubbed share sheet.
-- A real browser in the boss fight on staging, state surviving a restart of the app (not tested), and any load beyond a
-  handful of connections on the managed Reverb cluster.
+- State surviving a restart of the app (not tested), and any load beyond a handful of connections on the managed Reverb
+  cluster.

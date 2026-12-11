@@ -2,9 +2,9 @@
 
 Status: accepted and built: the server side is `src/live/` and `src/http/handlers/live/`, the page's side is
 `resources/js/live/`. Tests: `tests/live_*.rs` and `tests/uup_*.rs`, the unit tests beside the client, and
-`e2e/live.spec.ts`. The transport passed a local proof (`docs/stack-proof.md`); staging has run on a managed Reverb cluster and a
-Valkey cache since 2026-12-11, where a subscribed client received the broadcasts, and the automated tests still use a fake
-server and the polling path.
+`e2e/live.spec.ts`. The transport passed a local proof (`docs/stack-proof.md`); staging has run on a managed Reverb
+cluster and a Valkey cache since 2026-12-11, where a browser at its own 2am fought the boss over the socket. The
+automated tests still use a fake server and the polling path.
 
 ## Context
 
@@ -65,8 +65,9 @@ and managed Reverb that may not be attached at all.
   refused or is not configured, that poll is all the fight hears, and if it fails too the fight says so in a line from
   `system.offline`. Pusher's habit of remembering the last transport in localStorage is pointed at the page's memory.
 - Without Reverb there are no `REVERB_*` variables: the server swaps a `reverb` broadcaster with no key for `discard`,
-  so broadcasting is a silent no-op, and a build with no `VITE_REVERB_APP_KEY` never opens a socket and never logs one. Laravel Cloud sets the `REVERB_*` variables for the server but not the
-  `VITE_REVERB_*` ones, so the environment's build command passes them to `npm run build`:
+  so broadcasting is a silent no-op, and a build with no `VITE_REVERB_APP_KEY` never opens a socket and never logs one.
+  Laravel Cloud sets the `REVERB_*` variables for the server but not the `VITE_REVERB_*` ones, so the environment's
+  build command passes them to `npm run build`:
   `VITE_REVERB_APP_KEY="$REVERB_APP_KEY" VITE_REVERB_HOST="$REVERB_HOST" VITE_REVERB_PORT="$REVERB_PORT" VITE_REVERB_SCHEME="$REVERB_SCHEME" npm run build`.
 - Every live endpoint has its own rate limit and answers 429 with a line from `system.rateLimit`. Each live POST takes
   JSON of at most 512 bytes: a larger body answers 413 and any other kind of body 415, before anything reads it. The
