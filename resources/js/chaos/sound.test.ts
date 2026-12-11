@@ -8,8 +8,11 @@ function fakeContext(resumes: (attempt: number) => Promise<'running' | 'suspende
     const param = () => ({ setValueAtTime: () => {}, exponentialRampToValueAtTime: () => {} });
     let created = 0;
     let resumed = 0;
+    let latest: { state: string } | null = null;
 
     return {
+        /** The browser takes the audio away, as it does when the visitor switches to another app. */
+        interrupt: () => void (latest!.state = 'suspended'),
         resumed: () => resumed,
         oscillators,
         created: () => created,
@@ -47,6 +50,8 @@ function fakeContext(resumes: (attempt: number) => Promise<'running' | 'suspende
                     };
                 },
             };
+
+            latest = context;
 
             return context as never;
         },
@@ -128,7 +133,7 @@ describe('sound', () => {
         expect(context.oscillators).toHaveLength(TONES.hit.length);
     });
 
-    it('keeps listening until the audio really runs, and then stops', async () => {
+    it('keeps listening until the audio really runs, and asks no more while it does', async () => {
         const slow = fakeContext(async (attempt) => (attempt < 3 ? 'suspended' : 'running'));
         const { context, page } = soundOn(false, slow);
         for (let tap = 0; tap < 5; tap++) {
@@ -137,6 +142,26 @@ describe('sound', () => {
         }
 
         expect(context.resumed()).toBe(3);
+    });
+
+    it('brings the audio back at the next tap after the browser took it away', async () => {
+        const { context, page, sound } = soundOn();
+        page.dispatchEvent(new Event('pointerup'));
+        await settled();
+        sound.play('hit');
+        const before = context.oscillators.length;
+
+        context.interrupt();
+        sound.play('hit');
+        expect(context.oscillators).toHaveLength(before);
+
+        page.dispatchEvent(new Event('keydown'));
+        await settled();
+        sound.play('hit');
+
+        expect(context.created()).toBe(1);
+        expect(context.resumed()).toBe(2);
+        expect(context.oscillators).toHaveLength(before + TONES.hit.length);
     });
 
     it('plays the sound of the tap that starts the audio once the audio runs', async () => {

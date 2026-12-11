@@ -96,8 +96,9 @@ const MAX_WAITING = 8;
 
 /**
  * `makeContext` is only called at the first tap. A touch allows sound to start when it lifts, not when it lands, and a
- * browser may refuse the first try, so every tap asks again until the context really runs. Sounds asked for while a try
- * is still pending (the tap's own answer, usually) wait for it, and are dropped if it fails.
+ * browser may refuse the first try, so every tap asks again whenever the context is not running: at the start, and again
+ * after the browser took the audio away (an app switch, a call). Sounds asked for while a try is still pending (the tap's
+ * own answer, usually) wait for it, and are dropped if it fails.
  */
 export function createSound(makeContext: () => AudioContextLike, isMuted: () => boolean, page?: EventTarget): Sound {
     let context: AudioContextLike | null = null;
@@ -110,7 +111,6 @@ export function createSound(makeContext: () => AudioContextLike, isMuted: () => 
         resuming--;
         const queued = waiting;
         if (asked.state === 'running') {
-            TAPS.forEach((tap) => (page ?? window).removeEventListener(tap, start));
             waiting = [];
             queued.forEach(sing);
         } else if (resuming === 0) {
@@ -119,11 +119,12 @@ export function createSound(makeContext: () => AudioContextLike, isMuted: () => 
     };
     const start = () => {
         context ??= makeContext();
+        if (context.state === 'running') return;
         const asked = context;
         resuming++;
         asked.resume().then(
             () => settle(asked),
-            // Not allowed yet: the listeners stay, and the next tap tries again.
+            // Not allowed yet: the next tap tries again.
             () => settle(asked),
         );
     };
@@ -151,7 +152,7 @@ export function createSound(makeContext: () => AudioContextLike, isMuted: () => 
 
     return {
         listen() {
-            if (listening || context !== null) return;
+            if (listening) return;
             listening = true;
             TAPS.forEach((tap) => (page ?? window).addEventListener(tap, start));
         },
