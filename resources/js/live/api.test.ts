@@ -83,10 +83,10 @@ it('reads a whole state, the boss and its echoes included', async () => {
     expect(await createApi(respond(200, boss)).hits('0123456789abcdef', 330, 10)).toEqual({ ok: true, value: boss });
 });
 
-const { timeout } = AbortSignal;
+const original = Object.getOwnPropertyDescriptor(AbortSignal, 'timeout')!;
 afterEach(() => {
     vi.useRealTimers();
-    Object.defineProperty(AbortSignal, 'timeout', { value: timeout, configurable: true });
+    Object.defineProperty(AbortSignal, 'timeout', original);
 });
 
 /** An older in-app browser: the signal exists, its static `timeout` does not. */
