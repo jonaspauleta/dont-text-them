@@ -14,6 +14,7 @@ interface Props {
  * The game's frame: a phone-shaped column with the stage on the top 60% and the panel on the bottom 40%. Where the window
  * is wider than a phone, the column keeps a phone's shape in the middle. Under every panel sits the line that links to
  * the receipts, in the panel's own flow, so no screen of the game is without it and nothing is covered.
+ * On a narrow or short window it shrinks to one line, so it never takes the room the buttons need.
  */
 export function Shell({ stage, panel }: Props) {
     return (
@@ -27,7 +28,9 @@ export function Shell({ stage, panel }: Props) {
                 className="relative flex min-h-0 flex-col overflow-hidden border-t-4 border-flag bg-paper text-ink [--focus:var(--color-ink)]"
             >
                 {panel}
-                <SlopLine className="shrink-0 border-t border-ink/15 px-3 py-1.5 text-center text-[0.6875rem] text-muted" />
+                <div className="shrink-0 border-t border-ink/15 px-3 py-1 text-center text-[0.6875rem] text-muted">
+                    <SlopLine className="line-clamp-2 max-[20rem]:line-clamp-1 [@media(max-height:30rem)]:line-clamp-1" />
+                </div>
             </section>
         </main>
     );

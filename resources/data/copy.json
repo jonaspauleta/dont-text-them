@@ -312,7 +312,7 @@
             "All AI slop. Receipts available. Code is public. Beautifully typed, shamelessly generated."
         ],
         "lines": [
-            "Built by {agents} AI agents. Approved by one human, in {human_messages} messages, a few of which began with \"yes\".",
+            "Built by {agents} AI agents. One human sent {human_messages} messages, a few of which began with \"yes\".",
             "This page is AI slop. It has {tests} passing tests. Your ex has none.",
             "Code quality: immaculate. Purpose: indefensible.",
             "README.md: Known issues: your ex. Won't fix.",

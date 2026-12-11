@@ -23,7 +23,7 @@ const numbersIn = (text: string): string[] =>
 /** Every number the two files hold. Nothing else may appear on the page, except where a number is made from them. */
 const knownNumbers = new Set([...numbersIn(JSON.stringify(ledger)), ...numbersIn(JSON.stringify(facts))]);
 
-/** The numbers the lines and the footer quote, made from the two files: the planning and the build added together. */
+/** The numbers the lines, the footer and the tiles quote, made from the two files: the planning and the build added together. */
 const derived: Record<string, number> = {
     agents: both('agents'),
     tokens: both('subagent_tokens'),
@@ -31,6 +31,10 @@ const derived: Record<string, number> = {
     tests: facts.tests.total,
     human_messages: messages.length,
 };
+const madeFromThem = new Set([
+    ...Object.keys(ledger.planning.totals).map((measure) => String(both(measure))),
+    ...Object.values(derived).map(String),
+]);
 const filled = (line: string) => line.replace(/\{(\w+)\}/g, (_, name: string) => grouped(derived[name]!));
 
 const storage = (page: Page) =>
@@ -74,19 +78,15 @@ test('every line quotes its numbers from the two files', async ({ page }) => {
 test('every number on the page is in the ledger or the build facts', async ({ page }) => {
     await page.goto('/slop');
     await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
-    // What is made from the numbers is checked where it shows: the tiles, the lines, the footer, the message count and places.
+    // The places of the messages count from one to the last: they are the only numbers that no file holds.
     await page.evaluate(() =>
-        document
-            .querySelectorAll(
-                '#receipts + dl, section[aria-labelledby="receipts"] > ul, footer, section[aria-labelledby="human"] > p, section[aria-labelledby="human"] ol > li > span',
-            )
-            .forEach((element) => element.remove()),
+        document.querySelectorAll('section[aria-labelledby="human"] ol > li > span').forEach((place) => place.remove()),
     );
 
-    const shown = numbersIn(await page.locator('main').innerText());
+    const shown = numbersIn(await page.locator('body').innerText());
 
     expect(shown.length).toBeGreaterThan(50);
-    expect(shown.filter((number) => !knownNumbers.has(number))).toEqual([]);
+    expect(shown.filter((number) => !knownNumbers.has(number) && !madeFromThem.has(number))).toEqual([]);
 });
 
 test('the messages are counted and numbered in order', async ({ page }) => {
@@ -178,6 +178,22 @@ test('the game page links to the receipts with a line from the footer', async ({
     await link.click();
     await expect(page).toHaveURL('/slop');
     await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+});
+
+// 320 by 568 CSS pixels at 200% zoom leaves a viewport of 160 by 284: the bottom 40% is 110 pixels, and the chips are 44 tall.
+test('at 200% zoom the line leaves the controls room for their buttons', async ({ page }) => {
+    await page.setViewportSize({ width: 160, height: 284 });
+    await openGame(page);
+    await pickFlags(page);
+    await playUntil(page, 'ex-fight', 'best');
+    const controls = page.getByLabel('Controls');
+
+    const [line, scroller] = await Promise.all([
+        controls.locator('> div').last().boundingBox(),
+        controls.locator('> div').first().boundingBox(),
+    ]);
+    expect(line!.height).toBeLessThanOrEqual(30);
+    expect(scroller!.height).toBeGreaterThanOrEqual(80);
 });
 
 test('the receipts page ends with a line from the footer and the way back, and names no one', async ({ page }) => {
