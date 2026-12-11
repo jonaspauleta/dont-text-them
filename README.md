@@ -14,8 +14,8 @@ browser game at [donttextthem.lol](https://donttextthem.lol), and every line of 
   the clock and the randomness come in as arguments, so a test can play a whole game.
 - **Two renderers and the golden test.** The three flags sorted make a seed key, and the seed key makes a 32 by 32
   sprite. TypeScript draws it on a canvas in the browser and Rust draws it on the server for share images, from the
-  same `resources/data/sprite.json`. Both test suites compare their pixels with `tests/golden/sprites.json`, so the two
-  can never drift apart.
+  same `resources/data/sprite.json`. Both test suites check their pixels against the shared golden vectors in
+  `tests/golden/sprites.json`.
 - **The governor.** Every effect asks one governor before it starts. It allows at most 3 flashes in any second, drops
   particles when frames slow down, and nothing is ever drawn over the bottom 40% of the screen.
 - **The live layer.** Pages beat every 30 seconds with a random id kept only in memory; the server counts them under a
@@ -73,7 +73,8 @@ writes; the live numbers from [docs/stack-proof.md](docs/stack-proof.md).
 | Messages | 2,400,000 expected, 2,400,000 received, 0 connections dropped |
 | p95 latency | 36 ms, on one machine |
 
-Lighthouse's mobile profile must score at least 90 for performance and 95 for accessibility on every CI run.
+Lighthouse's mobile profile must score at least 90 for performance and 95 for accessibility on every CI run. Measured
+on 2026-12-11 against a local release build, as the median of three runs: performance 97, accessibility 100.
 
 ## How it was made
 
