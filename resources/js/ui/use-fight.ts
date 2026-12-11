@@ -28,17 +28,13 @@ function loadFight(): Promise<Loaded> {
     return loading;
 }
 
-/** Runs `then` once the browser has painted the frame now being drawn. */
+/** Runs `then` at the start of the next frame, which the browser begins only once it has painted the one now being drawn. */
 function afterPaint(then: () => void): () => void {
-    let timer: number | undefined;
-    const frame = requestAnimationFrame(() => {
-        timer = window.setTimeout(then);
+    let frame = requestAnimationFrame(() => {
+        frame = requestAnimationFrame(then);
     });
 
-    return () => {
-        cancelAnimationFrame(frame);
-        window.clearTimeout(timer);
-    };
+    return () => cancelAnimationFrame(frame);
 }
 
 /**
