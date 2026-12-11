@@ -222,8 +222,8 @@ Done alone: everything above, in `~/Code/dont-text-them`, pushed to a **private*
 Left for the owner:
 
 - Play it on a real iPhone and a real Android phone, opened from an Instagram story link and from an X post. Check sound, the share images and saving an image.
-- Buy the domain. By whois lookup on 2026-12-11, `donttextthem.com` and `.app` are taken; `donttextthem.lol`, `.xyz`, `.io` and `dont-text-them.com` look free.
-- Make the repo public, point the domain, post.
+- Done on 2026-12-11: the owner bought `donttextthem.lol` and attached it to the staging environment. Search engines are told not to index it until launch.
+- Make the repo public, allow indexing, post.
 
 ## 16. Open items
 

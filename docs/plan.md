@@ -46,9 +46,8 @@ These bind every task.
 - Comments only for a non-obvious why.
 - Follow `AGENTS.md` and match the patterns already in the codebase.
 - Tests assert behaviour. Test output is free of warnings.
-- Conventional commit messages. End every commit message with these two lines:
-  `Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>`
-  `Claude-Session: https://claude.ai/code/session_01T3AsPgLKM2jE5zdJfzJNHa`
+- Conventional commit messages. End every commit message with the two attribution lines your session gives you: a `Co-Authored-By` line that names the model that made the commit, and the `Claude-Session` line.
+- The public address is `https://donttextthem.lol`. Code reads it from the application URL setting (`APP_URL`) and never hard-codes a host.
 - Commit on `build/v1`. Do not push, merge or switch branches.
 
 **Harness craft** (the owner called this "dead important")
