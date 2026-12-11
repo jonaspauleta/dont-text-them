@@ -1,10 +1,12 @@
 use laravel::cookie::EncryptCookies;
 use laravel::foundation::ApplicationBuilder;
 use laravel::head::{Head, OgType, TwitterCard};
+use laravel::http::layer;
 use laravel::http::middleware::PreventRequestForgery;
 use laravel::rate_limit::TooManyAttempts;
 use laravel::session::StartSession;
 use laravel::{Application, inertia};
+use tower_http::compression::CompressionLayer;
 
 use crate::http::middleware::HandleInertiaRequests;
 use crate::http::rate_limited;
@@ -25,6 +27,7 @@ pub fn configure() -> ApplicationBuilder {
                 .remove::<StartSession>()
                 .remove::<PreventRequestForgery>()
                 .remove::<EncryptCookies>();
+            middleware.append(layer(CompressionLayer::new()));
 
             middleware.web(|web| {
                 web.append(inertia::middleware(HandleInertiaRequests));
