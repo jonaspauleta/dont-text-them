@@ -4,6 +4,7 @@ import { BASE_POWER } from '../resources/js/game/battle.ts';
 import { effectiveness } from '../resources/js/game/chart.ts';
 import type { PlayerMove, TypeId } from '../resources/js/game/data.ts';
 import type { Phase } from '../resources/js/game/session.ts';
+import { LAST_SNAP_MS } from '../resources/js/ui/timing.ts';
 
 /** Three flags in the order a visitor might tap them: two hot ones and an ambiguous one. */
 export const FLAG_LABELS = [
@@ -21,6 +22,12 @@ export async function openGame(page: Page, path = '/'): Promise<void> {
 
 export const sessionState = (page: Page) => page.evaluate(() => structuredClone(window.__game!.state));
 export const advance = (page: Page, ms: number) => page.evaluate((by) => window.__game!.advance(by), ms);
+
+/** Lets the third part, once picked, stay on the stage for its beat, so the session can go on to the reveal. */
+export async function landLastPart(page: Page): Promise<void> {
+    await page.waitForFunction(() => window.__game!.state.picked.length === 3);
+    await advance(page, LAST_SNAP_MS);
+}
 
 export async function pickFlags(page: Page): Promise<void> {
     for (const label of FLAG_LABELS) await page.getByRole('button', { name: label }).click();
@@ -41,6 +48,7 @@ export async function playUntil(page: Page, phase: Phase, player: 'best' | 'wors
 
         switch (state.phase) {
             case 'picking':
+                await landLastPart(page);
                 await page.waitForFunction(() => window.__game!.state.phase !== 'picking');
                 break;
             case 'reveal':

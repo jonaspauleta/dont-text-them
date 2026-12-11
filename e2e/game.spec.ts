@@ -2,7 +2,8 @@ import { readFileSync } from 'node:fs';
 
 import { expect, type Page, test } from '@playwright/test';
 
-import { advance, openGame, pickFlags, playUntil, SEED_KEY, sessionState } from './play.ts';
+import { LAST_SNAP_MS } from '../resources/js/ui/timing.ts';
+import { advance, landLastPart, openGame, pickFlags, playUntil, SEED_KEY, sessionState } from './play.ts';
 
 const PREMISE = 'Your ex is a pixel monster. Beat it before you text it.';
 const copy = JSON.parse(readFileSync('resources/data/copy.json', 'utf8'));
@@ -268,6 +269,7 @@ test('the reveal shows the canonical monster, wherever the picks put its parts',
         for (const flagId of ['situationship', 'love-bombing', 'hot-and-cold'])
             window.__game!.dispatch({ type: 'pick', flagId });
     });
+    await landLastPart(page);
     await page.waitForFunction(() => window.__game!.state.phase === 'reveal');
     await advance(page, 700);
     await expect(page.getByTestId('monster-name')).toBeVisible();
@@ -275,10 +277,29 @@ test('the reveal shows the canonical monster, wherever the picks put its parts',
 
     await openGame(page, `/m/${SEED_KEY}`);
     await page.waitForFunction(() => window.__game!.state.phase === 'reveal');
-    await advance(page, 700);
+    // The first monster has stood through the last part's beat as well, and its idle bob depends on the clock.
+    await advance(page, LAST_SNAP_MS + 700);
     await expect(page.getByTestId('monster-name')).toBeVisible();
 
     expect(picked).toBe(await stageImage(page));
+});
+
+test('the third part stays on the lit stage for a beat before the stage goes dark', async ({ page }) => {
+    await openGame(page);
+    await page.evaluate(() => {
+        for (const flagId of ['situationship', 'love-bombing', 'hot-and-cold'])
+            window.__game!.dispatch({ type: 'pick', flagId });
+    });
+    await page.waitForFunction(() => window.__game!.state.picked.length === 3);
+
+    expect((await stageColours(page)).length).toBeGreaterThan(8);
+    await advance(page, LAST_SNAP_MS - 1);
+    expect((await sessionState(page)).phase).toBe('picking');
+    expect((await stageColours(page)).length).toBeGreaterThan(8);
+
+    await advance(page, 1);
+    await page.waitForFunction(() => window.__game!.state.phase === 'reveal');
+    expect(await stageColours(page)).toHaveLength(1);
 });
 
 test('the reveal holds 700 ms before the name card and the Start button', async ({ page }) => {
@@ -307,6 +328,7 @@ test('the picker keeps waiting while someone moves between the flags with the ke
     expect((await sessionState(page)).phase).toBe('picking');
 
     await advance(page, 1000);
+    await landLastPart(page);
     await page.waitForFunction(() => window.__game!.state.phase === 'reveal');
 });
 
@@ -319,6 +341,7 @@ test('picks dispatched through the hooks in one go all count', async ({ page }) 
     await page.evaluate(() => {
         for (const flagId of ['love-bombing', 'situationship']) window.__game!.dispatch({ type: 'pick', flagId });
     });
+    await landLastPart(page);
     await page.waitForFunction(() => window.__game!.state.phase === 'reveal');
     expect((await sessionState(page)).seedKey).toBe(SEED_KEY);
 });
@@ -330,6 +353,7 @@ test('a fourth pick dispatched with the third does not strand the session', asyn
             window.__game!.dispatch({ type: 'pick', flagId });
     });
 
+    await landLastPart(page);
     await page.waitForFunction(() => window.__game!.state.phase === 'reveal');
     expect((await sessionState(page)).seedKey).toBe(SEED_KEY);
 });
@@ -353,6 +377,7 @@ test('a slow download does not pick the flags for someone who could not tap them
     await advance(page, 5999);
     expect((await sessionState(page)).phase).toBe('picking');
     await advance(page, 1);
+    await landLastPart(page);
     await page.waitForFunction(() => window.__game!.state.phase === 'reveal');
 });
 

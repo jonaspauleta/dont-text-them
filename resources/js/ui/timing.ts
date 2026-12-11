@@ -2,6 +2,8 @@
 
 /** Without input in the picker, the page picks the rest of the flags. */
 export const IDLE_PICK_MS = 6000;
+/** The third part is left on the stage this long before the stage goes dark for the reveal. */
+export const LAST_SNAP_MS = 300;
 /** The monster stands alone before its name card appears. */
 export const REVEAL_HOLD_MS = 700;
 /** The name card stays this long after the hold, unless the visitor starts the fight sooner. */

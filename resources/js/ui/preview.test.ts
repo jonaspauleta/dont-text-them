@@ -58,9 +58,14 @@ describe('previewSprite', () => {
         }
     });
 
-    it('is the finished monster once three flags are picked', () => {
-        const picked = ['hot-and-cold', 'love-bombing', 'situationship'];
+    it('keeps the pick order with three flags in, so it is not yet the finished monster', () => {
+        // Picked in the reverse of their sorted order: the canonical monster has hot-and-cold on top.
+        const picked = ['situationship', 'love-bombing', 'hot-and-cold'];
+        const drawn = previewSprite(picked);
+        const top = topIcon('situationship', drawn.pixels);
 
-        expect(previewSprite(picked)).toEqual(generateSprite(buildSeedKey(picked)));
+        expect(top.drawn).toEqual(top.expected);
+        expect(drawn.pixels).not.toEqual(generateSprite(buildSeedKey(picked)).pixels);
+        expect(drawn.palette).toEqual(generateSprite(buildSeedKey(picked)).palette);
     });
 });
