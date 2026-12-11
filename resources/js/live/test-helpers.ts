@@ -47,8 +47,9 @@ export function fakeApi() {
 
 export const ok = <T>(value: T): Answer<T> => ({ ok: true, value });
 
-export const boss = (health: number, hits = 0, maxHealth = 400): Boss => ({
+export const boss = (health: number, hits = 0, maxHealth = 400, generation = 1): Boss => ({
     offset: 60,
+    generation,
     health,
     max_health: maxHealth,
     hits,

@@ -4,7 +4,13 @@ import { copy } from '../resources/js/game/data.ts';
 import { openGame, pickFlags, playUntil } from './play.ts';
 
 /** A boss as the server sends it, in the band at `offset`. */
-const boss = (offset: number, health = 2_400) => ({ offset, health, max_health: 2_400, hits: 2_400 - health });
+const boss = (offset: number, health = 2_400) => ({
+    offset,
+    generation: 1,
+    health,
+    max_health: 2_400,
+    hits: 2_400 - health,
+});
 
 /**
  * Answers the live endpoints in the browser, so a test decides who is awake and what the boss is, and the page's clock

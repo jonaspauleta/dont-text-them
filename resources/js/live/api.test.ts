@@ -65,7 +65,7 @@ it('treats a body that is not what the endpoint sends as no answer', async () =>
 });
 
 it('reads a whole state, the boss and its echoes included', async () => {
-    const boss = { offset: 330, health: 390, max_health: 400, hits: 10 };
+    const boss = { offset: 330, generation: 1_796_922_000_000, health: 390, max_health: 400, hits: 10 };
     const state = { awake: 3, resisted: 1, boss: { ...boss, awake: 2, echoes: { total: 7, hits: [[870, 7]] } } };
 
     expect(await createApi(respond(200, state)).state(330)).toEqual({ ok: true, value: state });

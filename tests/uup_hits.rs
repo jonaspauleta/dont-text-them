@@ -6,6 +6,7 @@ use laravel::time::Timestamp;
 
 /// 02:30 in the +1:00 band.
 const TWO_THIRTY_IN_PLUS_ONE: &str = "2026-12-11T01:30:00Z";
+const TWO_THIRTY_MS: i64 = 1_796_952_600_000;
 
 fn at(text: &str) -> Timestamp {
     text.parse().unwrap()
@@ -32,7 +33,9 @@ async fn the_first_hit_creates_the_health_from_the_bands_awake_count(app: Applic
         .json(json!({ "count": 5 }))
         .await
         .assert_ok()
-        .assert_exact_json(json!({ "offset": 60, "health": 1_195, "max_health": 1_200, "hits": 5 }));
+        .assert_exact_json(
+            json!({ "offset": 60, "generation": TWO_THIRTY_MS, "health": 1_195, "max_health": 1_200, "hits": 5 }),
+        );
 
     // More people arriving later do not grow a boss that already exists.
     beats(&app, 10, 60).await;
@@ -40,7 +43,9 @@ async fn the_first_hit_creates_the_health_from_the_bands_awake_count(app: Applic
     app.post("/api/live/uup/60/hits")
         .json(json!({ "count": 7 }))
         .await
-        .assert_exact_json(json!({ "offset": 60, "health": 1_188, "max_health": 1_200, "hits": 12 }));
+        .assert_exact_json(
+            json!({ "offset": 60, "generation": TWO_THIRTY_MS, "health": 1_188, "max_health": 1_200, "hits": 12 }),
+        );
 }
 
 #[laravel::test]
@@ -76,7 +81,9 @@ async fn a_boss_that_is_down_stays_down(app: Application) {
         .json(json!({ "count": 20 }))
         .await
         .assert_ok()
-        .assert_exact_json(json!({ "offset": 60, "health": 0, "max_health": 400, "hits": 400 }));
+        .assert_exact_json(
+            json!({ "offset": 60, "generation": TWO_THIRTY_MS, "health": 0, "max_health": 400, "hits": 400 }),
+        );
 }
 
 #[laravel::test]
@@ -112,7 +119,8 @@ async fn each_night_has_a_boss_of_its_own(app: Application) {
     app.post("/api/live/uup/60/hits")
         .json(json!({ "count": 1 }))
         .await
-        .assert_json_path("hits", 1);
+        .assert_json_path("hits", 1)
+        .assert_json_path("generation", TWO_THIRTY_MS + 86_400_000);
 }
 
 #[laravel::test]
@@ -184,7 +192,8 @@ async fn the_band_hears_its_boss_on_its_own_channel(app: Application) {
 
     sent.assert_broadcasted_where::<UupHealth>(|event| {
         event.channels == ["uup.60"]
-            && event.payload == json!({ "offset": 60, "health": 397, "max_health": 400, "hits": 3 })
+            && event.payload
+                == json!({ "offset": 60, "generation": TWO_THIRTY_MS, "health": 397, "max_health": 400, "hits": 3 })
     });
 }
 

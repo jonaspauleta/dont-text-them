@@ -30,11 +30,15 @@ and managed Reverb that may not be attached at all.
   the boss together never overshoot it, and the echoes hold only hits that landed.
 - The boss is broadcast on the public channel `uup.{offset}` at most once a second per band, and only when it has
   changed. A cache lock per band lets one sender decide at a time: it compares the boss with the last message sent, and
-  writes that record only after the message has gone. A change that cannot go yet, because the band heard a message
+  writes that record, stamped with when the message was delivered, only after it has gone. The second counts from that
+  stamp. A sender gives up after 3 seconds, well inside its 5-second lock, so a slow Reverb can never let two senders
+  overlap. A change that cannot go yet, because the band heard a message
   less than a second ago or another sender holds the lock, leaves one follow-up behind that tries again until it does,
   so the last hits of a burst are still sent.
-- The page takes the boss from its socket, its hit responses and its polls, and drops any that has fewer hits than the
-  one it shows, so a slow answer never brings a beaten boss back.
+- Each boss carries its generation: when the server first saw it, in milliseconds. The page takes the boss from its
+  socket, its hit responses and its polls, and drops any of the same generation that has fewer hits than the one it
+  shows, so a slow answer never brings a beaten boss back. A later generation always replaces it: the next night's
+  boss, or a fresh one after the cache was lost.
 - With fewer than 5 people present the page says so and replays anonymous "echoes" of the night before: the count of
   hits in each 10 seconds of the band's hour, kept for two days. They are drawn faint and labelled as what they are.
 - No names, no chat and no free text between visitors, so there is nothing to moderate.
@@ -68,7 +72,7 @@ own hit responses and the 10-second poll, which run whatever the socket does.
 | That a page beat this minute | `live:beat:{minute}:{digest}`, 16 bytes of a SHA-256 of the app key, minute and id | 2 minutes |
 | Beats per minute, overall and per band | `live:awake:…:{minute}` | 3 minutes |
 | Urges resisted per UTC day | `live:resisted:{date}` | 2 days |
-| A band's boss: health and hits | `live:uup:{offset}:{night}:…` | 2 hours |
+| A band's boss: generation, health and hits | `live:uup:{offset}:{night}:…` | 2 hours |
 | Hits per 10 seconds of a band's hour | `live:echoes:{offset}:{night}:…` | 2 days |
 | Broadcast bookkeeping: the band's lock, its follow-up and its last message | `live:uup:{offset}:…` | 2 seconds to 2 hours |
 | The rate limiter's bucket | `rate_limit:` and 16 bytes of a SHA-256 of the bucket and the address | until the bucket is full again, at most a minute |

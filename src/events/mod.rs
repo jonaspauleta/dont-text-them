@@ -16,6 +16,7 @@ pub struct Pulse {
 #[event(broadcast(public = "uup.{offset}", immediately))]
 pub struct UupHealth {
     pub offset: i32,
+    pub generation: i64,
     pub health: u64,
     pub max_health: u64,
     pub hits: u64,
@@ -25,6 +26,7 @@ impl From<Boss> for UupHealth {
     fn from(boss: Boss) -> Self {
         Self {
             offset: boss.offset,
+            generation: boss.generation,
             health: boss.health,
             max_health: boss.max_health,
             hits: boss.hits,

@@ -21,10 +21,10 @@ export const readResisted: Reader<{ resisted: number }> = (json) => {
 export const readBoss: Reader<Boss> = (json) => {
     const body = object(json);
     if (body === null) return null;
-    const { offset, health, max_health, hits } = body;
+    const { offset, generation, health, max_health, hits } = body;
 
-    return Number.isInteger(offset) && isCount(health) && isCount(max_health) && isCount(hits)
-        ? { offset: offset as number, health, max_health, hits }
+    return Number.isInteger(offset) && isCount(generation) && isCount(health) && isCount(max_health) && isCount(hits)
+        ? { offset: offset as number, generation, health, max_health, hits }
         : null;
 };
 

@@ -46,7 +46,7 @@ async fn the_boss_shows_only_during_the_bands_2am_hour(app: Application) {
         .await
         .assert_ok()
         .assert_json(json!({
-            "boss": { "offset": 60, "awake": 6, "health": 2_400, "max_health": 2_400, "hits": 0, "echoes": null }
+            "boss": { "offset": 60, "generation": 1_796_952_600_000_i64, "awake": 6, "health": 2_400, "max_health": 2_400, "hits": 0, "echoes": null }
         }));
     app.get("/api/live/state?offset=0")
         .await
@@ -54,6 +54,30 @@ async fn the_boss_shows_only_during_the_bands_2am_hour(app: Application) {
     app.get("/api/live/state?offset=330")
         .await
         .assert_json_path("boss", json!(null));
+}
+
+#[laravel::test]
+async fn a_boss_the_cache_lost_comes_back_as_a_later_generation(app: Application) {
+    app.travel_to(at("2026-12-11T01:30:00Z"));
+    for _ in 0..20 {
+        app.post("/api/live/uup/60/hits")
+            .json(json!({ "count": 20 }))
+            .await
+            .assert_ok();
+    }
+
+    laravel::cache::flush().await.unwrap();
+    app.travel_to(at("2026-12-11T01:31:00Z"));
+
+    app.get("/api/live/state?offset=60")
+        .await
+        .assert_json_path("boss.generation", 1_796_952_660_000_i64)
+        .assert_json_path("boss.health", 400);
+    app.travel_to(at("2026-12-11T01:32:00Z"));
+    app.post("/api/live/uup/60/hits")
+        .json(json!({ "count": 1 }))
+        .await
+        .assert_json_path("generation", 1_796_952_660_000_i64);
 }
 
 #[laravel::test]

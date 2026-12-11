@@ -93,6 +93,20 @@ it('keeps a boss that is down down when a slower answer arrives late', async () 
     expect(bossFight.view().boss).toEqual(boss(0, 400));
 });
 
+it('takes the boss the server has now when the one shown is gone, however few its hits', async () => {
+    const { clock, server, fight: bossFight, socket } = fight();
+    await settle();
+    socket.send(boss(0, 400));
+    server.answer('state', ok(state({ boss: { ...boss(400, 0, 400, 2), awake: 9, echoes: null } })));
+
+    clock.advance(POLL_MS);
+    await settle();
+    expect(bossFight.view().boss).toEqual(boss(400, 0, 400, 2));
+
+    socket.send(boss(0, 400));
+    expect(bossFight.view().boss).toEqual(boss(400, 0, 400, 2));
+});
+
 it('polls without the socket, and says it is offline when polling fails too', async () => {
     const { clock, server, fight: bossFight, socket } = fight();
     await settle();

@@ -59,7 +59,8 @@ export const ENTERING: BossFightView = {
 /**
  * The boss fight's connection to the server: a socket while it lasts, the state every ten seconds, and the visitor's
  * taps in batches. The boss comes from all three, so an answer that left the server before one already shown is
- * dropped: the hits only ever grow within a night.
+ * dropped: the hits only ever grow within a boss's life, and a boss born later (the next night's, or one the server's
+ * cache lost and began again) replaces it.
  */
 export function enterBossFight(
     offset: number,
@@ -77,7 +78,10 @@ export function enterBossFight(
         view = { ...view, ...change };
         listeners.forEach((listener) => listener());
     };
-    const newer = (boss: Boss) => view.boss === null || boss.hits >= view.boss.hits;
+    const newer = (boss: Boss) =>
+        view.boss === null ||
+        boss.generation > view.boss.generation ||
+        (boss.generation === view.boss.generation && boss.hits >= view.boss.hits);
     const heard = (boss: Boss) => {
         if (newer(boss)) update({ boss });
     };

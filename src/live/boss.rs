@@ -2,7 +2,9 @@
 
 use laravel::cache;
 use laravel::prelude::*;
+use laravel::time::Timestamp;
 use serde::Serialize;
+use serde::de::DeserializeOwned;
 
 use super::{band, echoes, presence};
 
@@ -20,6 +22,9 @@ const KEPT_HOURS: i64 = 2;
 #[derive(Debug, Clone, Serialize)]
 pub struct Boss {
     pub offset: i32,
+    /// When the server first saw this boss, in milliseconds. A boss lost with the cache, or the next night's, is born
+    /// later, so a browser can tell a new boss from a late answer about the one it shows.
+    pub generation: i64,
     pub health: u64,
     pub max_health: u64,
     pub hits: u64,
@@ -40,13 +45,14 @@ pub async fn find(offset: i32) -> laravel::Result<Option<Boss>> {
     }
 
     let night = band::night(offset, now);
+    let generation = generation(offset, night, now).await?;
     let stored: Vec<Option<u64>> = cache::many([max_health_key(offset, night), hits_key(offset, night)]).await?;
     let max_health = match stored[0] {
         Some(max_health) => max_health,
         None => max_health(presence::awake_in(offset).await?),
     };
 
-    Ok(Some(boss(offset, max_health, stored[1].unwrap_or(0))))
+    Ok(Some(boss(offset, generation, max_health, stored[1].unwrap_or(0))))
 }
 
 /// Lands up to `MOST_HITS_PER_BATCH` hits on the band's boss and returns it, or `None` outside the band's 2am hour.
@@ -58,6 +64,7 @@ pub async fn hit(offset: i32, count: u32) -> laravel::Result<Option<Boss>> {
     }
 
     let night = band::night(offset, now);
+    let generation = generation(offset, night, now).await?;
     let max_health = health_pool(offset, night).await?;
     let count = count.min(MOST_HITS_PER_BATCH);
     // One increment both takes the batch and says what was left before it, so two batches that finish the boss
@@ -73,7 +80,7 @@ pub async fn hit(offset: i32, count: u32) -> laravel::Result<Option<Boss>> {
         laravel::report(error);
     }
 
-    Ok(Some(boss(offset, max_health, hits)))
+    Ok(Some(boss(offset, generation, max_health, hits)))
 }
 
 /// How many of a batch of `count` hits landed, when the band's hit counter reads `hits` with the batch included: only
@@ -91,21 +98,38 @@ async fn health_pool(offset: i32, night: i64) -> laravel::Result<u64> {
         return Ok(max_health);
     }
 
-    let created = max_health(presence::awake_in(offset).await?);
-    if cache::add(&key, created, KEPT_HOURS.hours()).await? {
-        return Ok(created);
+    first_kept(&key, max_health(presence::awake_in(offset).await?)).await
+}
+
+/// When the server first saw the night's boss, set by whoever asks first.
+async fn generation(offset: i32, night: i64, now: Timestamp) -> laravel::Result<i64> {
+    let key = format!("live:uup:{offset}:{night}:generation");
+    if let Some(generation) = cache::get(&key).await? {
+        return Ok(generation);
     }
 
-    // Another first hit created it a moment earlier...
-    Ok(cache::get(&key).await?.unwrap_or(created))
+    first_kept(&key, now.as_millisecond()).await
+}
+
+/// Keeps `value` under `key` unless another request kept one a moment earlier, and returns whichever is kept.
+async fn first_kept<T>(key: &str, value: T) -> laravel::Result<T>
+where
+    T: Serialize + DeserializeOwned + Clone + Send + Sync + 'static,
+{
+    if cache::add(key, value.clone(), KEPT_HOURS.hours()).await? {
+        return Ok(value);
+    }
+
+    Ok(cache::get(key).await?.unwrap_or(value))
 }
 
 /// The boss after `hits`. The counter keeps taking batches once the boss is down, but only the hits that landed count.
-fn boss(offset: i32, max_health: u64, hits: u64) -> Boss {
+fn boss(offset: i32, generation: i64, max_health: u64, hits: u64) -> Boss {
     let hits = hits.min(max_health);
 
     Boss {
         offset,
+        generation,
         health: max_health - hits,
         max_health,
         hits,
@@ -134,10 +158,10 @@ mod tests {
 
     #[test]
     fn health_falls_with_the_hits_and_stops_at_zero() {
-        assert_eq!(boss(60, 400, 0).health, 400);
-        assert_eq!(boss(60, 400, 399).health, 1);
-        assert_eq!(boss(60, 400, 415).health, 0);
-        assert_eq!(boss(60, 400, 415).hits, 400);
+        assert_eq!(boss(60, 0, 400, 0).health, 400);
+        assert_eq!(boss(60, 0, 400, 399).health, 1);
+        assert_eq!(boss(60, 0, 400, 415).health, 0);
+        assert_eq!(boss(60, 0, 400, 415).hits, 400);
     }
 
     #[test]

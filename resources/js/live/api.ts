@@ -7,6 +7,8 @@ import { type Reader, readAwake, readBoss, readResisted, readState } from './ans
 /** The boss as every browser in its band sees it. */
 export interface Boss {
     readonly offset: number;
+    /** When the server first saw this boss: a later one replaces it, whatever its hits. */
+    readonly generation: number;
     readonly health: number;
     readonly max_health: number;
     readonly hits: number;
