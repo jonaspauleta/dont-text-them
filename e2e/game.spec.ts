@@ -168,9 +168,10 @@ test('a full session leaves no cookie and no stored data, and replay returns to 
 test('the whole session plays with every request blocked the moment the page has loaded', async ({ page, context }) => {
     const fetched: string[] = [];
     page.on('response', (response) => fetched.push(response.url()));
-    await page.goto('/?test=1', { waitUntil: 'networkidle' });
+    await page.goto('/?test=1');
     await page.waitForFunction(() => window.__game !== undefined);
-    // The page has fetched the fight's code by the time it is idle: that is part of it having loaded.
+    // The picker takes taps once the fight's code is here, so the first tap that works is the moment to cut the network.
+    await expect(page.getByLabel('Controls').locator('button.chip').first()).toBeEnabled();
     expect(fetched.some((url) => url.includes('FightGame'))).toBe(true);
     await context.route('**/*', (route) => route.abort());
     const failures: string[] = [];
@@ -185,15 +186,31 @@ test('the whole session plays with every request blocked the moment the page has
     expect(failures).toEqual([]);
 });
 
+test('the flags cannot be tapped until the fight has downloaded', async ({ page }) => {
+    let release!: () => void;
+    const held = new Promise<void>((resolve) => (release = resolve));
+    await page.route('**/FightGame*', async (route) => {
+        await held;
+        await route.continue();
+    });
+    await page.goto('/');
+    const chips = page.getByLabel('Controls').locator('button.chip');
+
+    await expect(chips).toHaveCount(24);
+    await expect(chips.first()).toBeDisabled();
+    release();
+    await expect(chips.first()).toBeEnabled();
+});
+
 test('a fight that fails to download says so, and plays on after another try', async ({ page }) => {
     await page.route('**/FightGame*', (route) => route.abort());
     await page.goto('/');
-    await pickFlags(page);
 
     const line = await page.getByRole('alert').textContent();
     expect(copy.system.offline).toContain(line);
     await page.unroute('**/FightGame*');
     await page.getByRole('button', { name: 'Try again' }).click();
+    await pickFlags(page);
 
     await expect(page.getByTestId('monster-name')).toContainText(/^THE /);
     await expect(page.getByRole('alert')).toHaveCount(0);
@@ -224,6 +241,19 @@ test('the picker keeps waiting while someone moves between the flags with the ke
 
     await advance(page, 1000);
     await page.waitForFunction(() => window.__game!.state.phase === 'reveal');
+});
+
+test('picks dispatched through the hooks in one go all count', async ({ page }) => {
+    await openGame(page);
+    await page.evaluate(() => window.__game!.dispatch({ type: 'pick', flagId: 'hot-and-cold' }));
+    await page.waitForFunction(() => window.__game!.state.picked.length === 1);
+    expect((await sessionState(page)).chaosLevel).toBe(1);
+
+    await page.evaluate(() => {
+        for (const flagId of ['love-bombing', 'situationship']) window.__game!.dispatch({ type: 'pick', flagId });
+    });
+    await page.waitForFunction(() => window.__game!.state.phase === 'reveal');
+    expect((await sessionState(page)).seedKey).toBe(SEED_KEY);
 });
 
 test('playing again after an unknown address does not bring its warning back', async ({ page }) => {

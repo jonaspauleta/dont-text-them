@@ -82,7 +82,8 @@
         box-shadow: 0 0 0 var(--color-flag-deep);
     }
 
-    .chip[aria-disabled='true'] {
+    .chip[aria-disabled='true'],
+    .chip:disabled {
         background: #d8d2c4;
         color: var(--color-muted);
         border-color: #bdb6a6;

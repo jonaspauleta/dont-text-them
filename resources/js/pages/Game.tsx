@@ -2,7 +2,6 @@ import { usePage } from '@inertiajs/react';
 import { type ReactNode, useLayoutEffect, useMemo } from 'react';
 
 import { FLAGS_TO_PICK } from '../game/picking.ts';
-import { buildSeedKey } from '../sprite/seed.ts';
 import { FightFailed } from '../ui/FightFailed.tsx';
 import { FlagGrid } from '../ui/FlagGrid.tsx';
 import { type Cue } from '../ui/MonsterStage.tsx';
@@ -25,11 +24,11 @@ export default function Game() {
     return setup === null ? null : <Session setup={setup} entry={entry} />;
 }
 
-/** The picker, and the fight once the flags are in. The picker is all the page needs until then. */
+/** The picker, and the fight once the flags are in. The picker is only usable once the fight's code is here. */
 function Session({ setup, entry }: { setup: Setup; entry: Entry }) {
     const { picked, unknown, byHand, pick, reset } = usePicker(setup, entry);
     const done = picked.length === FLAGS_TO_PICK;
-    const { Fight, failed, retry } = useFight(done);
+    const { Fight, failed, retry } = useFight();
     const cue = useMemo<Cue | null>(
         () => (picked.length === 0 ? null : { kind: 'snap', id: picked.length }),
         [picked.length],
@@ -37,8 +36,9 @@ function Session({ setup, entry }: { setup: Setup; entry: Entry }) {
 
     if (done && Fight !== null) return <Fight setup={setup} picks={picked} snap={byHand} onReplay={reset} />;
 
-    let panel: ReactNode = <FlagGrid picked={picked} onPick={pick} />;
-    if (done) panel = failed ? <FightFailed seedKey={buildSeedKey(picked)} onRetry={retry} /> : null;
+    let panel: ReactNode = <FlagGrid picked={picked} onPick={pick} disabled={Fight === null} />;
+    if (failed) panel = <FightFailed seed={picked.join('.')} onRetry={retry} />;
+    else if (done) panel = null;
 
     return (
         <Shell stage={<PickerStage picked={picked} clock={setup.clock} cue={cue} unknown={unknown} />} panel={panel} />

@@ -7,10 +7,12 @@ import { sprite } from '../sprite/data.ts';
 interface Props {
     picked: readonly string[];
     onPick: (flagId: string) => void;
+    /** The chips cannot be tapped yet. */
+    disabled: boolean;
 }
 
 /** The 24 red flags as chips in a scrolling grid. A picked chip stays where it is and shows its order. */
-export function FlagGrid({ picked, onPick }: Props) {
+export function FlagGrid({ picked, onPick, disabled }: Props) {
     return (
         <>
             <div className="flex items-center justify-between px-3 pt-2 pb-1 text-[0.6875rem] font-bold tracking-widest uppercase">
@@ -35,6 +37,7 @@ export function FlagGrid({ picked, onPick }: Props) {
                                 className="chip"
                                 style={{ '--chip-accent': sprite.palettes[flag.type][2] } as CSSProperties}
                                 aria-pressed={order > 0}
+                                disabled={disabled}
                                 onClick={() => onPick(flag.id)}
                             >
                                 <span>{flag.label}</span>

@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 
 import { addFlag, completePicks, FLAGS_TO_PICK } from '../game/picking.ts';
 import { buildSeedKey } from '../sprite/seed.ts';
@@ -29,8 +29,11 @@ export function usePicker({ clock, random, bridge }: Setup, entry: Entry): Picke
     const [picked, setPicked] = useState<readonly string[]>(entry.picks);
     const [unknown, setUnknown] = useState(entry.unknown);
     const [byHand, setByHand] = useState(false);
+    // The latest picks, ahead of the render, so two picks made in one tick (a test's dispatches) both count.
+    const latest = useRef(entry.picks);
 
     const choose = useCallback((next: readonly string[]) => {
+        latest.current = next;
         setPicked(next);
         setUnknown(null);
         setByHand(true);
@@ -39,10 +42,10 @@ export function usePicker({ clock, random, bridge }: Setup, entry: Entry): Picke
 
     const pick = useCallback(
         (flagId: string) => {
-            const next = addFlag(picked, flagId);
-            if (next !== picked) choose(next);
+            const next = addFlag(latest.current, flagId);
+            if (next !== latest.current) choose(next);
         },
-        [picked, choose],
+        [choose],
     );
 
     useEffect(() => {
@@ -65,11 +68,12 @@ export function usePicker({ clock, random, bridge }: Setup, entry: Entry): Picke
     useEffect(() => {
         bridge?.picking(picked, (action) => {
             if (action.type === 'pick') pick(action.flagId);
-            if (action.type === 'idle-timeout') choose(completePicks(picked, action.seed));
+            if (action.type === 'idle-timeout') choose(completePicks(latest.current, action.seed));
         });
     }, [bridge, picked, pick, choose]);
 
     const reset = useCallback(() => {
+        latest.current = [];
         setPicked([]);
         setUnknown(null);
         showAddress(null);

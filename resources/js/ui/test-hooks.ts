@@ -1,5 +1,6 @@
+import { FLAGS_TO_PICK } from '../game/picking.ts';
+import { type Action, initialSession, type SessionState, step } from '../game/session.ts';
 import { Prng } from '../sprite/prng.ts';
-import { type Action, initialSession, type SessionState } from '../game/session.ts';
 import { manualClock } from './manual-clock.ts';
 import type { Setup } from './setup.ts';
 import type { GameStore } from './store.ts';
@@ -24,6 +25,16 @@ declare global {
 }
 
 /**
+ * The state of a picker with `picked` in it, as the reducer has it. Once the last flag is in the reducer moves on to the
+ * reveal, but the fight has not started then, so the hooks keep calling it picking until its store takes over.
+ */
+function pickerState(picked: readonly string[]): SessionState {
+    const replayed = picked.reduce((state, flagId) => step(state, { type: 'pick', flagId }), initialSession);
+
+    return picked.length < FLAGS_TO_PICK ? replayed : { ...initialSession, picked, chaosLevel: replayed.chaosLevel };
+}
+
+/**
  * A game whose time stands still until a test moves it, and whose random draws repeat from run to run. The hooks follow
  * the game from the picker, through the fight's store once it exists, and back to the picker on replay.
  */
@@ -36,7 +47,7 @@ export function openTestSetup(): Setup {
 
     window.__game = {
         get state() {
-            return store?.view().session ?? { ...initialSession, picked };
+            return store?.view().session ?? pickerState(picked);
         },
         get log() {
             return store?.view().log ?? [];
