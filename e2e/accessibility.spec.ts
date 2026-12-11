@@ -1,6 +1,6 @@
 import { expect, type Page, test } from '@playwright/test';
 
-import { advance, animationsDone, openGame, pickFlags, playUntil, sessionState } from './play.ts';
+import { advance, animationsDone, openGame, pickFlags, playUntil, sessionState, TWIST_MS } from './play.ts';
 
 const INTERACTIVE = 'a[href], button, input, select, textarea, [tabindex]:not([tabindex="-1"])';
 const MIN_TARGET_PX = 44;
@@ -80,13 +80,19 @@ async function screenReaderTree(page: Page) {
         }));
 }
 
-test('every control on the picker, in the fight and the cookie boss, at the countdown and on a win can be reached, named and tapped', async ({
+test('every control on the picker, the reveal, in the fight and the cookie boss, at the twist, the countdown and on a win can be reached, named and tapped', async ({
     page,
 }) => {
     await openGame(page);
     await checkControls(page, 'the picker');
 
     await pickFlags(page);
+    await playUntil(page, 'reveal', 'best');
+    await advance(page, 700);
+    await expect(page.getByRole('textbox')).toBeVisible();
+    await expect(page.getByRole('button', { name: 'Start' })).toBeVisible();
+    await checkControls(page, 'the reveal');
+
     await playUntil(page, 'ex-fight', 'best');
     await advance(page, 700);
     await checkControls(page, 'the fight');
@@ -95,6 +101,11 @@ test('every control on the picker, in the fight and the cookie boss, at the coun
     await animationsDone(page.getByRole('region', { name: 'Cookie banner' }));
     await checkControls(page, 'the cookie boss');
 
+    await playUntil(page, 'twist', 'best');
+    await advance(page, TWIST_MS);
+    await expect(page.getByRole('button', { name: 'Face it' })).toBeVisible();
+    await checkControls(page, 'the twist');
+
     await playUntil(page, 'countdown', 'best');
     await checkControls(page, 'the countdown');
 
@@ -102,9 +113,15 @@ test('every control on the picker, in the fight and the cookie boss, at the coun
     await checkControls(page, 'the win');
 });
 
-test('every control on a loss can be reached, named and tapped', async ({ page }) => {
+test('every control on a loss, its reveal and its result, can be reached, named and tapped', async ({ page }) => {
     await openGame(page);
     await pickFlags(page);
+    await playUntil(page, 'lose-reveal', 'worst');
+    const ok = page.getByLabel('Controls').getByRole('button', { name: 'Ok' });
+    await expect(ok).toBeVisible();
+    await checkControls(page, 'the loss reveal');
+
+    await ok.click();
     await playUntil(page, 'result-lose', 'worst');
     await checkControls(page, 'the loss');
 });
