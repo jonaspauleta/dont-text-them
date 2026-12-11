@@ -146,7 +146,7 @@
         "You stopped defending the flag. It fell over. You were the only thing holding it up.",
         "Flag shed. The coins did not notice. The coins were never involved.",
         "Red flag removed. Visible improvement: unclear. Self-reported improvement: sure.",
-        "The combo counter drops to 0. You were never in a combo.",
+        "Flag shed. There is no ceremony. You did this alone, in a browser.",
         "The last flag is gone. What remains is you. Please do not go looking for more."
     ],
     "countdown": {
@@ -214,7 +214,7 @@
             "Just kidding. Nothing was sent. You are still the one who wanted to.",
             "Nothing was sent. This page cannot send messages. Dignity restored. Warranty void.",
             "Nothing was sent. That was you, typing. You are the typing indicator.",
-            "Nothing was sent. 'hey stranger' took 0.4 seconds to draft. You had been rehearsing for months."
+            "Nothing was sent. That was only ever a draft. Drafting is easy. Sending is the expensive part."
         ]
     },
     "share": {
@@ -229,12 +229,12 @@
             "{monster} lost in {time}. I lost a lot to the app. Worth it."
         ],
         "lose": [
-            "I lost and the game wrote 'hey stranger' for me. Then it said it was kidding. Growth.",
+            "I lost and the game wrote a text for me. Then it said it was kidding. Growth.",
             "{monster} won. Nothing was sent. I am counting that as a draw.",
             "Lost to {monster}. The draft was perfect. Nobody saw it. Not even them.",
             "Lost to a pixel monster built from three red flags. The flags were mine.",
             "The game sent nothing. I wanted it to. We are not discussing that.",
-            "Rehearsed 'hey stranger' for months. The game wrote it in 0.4 seconds. Sent: nothing."
+            "The game wrote the text for me, in no time at all. Sent: nothing."
         ]
     },
     "live": {

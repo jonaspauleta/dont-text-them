@@ -21,7 +21,7 @@ export interface Flag {
     readonly id: string;
     readonly label: string;
     readonly type: TypeId;
-    /** One capital word for monster names: THE {adjective} {archetype}. */
+    /** One capital word for monster names: THE {adjective} {archetype without its leading THE}. */
     readonly adjective: string;
     readonly archetype: string;
     readonly enemyMove: string;

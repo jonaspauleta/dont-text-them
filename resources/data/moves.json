@@ -136,7 +136,7 @@
             "type": "group-chat",
             "power": 12,
             "urge": 4,
-            "log": "You used SCREENSHOT. You showed it to 4 friends. Nothing happened to the monster. Friends are tired."
+            "log": "You used SCREENSHOT. You showed it to 4 friends. Friends are tired."
         },
         {
             "id": "call-a-friend",
@@ -259,7 +259,7 @@
             "name": "WYD",
             "type": "hot",
             "urge": 18,
-            "log": "{monster} used WYD. Two letters. Enormous urge."
+            "log": "{monster} used WYD. Three letters. Enormous urge."
         },
         {
             "id": "what-did-i-do",

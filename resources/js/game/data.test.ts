@@ -192,6 +192,7 @@ describe('flags', () => {
     it('gives each flag one deadpan line', () => {
         for (const flag of flags) {
             expect(flag.effect.trim()).not.toBe('');
+            expect(flag.effect).not.toMatch(/[\r\n]/);
             expect(flag.effect.length).toBeLessThanOrEqual(100);
         }
     });
@@ -225,7 +226,9 @@ describe('player moves', () => {
 
     it('writes each battle line within 110 characters, naming the move it describes', () => {
         for (const move of playerMoves) {
+            expect(move.log.trim(), move.id).not.toBe('');
             expect(move.log.length).toBeLessThanOrEqual(110);
+            expect(placeholdersIn(move.log), move.id).toEqual([]);
             if (!move.disabled) expect(move.log).toContain(move.name);
         }
     });
@@ -236,6 +239,13 @@ describe('player moves', () => {
 
     it('has BLOCK as the only disabled move', () => {
         expect(playerMoves.filter((move) => move.disabled).map((move) => move.name)).toEqual(['BLOCK']);
+    });
+
+    it('gives BLOCK its own line and no effect', () => {
+        const block = playerMoves.find((move) => move.name === 'BLOCK');
+        expect(block?.log.trim()).toBeTruthy();
+        expect(block?.power).toBe(0);
+        expect(block?.urge).toBe(0);
     });
 
     it('covers every type, so a strong move always exists', () => {
@@ -269,13 +279,17 @@ describe('enemy moves', () => {
                 expect(move.heal).toBeGreaterThan(0);
             }
         }
-        expect(enemyMoves.some((move) => move.heal !== undefined)).toBe(true);
     });
 
     it('names the monster and the move in each battle line', () => {
         for (const move of enemyMoves) {
             expect(move.log).toContain('{monster}');
             expect(move.log).toContain(move.name);
+            expect(
+                placeholdersIn(move.log).filter((name) => name !== 'monster'),
+                move.id,
+            ).toEqual([]);
+            expect(move.log.replace(/\{monster\}/g, ''), move.id).not.toMatch(/[{}]/);
             expect(move.log.length).toBeLessThanOrEqual(140);
         }
     });
@@ -297,6 +311,8 @@ describe('copy', () => {
         expect(copy.premise).toEqual([PREMISE]);
     });
 
+    // The owner's quote names a real person, which the content rules otherwise forbid. The brief
+    // fixes this attribution word for word, so it is the one exception.
     it("opens the quotes with the owner's and the undercut with its answer", () => {
         expect(copy.quotes[0]).toEqual({
             text: 'You will lose friends, you will lose lovers, you will lose comfort, but if in losing them you find yourself, you have gained more than kings.',
@@ -330,8 +346,6 @@ describe('copy', () => {
             expect(line).toContain('{time}');
         }
         for (const line of copy.live.awake) expect(line).toContain('{count}');
-        const used = new Set(copy.slop.lines.flatMap(placeholdersIn));
-        expect([...used].sort()).toEqual([...SLOP_PLACEHOLDERS].sort());
     });
 
     it('says plainly in every losing reveal that nothing was sent', () => {

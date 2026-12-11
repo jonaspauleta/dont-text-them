@@ -58,7 +58,7 @@
         "label": "Offers \"one last coffee\" for closure",
         "type": "therapy",
         "adjective": "CAFFEINATED",
-        "archetype": "THE CLOSURE SALESMAN",
+        "archetype": "THE CLOSURE SELLER",
         "enemyMove": "one-last-coffee",
         "effect": "Offers closure in a cup. The cup is empty."
     },
@@ -186,7 +186,7 @@
         "adjective": "UNLABELED",
         "archetype": "THE SITUATIONSHIP",
         "enemyMove": "no-label-needed",
-        "effect": "Cannot be pinned down. Dodges any move containing the word \"us\"."
+        "effect": "Cannot be pinned down. Will not say what this is. Says it is nice."
     },
     {
         "id": "not-ready",
