@@ -1,6 +1,6 @@
 import { expect, it } from 'vite-plus/test';
 
-import type { Boss, Echoes } from './api.ts';
+import type { Answer, Boss, Echoes } from './api.ts';
 import { BATCH_MS } from './batch.ts';
 import { ECHO_MS, enterBossFight, POLL_MS } from './boss-fight.ts';
 import type { SocketHandlers } from './socket.ts';
@@ -10,6 +10,14 @@ import { boss, fakeApi, ok, settle, state, testWallClock } from './test-helpers.
 const START = '2026-12-11T01:14:30Z';
 
 const PAGE = '0123456789abcdef';
+
+/** An answer the test gives when it chooses: `give` settles it. */
+function later() {
+    let give!: (answer: Answer<unknown>) => void;
+    const answer = new Promise<Answer<unknown>>((resolve) => (give = resolve));
+
+    return { answer, give };
+}
 
 /** A fight whose socket the test controls: it broadcasts with `socket.send` and fails with `socket.drop`. */
 function fight({ busy = true, echoes = null as Echoes | null } = {}) {
@@ -191,6 +199,62 @@ it('says the last batch is unconfirmed when its answer never came, until the ser
     server.answer('hits', ok(boss(370, 30)));
     bossFight.tap();
     clock.advance(BATCH_MS);
+    await settle();
+    expect(bossFight.view()).toMatchObject({ unconfirmed: false, boss: { health: 370 } });
+});
+
+it('does not let an older batch that failed late mark a newer one unconfirmed', async () => {
+    const { clock, server, fight: bossFight } = fight();
+    await settle();
+    const older = later();
+    server.answer('hits', older.answer, ok(boss(390, 10)));
+
+    bossFight.tap();
+    clock.advance(BATCH_MS);
+    bossFight.tap();
+    clock.advance(BATCH_MS);
+    await settle();
+    older.give({ ok: false });
+    await settle();
+
+    expect(server.callsTo('hits')).toHaveLength(2);
+    expect(bossFight.view()).toMatchObject({ unconfirmed: false, boss: { health: 390 } });
+});
+
+it('keeps the warning when an older batch succeeds after a newer one failed', async () => {
+    const { clock, server, fight: bossFight } = fight();
+    await settle();
+    const older = later();
+    server.answer('hits', older.answer, { ok: false });
+
+    bossFight.tap();
+    clock.advance(BATCH_MS);
+    bossFight.tap();
+    clock.advance(BATCH_MS);
+    await settle();
+    older.give(ok(boss(395, 5)));
+    await settle();
+
+    expect(bossFight.view().unconfirmed).toBe(true);
+});
+
+it('clears the warning only with a state asked for after the batch failed', async () => {
+    const { clock, server, fight: bossFight } = fight();
+    await settle();
+    const stale = later();
+    server.answer('state', stale.answer, ok(state({ boss: { ...boss(370, 30), awake: 9, echoes: null } })));
+    server.answer('hits', { ok: false });
+
+    clock.advance(POLL_MS - BATCH_MS);
+    bossFight.tap();
+    clock.advance(BATCH_MS);
+    await settle();
+    expect(bossFight.view().unconfirmed).toBe(true);
+    stale.give(ok(state({ boss: { ...boss(380, 20), awake: 9, echoes: null } })));
+    await settle();
+    expect(bossFight.view().unconfirmed).toBe(true);
+
+    clock.advance(POLL_MS);
     await settle();
     expect(bossFight.view()).toMatchObject({ unconfirmed: false, boss: { health: 370 } });
 });

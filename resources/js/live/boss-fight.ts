@@ -32,7 +32,10 @@ export interface BossFightView {
     readonly link: Link;
     /** The server's line for the last batch it refused for coming too fast, until one goes through. */
     readonly refused: string | null;
-    /** The last batch of taps got no answer, so how many of them landed is not known until the server shows the boss again. */
+    /**
+     * The last batch of taps got no answer, so how many of them landed is not known until a newer batch is answered or a
+     * state asked for after the failure comes back.
+     */
     readonly unconfirmed: boolean;
     /** The band's hour is over: the server has no boss for it any more. */
     readonly over: boolean;
@@ -99,7 +102,13 @@ export function enterBossFight(
         timers.add(handle);
     };
 
+    // Every request to the server takes the next number, so an answer can tell whether it left after a batch failed.
+    let sent = 0;
+    let warnedAt = 0;
+    let lastBatchAnswered = 0;
+
     const ask = async () => {
+        const asked = ++sent;
         const answer = await api.state(offset);
         // While the socket is up it says how things are. Without it, this answer does.
         const link: Link = view.link === 'socket' ? 'socket' : answer.ok ? 'polling' : 'offline';
@@ -113,7 +122,7 @@ export function enterBossFight(
             awake,
             quiet,
             echoes: quiet ? echoes : null,
-            unconfirmed: false,
+            ...(asked > warnedAt && { unconfirmed: false }),
             ...(newer(shown) && { boss: shown }),
         });
     };
@@ -133,13 +142,19 @@ export function enterBossFight(
         clock,
     );
     const batcher = createBatcher(clock, (count) => {
+        const batch = ++sent;
         void api.hits(page, offset, count).then((answer) => {
-            if (answer.ok) {
-                heard(answer.value);
-                update({ refused: null, unconfirmed: false });
-            } else if (answer.status === 429) update({ refused: answer.message ?? null });
-            else if (answer.status === 404) update({ over: true });
-            else update({ unconfirmed: true });
+            if (answer.ok) heard(answer.value);
+            else if (answer.status === 404) return update({ over: true });
+            // An older batch answering after a newer one says nothing about how the newer one went.
+            if (batch < lastBatchAnswered) return;
+            lastBatchAnswered = batch;
+            if (answer.ok) update({ refused: null, unconfirmed: false });
+            else if (answer.status === 429) update({ refused: answer.message ?? null });
+            else {
+                warnedAt = sent;
+                update({ unconfirmed: true });
+            }
         });
     });
     void ask();

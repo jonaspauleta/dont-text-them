@@ -3,6 +3,7 @@ import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { copy } from '../game/data.ts';
 import { type BossFight as Fight, type BossFightView, ENTERING } from '../live/boss-fight.ts';
 import type { LiveClient } from '../live/client.ts';
+import { bossFightLine } from './boss-fight-line.ts';
 import { lineFor } from './lines.ts';
 import { PixelText } from './PixelText.tsx';
 import { Shell } from './Shell.tsx';
@@ -61,7 +62,7 @@ export function BossFight({ live, seedKey, onLeave }: Props) {
                 <div className="flex min-h-0 flex-1 flex-col gap-2 overflow-y-auto px-3 py-2">
                     <Health view={view} />
                     <p className="m-0 text-sm leading-snug font-bold" aria-live="polite">
-                        {fightLine(view, seedKey)}
+                        {bossFightLine(view, seedKey)}
                     </p>
                     <div className="mt-auto flex flex-col gap-2">
                         <button
@@ -118,16 +119,6 @@ function Health({ view: { boss } }: { view: BossFightView }) {
 
 const nobody = () => () => {};
 const entering = () => ENTERING;
-
-/** What the panel says: a refusal, the lost connection or taps that got no answer first, then who is here. */
-function fightLine({ refused, link, unconfirmed, awake, quiet }: BossFightView, seedKey: string): string | null {
-    if (refused !== null) return refused;
-    if (link === 'offline' || unconfirmed) return lineFor(copy.system.offline, seedKey, 'live-offline');
-    if (awake === null) return null;
-    if (quiet) return lineFor(copy.live.quiet, seedKey, 'live-quiet');
-
-    return lineFor(copy.live.awake, seedKey, 'live-awake').replace('{count}', awake.toLocaleString('en-US'));
-}
 
 /** At most this many echoes show at once, however many come due together. */
 const MOST_ECHOES_SHOWN = 6;

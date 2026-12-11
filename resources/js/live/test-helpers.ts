@@ -15,19 +15,22 @@ export const settle = () => new Promise<void>((resolve) => setTimeout(resolve, 0
 
 type Call = { readonly endpoint: keyof LiveApi; readonly args: readonly unknown[] };
 
+/** An answer, or one that comes when the test settles the promise. */
+type Queued = Answer<unknown> | Promise<Answer<unknown>>;
+
 /**
  * A live API for tests that records each call and answers each endpoint with what the test queued for it, or a
- * failure when nothing is queued.
+ * failure when nothing is queued. A queued promise holds its answer back until the test settles it.
  */
 export function fakeApi() {
     const calls: Call[] = [];
-    const queued: { [K in keyof LiveApi]: Answer<unknown>[] } = { beat: [], state: [], resisted: [], hits: [] };
+    const queued: { [K in keyof LiveApi]: Queued[] } = { beat: [], state: [], resisted: [], hits: [] };
     const answer =
         <T>(endpoint: keyof LiveApi) =>
         (...args: unknown[]): Promise<Answer<T>> => {
             calls.push({ endpoint, args });
 
-            return Promise.resolve((queued[endpoint].shift() ?? { ok: false }) as Answer<T>);
+            return Promise.resolve(queued[endpoint].shift() ?? { ok: false }) as Promise<Answer<T>>;
         };
     const api: LiveApi = {
         beat: answer('beat'),
@@ -40,8 +43,7 @@ export function fakeApi() {
         api,
         calls,
         callsTo: (endpoint: keyof LiveApi) => calls.filter((call) => call.endpoint === endpoint),
-        answer: <K extends keyof LiveApi>(endpoint: K, ...answers: Answer<unknown>[]) =>
-            void queued[endpoint].push(...answers),
+        answer: <K extends keyof LiveApi>(endpoint: K, ...answers: Queued[]) => void queued[endpoint].push(...answers),
     };
 }
 
