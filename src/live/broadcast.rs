@@ -21,11 +21,13 @@ const LEASE_SECONDS: i64 = 5;
 /// How long a sender may take, well inside its lease, so the lease never ends under a send still in flight.
 const SENDING_SECONDS: i64 = 3;
 
-/// The last message a band heard: when it was delivered, and the boss's hits in it.
+/// The last message a band heard: when it was delivered, and the boss's hits in it. While a message is on its way, or
+/// after one was cut off, `at_ms` is the latest moment it could have been delivered and `hits` are the ones known to
+/// have gone before it, so the next sender keeps its distance and still sends the change.
 #[derive(Serialize, Deserialize)]
 struct Sent {
     at_ms: i64,
-    hits: u64,
+    hits: Option<u64>,
 }
 
 /// What became of a band's boss when it was due to be sent.
@@ -62,8 +64,9 @@ async fn send_if_due(offset: i32) -> laravel::Result<Outcome> {
     let now = laravel::now().timestamp();
     let key = format!("live:uup:{offset}:{}:sent", band::night(offset, now));
 
-    if let Some(last) = cache::get::<Sent>(&key).await? {
-        if last.hits == boss.hits {
+    let last = cache::get::<Sent>(&key).await?;
+    if let Some(last) = &last {
+        if last.hits == Some(boss.hits) {
             return Ok(Outcome::Done);
         }
         let since = now.as_millisecond() - last.at_ms;
@@ -72,11 +75,17 @@ async fn send_if_due(offset: i32) -> laravel::Result<Outcome> {
         }
     }
 
+    let in_flight = Sent {
+        at_ms: now.as_millisecond() + SENDING_SECONDS * 1_000,
+        hits: last.and_then(|last| last.hits),
+    };
+    cache::put(&key, in_flight, 2.hours()).await?;
+
     let hits = boss.hits;
     UupHealth::from(boss).dispatch().await?;
     let sent = Sent {
         at_ms: laravel::now().timestamp().as_millisecond(),
-        hits,
+        hits: Some(hits),
     };
     cache::put(&key, sent, 2.hours()).await?;
 

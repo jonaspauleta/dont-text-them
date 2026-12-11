@@ -30,9 +30,10 @@ and managed Reverb that may not be attached at all.
   the boss together never overshoot it, and the echoes hold only hits that landed.
 - The boss is broadcast on the public channel `uup.{offset}` at most once a second per band, and only when it has
   changed. A cache lock per band lets one sender decide at a time: it compares the boss with the last message sent, and
-  writes that record, stamped with when the message was delivered, only after it has gone. The second counts from that
-  stamp. A sender gives up after 3 seconds, well inside its 5-second lock, so a slow Reverb can never let two senders
-  overlap. A change that cannot go yet, because the band heard a message
+  the second counts from when that message was delivered. A sender gives up after 3 seconds, well inside its 5-second
+  lock, so a slow Reverb can never let two senders overlap. Before it sends, it stamps the record with that 3-second
+  cutoff, since Reverb may deliver a message whose answer never came back; once the message has gone, it stamps the
+  record with the delivery time and the hits sent. A change that cannot go yet, because the band heard a message
   less than a second ago or another sender holds the lock, leaves one follow-up behind that tries again until it does,
   so the last hits of a burst are still sent.
 - Each boss carries its generation: when the server first saw it, in milliseconds. The page takes the boss from its

@@ -84,6 +84,7 @@ fn answer_late(stream: TcpStream, heard: &AtomicUsize, delay: Duration) {
 
 static SLOW: LazyLock<SlowReverb> = LazyLock::new(|| SlowReverb::start(Duration::from_millis(600)));
 static STUCK: LazyLock<SlowReverb> = LazyLock::new(|| SlowReverb::start(Duration::from_secs(60)));
+static STUCK_AFTER_CUTOFF: LazyLock<SlowReverb> = LazyLock::new(|| SlowReverb::start(Duration::from_secs(60)));
 
 fn app_with_slow_reverb() -> Application {
     SLOW.app()
@@ -91,6 +92,10 @@ fn app_with_slow_reverb() -> Application {
 
 fn app_with_stuck_reverb() -> Application {
     STUCK.app()
+}
+
+fn app_with_reverb_stuck_after_cutoff() -> Application {
+    STUCK_AFTER_CUTOFF.app()
 }
 
 fn at(text: &str) -> Timestamp {
@@ -139,4 +144,28 @@ async fn a_send_that_hangs_gives_the_band_back_before_its_lease_ends(app: Applic
         "took {:?}",
         started.elapsed()
     );
+}
+
+#[laravel::test(app = app_with_reverb_stuck_after_cutoff)]
+async fn a_send_that_was_cut_off_still_keeps_the_next_a_second_behind_it(app: Application) {
+    let start = at(TWO_THIRTY_IN_PLUS_ONE);
+    app.travel_to(start);
+    app.post("/api/live/uup/60/hits")
+        .json(json!({ "count": 1 }))
+        .await
+        .assert_ok();
+    assert_eq!(STUCK_AFTER_CUTOFF.heard(), 1);
+
+    // Reverb may have delivered the cut-off message as late as the 3-second cutoff, so 3.9 seconds is too soon...
+    app.travel_to(start + 3_900.milliseconds());
+    app.post("/api/live/uup/60/hits")
+        .json(json!({ "count": 1 }))
+        .await
+        .assert_ok();
+    assert_eq!(STUCK_AFTER_CUTOFF.heard(), 1);
+
+    // ...and the follow-up sends the change once that second is up.
+    app.travel_to(start + 4_000.milliseconds());
+    task::sleep(500.milliseconds()).await;
+    assert_eq!(STUCK_AFTER_CUTOFF.heard(), 2);
 }
