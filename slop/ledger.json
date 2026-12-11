@@ -56,7 +56,133 @@
       "yes, you can generate a really big buch of jokes\nactually, one thing, that is real here, and should be the realest joke overall, specially for nerds, this whole thing is a big ai slop",
       "ofc man",
       "if should tell the whole story g, a bored nerd that didn't use all of it's claude code credits and had some spare by the end of the week, so here we are building slop",
-      "btw this whole thing would be like a gamified user experience right?"
+      "btw this whole thing would be like a gamified user experience right?",
+      "go for it",
+      "g one thing that is dead important here, we are building slop but the code needs to really be ay the highest laravel-level craftbar, and I mean the code, the harness engineering everything that goes on the github repo G, it is a way of showing that even sloppy projects can be well engineered",
+      "go for it",
+      "I have just bought donttextthem.lol on laravel cloud"
     ]
+  },
+  "build": {
+    "note": "One row per build task, added when the task is accepted. Review rounds count every time the independent reviewer read the diff. Findings fixed are its Critical and Important findings.",
+    "reviewer": "Codex (GPT), high effort, read-only",
+    "tasks": [
+      {
+        "task": "Skeleton spike",
+        "implementer": "Sonnet and Haiku",
+        "agents": 2,
+        "subagent_tokens": 137106,
+        "tool_calls": 104,
+        "review_rounds": 0,
+        "findings_fixed": 0
+      },
+      {
+        "task": "1. Lean, cookie-free skeleton with test harness",
+        "implementer": "Opus, low",
+        "agents": 4,
+        "subagent_tokens": 230761,
+        "tool_calls": 155,
+        "review_rounds": 2,
+        "findings_fixed": 7
+      },
+      {
+        "task": "14. Engineering and agent harness",
+        "implementer": "Sonnet, high",
+        "agents": 6,
+        "subagent_tokens": 406482,
+        "tool_calls": 214,
+        "review_rounds": 3,
+        "findings_fixed": 8
+      },
+      {
+        "task": "2. Realtime proof and load-test tool",
+        "implementer": "Opus, low",
+        "agents": 8,
+        "subagent_tokens": 436659,
+        "tool_calls": 240,
+        "review_rounds": 4,
+        "findings_fixed": 12
+      },
+      {
+        "task": "3. Game data and copy",
+        "implementer": "Sonnet, high",
+        "agents": 6,
+        "subagent_tokens": 376797,
+        "tool_calls": 121,
+        "review_rounds": 3,
+        "findings_fixed": 9
+      },
+      {
+        "task": "4. Sprite generator in TypeScript, with golden vectors",
+        "implementer": "Opus, medium",
+        "agents": 6,
+        "subagent_tokens": 499388,
+        "tool_calls": 304,
+        "review_rounds": 3,
+        "findings_fixed": 6
+      },
+      {
+        "task": "5. Rust sprite renderer and share images",
+        "implementer": "Opus, low",
+        "agents": 9,
+        "subagent_tokens": 542029,
+        "tool_calls": 233,
+        "review_rounds": 4,
+        "findings_fixed": 8
+      },
+      {
+        "task": "6. Battle rules and the session state machine",
+        "implementer": "Opus, low and medium",
+        "agents": 13,
+        "subagent_tokens": 752931,
+        "tool_calls": 465,
+        "review_rounds": 6,
+        "findings_fixed": 7
+      },
+      {
+        "task": "7. The game screen",
+        "implementer": "Sonnet, high",
+        "agents": 13,
+        "subagent_tokens": 1206430,
+        "tool_calls": 704,
+        "review_rounds": 6,
+        "findings_fixed": 18
+      },
+      {
+        "task": "8. Chaos layers, the governor and sound",
+        "implementer": "Sonnet, high",
+        "agents": 8,
+        "subagent_tokens": 855269,
+        "tool_calls": 541,
+        "review_rounds": 4,
+        "findings_fixed": 13
+      },
+      {
+        "task": "9. The cookie boss and the endings, finished",
+        "implementer": "Sonnet, high, then Opus, medium",
+        "agents": 12,
+        "subagent_tokens": 885103,
+        "tool_calls": 728,
+        "review_rounds": 6,
+        "findings_fixed": 14
+      },
+      {
+        "task": "10. The live layer",
+        "implementer": "Opus, medium",
+        "agents": 13,
+        "subagent_tokens": 991400,
+        "tool_calls": 897,
+        "review_rounds": 6,
+        "findings_fixed": 15
+      }
+    ],
+    "totals": {
+      "agents": 100,
+      "subagent_tokens": 7320355,
+      "tool_calls": 4706,
+      "review_rounds": 47,
+      "findings_fixed": 117
+    },
+    "not_counted": "tokens used by the controller session and by the reviewer"
   }
 }
