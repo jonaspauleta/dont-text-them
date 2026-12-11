@@ -103,6 +103,43 @@ describe('a workflow that runs every command and cannot skip or forgive one', ()
         expect(workflowProblems(text, COMMANDS)).toEqual(['the workflow does not run for pull requests']);
     });
 
+    /** The workflow with a job `setup` that `rust` needs through `middle`, `setup` carrying `setup` lines. */
+    const chained = (setup: string) =>
+        workflow({ job: '        needs: middle' }).replace(
+            'jobs:\n',
+            [
+                'jobs:',
+                '    setup:',
+                '        runs-on: ubuntu-latest',
+                setup,
+                '        steps:',
+                '            - run: echo ready',
+                '    middle:',
+                '        runs-on: ubuntu-latest',
+                '        needs: [setup]',
+                '        steps:',
+                '            - run: echo ready',
+                '',
+            ]
+                .filter((line) => line !== '')
+                .join('\n') + '\n',
+        );
+
+    it('allows a job to need others that always run', () => {
+        expect(workflowProblems(chained(''), COMMANDS)).toEqual([]);
+    });
+
+    it.each([
+        ['a condition', "        if: github.event_name == 'push'", /job "rust" needs "setup", which has a condition/],
+        [
+            'a failure it may forgive',
+            '        continue-on-error: true',
+            /job "rust" needs "setup", which may fail without failing the run/,
+        ],
+    ])('is rejected when a job it needs, however far back, has %s', (_, setup, problem) => {
+        expect(workflowProblems(chained(setup), COMMANDS).join('\n')).toMatch(problem);
+    });
+
     it('is rejected when the same text is not a workflow', () => {
         expect(workflowProblems('jobs: 3', COMMANDS)).toContain('the workflow has no jobs');
     });

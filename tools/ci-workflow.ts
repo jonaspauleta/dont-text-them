@@ -11,6 +11,7 @@ interface Step {
 
 interface Job {
     if?: unknown;
+    needs?: unknown;
     'continue-on-error'?: unknown;
     defaults?: { run?: { shell?: unknown } };
     steps?: Step[];
@@ -30,6 +31,18 @@ function runsForPullRequests(on: unknown): boolean {
     if (Array.isArray(on)) return on.includes('pull_request');
 
     return typeof on === 'object' && on !== null && 'pull_request' in on;
+}
+
+/** The names of the jobs `name` waits for, directly or through others: a skipped or forgiven one skips it too. */
+function needed(name: string, jobs: Record<string, Job>, seen = new Set<string>()): Set<string> {
+    const needs = jobs[name]?.needs;
+    for (const other of typeof needs === 'string' ? [needs] : Array.isArray(needs) ? needs : []) {
+        if (typeof other !== 'string' || seen.has(other)) continue;
+        seen.add(other);
+        needed(other, jobs, seen);
+    }
+
+    return seen;
 }
 
 /** What is wrong with the workflow text: a command no step runs as written, or a way for one to be skipped or ignored. */
@@ -57,6 +70,13 @@ export function workflowProblems(text: string, commands: readonly string[]): str
             if (job.if !== undefined) problems.push(`job "${name}" has a condition`);
             if (mayFail(job['continue-on-error'])) problems.push(`job "${name}" may fail without failing the run`);
             if (job.defaults?.run?.shell !== undefined) problems.push(`job "${name}" sets its own shell`);
+            for (const other of needed(name, workflow.jobs ?? {})) {
+                const before = workflow.jobs?.[other];
+                if (before?.if !== undefined) problems.push(`job "${name}" needs "${other}", which has a condition`);
+                if (mayFail(before?.['continue-on-error'])) {
+                    problems.push(`job "${name}" needs "${other}", which may fail without failing the run`);
+                }
+            }
         }
     }
 
