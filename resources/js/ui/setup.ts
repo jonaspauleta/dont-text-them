@@ -3,7 +3,6 @@ import { useEffect, useState } from 'react';
 import type { EffectEvent } from '../chaos/events.ts';
 import { createGovernor, type Governor } from '../chaos/governor.ts';
 import type { Action } from '../game/session.ts';
-import type { Entry } from './address.ts';
 import { type Clock, realClock } from './clock.ts';
 import type { GameStore } from './store.ts';
 
@@ -29,10 +28,10 @@ export interface Setup {
 const live: Setup = { clock: realClock, random: Math.random, governor: createGovernor(realClock.now) };
 
 /**
- * The setup for this page, or null for the moment before the test hooks load. Only an address with `?test=1` loads them,
- * and they come from their own chunk, so nobody else downloads them.
+ * The setup for this page, or null for the moment before the test hooks load. Only an address with `?test=1` on a server
+ * that offers the hooks loads them, and they come from their own chunk, so nobody else downloads them.
  */
-export function useSetup({ test }: Entry): Setup | null {
+export function useSetup(test: boolean): Setup | null {
     const [setup, setSetup] = useState<Setup | null>(test ? null : live);
 
     useEffect(() => {

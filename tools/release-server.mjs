@@ -27,7 +27,8 @@ export async function startReleaseServer() {
     }
 
     const server = spawn('./target/release/dont-text-them', {
-        env: { ...process.env, SERVER_HOST: HOST, SERVER_PORT: PORT, LOG_LEVEL: 'warn' },
+        // The screenshot drives the game through the test hooks, which a server offers only when started for them.
+        env: { ...process.env, SERVER_HOST: HOST, SERVER_PORT: PORT, LOG_LEVEL: 'warn', TEST_HOOKS: 'true' },
         stdio: ['ignore', 'inherit', 'pipe'],
     });
     const stop = () => server.kill();

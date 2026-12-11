@@ -28,6 +28,24 @@ async fn the_game_page_carries_the_public_address_for_friend_links(app: Applicat
 }
 
 #[laravel::test]
+async fn the_test_hooks_are_off_unless_the_server_is_asked(app: Application) {
+    app.get("/").await.assert_ok().assert_see("\"test_hooks\":false");
+}
+
+fn with_test_hooks() -> Application {
+    app::testing::configure().with_env("TEST_HOOKS", "true").create()
+}
+
+#[laravel::test(app = with_test_hooks)]
+async fn a_test_server_offers_them_on_every_game_address(app: Application) {
+    app.get("/").await.assert_ok().assert_see("\"test_hooks\":true");
+    app.get("/m/healing-podcast.love-bombing.situationship")
+        .await
+        .assert_ok()
+        .assert_see("\"test_hooks\":true");
+}
+
+#[laravel::test]
 async fn the_game_page_sets_no_cookie(app: Application) {
     app.get("/").await.assert_ok().assert_header_missing("set-cookie");
 }

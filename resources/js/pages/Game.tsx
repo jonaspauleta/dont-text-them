@@ -19,12 +19,14 @@ import { usePicker } from '../ui/use-picker.ts';
 interface Props {
     /** The site's public address (`APP_URL`), which a friend's link points at. */
     app_url: string;
+    /** The server was started for browser tests: `?test=1` and `#debug` do something. */
+    test_hooks: boolean;
 }
 
-export default function Game({ app_url }: Props) {
+export default function Game({ app_url, test_hooks }: Props) {
     const { url } = usePage();
     const entry = useMemo(() => parseEntry(url), [url]);
-    const setup = useSetup(entry);
+    const setup = useSetup(test_hooks && entry.test);
 
     useLayoutEffect(() => {
         document.getElementById('premise')?.remove();

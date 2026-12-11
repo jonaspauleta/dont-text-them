@@ -21,8 +21,9 @@ export default defineConfig({
     ],
     webServer: {
         command: './target/release/dont-text-them',
-        // The public address is not the one the tests open: a friend's link must carry the configured one.
-        env: { SERVER_PORT: '8787', LOG_LEVEL: 'warn', APP_URL: PUBLIC_URL },
+        // The public address is not the one the tests open: a friend's link must carry the configured one. The hooks are
+        // off unless a server is started for tests.
+        env: { SERVER_PORT: '8787', LOG_LEVEL: 'warn', APP_URL: PUBLIC_URL, TEST_HOOKS: 'true' },
         url: `${baseURL}/up`,
         reuseExistingServer: false,
     },

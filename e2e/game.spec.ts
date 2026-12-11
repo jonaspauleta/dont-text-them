@@ -38,6 +38,26 @@ test('the game page shows the premise and stores nothing', async ({ page, contex
     expect(await context.cookies()).toEqual([]);
 });
 
+test('an address that asks for the test hooks plays like any other when the server has not turned them on', async ({
+    page,
+}) => {
+    // The release binary here runs with TEST_HOOKS=true, as playwright.config.ts starts it: this page is served as the public one is.
+    await page.route(/\/\?test=1/, async (route) => {
+        const response = await route.fetch();
+        await route.fulfill({
+            response,
+            body: (await response.text()).replace('"test_hooks":true', '"test_hooks":false'),
+        });
+    });
+    await page.goto('/?test=1#debug');
+    await pickFlags(page);
+
+    // The clock is the real one: the last part lands and the reveal comes without a test moving anything.
+    await expect(page.getByRole('button', { name: 'Start' })).toBeVisible();
+    expect(await page.evaluate(() => window.__game)).toBeUndefined();
+    await expect(page.getByLabel('Debug')).toHaveCount(0);
+});
+
 test('three taps from a cold load reach the reveal', async ({ page }) => {
     await page.goto('/');
     const chips = page.getByLabel('Controls').locator('button.chip');

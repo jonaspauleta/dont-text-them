@@ -21,6 +21,9 @@ The app listens on `SERVER_PORT` from `.env` (8787). The README lists the build 
 `npm run verify` runs every check CI runs and stops at the first failure. `npm run verify -- --skip-e2e` leaves out
 the browser tests, which need a release build and Chromium.
 
+The browser tests (`npm run e2e`) start the release binary with `TEST_HOOKS=true`, which lets `?test=1` and `#debug` in
+the address work. A server without it ignores both, so leave it out of `.env` unless you are driving the game by hand.
+
 `npm ci` enables two git hooks from `.githooks/`, with no extra tool:
 
 - `pre-commit` runs `cargo fmt --check` and `npm run check`.
