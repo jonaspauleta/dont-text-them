@@ -20,3 +20,15 @@
 .cookie-banner[data-calm] {
     animation: banner-fade 360ms linear both;
 }
+
+/*
+ * REJECT ALL stands at a share (--x across, --y down) of the room it has to run in. At a large text size the room is
+ * narrow, so the button gives up width, down to 5rem with its words on two lines, to keep at least 4rem to run in.
+ */
+.cookie-banner .reject {
+    --width: min(8rem, max(5rem, 100% - 4rem));
+    position: absolute;
+    width: var(--width);
+    left: calc((100% - var(--width)) * var(--x));
+    top: calc((100% - 2.75rem) * var(--y));
+}

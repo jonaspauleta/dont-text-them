@@ -15,7 +15,12 @@ import { LAST_SNAP_MS } from '../ui/timing.ts';
 import { useFight } from '../ui/use-fight.ts';
 import { usePicker } from '../ui/use-picker.ts';
 
-export default function Game() {
+interface Props {
+    /** The site's public address (`APP_URL`), which a friend's link points at. */
+    app_url: string;
+}
+
+export default function Game({ app_url }: Props) {
     const { url } = usePage();
     const entry = useMemo(() => parseEntry(url), [url]);
     const setup = useSetup(entry);
@@ -24,11 +29,11 @@ export default function Game() {
         document.getElementById('premise')?.remove();
     }, []);
 
-    return setup === null ? null : <Session setup={setup} entry={entry} />;
+    return setup === null ? null : <Session setup={setup} entry={entry} siteUrl={app_url} />;
 }
 
 /** The picker, and the fight once the flags are in. The picker is only usable once the fight's code is here. */
-function Session({ setup, entry }: { setup: Setup; entry: Entry }) {
+function Session({ setup, entry, siteUrl }: { setup: Setup; entry: Entry; siteUrl: string }) {
     const { fight, failed, retry } = useFight();
     // The visitor is building a friend's monster, not playing: nothing is picked for them and no fight follows.
     const [forFriend, setForFriend] = useState(false);
@@ -85,6 +90,7 @@ function Session({ setup, entry }: { setup: Setup; entry: Entry }) {
     else if (settled && forFriend && fight !== null) {
         panel = (
             <fight.FriendLink
+                siteUrl={siteUrl}
                 seedKey={buildSeedKey(picked)}
                 onAnother={() => startOver(true)}
                 onOwn={() => startOver(false)}

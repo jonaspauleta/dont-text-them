@@ -53,8 +53,14 @@ describe("a friend's link", () => {
         expect(parseEntry(`/m/${KEY}`).friend).toBe(false);
     });
 
+    it('is no friend link where the address names no monster', () => {
+        expect(parseEntry('/?from=friend').friend).toBe(false);
+        expect(parseEntry('/m/nonsense?from=friend')).toMatchObject({ unknown: 'nonsense', friend: false });
+    });
+
     it('is written as the monster path and the mark, on whichever site it is shared from', () => {
         expect(friendLink('https://donttextthem.lol', KEY)).toBe(`https://donttextthem.lol/m/${KEY}?from=friend`);
+        expect(friendLink('https://donttextthem.lol/', KEY)).toBe(`https://donttextthem.lol/m/${KEY}?from=friend`);
         expect(parseEntry(new URL(friendLink('http://127.0.0.1:8787', KEY)).pathname + '?from=friend').friend).toBe(
             true,
         );

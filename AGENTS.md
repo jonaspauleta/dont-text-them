@@ -13,7 +13,7 @@ application; the spec is `docs/spec.md`, the plan `docs/plan.md` (the spec wins)
 - Assets and size: `npm run build`, then `npm run budget`.
 - Browser tests: `npm run e2e`. They start `target/release/dont-text-them`, so run `cargo build --release` first. They open
   the game at `?test=1`, which gives them `window.__game` and a clock that moves only when they say so (`resources/js/ui/test-hooks.ts`);
-  `fire` and `stats` there drive the effects and read the governor, and `played` reads the time the fights took. `#debug` in the address shows the governor's numbers.
+  `fire` and `stats` there drive the effects and read the governor, `played` reads the time the fights took and `now` the game's clock. `#debug` in the address shows the governor's numbers.
 - Sprites: `npm run golden` rewrites `tests/golden/sprites.json`. Run it only after raising `version` in
   `resources/data/sprite.json`. With `APP_ENV=local`, `/debug/sprites` shows 60 monsters for judging the art.
 - Development server: `npm run dev`. Framework commands: `cargo run -- <command>` (for example `route:list`).

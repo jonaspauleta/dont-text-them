@@ -6,7 +6,7 @@ import { monsterName } from '../sprite/name.ts';
 import { Footer, Helpline } from './Footer.tsx';
 import { lineFor, winVerdict } from './lines.ts';
 import { MonsterStage } from './MonsterStage.tsx';
-import { playedSeconds, playedTime } from './played.ts';
+import { cardSeconds, playedTime } from './played.ts';
 import { PixelText } from './PixelText.tsx';
 import { Column } from './Shell.tsx';
 import { useGameContext } from './use-game.ts';
@@ -22,7 +22,8 @@ interface Props {
 
 /**
  * The end: the monster, what the game says about it, how long it took, the card the server draws for this monster, and
- * the ways on: a new game, or a monster for a friend. On a loss the helpline has a place of its own, under the verdict.
+ * the ways on: a new game, or a monster for a friend. On a loss the helpline has a place of its own, under the verdict,
+ * as well as its place in the footer.
  */
 export function ResultScreen({ seedKey, won, playedMs, onReplay, onBuildFriend }: Props) {
     const { clock } = useGameContext();
@@ -32,7 +33,7 @@ export function ResultScreen({ seedKey, won, playedMs, onReplay, onBuildFriend }
     const [cardFailed, setCardFailed] = useState(false);
     const time = playedTime(playedMs);
     // Only a win names the time, so a lost card is the same image for every play of the monster and the server keeps one.
-    const card = `/card/${seedKey}/${won ? `win.png?t=${playedSeconds(playedMs)}` : 'lose.png'}`;
+    const card = `/card/${seedKey}/${won ? `win.png?t=${cardSeconds(playedMs)}` : 'lose.png'}`;
 
     return (
         <Column className="items-center gap-4 p-4 pb-6 text-center">
@@ -70,12 +71,12 @@ export function ResultScreen({ seedKey, won, playedMs, onReplay, onBuildFriend }
                 />
             )}
             <button type="button" className="chip w-full items-center text-center text-base" onClick={onReplay}>
-                New red flags, same you
+                new red flags, same you
             </button>
             <button type="button" className="chip w-full items-center text-center text-base" onClick={onBuildFriend}>
                 Build your friend's ex
             </button>
-            <Footer help={won} />
+            <Footer />
         </Column>
     );
 }

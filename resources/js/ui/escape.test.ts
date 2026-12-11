@@ -31,6 +31,18 @@ describe('where REJECT ALL runs', () => {
         expect(new Set(visited).size).toBeGreaterThan(3);
     });
 
+    it('keeps moving where the room is only one button tall, as it is at a large text size', () => {
+        const narrow: Room = { width: 32, height: 0, button: { width: 80, height: 44 } };
+        const visited = [START];
+        for (let tap = 0; tap < 14; tap++) {
+            const from = middleOf(visited.at(-1)!, narrow);
+            const next = escapeFrom(from, visited, narrow);
+
+            expect(apart(middleOf(next, narrow), from), `tap ${tap}`).toBeGreaterThanOrEqual(16);
+            visited.push(next);
+        }
+    });
+
     it('stays inside the room whatever the thumb does', () => {
         for (const thumb of [
             { x: -50, y: -50 },

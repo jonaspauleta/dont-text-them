@@ -174,7 +174,7 @@ test('a full session leaves no cookie and no stored data, and replay returns to 
     expect(await storage(page)).toEqual({ cookie: '', localStorage: 0, sessionStorage: 0, indexedDB: 0 });
     expect(await context.cookies()).toEqual([]);
 
-    await page.getByRole('button', { name: 'New red flags, same you' }).click();
+    await page.getByRole('button', { name: 'new red flags, same you' }).click();
     await expect(page.getByLabel('Controls').locator('button.chip')).toHaveCount(24);
     await expect(page).toHaveURL('/?test=1');
     expect((await sessionState(page)).phase).toBe('picking');
@@ -198,7 +198,7 @@ test('the whole session plays with every request blocked from the moment the fla
     await pickFlags(page);
     await playUntil(page, 'result-win', 'best');
 
-    await expect(page.getByRole('button', { name: 'New red flags, same you' })).toBeVisible();
+    await expect(page.getByRole('button', { name: 'new red flags, same you' })).toBeVisible();
     // The share card cannot come, and the ending carries on without it.
     await expect(page.getByRole('img', { name: /share card/i })).toHaveCount(0);
     expect(failures).toEqual([]);
@@ -387,7 +387,7 @@ test('replaying the same three flags in the same order gives the last part its b
     await openGame(page);
     await pickFlags(page);
     await playUntil(page, 'result-lose', 'worst');
-    await page.getByRole('button', { name: 'New red flags, same you' }).click();
+    await page.getByRole('button', { name: 'new red flags, same you' }).click();
     await expect(page.getByLabel('Controls').locator('button.chip')).toHaveCount(24);
 
     await pickFlags(page);
@@ -402,7 +402,7 @@ test('playing again after an unknown address does not bring its warning back', a
     await expect(page.getByRole('status').filter({ hasText: /^404/ })).toHaveCount(1);
     await pickFlags(page);
     await playUntil(page, 'result-win', 'best');
-    await page.getByRole('button', { name: 'New red flags, same you' }).click();
+    await page.getByRole('button', { name: 'new red flags, same you' }).click();
 
     await expect(page.getByLabel('Controls').locator('button.chip')).toHaveCount(24);
     await expect(page.getByRole('status').filter({ hasText: /^404/ })).toHaveCount(0);
@@ -419,6 +419,7 @@ test('the cookie banner can be beaten on a small phone at 200% zoom', async ({ p
     const reject = banner.getByRole('button', { name: 'Reject all' });
     await expect(banner).toHaveCSS('overflow-y', 'auto');
     await animationsDone(banner);
+    let thumb: { x: number; y: number } | null = null;
     for (let taps = 1; taps <= 7; taps++) {
         // A visitor scrolls the banner to the button and touches where it is. Nothing here scrolls it into view for them.
         await banner.evaluate((element) => element.scrollTo(0, element.scrollHeight));
@@ -429,7 +430,14 @@ test('the cookie banner can be beaten on a small phone at 200% zoom', async ({ p
         expect(box.y).toBeGreaterThanOrEqual(stage.y);
         expect(box.y + box.height).toBeLessThanOrEqual(stage.y + stage.height);
 
-        await page.touchscreen.tap(box.x + box.width / 2, box.y + box.height / 2);
+        // Every escape is a real one: the button is no longer where the thumb was, even with a room one button tall.
+        if (thumb !== null) {
+            expect(
+                Math.hypot(box.x + box.width / 2 - thumb.x, box.y + box.height / 2 - thumb.y),
+            ).toBeGreaterThanOrEqual(16);
+        }
+        thumb = { x: box.x + box.width / 2, y: box.y + box.height / 2 };
+        await page.touchscreen.tap(thumb.x, thumb.y);
         expect((await sessionState(page)).cookieBoss.taps).toBe(taps);
     }
     expect((await sessionState(page)).phase).toBe('ex-fight');

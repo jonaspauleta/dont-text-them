@@ -3,7 +3,17 @@ import { readFileSync } from 'node:fs';
 import { expect, test } from '@playwright/test';
 
 import { COOKIE_TAPS } from '../resources/js/game/session.ts';
-import { animationsDone, coveredPoints, openGame, pickFlags, playUntil, SEED_KEY, sessionState } from './play.ts';
+import { DEFEAT_BEAT_MS } from '../resources/js/ui/timing.ts';
+import {
+    advance,
+    animationsDone,
+    coveredPoints,
+    openGame,
+    pickFlags,
+    playUntil,
+    SEED_KEY,
+    sessionState,
+} from './play.ts';
 
 const copy = JSON.parse(readFileSync('resources/data/copy.json', 'utf8'));
 
@@ -98,7 +108,10 @@ test('REJECT ALL runs from the thumb inside the stage and is caught on the seven
     await expect(banner).toHaveCount(0);
 });
 
-test('the defeat line comes first and the true one after it: the site sets no cookie', async ({ page, context }) => {
+test('the defeat line is read alone, then the true one, and only then does the ex answer', async ({
+    page,
+    context,
+}) => {
     await openGame(page);
     await pickFlags(page);
     await playUntil(page, 'cookie-boss', 'best');
@@ -106,9 +119,21 @@ test('the defeat line comes first and the true one after it: the site sets no co
 
     for (let tap = 0; tap < COOKIE_TAPS; tap++) await page.getByRole('button', { name: 'Reject all' }).click();
 
-    const [older, newest] = await page.getByLabel('Log').getByRole('listitem').allTextContents();
+    const items = page.getByLabel('Log').getByRole('listitem');
+    expect(copy.cookieBoss.defeat).toContain(await items.last().textContent());
+    await advance(page, DEFEAT_BEAT_MS - 1);
+    expect(copy.cookieBoss.defeat).toContain(await items.last().textContent());
+
+    await advance(page, 1);
+    const [older, newest] = await items.allTextContents();
     expect(copy.cookieBoss.defeat).toContain(older);
     expect(newest).toBe(NO_COOKIES);
+    // The ex's answer comes when both have had their beat, and not before.
+    await advance(page, DEFEAT_BEAT_MS - 1);
+    expect((await sessionState(page)).waitingFor).toBe('enemy');
+    expect(await items.allTextContents()).toEqual([older, newest]);
+    await advance(page, 1);
+    expect((await sessionState(page)).waitingFor).toBe('player');
     expect(await context.cookies()).toEqual([]);
     expect(await page.evaluate(() => document.cookie)).toBe('');
 });

@@ -4,7 +4,15 @@ import { BASE_POWER } from '../resources/js/game/battle.ts';
 import { effectiveness } from '../resources/js/game/chart.ts';
 import { copy, type PlayerMove, type TypeId } from '../resources/js/game/data.ts';
 import type { Phase, SessionState } from '../resources/js/game/session.ts';
-import { LAST_SNAP_MS, TWIST_FALL_MS, TWIST_LINE_MS, TWIST_SILENCE_MS } from '../resources/js/ui/timing.ts';
+import { idleBob, spriteRgba } from '../resources/js/sprite/draw.ts';
+import type { Sprite } from '../resources/js/sprite/generate.ts';
+import {
+    LAST_SNAP_MS,
+    TWIST_FALL_MS,
+    TWIST_LINE_MS,
+    TWIST_SILENCE_MS,
+    TWIST_WALK_MS,
+} from '../resources/js/ui/timing.ts';
 
 /** Three flags in the order a visitor might tap them: two hot ones and an ambiguous one. */
 export const FLAG_LABELS = [
@@ -52,6 +60,47 @@ export const stageImage = (page: Page) =>
                 ),
             ),
     );
+
+/** The stage's canvas as RGBA bytes, two frames on, so it has been drawn since the clock last moved. */
+export const stagePixels = (page: Page) =>
+    page.evaluate(
+        () =>
+            new Promise<number[]>((resolve) =>
+                requestAnimationFrame(() =>
+                    requestAnimationFrame(() => {
+                        const canvas = document.querySelector('[aria-label=Stage] canvas') as HTMLCanvasElement;
+                        const { data } = canvas.getContext('2d')!.getImageData(0, 0, canvas.width, canvas.height);
+                        resolve(Array.from(data));
+                    }),
+                ),
+            ),
+    );
+
+/**
+ * Lets the monster come to rest: its walk in, every blow and every lunge are over, and the clock stands where its idle
+ * bob is up. Pictures of the stage taken after this one differ only in what the game drew differently, not in how the
+ * monster moved.
+ */
+export async function atRest(page: Page): Promise<void> {
+    await advance(page, TWIST_WALK_MS);
+    const now = await page.evaluate(() => window.__game!.now);
+    if (idleBob(now) !== 0) await advance(page, 450 - (now % 450));
+}
+
+/** How many pixels differ between two pictures of the stage. */
+export function changedPixels(before: readonly number[], after: readonly number[]): number {
+    let changed = 0;
+    for (let at = 0; at < before.length; at += 4) {
+        if ([0, 1, 2, 3].some((channel) => before[at + channel] !== after[at + channel])) changed++;
+    }
+
+    return changed;
+}
+
+/** How many pixels of the sprite show differently from `before` to `after`. */
+export function spritePixelsChanged(before: Sprite, after: Sprite): number {
+    return changedPixels([...spriteRgba(before)], [...spriteRgba(after)]);
+}
 
 /** The points of the bottom 40% of the screen, in a 24 pixel grid, where something other than the controls is on top. */
 export const coveredPoints = (page: Page, viewportHeight: number) =>

@@ -7,8 +7,8 @@ import { COOKIE_TAPS, COUNTDOWN_MS } from '../game/session.ts';
 import { parseSeedKey } from '../sprite/seed.ts';
 import { manualClock } from './manual-clock.ts';
 import { createGameStore, type GameStore } from './store.ts';
-import { attackLine, defeatLines } from './lines.ts';
-import { ENEMY_PAUSE_MS, REVEAL_CARD_MS, REVEAL_HOLD_MS, TICK_MS } from './timing.ts';
+import { attackLine, defeatLine, NO_COOKIES_LINE } from './lines.ts';
+import { DEFEAT_BEAT_MS, ENEMY_PAUSE_MS, REVEAL_CARD_MS, REVEAL_HOLD_MS, TICK_MS } from './timing.ts';
 
 const SEED_KEY = 'healing-podcast.love-bombing.situationship';
 const FLAG_IDS = parseSeedKey(SEED_KEY).map((flag) => flag.id);
@@ -202,11 +202,11 @@ describe('the cookie boss in the log', () => {
         const { clock, store } = open();
         playTo(store, clock, 'cookie-boss', 'best');
 
-        return store;
+        return { clock, store };
     };
 
     it('answers each tap that does not catch the banner with an attack, in the order the banner runs them', () => {
-        const store = atBanner();
+        const { store } = atBanner();
         const before = store.view().log.length;
         for (let tap = 1; tap < COOKIE_TAPS; tap++) {
             store.dispatch({ type: 'cookie-tap' });
@@ -215,12 +215,25 @@ describe('the cookie boss in the log', () => {
         expect(store.view().log).toHaveLength(before + COOKIE_TAPS - 1);
     });
 
-    it('says the defeat line and then that the site sets no cookie when the seventh tap catches it', () => {
-        const store = atBanner();
+    it('says the defeat line alone, then that the site sets no cookie, and only then lets the ex answer', () => {
+        const { clock, store } = atBanner();
         for (let tap = 1; tap <= COOKIE_TAPS; tap++) store.dispatch({ type: 'cookie-tap' });
+        const length = store.view().log.length;
 
-        expect(store.view().log.slice(-2)).toEqual(defeatLines(SEED_KEY));
-        expect(store.view().log.at(-1)).toBe('This site uses 0 cookies. We just like the drama.');
+        expect(store.view().session.phase).toBe('ex-fight');
+        expect(store.view().log.at(-1)).toBe(defeatLine(SEED_KEY));
+        clock.advance(DEFEAT_BEAT_MS - 1);
+        expect(store.view().log).toHaveLength(length);
+
+        clock.advance(1);
+        expect(store.view().log.slice(-2)).toEqual([defeatLine(SEED_KEY), NO_COOKIES_LINE]);
+        // The ex's usual pause is long gone, and it still waits: both lines stay readable in the log.
+        clock.advance(DEFEAT_BEAT_MS - 1);
+        expect(store.view()).toMatchObject({ session: { waitingFor: 'enemy' }, log: { length: length + 1 } });
+
+        clock.advance(1);
+        expect(store.view().session.waitingFor).toBe('player');
+        expect(store.view().log.length).toBeGreaterThan(length + 1);
     });
 });
 

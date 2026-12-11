@@ -9,8 +9,9 @@ import {
     step,
 } from '../game/session.ts';
 import type { Clock } from './clock.ts';
-import { attackLine, defeatLines, shedLine } from './lines.ts';
+import { attackLine, defeatLine, NO_COOKIES_LINE, shedLine } from './lines.ts';
 import {
+    DEFEAT_BEAT_MS,
     ENEMY_PAUSE_MS,
     FAKE_SEND_MS,
     LOSE_REVEAL_MS,
@@ -101,8 +102,14 @@ export function createGameStore({ clock, picks }: StoreOptions): GameStore {
         listeners.forEach((listener) => listener());
     };
 
+    const sayNoCookies = () => {
+        view = { ...view, log: [...view.log, NO_COOKIES_LINE] };
+        listeners.forEach((listener) => listener());
+    };
+
     const startScreen = (session: SessionState) => {
         const next = (ms: number) => later(ms, () => dispatch({ type: 'continue' }));
+        const enemyTurn = (ms: number) => later(ms, () => dispatch({ type: 'enemy-turn' }));
         switch (session.phase) {
             case 'reveal':
                 later(REVEAL_HOLD_MS, showCard);
@@ -110,9 +117,15 @@ export function createGameStore({ clock, picks }: StoreOptions): GameStore {
                 return next(REVEAL_HOLD_MS + REVEAL_CARD_MS);
             case 'ex-fight':
             case 'self-round':
-                return session.waitingFor === 'enemy'
-                    ? later(ENEMY_PAUSE_MS, () => dispatch({ type: 'enemy-turn' }))
-                    : undefined;
+                if (session.waitingFor !== 'enemy') return;
+                // The ex waits out the banner's last words: the log shows two lines, and the ex's answer would push the first out.
+                if (view.lastAction === 'cookie-tap') {
+                    later(DEFEAT_BEAT_MS, sayNoCookies);
+
+                    return enemyTurn(2 * DEFEAT_BEAT_MS);
+                }
+
+                return enemyTurn(ENEMY_PAUSE_MS);
             case 'countdown':
                 return tickLoop(clock.now());
             case 'quote':
@@ -213,7 +226,7 @@ function newLines(session: SessionState, events: readonly SessionEvent[]): strin
             case 'reject':
                 return session.cookieBoss.taps < COOKIE_TAPS ? [attackLine(seedKey, session.cookieBoss.taps)] : [];
             case 'banner-defeated':
-                return defeatLines(seedKey);
+                return [defeatLine(seedKey)];
             default:
                 return [];
         }

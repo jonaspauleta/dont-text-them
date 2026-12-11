@@ -17,6 +17,17 @@ async fn a_monster_address_renders_the_same_page(app: Application) {
 }
 
 #[laravel::test]
+async fn the_game_page_carries_the_public_address_for_friend_links(app: Application) {
+    // The page data is JSON, which writes each slash of the address as `\/`.
+    let url = laravel::config().app.url.replace('/', "\\/");
+
+    app.get("/")
+        .await
+        .assert_ok()
+        .assert_see(&format!("\"app_url\":\"{url}\""));
+}
+
+#[laravel::test]
 async fn the_game_page_sets_no_cookie(app: Application) {
     app.get("/").await.assert_ok().assert_header_missing("set-cookie");
 }

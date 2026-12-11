@@ -5,10 +5,11 @@ import { sampleSeedKeys } from '../sprite/seed.ts';
 import {
     attackLine,
     closingLines,
-    defeatLines,
+    defeatLine,
     entranceLine,
     lineFor,
     lineInRun,
+    NO_COOKIES_LINE,
     rejectLine,
     resetLine,
     shedLine,
@@ -94,9 +95,8 @@ describe('the cookie boss lines', () => {
     });
 
     it('ends on a defeat line and then the true one: the site sets no cookie', () => {
-        const [defeat, punchline] = defeatLines(keys[0]!);
-        expect(copy.cookieBoss.defeat).toContain(defeat);
-        expect(punchline).toBe('This site uses 0 cookies. We just like the drama.');
+        expect(copy.cookieBoss.defeat).toContain(defeatLine(keys[0]!));
+        expect(NO_COOKIES_LINE).toBe('This site uses 0 cookies. We just like the drama.');
     });
 });
 

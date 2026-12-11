@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react';
+import { type CSSProperties, useRef, useState } from 'react';
 
 import { useCalm } from '../chaos/preferences.ts';
 import { copy } from '../game/data.ts';
@@ -41,7 +41,7 @@ export function CookieBanner({ taps, seedKey, onTap }: Props) {
         <section
             aria-labelledby="cookie-banner"
             data-calm={calm || undefined}
-            className="cookie-banner absolute inset-x-3 top-3 max-h-[min(56%,calc(100%-5.75rem))] overflow-y-auto border-4 border-ink bg-paper p-3 text-ink shadow-[0_0.375rem_0_var(--color-flag-deep)] [--focus:var(--color-ink)]"
+            className="cookie-banner absolute inset-x-3 top-3 max-h-[min(56%,calc(100%-5.75rem))] overflow-y-auto border-4 border-ink bg-paper p-3 text-ink max-[20rem]:inset-x-1 max-[20rem]:p-2 shadow-[0_0.375rem_0_var(--color-flag-deep)] [--focus:var(--color-ink)]"
         >
             <div className="flex items-center justify-between gap-3">
                 <h2 id="cookie-banner" className="m-0 text-sm font-bold uppercase">
@@ -82,12 +82,8 @@ export function CookieBanner({ taps, seedKey, onTap }: Props) {
             <div ref={arena} className="relative mt-2 h-11 [@media(min-height:48rem)]:h-[4.5rem]">
                 <button
                     type="button"
-                    className="chip absolute items-center text-center"
-                    style={{
-                        width: 'min(8rem, 100%)',
-                        left: `calc((100% - min(8rem, 100%)) * ${spot.x})`,
-                        top: `calc((100% - 2.75rem) * ${spot.y})`,
-                    }}
+                    className="chip reject items-center text-center"
+                    style={{ '--x': spot.x, '--y': spot.y } as CSSProperties}
                     onClick={(event) => {
                         run(event, event.currentTarget.getBoundingClientRect());
                         onTap();

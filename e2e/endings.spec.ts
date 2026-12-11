@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs';
 
 import { expect, test } from '@playwright/test';
 
-import { COUNTDOWN_MS } from '../resources/js/game/session.ts';
+import { shedSprite } from '../resources/js/sprite/shed.ts';
 import {
     FAKE_SEND_MS,
     FRIEND_GREETING_MS,
@@ -16,6 +16,8 @@ import {
 } from '../resources/js/ui/timing.ts';
 import {
     advance,
+    atRest,
+    changedPixels,
     FLAG_LABELS,
     landLastPart,
     openGame,
@@ -24,7 +26,9 @@ import {
     playUntilState,
     SEED_KEY,
     sessionState,
+    spritePixelsChanged,
     stageImage,
+    stagePixels,
     TWIST_MS,
 } from './play.ts';
 
@@ -48,9 +52,11 @@ test.describe('the twist', () => {
         expect(new Set([standing, falling, down]).size).toBe(3);
         await expect(stage.getByText(copy.twist[0])).toHaveCount(0);
 
-        // The beat of silence: nothing moves, nothing is said, and no effect is left on the stage.
-        await advance(page, TWIST_SILENCE_MS - 1);
+        // The beat of silence: nothing moves but the idle bob (which comes round every 900 ms), nothing is said, and no
+        // effect is left on the stage.
+        await advance(page, 900);
         expect(await stageImage(page)).toBe(down);
+        await advance(page, TWIST_SILENCE_MS - 900 - 1);
         await expect(stage.getByText(copy.twist[0])).toHaveCount(0);
         await expect(page.locator('[data-effect]:not([data-effect=particles])')).toHaveCount(0);
         expect((await page.evaluate(() => window.__game!.stats)).particles).toBe(0);
@@ -61,11 +67,32 @@ test.describe('the twist', () => {
         await expect(stage.getByText(copy.twist[1])).toHaveCount(0);
         await advance(page, TWIST_LINE_MS);
         await expect(stage.getByText(copy.twist[1])).toBeVisible();
+        await expect(stage.getByText(copy.twist[0])).toHaveCount(0);
         expect(await stageImage(page)).not.toBe(down);
 
         await advance(page, TWIST_MS);
-        for (const line of copy.twist) await expect(stage.getByText(line)).toBeVisible();
+        await expect(stage.getByText(copy.twist.at(-1))).toBeVisible();
         await expect(page.getByRole('button', { name: 'Face it' })).toBeVisible();
+    });
+
+    test('every line can be read at 200% zoom on a small phone', async ({ page }) => {
+        // 320 by 568 CSS pixels at 200% leaves a viewport of 160 by 284.
+        await page.setViewportSize({ width: 160, height: 284 });
+        await openGame(page);
+        await pickFlags(page);
+        await playUntil(page, 'twist', 'best');
+        const stage = (await page.getByLabel('Stage').boundingBox())!;
+
+        await advance(page, TWIST_FALL_MS + TWIST_SILENCE_MS);
+        for (const [n, line] of copy.twist.entries()) {
+            if (n > 0) await advance(page, TWIST_LINE_MS);
+            const box = (await page.getByLabel('Stage').getByText(line).boundingBox())!;
+            expect(box, line).not.toBeNull();
+            expect(box.y, line).toBeGreaterThanOrEqual(stage.y);
+            expect(box.y + box.height, line).toBeLessThanOrEqual(stage.y + stage.height);
+            expect(box.x, line).toBeGreaterThanOrEqual(0);
+            expect(box.x + box.width, line).toBeLessThanOrEqual(160);
+        }
     });
 
     test('the button to go on waits for the last line', async ({ page }) => {
@@ -85,7 +112,7 @@ test.describe('the twist', () => {
     }) => {
         await openGame(page);
         await pickFlags(page);
-        const images: string[] = [];
+        const shown: { remaining: readonly string[]; pixels: number[] }[] = [];
         for (const round of [1, 2, 3]) {
             await playUntilState(
                 page,
@@ -93,16 +120,31 @@ test.describe('the twist', () => {
                 'best',
                 `round ${round}`,
             );
-            // Rounds begin together with the same pose in every round: the clock stands still between them.
-            expect((await sessionState(page)).flagsRemaining).toHaveLength(4 - round);
+            const { flagsRemaining } = await sessionState(page);
+            expect(flagsRemaining).toHaveLength(4 - round);
             await expect(
                 page.getByLabel('Stage').getByText(copy.selfNames[round * 2 - 1], { exact: true }),
             ).toBeVisible();
-            images.push(await stageImage(page));
+            // Each picture is taken with the monster at rest, in the same pose, so only its parts can differ.
+            await atRest(page);
+            shown.push({ remaining: flagsRemaining, pixels: await stagePixels(page) });
         }
 
-        // Each round's monster has fewer parts than the one before, so no two rounds look alike.
-        expect(new Set(images).size).toBe(3);
+        // What the stage draws changes by the parts of the flag that went and by nothing else: the pixels that differ
+        // are those of the sprite that differ, each one as big on the screen as one sprite pixel is.
+        const scales = [0, 1].map((n) => {
+            const [before, after] = [shown[n]!, shown[n + 1]!];
+            const parts = spritePixelsChanged(
+                shedSprite(SEED_KEY, before.remaining),
+                shedSprite(SEED_KEY, after.remaining),
+            );
+            expect(parts, `round ${n + 1} to ${n + 2}`).toBeGreaterThan(0);
+
+            return changedPixels(before.pixels, after.pixels) / parts;
+        });
+        expect(Number.isInteger(Math.sqrt(scales[0]!))).toBe(true);
+        expect(scales[0]).toBeGreaterThanOrEqual(1);
+        expect(scales[1]).toBe(scales[0]);
     });
 });
 
@@ -112,10 +154,10 @@ test.describe('the countdown, the quote and the undercut', () => {
         await pickFlags(page);
         await playUntil(page, 'countdown', 'best');
 
-        await advance(page, COUNTDOWN_MS - 1);
+        await advance(page, 4999);
         expect((await sessionState(page)).phase).toBe('countdown');
         await page.touchscreen.tap(200, 300);
-        await advance(page, COUNTDOWN_MS - 1);
+        await advance(page, 4999);
         expect((await sessionState(page)).phase).toBe('countdown');
         await expect(page.getByText(owner.text)).toHaveCount(0);
 
@@ -131,7 +173,7 @@ test.describe('the countdown, the quote and the undercut', () => {
         await playUntil(page, 'quote', 'best');
         const screen = page.getByRole('main');
 
-        await expect(screen).toHaveCSS('background-color', 'rgb(0, 0, 0)');
+        await expect(screen.locator('..')).toHaveCSS('background-color', 'rgb(0, 0, 0)');
         const anything = screen.locator('p, blockquote, button, img');
         await expect(anything.filter({ visible: true })).toHaveCount(0);
         await advance(page, QUOTE_BEAT_MS - 1);
@@ -143,13 +185,46 @@ test.describe('the countdown, the quote and the undercut', () => {
         await expect(screen.getByText(copy.undercut[0])).toBeHidden();
         const quoteTop = (await screen.getByText(owner.text).boundingBox())!.y;
 
-        await advance(page, UNDERCUT_DELAY_MS - 1);
+        await advance(page, 1999);
         await expect(screen.getByText(copy.undercut[0])).toBeHidden();
         await advance(page, 1);
         await expect(screen.getByText(copy.undercut[0])).toBeVisible();
         // The quote did not move when the undercut came, and nothing else is on the screen: no button, no card.
         expect((await screen.getByText(owner.text).boundingBox())!.y).toBe(quoteTop);
         await expect(screen.locator('button, img')).toHaveCount(0);
+    });
+
+    test('the black covers the whole window on a wide screen, not only the column the words keep to', async ({
+        page,
+    }) => {
+        await page.setViewportSize({ width: 1280, height: 800 });
+        await openGame(page);
+        await pickFlags(page);
+        await playUntil(page, 'quote', 'best');
+        await advance(page, QUOTE_BEAT_MS);
+
+        // What shows at each corner and beside the column: the first background painted behind that point.
+        const grounds = await page.evaluate(() =>
+            [
+                [4, 4],
+                [1275, 4],
+                [4, 795],
+                [1275, 795],
+                [100, 400],
+                [1180, 400],
+            ].map(([x, y]) => {
+                for (let el = document.elementFromPoint(x!, y!); el !== null; el = el.parentElement) {
+                    const ground = getComputedStyle(el).backgroundColor;
+                    if (ground !== 'rgba(0, 0, 0, 0)') return ground;
+                }
+
+                return 'none';
+            }),
+        );
+        expect(grounds).toEqual(Array(6).fill('rgb(0, 0, 0)'));
+        const words = (await page.getByText(owner.text).boundingBox())!;
+        expect(words.x).toBeGreaterThan(400);
+        expect(words.x + words.width).toBeLessThan(880);
     });
 
     test('the owner quote comes on the first play of a page load, and another on the next', async ({ page }) => {
@@ -160,7 +235,7 @@ test.describe('the countdown, the quote and the undercut', () => {
         await expect(page.getByText(owner.text)).toBeVisible();
 
         await playUntil(page, 'result-win', 'best');
-        await page.getByRole('button', { name: 'New red flags, same you' }).click();
+        await page.getByRole('button', { name: 'new red flags, same you' }).click();
         await pickFlags(page);
         await playUntil(page, 'quote', 'best');
         await advance(page, QUOTE_BEAT_MS + UNDERCUT_DELAY_MS);
@@ -196,8 +271,8 @@ test.describe('the results', () => {
             'src',
             `/card/${SEED_KEY}/win.png?t=${seconds}`,
         );
-        await expect(page.getByRole('button', { name: 'New red flags, same you' })).toBeVisible();
-        await expect(page.getByRole('button', { name: "Build your friend's ex" })).toBeVisible();
+        await expect(page.getByRole('button', { name: 'new red flags, same you', exact: true })).toBeVisible();
+        await expect(page.getByRole('button', { name: "Build your friend's ex", exact: true })).toBeVisible();
 
         const footer = page.locator('footer');
         await expect(footer.locator('p').first()).toHaveText('built by João · @jonaspauleta');
@@ -209,9 +284,27 @@ test.describe('the results', () => {
             'href',
             'https://x.com/jonaspauleta',
         );
+        const help = page.getByRole('link', { name: 'If tonight is actually rough, talk to a person.' });
+        await expect(help).toHaveCount(1);
         await expect(
             footer.getByRole('link', { name: 'If tonight is actually rough, talk to a person.' }),
         ).toHaveAttribute('href', 'https://findahelpline.com');
+    });
+
+    test('a two-hour fight reads as two hours, and the card is asked for the most it can carry', async ({ page }) => {
+        await openGame(page);
+        await pickFlags(page);
+        await playUntil(page, 'ex-fight', 'best');
+        await advance(page, 2 * 60 * 60 * 1000);
+        await playUntil(page, 'result-win', 'best');
+
+        const played = (await page.evaluate(() => window.__game!.played))!;
+        expect(played).toBeGreaterThanOrEqual(2 * 60 * 60 * 1000);
+        await expect(page.getByText('Time played')).toContainText(/ 120:\d\d$/);
+        await expect(page.getByRole('img', { name: /share card/i })).toHaveAttribute(
+            'src',
+            `/card/${SEED_KEY}/win.png?t=5999`,
+        );
     });
 
     test('a loss says nothing was sent within 3 seconds of the draft, and keeps a quiet line for a rough night', async ({
@@ -225,18 +318,20 @@ test.describe('the results', () => {
 
         await advance(page, 3000);
         expect((await sessionState(page)).phase).toBe('lose-reveal');
-        await expect(page.getByRole('status').filter({ hasText: /sent/i })).toBeVisible();
+        await expect(page.getByRole('status').filter({ hasText: 'Nothing was sent' })).toBeVisible();
 
         await playUntil(page, 'result-lose', 'worst');
         await expect(page.getByRole('img', { name: /, undefeated$/ })).toBeVisible();
-        await expect(page.getByRole('status').filter({ hasText: /sent/i })).toBeVisible();
+        await expect(page.getByRole('status').filter({ hasText: 'Nothing was sent' })).toBeVisible();
         await expect(page.getByRole('img', { name: /share card/i })).toHaveAttribute(
             'src',
             `/card/${SEED_KEY}/lose.png`,
         );
+        // Two places: under the verdict, and in the footer.
         const help = page.getByRole('link', { name: 'If tonight is actually rough, talk to a person.' });
-        await expect(help).toHaveCount(1);
-        await expect(help).toHaveAttribute('href', 'https://findahelpline.com');
+        await expect(help).toHaveCount(2);
+        for (const link of await help.all()) await expect(link).toHaveAttribute('href', 'https://findahelpline.com');
+        await expect(page.locator('footer').getByRole('link', { name: 'If tonight is actually rough' })).toHaveCount(1);
         await expect(page.locator('footer').getByRole('link', { name: '@jonaspauleta on X' })).toBeVisible();
     });
 });
@@ -261,7 +356,8 @@ test.describe("a friend's ex", () => {
         await pickFlags(page);
         await advance(page, 400);
         const link = page.getByRole('textbox', { name: "Link to your friend's ex" });
-        await expect(link).toHaveValue(`http://127.0.0.1:8787/m/${SEED_KEY}?from=friend`);
+        // The address the application is configured with, not the one this browser happens to be on.
+        await expect(link).toHaveValue(`https://donttextthem.lol/m/${SEED_KEY}?from=friend`);
         await expect(page).toHaveURL('/?test=1');
         expect((await sessionState(page)).phase).toBe('picking');
 
@@ -309,7 +405,7 @@ test.describe("a friend's ex", () => {
 
         // The next game is the visitor's own: no greeting, and the address is theirs again.
         await playUntil(page, 'result-win', 'best');
-        await page.getByRole('button', { name: 'New red flags, same you' }).click();
+        await page.getByRole('button', { name: 'new red flags, same you' }).click();
         await expect(page).toHaveURL('/?test=1');
         await pickFlags(page);
         await landLastPart(page);
@@ -369,7 +465,7 @@ test.describe('the name', () => {
         await page.getByLabel('Your name (optional)').blur();
         await page.getByRole('button', { name: 'Start' }).click();
         await playUntil(page, 'result-win', 'best');
-        await page.getByRole('button', { name: 'New red flags, same you' }).click();
+        await page.getByRole('button', { name: 'new red flags, same you' }).click();
         await pickFlags(page);
         await playUntil(page, 'result-win', 'best');
         await advance(page, 1000);

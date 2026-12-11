@@ -24,6 +24,8 @@ export interface TestHooks {
     readonly stats: GovernorStats;
     /** How long the fights took, in milliseconds on the game's clock, once they are over; null before. */
     readonly played: number | null;
+    /** The game's time now, in milliseconds on its clock. */
+    readonly now: number;
 }
 
 declare global {
@@ -71,6 +73,9 @@ export function openTestSetup(): Setup {
         },
         get played() {
             return store?.view().playedMs ?? null;
+        },
+        get now() {
+            return clock.now();
         },
     };
 

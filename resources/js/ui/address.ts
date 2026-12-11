@@ -12,29 +12,29 @@ export interface Entry {
 }
 
 /**
- * What a page address asks for: `/m/{seedKey}` opens that monster, `?from=friend` says a friend built it, and `?test=1`
- * turns on the test hooks.
+ * What a page address asks for: `/m/{seedKey}` opens that monster, `?from=friend` says a friend built it (only a monster
+ * the address really names can be a friend's), and `?test=1` turns on the test hooks.
  */
 export function parseEntry(address: string): Entry {
     const { pathname, searchParams } = new URL(address, 'https://game.invalid');
     const test = searchParams.get('test') === '1';
     const friend = searchParams.get('from') === 'friend';
     const named = /^\/m\/([^/]+)\/?$/.exec(pathname)?.[1];
-    if (named === undefined) return { picks: [], unknown: null, test, friend };
+    if (named === undefined) return { picks: [], unknown: null, test, friend: false };
 
     try {
         return { picks: parseSeedKey(decodeURIComponent(named)).map((flag) => flag.id), unknown: null, test, friend };
     } catch (error) {
         if (error instanceof InvalidSeedKey || error instanceof URIError) {
-            return { picks: [], unknown: named, test, friend };
+            return { picks: [], unknown: named, test, friend: false };
         }
         throw error;
     }
 }
 
-/** The link that opens `seedKey` for a friend, on the site at `origin`. */
-export function friendLink(origin: string, seedKey: string): string {
-    return `${origin}/m/${seedKey}?from=friend`;
+/** The link that opens `seedKey` for a friend, on the site at `siteUrl` (the application URL, with or without a closing slash). */
+export function friendLink(siteUrl: string, seedKey: string): string {
+    return `${siteUrl.replace(/\/+$/, '')}/m/${seedKey}?from=friend`;
 }
 
 /**

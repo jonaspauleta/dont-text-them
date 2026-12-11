@@ -1,6 +1,7 @@
 import { defineConfig } from '@playwright/test';
 
 const baseURL = 'http://127.0.0.1:8787';
+const PUBLIC_URL = 'https://donttextthem.lol';
 
 export default defineConfig({
     testDir: 'e2e',
@@ -20,7 +21,8 @@ export default defineConfig({
     ],
     webServer: {
         command: './target/release/dont-text-them',
-        env: { SERVER_PORT: '8787', LOG_LEVEL: 'warn' },
+        // The public address is not the one the tests open: a friend's link must carry the configured one.
+        env: { SERVER_PORT: '8787', LOG_LEVEL: 'warn', APP_URL: PUBLIC_URL },
         url: `${baseURL}/up`,
         reuseExistingServer: false,
     },

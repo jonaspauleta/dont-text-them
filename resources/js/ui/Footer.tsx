@@ -37,12 +37,12 @@ export function Helpline({ className = '' }: { className?: string }) {
     );
 }
 
-/** The foot of an ending: who built it and, where `help` is on, the helpline. */
-export function Footer({ help }: { help: boolean }) {
+/** The foot of an ending: who built it, and the helpline. */
+export function Footer() {
     return (
         <footer className="mt-auto flex flex-col items-center gap-2 pt-4">
             <Credit />
-            {help && <Helpline />}
+            <Helpline />
         </footer>
     );
 }

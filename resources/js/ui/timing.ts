@@ -26,6 +26,8 @@ export const QUOTE_MS = 7000;
 /** The fake send never takes longer than 3 seconds. */
 export const FAKE_SEND_MS = 2500;
 export const LOSE_REVEAL_MS = 4500;
+/** The banner's defeat line is read this long alone; the true line follows it, and the ex answers after as long again. */
+export const DEFEAT_BEAT_MS = 1500;
 /** The ex takes this long to fall when the twist begins. */
 export const TWIST_FALL_MS = 900;
 /** Then the stage is silent for this long, before the first line. */

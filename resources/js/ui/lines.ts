@@ -39,11 +39,11 @@ export const rejectLine = (seedKey: string, tap: number): string =>
 export const attackLine = (seedKey: string, tap: number): string =>
     lineInRun(copy.cookieBoss.attacks, seedKey, 'attack', tap - 1);
 
-/** What the banner says as it falls, and then the punchline, which is true: the page sets no cookie. */
-export const defeatLines = (seedKey: string): readonly string[] => [
-    lineFor(copy.cookieBoss.defeat, seedKey, 'defeat'),
-    copy.system.privacy[0]!,
-];
+/** What the banner says as it falls. */
+export const defeatLine = (seedKey: string): string => lineFor(copy.cookieBoss.defeat, seedKey, 'defeat');
+
+/** The punchline after the defeat, which is true: the page sets no cookie. */
+export const NO_COOKIES_LINE: string = copy.system.privacy[0]!;
 
 /**
  * The closing quote and its undercut. The owner's quote, with the undercut written for it, comes on the first play of a

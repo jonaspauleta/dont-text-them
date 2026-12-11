@@ -17,7 +17,7 @@ import { QuoteScreen } from './QuoteScreen.tsx';
 import { RevealCard } from './RevealCard.tsx';
 import { ResultScreen } from './ResultScreen.tsx';
 import { Shell } from './Shell.tsx';
-import { TwistLines } from './TwistLines.tsx';
+import { TwistLine } from './TwistLine.tsx';
 import { useGameContext, useView } from './use-game.ts';
 import { useTwist } from './use-twist.ts';
 
@@ -106,7 +106,7 @@ function Arena() {
                             onTap={() => store.dispatch({ type: 'cookie-tap' })}
                         />
                     )}
-                    {twisting && <TwistLines lines={copy.twist.slice(0, twist.lines)} />}
+                    {twisting && <TwistLine line={copy.twist[twist.lines - 1]} />}
                     {phase === 'countdown' && (
                         <CountdownRing countdownMs={session.countdownMs} resets={resets} seedKey={seedKey!} />
                     )}
