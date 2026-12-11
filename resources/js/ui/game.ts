@@ -11,4 +11,6 @@ export interface Game {
     readonly siteUrl: string;
     /** Nothing has been played yet in this page load, so the closing quote is the owner's. */
     readonly firstPlay: boolean;
+    /** The coins the visitor's taps on the flags earned, which the fight's tally starts from. */
+    readonly coins: number;
 }

@@ -2,7 +2,7 @@ import { expect, type Page, test } from '@playwright/test';
 
 import type { SessionState } from '../resources/js/game/session.ts';
 import { FADE_MS } from '../resources/js/chaos/timing.ts';
-import { playerMoves } from '../resources/js/game/data.ts';
+import { copy, playerMoves } from '../resources/js/game/data.ts';
 import * as play from './play.ts';
 import { coveredPoints, openGame, pickFlags, playUntil, SEED_KEY, sessionState } from './play.ts';
 
@@ -75,6 +75,17 @@ test('no effect reaches the bottom 40% of the screen at any chaos level', async 
     expect(seen[3]).not.toContain('notification');
     expect(seen[4]).toEqual(expect.arrayContaining(['notification', 'ad', 'ticker']));
     expect(seen[5]).toEqual(expect.arrayContaining(['notification', 'ad', 'ticker', 'combo', 'slot']));
+});
+
+test('the coins from tapping the flags count in the fight, with the damage dealt', async ({ page }) => {
+    await openGame(page);
+    await pickFlags(page);
+    await playUntilState(page, (state) => state.phase === 'ex-fight' && state.chaosLevel === 2, 'best');
+    const { fight } = await sessionState(page);
+    const dealt = fight!.enemyMaxHp - fight!.enemyHp;
+
+    expect(dealt).toBeGreaterThan(0);
+    await expect(page.locator('[data-effect=currency]')).toHaveText(`${copy.currencies[0]}: ${3 + dealt}`);
 });
 
 test('the combo counter is in scientific notation at level 5 and a plain count before it', async ({ page }) => {

@@ -12,6 +12,8 @@ const SIGNS = ['pointerdown', 'keydown', 'focusin'] as const;
 
 export interface Picker {
     readonly picked: readonly string[];
+    /** How many of them the visitor tapped, rather than the address or the idle timer chose: each earned a coin. */
+    readonly tapped: number;
     /** The part of the address that was not a monster, until the visitor picks or plays again. */
     readonly unknown: string | null;
     readonly pick: (flagId: string) => void;
@@ -29,6 +31,7 @@ export interface Picker {
 export function usePicker({ clock, random, bridge }: Setup, entry: Entry, ready: boolean, forFriend: boolean): Picker {
     const [picked, setPicked] = useState<readonly string[]>(entry.picks);
     const [unknown, setUnknown] = useState(entry.unknown);
+    const [tapped, setTapped] = useState(0);
     // The latest picks, ahead of the render, so two picks made in one tick (a test's dispatches) both count.
     const latest = useRef(entry.picks);
 
@@ -45,7 +48,9 @@ export function usePicker({ clock, random, bridge }: Setup, entry: Entry, ready:
     const pick = useCallback(
         (flagId: string) => {
             const next = addFlag(latest.current, flagId);
-            if (next !== latest.current) choose(next);
+            if (next === latest.current) return;
+            setTapped((count) => count + 1);
+            choose(next);
         },
         [choose],
     );
@@ -79,9 +84,10 @@ export function usePicker({ clock, random, bridge }: Setup, entry: Entry, ready:
     const reset = useCallback(() => {
         latest.current = [];
         setPicked([]);
+        setTapped(0);
         setUnknown(null);
         showAddress(null);
     }, []);
 
-    return { picked, unknown, pick, reset };
+    return { picked, tapped, unknown, pick, reset };
 }

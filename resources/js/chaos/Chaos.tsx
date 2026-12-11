@@ -13,7 +13,7 @@ import { createParticles } from './particles.ts';
 import { useCalm, useMuted } from './preferences.ts';
 import { levelUp, react, type Stagehands } from './reactions.ts';
 import { type Sfx, sound } from './sound.ts';
-import { emptyTally, tally } from './tally.ts';
+import { emptyTally, type Tally, tally } from './tally.ts';
 import { useDebugPanel } from './use-debug-panel.ts';
 import { buzz } from './vibrate.ts';
 import './chaos.css';
@@ -29,6 +29,8 @@ export interface ChaosProps {
     seedKey: string;
     /** The monster, to hit. */
     stage: RefObject<StageHandle | null>;
+    /** The coins the tally starts with: the ones earned before these effects came on stage. */
+    coins?: number;
 }
 
 /**
@@ -36,7 +38,7 @@ export interface ChaosProps {
  * the game. Every effect is inside the stage, so nothing can reach the panel below it, and each flash and each particle
  * is asked of the governor first.
  */
-export function Chaos({ setup, level, version, events, seedKey, stage }: ChaosProps) {
+export function Chaos({ setup, level, version, events, seedKey, stage, coins = 0 }: ChaosProps) {
     const { clock, random, governor, bridge } = setup;
     const calm = useCalm();
     const muted = useMuted();
@@ -44,8 +46,8 @@ export function Chaos({ setup, level, version, events, seedKey, stage }: ChaosPr
     const root = useRef<HTMLDivElement>(null);
     const { shown, show, release, clear } = useItems(clock);
     const particles = useMemo(() => createParticles(governor, random, clock.now), [governor, random, clock]);
-    const [totals, setTotals] = useState(emptyTally);
-    const running = useRef(emptyTally);
+    const [totals, setTotals] = useState<Tally>(() => ({ ...emptyTally, coins }));
+    const running = useRef(totals);
     const Debug = useDebugPanel();
 
     const latest = useRef({ level, calm, seedKey });

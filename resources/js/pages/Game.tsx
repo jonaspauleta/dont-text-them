@@ -46,7 +46,7 @@ function Session({ setup, entry, siteUrl }: { setup: Setup; entry: Entry; siteUr
     const [forFriend, setForFriend] = useState(false);
     // Plays finished in this page load: only the first can come by a friend's link, and only the first gets the owner's quote.
     const [plays, setPlays] = useState(0);
-    const { picked, unknown, pick, reset } = usePicker(setup, entry, fight !== null, forFriend);
+    const { picked, tapped, unknown, pick, reset } = usePicker(setup, entry, fight !== null, forFriend);
     const stage = useRef<StageHandle>(null);
     const done = picked.length === FLAGS_TO_PICK;
     // A monster that came with the address has nothing to snap; one picked by hand shows its last part for a beat first.
@@ -87,6 +87,7 @@ function Session({ setup, entry, siteUrl }: { setup: Setup; entry: Entry; siteUr
                 picks={picked}
                 fromFriend={entry.friend && plays === 0}
                 firstPlay={plays === 0}
+                coins={tapped}
                 onReplay={() => finish(false)}
                 onBuildFriend={() => finish(true)}
             />

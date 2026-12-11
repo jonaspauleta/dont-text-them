@@ -51,7 +51,7 @@ export function FightScreen({ onReplay, onBuildFriend }: Props) {
 }
 
 function Arena() {
-    const { store, clock, setup } = useGameContext();
+    const { store, clock, setup, coins } = useGameContext();
     const { session, log, resets, revealed, version, lastAction } = useView();
     const { phase, seedKey, events } = session;
     const stage = useRef<StageHandle>(null);
@@ -99,6 +99,7 @@ function Arena() {
                         events={events}
                         seedKey={seedKey!}
                         stage={stage}
+                        coins={coins}
                     />
                     {phase === 'reveal' && revealed && <RevealCard seedKey={seedKey!} />}
                     {(phase === 'ex-fight' || phase === 'self-round') && <EnemyTag session={session} />}

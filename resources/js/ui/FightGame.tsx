@@ -17,6 +17,8 @@ export interface FightGameProps {
     fromFriend: boolean;
     /** Nothing has been played yet in this page load. */
     firstPlay: boolean;
+    /** The coins the visitor's taps on the flags earned, which the fight's tally starts from. */
+    coins: number;
     onReplay: () => void;
     onBuildFriend: () => void;
 }
@@ -32,11 +34,19 @@ export default function FightGame({ fromFriend, ...props }: FightGameProps) {
     return greeted ? <Playing {...props} /> : <Greeting clock={props.setup.clock} onDone={greet} />;
 }
 
-function Playing({ setup, siteUrl, picks, firstPlay, onReplay, onBuildFriend }: Omit<FightGameProps, 'fromFriend'>) {
+function Playing({
+    setup,
+    siteUrl,
+    picks,
+    firstPlay,
+    coins,
+    onReplay,
+    onBuildFriend,
+}: Omit<FightGameProps, 'fromFriend'>) {
     const { clock, bridge } = setup;
     const game = useMemo<Game>(
-        () => ({ clock, setup, siteUrl, firstPlay, store: createGameStore({ clock, picks }) }),
-        [clock, setup, siteUrl, firstPlay, picks],
+        () => ({ clock, setup, siteUrl, firstPlay, coins, store: createGameStore({ clock, picks }) }),
+        [clock, setup, siteUrl, firstPlay, coins, picks],
     );
 
     useEffect(() => {
