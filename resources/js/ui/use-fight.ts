@@ -28,8 +28,21 @@ function loadFight(): Promise<Loaded> {
     return loading;
 }
 
+/** Runs `then` once the browser has painted the frame now being drawn. */
+function afterPaint(then: () => void): () => void {
+    let timer: number | undefined;
+    const frame = requestAnimationFrame(() => {
+        timer = window.setTimeout(then);
+    });
+
+    return () => {
+        cancelAnimationFrame(frame);
+        window.clearTimeout(timer);
+    };
+}
+
 /**
- * The fight's screens and the effects, fetched as soon as the picker is up. The picker waits for them (`fight` is null
+ * The fight's screens and the effects, fetched as soon as the picker has painted, so they stay out of the first load. The picker waits for them (`fight` is null
  * until they are here), so once a visitor can pick, nothing is left to download and the game plays with the network
  * gone. `failed` says the fetch did not work, with `retry` to ask once more.
  */
@@ -42,13 +55,16 @@ export function useFight(): { fight: Loaded | null; failed: boolean; retry: () =
         if (fight !== null) return;
         let current = true;
         setFailed(false);
-        loadFight().then(
-            (components) => current && setFight(components),
-            () => current && setFailed(true),
+        const cancel = afterPaint(() =>
+            loadFight().then(
+                (components) => current && setFight(components),
+                () => current && setFailed(true),
+            ),
         );
 
         return () => {
             current = false;
+            cancel();
         };
     }, [fight, attempt]);
 

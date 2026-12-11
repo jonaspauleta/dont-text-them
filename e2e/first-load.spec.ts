@@ -14,19 +14,32 @@ const laterFiles = LATER_CHUNKS.map(fileOf);
 test('the browser asks for no later part before the picker has painted', async ({ page }) => {
     expect(laterFiles).not.toContain(undefined);
 
+    // Every request the page starts, noted as it starts, so one still in flight later is counted too.
+    const requested: { url: string; at: number }[] = [];
+    page.on('request', (request) => requested.push({ url: new URL(request.url()).pathname, at: Date.now() }));
+    // The picker's paint, not the server-rendered premise's: the frame that first draws the flag chips.
+    await page.addInitScript(() => {
+        new MutationObserver((_, observer) => {
+            if (document.querySelector('[aria-label=Controls] button.chip') === null) return;
+            observer.disconnect();
+            requestAnimationFrame(() => {
+                (window as { pickerPainted?: number }).pickerPainted = performance.timeOrigin + performance.now();
+            });
+        }).observe(document, { childList: true, subtree: true });
+    });
+
     await page.goto('/');
     await expect(page.getByLabel('Controls').locator('button.chip').first()).toBeEnabled();
+    let painted: number | null = null;
+    await expect
+        .poll(
+            async () =>
+                (painted = await page.evaluate(() => (window as { pickerPainted?: number }).pickerPainted ?? null)),
+        )
+        .not.toBeNull();
 
-    const { paint, fetched } = await page.evaluate(() => ({
-        paint: performance.getEntriesByName('first-contentful-paint')[0]?.startTime ?? null,
-        fetched: performance
-            .getEntriesByType('resource')
-            .map((entry) => ({ url: new URL(entry.name).pathname, start: entry.startTime })),
-    }));
-    expect(paint).not.toBeNull();
-
-    const early = fetched.filter(({ url, start }) => laterFiles.some((file) => url.endsWith(file!)) && start < paint!);
-    expect(early).toEqual([]);
+    const later = requested.filter(({ url }) => laterFiles.some((file) => url.endsWith(file!)));
+    expect(later.filter(({ at }) => at < painted!)).toEqual([]);
     // The fight's code has arrived by the time its chips can be tapped.
-    expect(fetched.some(({ url }) => url.endsWith(fileOf('FightGame')!))).toBe(true);
+    expect(later.some(({ url }) => url.endsWith(fileOf('FightGame')!))).toBe(true);
 });
