@@ -119,10 +119,10 @@ function Health({ view: { boss } }: { view: BossFightView }) {
 const nobody = () => () => {};
 const entering = () => ENTERING;
 
-/** What the panel says: a refusal or the lost connection first, then who is here. */
-function fightLine({ refused, link, awake, quiet }: BossFightView, seedKey: string): string | null {
+/** What the panel says: a refusal, the lost connection or taps that got no answer first, then who is here. */
+function fightLine({ refused, link, unconfirmed, awake, quiet }: BossFightView, seedKey: string): string | null {
     if (refused !== null) return refused;
-    if (link === 'offline') return lineFor(copy.system.offline, seedKey, 'live-offline');
+    if (link === 'offline' || unconfirmed) return lineFor(copy.system.offline, seedKey, 'live-offline');
     if (awake === null) return null;
     if (quiet) return lineFor(copy.live.quiet, seedKey, 'live-quiet');
 

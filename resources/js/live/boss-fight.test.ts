@@ -156,6 +156,45 @@ it('shows the server’s line for taps that came too fast, until one goes throug
     expect(bossFight.view().refused).toBeNull();
 });
 
+it('says the last batch is unconfirmed when its answer never came, until the server shows how things are', async () => {
+    const { clock, server, fight: bossFight } = fight();
+    await settle();
+    server.answer('hits', { ok: false }, { ok: false, status: 500 });
+
+    bossFight.tap();
+    clock.advance(BATCH_MS);
+    await settle();
+    expect(bossFight.view()).toMatchObject({ unconfirmed: true, refused: null, over: false });
+
+    server.answer('state', ok(state({ boss: { ...boss(380, 20), awake: 9, echoes: null } })));
+    clock.advance(POLL_MS);
+    await settle();
+    expect(bossFight.view()).toMatchObject({ unconfirmed: false, boss: { health: 380, hits: 20 } });
+
+    bossFight.tap();
+    clock.advance(BATCH_MS);
+    await settle();
+    expect(bossFight.view().unconfirmed).toBe(true);
+
+    server.answer('hits', ok(boss(370, 30)));
+    bossFight.tap();
+    clock.advance(BATCH_MS);
+    await settle();
+    expect(bossFight.view()).toMatchObject({ unconfirmed: false, boss: { health: 370 } });
+});
+
+it('does not call a refused batch unconfirmed: the server answered it', async () => {
+    const { clock, server, fight: bossFight } = fight();
+    await settle();
+    server.answer('hits', { ok: false, status: 429, message: 'Slow down.' });
+
+    bossFight.tap();
+    clock.advance(BATCH_MS);
+    await settle();
+
+    expect(bossFight.view().unconfirmed).toBe(false);
+});
+
 it('is over when the server has no boss for the band any more', async () => {
     const { clock, server, fight: bossFight } = fight();
     await settle();

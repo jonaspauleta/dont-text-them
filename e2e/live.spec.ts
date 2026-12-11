@@ -80,6 +80,25 @@ test.describe('at 02:30 in +5:30', () => {
     });
 });
 
+test.describe('at 02:30 in +5:30, when the hits do not get through', () => {
+    test.use({ timezoneId: 'Asia/Kolkata' });
+
+    test('the panel says the last batch is not confirmed, and the boss stays hittable', async ({ page }) => {
+        await page.clock.setFixedTime('2026-12-11T21:00:00Z');
+        await fakeLive(page, { awake: 1_204, band: 330 });
+        await page.route('**/api/live/uup/*/hits', (route) => route.abort());
+        await playToTheEnd(page);
+
+        await page.getByRole('button', { name: 'Fight U UP?' }).click();
+        const line = page.getByLabel('Controls').locator('p[aria-live=polite]');
+        await expect(line).toContainText('1,204');
+        await page.getByRole('button', { name: 'Hit' }).click();
+
+        await expect.poll(async () => copy.system.offline.includes((await line.textContent()) ?? '')).toBe(true);
+        await expect(page.getByRole('button', { name: 'Hit' })).toBeEnabled();
+    });
+});
+
 test.describe('in Lisbon, across the daylight saving changes', () => {
     test.use({ timezoneId: 'Europe/Lisbon' });
 

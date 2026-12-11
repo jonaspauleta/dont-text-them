@@ -32,6 +32,8 @@ export interface BossFightView {
     readonly link: Link;
     /** The server's line for the last batch it refused for coming too fast, until one goes through. */
     readonly refused: string | null;
+    /** The last batch of taps got no answer, so how many of them landed is not known until the server shows the boss again. */
+    readonly unconfirmed: boolean;
     /** The band's hour is over: the server has no boss for it any more. */
     readonly over: boolean;
 }
@@ -53,6 +55,7 @@ export const ENTERING: BossFightView = {
     echoed: 0,
     link: 'socket',
     refused: null,
+    unconfirmed: false,
     over: false,
 };
 
@@ -105,7 +108,14 @@ export function enterBossFight(
         if (boss === null) return update({ link, over: true });
         const { awake, echoes, ...shown } = boss;
         const quiet = awake < QUIET_BELOW;
-        update({ link, awake, quiet, echoes: quiet ? echoes : null, ...(newer(shown) && { boss: shown }) });
+        update({
+            link,
+            awake,
+            quiet,
+            echoes: quiet ? echoes : null,
+            unconfirmed: false,
+            ...(newer(shown) && { boss: shown }),
+        });
     };
 
     let replayedTo = secondOfHour(offset, clock.now());
@@ -122,9 +132,10 @@ export function enterBossFight(
         void api.hits(page, offset, count).then((answer) => {
             if (answer.ok) {
                 heard(answer.value);
-                update({ refused: null });
+                update({ refused: null, unconfirmed: false });
             } else if (answer.status === 429) update({ refused: answer.message ?? null });
             else if (answer.status === 404) update({ over: true });
+            else update({ unconfirmed: true });
         });
     });
     void ask();
