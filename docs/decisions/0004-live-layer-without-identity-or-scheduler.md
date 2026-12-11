@@ -34,9 +34,10 @@ and managed Reverb that may not be attached at all.
   lock, so a slow Reverb can never let two senders overlap. Before it sends, it marks the message unanswered, and once
   Reverb answers it stamps the record with the delivery time and the hits sent. Reverb may still publish a message whose
   answer never came back, at any later moment, so a band left with an unanswered message hears nothing more that
-  night: its fight runs on hit responses and the 10-second poll, as it does without Reverb. A change that cannot go
-  yet, because the band heard a message less than a second ago or another sender holds the lock, leaves one follow-up
-  behind that tries again until it does, so the last hits of a burst are still sent.
+  night: its fight runs on hit responses and the 10-second poll, as it does without Reverb. A 4xx answer is a refusal:
+  Reverb published nothing, so the record goes back to what it was and the next change is sent as usual. A change that
+  cannot go yet, because the band heard a message less than a second ago or another sender holds the lock, leaves one
+  follow-up behind that tries again until it does, so the last hits of a burst are still sent.
 - Each boss carries its generation: when the server first saw it, in milliseconds. The page takes the boss from its
   socket, its hit responses and its polls, and drops any of the same generation that has fewer hits than the one it
   shows, so a slow answer never brings a beaten boss back. A later generation always replaces it: the next night's

@@ -5,6 +5,7 @@
 use std::time::Duration;
 
 use laravel::cache;
+use laravel::http::client;
 use laravel::prelude::*;
 use laravel::task;
 use serde::{Deserialize, Serialize};
@@ -29,6 +30,10 @@ enum Sent {
     /// On its way, or cut off before Reverb answered. Reverb may still publish it at any later moment, so no message can
     /// safely follow it: the band hears nothing more that night, and its fight runs on hit answers and the poll.
     Unanswered,
+    /// The record of releases before the unanswered mark, which a shared cache may still hold: the message went or may
+    /// still go until `at_ms`, carrying `hits`, or the hits of the one before it.
+    #[serde(untagged)]
+    Stamped { at_ms: i64, hits: Option<u64> },
 }
 
 /// What became of a band's boss when it was due to be sent.
@@ -65,21 +70,34 @@ async fn send_if_due(offset: i32) -> laravel::Result<Outcome> {
     let now = laravel::now().timestamp();
     let key = format!("live:uup:{offset}:{}:sent", band::night(offset, now));
 
-    match cache::get::<Sent>(&key).await? {
+    let last = cache::get::<Sent>(&key).await?;
+    let (last_at_ms, last_hits) = match last {
+        None => (None, None),
         Some(Sent::Unanswered) => return Ok(Outcome::Done),
-        Some(Sent::Delivered { hits, .. }) if hits == boss.hits => return Ok(Outcome::Done),
-        Some(Sent::Delivered { at_ms, .. }) => {
-            let since = now.as_millisecond() - at_ms;
-            if since < INTERVAL_MS {
-                return Ok(Outcome::Later(INTERVAL_MS - since));
-            }
+        Some(Sent::Delivered { at_ms, hits }) => (Some(at_ms), Some(hits)),
+        Some(Sent::Stamped { at_ms, hits }) => (Some(at_ms), hits),
+    };
+    if last_hits == Some(boss.hits) {
+        return Ok(Outcome::Done);
+    }
+    if let Some(at_ms) = last_at_ms {
+        let since = now.as_millisecond() - at_ms;
+        if since < INTERVAL_MS {
+            return Ok(Outcome::Later(INTERVAL_MS - since));
         }
-        None => {}
     }
 
     cache::put(&key, Sent::Unanswered, 2.hours()).await?;
     let hits = boss.hits;
-    UupHealth::from(boss).dispatch().await?;
+    if let Err(error) = UupHealth::from(boss).dispatch().await {
+        if is_refusal(&error) {
+            match last {
+                Some(sent) => cache::put(&key, sent, 2.hours()).await?,
+                None => cache::forget(&key).await.map(drop)?,
+            }
+        }
+        return Err(error);
+    }
     let delivered = Sent::Delivered {
         at_ms: laravel::now().timestamp().as_millisecond(),
         hits,
@@ -87,6 +105,15 @@ async fn send_if_due(offset: i32) -> laravel::Result<Outcome> {
     cache::put(&key, delivered, 2.hours()).await?;
 
     Ok(Outcome::Done)
+}
+
+/// Whether Reverb answered the message with a 4xx refusal, so it published nothing and nothing of it can arrive later.
+/// A 5xx may come from a proxy that gave up waiting while Reverb still holds the message, so that one stays unanswered.
+fn is_refusal(error: &laravel::Error) -> bool {
+    error
+        .downcast_ref::<client::Error>()
+        .and_then(client::Error::response)
+        .is_some_and(|response| response.status().is_client_error())
 }
 
 /// Tries the band again after `wait_ms`, and again until the boss has gone out, unless a follow-up is already waiting:

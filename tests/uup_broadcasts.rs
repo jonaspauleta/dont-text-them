@@ -5,6 +5,9 @@ use std::sync::LazyLock;
 use std::sync::atomic::{AtomicUsize, Ordering};
 use std::time::{Duration, Instant};
 
+use app::live::band;
+use laravel::cache;
+use laravel::http::client;
 use laravel::task;
 use laravel::testing::prelude::*;
 use laravel::time::Timestamp;
@@ -35,22 +38,26 @@ impl SlowReverb {
     }
 
     fn app(&self) -> Application {
-        app::testing::configure()
-            .with_envs([
-                ("BROADCAST_CONNECTION", "reverb".to_owned()),
-                ("REVERB_APP_ID", "uup".to_owned()),
-                ("REVERB_APP_KEY", "uup-key".to_owned()),
-                ("REVERB_APP_SECRET", "uup-secret".to_owned()),
-                ("REVERB_HOST", "127.0.0.1".to_owned()),
-                ("REVERB_PORT", self.port.to_string()),
-                ("REVERB_SCHEME", "http".to_owned()),
-            ])
-            .create()
+        app_with_reverb_on(self.port)
     }
 
     fn heard(&self) -> usize {
         self.heard.load(Ordering::SeqCst)
     }
+}
+
+fn app_with_reverb_on(port: u16) -> Application {
+    app::testing::configure()
+        .with_envs([
+            ("BROADCAST_CONNECTION", "reverb".to_owned()),
+            ("REVERB_APP_ID", "uup".to_owned()),
+            ("REVERB_APP_KEY", "uup-key".to_owned()),
+            ("REVERB_APP_SECRET", "uup-secret".to_owned()),
+            ("REVERB_HOST", "127.0.0.1".to_owned()),
+            ("REVERB_PORT", port.to_string()),
+            ("REVERB_SCHEME", "http".to_owned()),
+        ])
+        .create()
 }
 
 fn answer_late(stream: TcpStream, heard: &AtomicUsize, delay: Duration) {
@@ -96,6 +103,10 @@ fn app_with_stuck_reverb() -> Application {
 
 fn app_with_reverb_stuck_after_cutoff() -> Application {
     STUCK_AFTER_CUTOFF.app()
+}
+
+fn app_with_faked_reverb() -> Application {
+    app_with_reverb_on(8080)
 }
 
 fn at(text: &str) -> Timestamp {
@@ -170,4 +181,52 @@ async fn a_band_whose_message_went_unanswered_hears_nothing_more_that_night(app:
         .await
         .assert_ok()
         .assert_json_path("boss.hits", 2);
+}
+
+#[laravel::test(app = app_with_faked_reverb)]
+async fn a_message_reverb_refused_leaves_the_band_free_to_hear_the_next(app: Application) {
+    let reverb = client::fake().with(
+        "127.0.0.1:8080/apps/uup/events*",
+        client::sequence().push(429).when_empty(200),
+    );
+    let start = at(TWO_THIRTY_IN_PLUS_ONE);
+    app.travel_to(start);
+    app.post("/api/live/uup/60/hits")
+        .json(json!({ "count": 1 }))
+        .await
+        .assert_ok();
+    reverb.assert_sent_count(1);
+
+    // Reverb answered, so it published nothing, and nothing can arrive late...
+    app.travel_to(start + 10.seconds());
+    app.post("/api/live/uup/60/hits")
+        .json(json!({ "count": 1 }))
+        .await
+        .assert_ok();
+    reverb.assert_sent_count(2);
+}
+
+#[laravel::test(app = app_with_faked_reverb)]
+async fn a_band_record_from_before_the_unanswered_mark_still_spaces_the_next_message(app: Application) {
+    let reverb = client::fake();
+    let start = at(TWO_THIRTY_IN_PLUS_ONE);
+    app.travel_to(start);
+    let earlier_release_record = json!({ "at_ms": start.as_millisecond() - 500, "hits": null });
+    cache::put(
+        &format!("live:uup:60:{}:sent", band::night(60, start)),
+        earlier_release_record,
+        2.hours(),
+    )
+    .await
+    .unwrap();
+
+    app.post("/api/live/uup/60/hits")
+        .json(json!({ "count": 1 }))
+        .await
+        .assert_ok();
+    reverb.assert_nothing_sent();
+
+    app.travel_to(start + 600.milliseconds());
+    task::sleep(1_500.milliseconds()).await;
+    reverb.assert_sent_count(1);
 }
