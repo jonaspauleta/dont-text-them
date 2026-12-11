@@ -34,6 +34,8 @@ export type BattleEvent =
     | { readonly kind: 'miss' }
     | { readonly kind: 'heal'; readonly amount: number }
     | { readonly kind: 'urge'; readonly amount: number }
+    /** A won fight halved the urge; `amount` is how much it fell. */
+    | { readonly kind: 'relief'; readonly amount: number }
     | { readonly kind: 'log'; readonly line: string };
 
 export interface Turn {
@@ -79,7 +81,7 @@ export function playerMove(state: FightState, move: PlayerMove, enemy: Enemy): T
     return { state: withLog(next, move.log), events };
 }
 
-/** The opponent's answer: one of its moves, drawn by the seed. Its urge is scaled by a roll from 40 to 70 percent. */
+/** The opponent's answer: one of its moves, drawn by the seed. Its urge is scaled by a roll from 20 to 40 percent. */
 export function enemyMove(state: FightState, enemy: Enemy): Turn {
     const random = new Prng(state.rngState);
     const move = enemy.moves[random.below(enemy.moves.length)]!;
@@ -98,6 +100,19 @@ export function enemyMove(state: FightState, enemy: Enemy): Turn {
     events.push({ kind: 'log', line });
 
     return { state: withLog({ ...state, enemyHp, urge, rngState: random.state }, line), events };
+}
+
+/** Winning a fight halves the urge, rounded down, and says so in `line`. */
+export function relieve(state: FightState, line: string): Turn {
+    const urge = Math.floor(state.urge / 2);
+
+    return {
+        state: withLog({ ...state, urge }, line),
+        events: [
+            { kind: 'relief', amount: state.urge - urge },
+            { kind: 'log', line },
+        ],
+    };
 }
 
 function roll(random: Prng, range: { min: number; max: number }): number {

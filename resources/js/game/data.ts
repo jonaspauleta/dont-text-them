@@ -45,7 +45,7 @@ export interface EnemyMove {
     readonly id: string;
     readonly name: string;
     readonly type: TypeId;
-    /** How much the move raises the visitor's text urge. */
+    /** The base text urge the move adds: each use adds a seeded 20 to 40 percent of it. */
     readonly urge: number;
     readonly heal?: number;
     /** Contains `{monster}`. */
@@ -79,6 +79,8 @@ export interface Copy {
     readonly twist: readonly string[];
     /** Opponent names for the self rounds, from the roughest to the best. */
     readonly selfNames: readonly string[];
+    /** Said when a won fight halves the urge: the ex fight's first, then one per self round. */
+    readonly relief: readonly string[];
     /** The last line is for the last flag. */
     readonly shed: readonly string[];
     readonly countdown: {

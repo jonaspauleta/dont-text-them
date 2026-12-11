@@ -37,6 +37,7 @@ const MINIMUM_LINES: Record<string, number> = {
     'countdown.reset': 8,
     quotes: 8,
     undercut: 6,
+    relief: 2,
     'lose.draft': 3,
     'lose.reveal': 4,
     'share.win': 8,

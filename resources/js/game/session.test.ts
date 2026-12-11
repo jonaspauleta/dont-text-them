@@ -30,6 +30,10 @@ const hit = (state: SessionState) =>
 /** BLOCK changes nothing but the log, so it shows the derived fields for a hand-made state. */
 const settle = (state: SessionState) => step(state, { type: 'move', moveId: 'block' });
 
+/** The urge the visitor's own move added, before any relief. */
+const urgeChange = (events: SessionState['events']) =>
+    events.reduce((sum, event) => sum + (event.kind === 'urge' ? event.amount : 0), 0);
+
 const finishExFight = (state: SessionState) => run(hit(setFight(state, { enemyHp: 1 })), { type: 'continue' });
 const winRound = (state: SessionState) => hit(setFight(state, { enemyHp: 1 }));
 const tapCookieBoss = (state: SessionState) =>
@@ -147,6 +151,19 @@ describe('the twist and the self rounds', () => {
         expect(round.enemy).toMatchObject({ name: copy.selfNames[1], maxHp: SELF_ROUND_HP[0] });
         expect(round.fight!.urge).toBe(twist.fight!.urge);
         expect(round.moves).toHaveLength(4);
+    });
+
+    it('halves the urge after every won fight, with a line the visitor sees', () => {
+        const twist = hit(setFight(exFight(), { enemyHp: 1, urge: 41 }));
+        const before = 41 + urgeChange(twist.events);
+        expect(twist.fight!.urge).toBe(Math.floor(before / 2));
+        expect(twist.events).toContainEqual({ kind: 'relief', amount: before - Math.floor(before / 2) });
+        expect(twist.events).toContainEqual({ kind: 'log', line: copy.relief[0] });
+
+        const round = run(twist, { type: 'continue' });
+        const next = hit(setFight(round, { enemyHp: 1, urge: 30 }));
+        expect(next.events).toContainEqual({ kind: 'log', line: copy.relief[1] });
+        expect(next.fight!.urge).toBe(Math.floor((30 + urgeChange(next.events)) / 2));
     });
 
     it('sheds one flag per win in seed order, with weaker opponents and less chaos each round', () => {

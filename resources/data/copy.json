@@ -141,6 +141,11 @@
         "YOU, BUT SLEPT",
         "YOU, BUT HYDRATED"
     ],
+    "relief": [
+        "You won. You feel clear. The urge to text is down by half.",
+        "You are the calm after the storm. The storm was a notification.",
+        "Closure up. Delusion down. The urge to text is half what it was."
+    ],
     "shed": [
         "One flag gone. You feel lighter. Your phone feels exactly the same.",
         "You stopped defending the flag. It fell over. You were the only thing holding it up.",

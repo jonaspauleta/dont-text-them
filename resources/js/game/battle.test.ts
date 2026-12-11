@@ -1,6 +1,16 @@
 import { describe, expect, it } from 'vite-plus/test';
 
-import { type Enemy, enemyMove, type FightState, isLost, isWon, MAX_URGE, playerMove, startFight } from './battle.ts';
+import {
+    type Enemy,
+    enemyMove,
+    type FightState,
+    isLost,
+    isWon,
+    MAX_URGE,
+    playerMove,
+    relieve,
+    startFight,
+} from './battle.ts';
 import { enemyMoves, type PlayerMove, playerMoves } from './data.ts';
 
 const move = (id: string) => playerMoves.find((candidate) => candidate.id === id)!;
@@ -97,6 +107,18 @@ describe('enemyMove', () => {
 
     it('clamps the urge at 100', () => {
         expect(enemyMove(fight({ urge: 99 }), enemy).state.urge).toBeLessThanOrEqual(MAX_URGE);
+    });
+});
+
+describe('relieve', () => {
+    it('halves the urge by integer division and says so', () => {
+        const { state, events } = relieve(fight({ urge: 51 }), 'Relief.');
+        expect(state.urge).toBe(25);
+        expect(state.log.at(-1)).toBe('Relief.');
+        expect(events).toEqual([
+            { kind: 'relief', amount: 26 },
+            { kind: 'log', line: 'Relief.' },
+        ]);
     });
 });
 

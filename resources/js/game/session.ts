@@ -11,6 +11,7 @@ import {
     isLost,
     isWon,
     playerMove,
+    relieve,
     startFight,
 } from './battle.ts';
 import { copy, enemyMoves, type Flag, flags, type PlayerMove, playerMoves } from './data.ts';
@@ -182,7 +183,10 @@ function visitorTurn(state: SessionState, moveId: string): SessionState {
     if (move.disabled) return { ...state, fight: turn.state, events: turn.events };
 
     const after = { ...state, fight: turn.state, events: turn.events, waitingFor: 'enemy' as const };
-    if (isWon(turn.state)) return state.phase === 'ex-fight' ? { ...after, phase: 'twist' } : winRound(after);
+    if (isWon(turn.state)) {
+        const won = withRelief(after);
+        return state.phase === 'ex-fight' ? { ...won, phase: 'twist' } : winRound(won);
+    }
     if (isLost(turn.state)) return { ...after, phase: 'lose-draft' };
     if (state.phase === 'ex-fight' && !state.cookieBoss.seen && turn.state.enemyHp * 2 <= turn.state.enemyMaxHp) {
         return { ...after, phase: 'cookie-boss', cookieBoss: { seen: true, taps: 0 } };
@@ -197,6 +201,14 @@ function opponentTurn(state: SessionState): SessionState {
     if (isLost(turn.state)) return { ...after, phase: 'lose-draft' };
 
     return offerMoves(after);
+}
+
+/** The urge halves after every won fight. The ex fight's line is the first, each self round takes the next. */
+function withRelief(state: SessionState): SessionState {
+    const line = copy.relief[state.round % copy.relief.length]!;
+    const relief = relieve(state.fight!, line);
+
+    return { ...state, fight: relief.state, events: [...state.events, ...relief.events] };
 }
 
 function tapCookieBoss(state: SessionState): SessionState {
