@@ -53,12 +53,15 @@ const TIMEOUT_MS = 5000;
 
 export function createApi(fetcher: typeof fetch = (input, init) => fetch(input, init)): LiveApi {
     const call = async <T>(read: Reader<T>, path: string, body?: object): Promise<Answer<T>> => {
+        // Not `AbortSignal.timeout`, which an older in-app browser lacks, and which would take every endpoint down with it.
+        const timeout = new AbortController();
+        const timer = setTimeout(() => timeout.abort(), TIMEOUT_MS);
         try {
             const response = await fetcher(`/api/live/${path}`, {
                 method: body === undefined ? 'GET' : 'POST',
                 headers: { accept: 'application/json', 'content-type': 'application/json' },
                 body: body === undefined ? undefined : JSON.stringify(body),
-                signal: AbortSignal.timeout(TIMEOUT_MS),
+                signal: timeout.signal,
             });
             const json: unknown = await response.json().catch(() => null);
             if (response.ok) {
@@ -71,6 +74,8 @@ export function createApi(fetcher: typeof fetch = (input, init) => fetch(input, 
             return { ok: false, status: response.status, message: typeof message === 'string' ? message : undefined };
         } catch {
             return { ok: false };
+        } finally {
+            clearTimeout(timer);
         }
     };
 

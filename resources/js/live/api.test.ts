@@ -1,4 +1,4 @@
-import { expect, it } from 'vite-plus/test';
+import { afterEach, expect, it, vi } from 'vite-plus/test';
 
 import { createApi } from './api.ts';
 
@@ -81,4 +81,41 @@ it('reads a whole state, the boss and its echoes included', async () => {
     const halfAnEcho = { ...state, boss: { ...state.boss, echoes: { total: 7, hits: [[870]] } } };
     expect(await createApi(respond(200, halfAnEcho)).state(330)).toEqual({ ok: false, status: 200 });
     expect(await createApi(respond(200, boss)).hits('0123456789abcdef', 330, 10)).toEqual({ ok: true, value: boss });
+});
+
+const { timeout } = AbortSignal;
+afterEach(() => {
+    vi.useRealTimers();
+    Object.defineProperty(AbortSignal, 'timeout', { value: timeout, configurable: true });
+});
+
+/** An older in-app browser: the signal exists, its static `timeout` does not. */
+const withoutAbortSignalTimeout = () =>
+    Object.defineProperty(AbortSignal, 'timeout', { value: undefined, configurable: true });
+
+it('asks in a browser that has no AbortSignal.timeout, and clears its timer once it is answered', async () => {
+    vi.useFakeTimers();
+    withoutAbortSignalTimeout();
+
+    expect(await createApi(respond(200, { awake: 3 })).beat('0123456789abcdef', 0)).toEqual({
+        ok: true,
+        value: { awake: 3 },
+    });
+    expect(vi.getTimerCount()).toBe(0);
+});
+
+it('gives up on a call that has not answered in 5 seconds', async () => {
+    vi.useFakeTimers();
+    withoutAbortSignalTimeout();
+    const hangs = (_input: RequestInfo | URL, init?: RequestInit) =>
+        new Promise<Response>((_resolve, reject) =>
+            init!.signal!.addEventListener('abort', () => reject(new DOMException('Timed out.', 'TimeoutError'))),
+        );
+    const answer = createApi(hangs).state(0);
+
+    await vi.advanceTimersByTimeAsync(4999);
+    expect(vi.getTimerCount()).toBe(1);
+    await vi.advanceTimersByTimeAsync(1);
+
+    expect(await answer).toEqual({ ok: false });
 });
