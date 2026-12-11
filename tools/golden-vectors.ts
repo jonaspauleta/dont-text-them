@@ -1,6 +1,7 @@
-// The golden sprite vectors both renderers are checked against: tools/golden.mjs writes them to
-// tests/golden/sprites.json, resources/js/sprite/golden.test.ts checks TypeScript and tests/sprite_golden.rs checks Rust.
+// The golden sprite vectors: tools/golden.mjs writes them to tests/golden/sprites.json and
+// resources/js/sprite/golden.test.ts checks TypeScript against them. The Rust renderer will be checked against them too.
 import { createHash } from 'node:crypto';
+import { isDeepStrictEqual } from 'node:util';
 
 import { sprite } from '../resources/js/sprite/data.ts';
 import { generateSprite } from '../resources/js/sprite/generate.ts';
@@ -20,6 +21,8 @@ export interface GoldenVector {
 
 export interface GoldenFile {
     version: number;
+    /** SHA-256, in hex, of resources/data/sprite.json without its version, so art the vectors miss (the font) counts. */
+    dataSha256: string;
     rule: string;
     vectors: GoldenVector[];
 }
@@ -27,12 +30,34 @@ export interface GoldenFile {
 export function goldenFile(): GoldenFile {
     return {
         version: sprite.version,
+        dataSha256: sha256(JSON.stringify({ ...sprite, version: undefined })),
         rule: `All 2,024 seed keys in alphabetical order; for i from 0 to ${GOLDEN_COUNT - 1}, the key at index floor(i * 2024 / ${GOLDEN_COUNT}).`,
         vectors: sampleSeedKeys(GOLDEN_COUNT).map((seedKey) => {
             const { pixels, palette } = generateSprite(seedKey);
-            const sha256 = createHash('sha256').update(pixels).update(Uint8Array.from(palette.flat())).digest('hex');
 
-            return { seedKey, sha256, ...monsterName(seedKey) };
+            return { seedKey, sha256: sha256(pixels, Uint8Array.from(palette.flat())), ...monsterName(seedKey) };
         }),
     };
+}
+
+/** Why `next` may not replace the `committed` golden file, or undefined when it may. Changes need a higher version. */
+export function goldenUpdateError(committed: GoldenFile | undefined, next: GoldenFile): string | undefined {
+    if (committed === undefined || isDeepStrictEqual(committed, next)) {
+        return undefined;
+    }
+    if (next.version < committed.version) {
+        return `The data version ${next.version} is lower than the committed version ${committed.version}.`;
+    }
+    if (next.version === committed.version) {
+        return `The sprites or their data changed at version ${next.version}. Raise version in resources/data/sprite.json first.`;
+    }
+
+    return undefined;
+}
+
+function sha256(...parts: (string | Uint8Array)[]): string {
+    const hash = createHash('sha256');
+    for (const part of parts) hash.update(part);
+
+    return hash.digest('hex');
 }
