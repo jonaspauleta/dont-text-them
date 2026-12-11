@@ -2,19 +2,22 @@
 
 A one-page browser game ("Your ex is a pixel monster. Beat it before you text it.") on Laravel for Rust (`laravel-rust =0.3.0`),
 Inertia v3, React 19, TypeScript, Tailwind 4 and Vite Plus. The code is public and meant to read like a well-kept Laravel
-application; the spec is `docs/spec.md`, the plan `docs/plan.md` (the spec wins), and the reasons behind big choices `docs/decisions/`.
+application. The code and `docs/decisions/` (the reasons behind big choices) are the truth. `docs/spec.md` and `docs/plan.md` are the
+design as approved before the build, kept as history; `docs/shipped.md` says where the build differs.
 
 ## Commands
 
 - `npm run verify` runs every check CI runs, in order, and stops at the first failure. Run it before you say anything is done.
+  CI also runs `npm run golden:check -- origin/<base>` on pull requests, which needs the base branch.
 - `npm run verify -- --skip-e2e` leaves out the browser tests and Lighthouse. The pre-push hook runs this.
 - Rust: `cargo fmt`, `cargo clippy --all-targets -- -D warnings`, `cargo test` (filter by name: `cargo test game`).
 - Frontend: `npm run check` (format and lint, `check:fix` repairs), `npm run types:check`, `npm test` (Vitest).
 - Assets and size: `npm run build`, then `npm run budget`. `npm run lighthouse` audits `/` with the mobile profile against the
   release binary (three runs; the median of each category must reach performance 90 and accessibility 95).
-- The numbers on `/slop`: `slop/ledger.json` is kept by the build, and `npm run slop:stats` rewrites `slop/build.json` (it runs every
-  test suite, so build first: `npm run build` and `cargo build --release`, and run it on a clean checkout: the file names
-  the revision it measured). Both files are compiled into the binary and served at `/slop` and `/slop/build.json`.
+- The numbers on `/slop`: `slop/ledger.json` is kept by the build, and `npm run slop:stats` rewrites `slop/build.json`. It refuses
+  a tree with changes, builds the assets and the release binary itself, runs every test suite and names the revision it
+  measured. Commit the file and run `cargo build --release` again: both files are compiled into the binary and served at
+  `/slop` and `/slop/build.json`.
 - Browser tests: `npm run e2e`. They start `target/release/dont-text-them`, so run `cargo build --release` first. They open
   the game at `?test=1`, which gives them `window.__game` and a clock that moves only when they say so (`resources/js/ui/test-hooks.ts`);
   `fire` and `stats` there drive the effects and read the governor, `played` reads the time the fights took and `now` the game's clock. `#debug` in the address shows the governor's numbers.
@@ -22,15 +25,16 @@ application; the spec is `docs/spec.md`, the plan `docs/plan.md` (the spec wins)
   `.env` for `npm run dev`). The setting is off by default, so a copied test address plays like any other.
 - README picture: `node tools/screenshot.mjs` rewrites `docs/game.png` from the release build.
 - Sprites: `npm run golden` rewrites `tests/golden/sprites.json`. Run it only after raising `version` in
-  `resources/data/sprite.json`. With `APP_ENV=local`, `/debug/sprites` shows 60 monsters for judging the art.
-- Development server: `npm run dev`. Framework commands: `cargo run -- <command>` (for example `route:list`).
+  `resources/data/sprite.json`; `npm run golden:check -- <base-ref>` fails when the file changed without a higher version. With `APP_ENV=local`, `/debug/sprites` shows 60 monsters for judging the art.
+- Development server: `npm run dev` restarts Rust when its sources, `.env`, `resources/data` or `slop` change. Framework commands: `cargo run -- <command>` (for example `route:list`).
 
 ## Directory map
 
 Directories appear as the plan reaches them.
 
 - `src/` is the Rust application. `src/http/handlers/` holds handlers, `src/routes/` routes, `src/config/` configuration.
-- `src/sprite/` and `src/card/` render sprites and share images. `src/live/` holds live-layer state.
+- `src/sprite/` and `src/card/` render sprites and share images, drawn off the request threads `SHARE_RENDERS` at a time
+  (2 by default; a request that finds every place taken gets `503`). `src/live/` holds live-layer state.
 - `resources/data/` is game data and copy as JSON, read by both TypeScript and Rust.
 - `resources/js/game/` is pure battle rules and the session state machine. `sprite/`, `chaos/`, `live/` and `ui/`
   sit beside it; `pages/` holds Inertia pages.
@@ -40,7 +44,7 @@ Directories appear as the plan reaches them.
 
 ## Rules you must not break
 
-- **Zero storage.** The page sets no cookie and writes nothing to localStorage, sessionStorage or IndexedDB. The app has no
+- **Zero storage.** The app sets no cookie (the hosting edge may add one bot-check cookie of its own) and writes nothing to localStorage, sessionStorage or IndexedDB. The app has no
   session, no CSRF token and no cookie middleware. A visitor's typed name never leaves the browser.
 - **No database, no accounts, no authentication.** Shared state lives in the cache. Nothing may need a database to build,
   test or run.
@@ -48,6 +52,8 @@ Directories appear as the plan reaches them.
   image files for monsters.
 - **The bottom 40% of the game screen is never covered.** At most 3 flashes per second, enforced by one governor. The game
   never misreports the visitor's own numbers. The single-player game works with the network blocked once the flag chips can be tapped.
+- **The footer.** The line to the receipts shows on the picker, the result screen, `/slop` and the 404 page, and never in a
+  fight. Every in-game screen fits a phone at 390 by 844 and at 390 by 664 pixels without scrolling; the result may scroll.
 - **First load is at most 150 KB gzipped** of JavaScript and CSS. `npm run budget` enforces it. Later screens are code-split.
 - **Content rules for all visible copy.** Deadpan, and it never explains the joke. It aims at behaviours, at the visitor,
   at the game and at the absurd. Exes are "they" or "your ex", never gendered. No slurs, and no jokes about bodies, looks,

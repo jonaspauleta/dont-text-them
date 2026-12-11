@@ -14,12 +14,14 @@ npx playwright install chromium
 npm run dev                  # the app and Vite, with reload
 ```
 
-The app listens on `SERVER_PORT` from `.env` (8787). The README lists the build and run commands.
+The app listens on `SERVER_PORT` from `.env` (8787). `.env.example` lists the settings, among them `SHARE_RENDERS` (how many
+share images are drawn at once, 2) and `TEST_HOOKS`. The README lists the build and run commands.
 
 ## Checks and hooks
 
 `npm run verify` runs every check CI runs and stops at the first failure. `npm run verify -- --skip-e2e` leaves out
-the browser tests, which need a release build and Chromium.
+the browser tests, which need a release build and Chromium. On a pull request CI also runs `npm run golden:check`: a change
+to the sprite art needs a higher `version` in `resources/data/sprite.json` and a fresh `npm run golden`.
 
 The browser tests (`npm run e2e`) start the release binary with `TEST_HOOKS=true`, which lets `?test=1` and `#debug` in
 the address work. A server without it ignores both, so leave it out of `.env` unless you are driving the game by hand.
@@ -43,7 +45,10 @@ Commit messages are conventional: `feat:`, `fix:`, `docs:`, `chore:`, `test:`, `
 
 ## Rules that do not bend
 
-- The page sets no cookie and stores nothing in the browser. There is no database.
+- The app sets no cookie (the hosting edge may add one bot-check cookie of its own) and stores nothing in the browser. There
+  is no database.
+- Nothing covers the bottom 40% of the game screen. The line to the receipts stays out of the fights, and every in-game
+  screen fits a phone at 390 by 844 and at 390 by 664 pixels without scrolling.
 - First load stays under 150 KB gzipped. `npm run budget` checks it.
 - Sprites and effects are drawn by code. There are no image files for monsters.
 - Copy is deadpan and never explains the joke, and it never borrows from an existing game, film, show or messaging app.
