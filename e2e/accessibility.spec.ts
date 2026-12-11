@@ -1,38 +1,66 @@
 import { expect, type Page, test } from '@playwright/test';
 
-import { advance, openGame, pickFlags, playUntil, sessionState } from './play.ts';
+import { advance, animationsDone, openGame, pickFlags, playUntil, sessionState } from './play.ts';
 
 const INTERACTIVE = 'a[href], button, input, select, textarea, [tabindex]:not([tabindex="-1"])';
 const MIN_TARGET_PX = 44;
 
 /**
- * Every interactive element a visitor can see on the current screen: tabbed to, it must show its focus ring, it must
- * have a name a screen reader can say, and it must be at least 44 by 44 pixels to tap.
+ * Every interactive element a visitor can see on the current screen: it must have a name a screen reader can say and be
+ * at least 44 by 44 pixels to tap, and, unless it is disabled, Tab must reach it and show its focus ring there.
  */
 async function checkControls(page: Page, screen: string): Promise<void> {
     const controls = page.locator(INTERACTIVE).filter({ visible: true });
     const count = await controls.count();
     expect(count, `${screen} has controls`).toBeGreaterThan(0);
 
-    // A key press first, so the browser treats the focus that follows as keyboard focus and shows its ring.
-    await page.keyboard.press('Shift');
+    const labels: string[] = [];
+    const enabled = new Set<number>();
     for (let index = 0; index < count; index++) {
         const control = controls.nth(index);
         const label = `${screen}: ${await control.evaluate((element) => element.outerHTML.slice(0, 120))}`;
+        labels.push(label);
 
         await expect(control, label).toHaveAccessibleName(/\S/);
 
         const box = (await control.boundingBox())!;
-        expect(Math.round(box.width), `${label} is wide enough`).toBeGreaterThanOrEqual(MIN_TARGET_PX);
-        expect(Math.round(box.height), `${label} is tall enough`).toBeGreaterThanOrEqual(MIN_TARGET_PX);
+        expect(box.width, `${label} is wide enough`).toBeGreaterThanOrEqual(MIN_TARGET_PX);
+        expect(box.height, `${label} is tall enough`).toBeGreaterThanOrEqual(MIN_TARGET_PX);
 
-        await control.focus();
-        const ring = await control.evaluate((element) => {
+        await control.evaluate((element, at) => element.setAttribute('data-a11y-index', String(at)), index);
+        if (!(await control.isDisabled())) enabled.add(index);
+    }
+
+    // Tab through the page from the top, once round and a little more, noting each control reached and its ring.
+    await page.evaluate(() => (document.activeElement as HTMLElement | null)?.blur());
+    const rings = new Map<number, unknown>();
+    for (let press = 0; press < count + 3; press++) {
+        await page.keyboard.press('Tab');
+        const reached = await page.evaluate(() => {
+            const element = document.activeElement;
+            const at = element?.getAttribute('data-a11y-index');
+            if (element == null || at == null) return null;
             const style = getComputedStyle(element);
 
-            return { visible: element.matches(':focus-visible'), style: style.outlineStyle, width: style.outlineWidth };
+            return {
+                at: Number(at),
+                ring: {
+                    visible: element.matches(':focus-visible'),
+                    style: style.outlineStyle,
+                    width: style.outlineWidth,
+                },
+            };
         });
-        expect(ring, `${label} shows its focus`).toEqual({ visible: true, style: 'solid', width: '3px' });
+        if (reached !== null && !rings.has(reached.at)) rings.set(reached.at, reached.ring);
+    }
+
+    for (const index of enabled) {
+        expect(rings.has(index), `${labels[index]} is reached with Tab`).toBe(true);
+        expect(rings.get(index), `${labels[index]} shows its focus`).toEqual({
+            visible: true,
+            style: 'solid',
+            width: '3px',
+        });
     }
 }
 
@@ -52,7 +80,7 @@ async function screenReaderTree(page: Page) {
         }));
 }
 
-test('every control on the picker, in the fight and on the result can be reached, named and tapped', async ({
+test('every control on the picker, in the fight and the cookie boss, at the countdown and on a win can be reached, named and tapped', async ({
     page,
 }) => {
     await openGame(page);
@@ -63,8 +91,22 @@ test('every control on the picker, in the fight and on the result can be reached
     await advance(page, 700);
     await checkControls(page, 'the fight');
 
+    await playUntil(page, 'cookie-boss', 'best');
+    await animationsDone(page.getByRole('region', { name: 'Cookie banner' }));
+    await checkControls(page, 'the cookie boss');
+
+    await playUntil(page, 'countdown', 'best');
+    await checkControls(page, 'the countdown');
+
     await playUntil(page, 'result-win', 'best');
-    await checkControls(page, 'the result');
+    await checkControls(page, 'the win');
+});
+
+test('every control on a loss can be reached, named and tapped', async ({ page }) => {
+    await openGame(page);
+    await pickFlags(page);
+    await playUntil(page, 'result-lose', 'worst');
+    await checkControls(page, 'the loss');
 });
 
 test('a screen reader hears the log politely and reads both bars as values', async ({ page }) => {
