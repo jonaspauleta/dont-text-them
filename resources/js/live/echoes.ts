@@ -9,13 +9,11 @@ export const SLOT_SECONDS = 10;
  */
 export function echoesBetween(echoes: Echoes, from: number, to: number): number {
     let due = 0;
-    for (const [start, count] of echoes.hits) {
-        if (start + SLOT_SECONDS <= from || start >= to) continue;
-        for (let hit = 0; hit < count; hit++) {
-            const at = start + (hit * SLOT_SECONDS) / count;
-            if (at >= from && at < to) due += 1;
-        }
-    }
+    for (const [start, count] of echoes.hits) due += hitsBefore(to, start, count) - hitsBefore(from, start, count);
 
     return due;
 }
+
+/** How many of the `count` hits of the slot at `start` come before `second`: hit n is at `start + n * 10 / count`. */
+const hitsBefore = (second: number, start: number, count: number): number =>
+    Math.min(count, Math.max(0, Math.ceil(((second - start) * count) / SLOT_SECONDS)));
