@@ -1,3 +1,8 @@
+// Used once, on 2026-12-11, to scaffold the Laravel for Rust skeleton on a spike branch and check it independently.
+// Takes args.repo, args.report and args.scratch. One scaffolding agent (Opus, low) writes its findings to args.report, then
+// a command runner (Haiku, low) reruns build, lint, tests and a health check and reports the output verbatim.
+// The workflow runner provides agent, phase and log.
+
 export const meta = {
   name: 'dtt-scaffold-spike',
   description: 'Scaffold the Laravel Rust skeleton on a spike branch, then verify it independently',

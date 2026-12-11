@@ -1,3 +1,9 @@
+// Used once per plan task from Task 1 on. Takes args describing the task: repo, ws (the workspace folder holding the brief,
+// constraints and reports), n, title, context, agentType, model, effort, escModel, escEffort and codexEffort.
+// One implementer works the brief, Codex reviews the diff read-only, and a fresh implementer fixes open findings, up to five
+// rounds with a scoped re-review each time. From round 4 the fixer runs on the escalation model.
+// The prompts the reviews use are the templates in harness/prompts/. The workflow runner provides agent, phase and log.
+
 export const meta = {
   name: 'sdd-task',
   description: 'One plan task: implement, review on Codex, fix and re-review up to five rounds',

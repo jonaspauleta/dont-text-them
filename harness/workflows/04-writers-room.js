@@ -1,3 +1,8 @@
+// Used once, on 2026-12-11, to write the joke bank. Takes args.brief.
+// Twelve writers, one category each (Sonnet, medium), then two judges per category score every line: one for laughs, one
+// for craft and rule breaks (Haiku, high).
+// Output: content/jokes.json. The workflow runner provides agent, pipeline, parallel, phase and log.
+
 export const meta = {
   name: 'dont-text-them-writers-room',
   description: 'Twelve joke writers by category, each batch scored by two judges',

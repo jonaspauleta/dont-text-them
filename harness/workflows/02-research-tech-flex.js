@@ -1,3 +1,7 @@
+// Used once, on 2026-12-11, to research pages that are funny to everyone and technically impressive to developers.
+// Four research angles (Haiku, medium), each with the same claim check as 01-research-sweep.js (Haiku, extra high).
+// Output: docs/research/sweep-tech-flex.json. The workflow runner provides agent, pipeline, parallel, phase and log.
+
 export const meta = {
   name: 'funny-page-tech-flex-research',
   description: 'Research web pages that are funny for everyone and technically impressive to developers',

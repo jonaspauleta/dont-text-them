@@ -1,3 +1,8 @@
+// Used once, on 2026-12-11, to choose the product. Takes args.brief and args.digest (the research so far).
+// Four gap-research angles with claim checks (Haiku), then four independent designs from different lenses (Opus, medium),
+// then four judges with different lenses scoring all designs (Haiku, high).
+// Output: docs/research/design-panel.json. The workflow runner provides agent, pipeline, parallel, phase and log.
+
 export const meta = {
   name: 'ex-monster-design-panel',
   description: 'Fill research gaps, then run a four-angle design panel with judges for the ex-monster battle page',

@@ -1,3 +1,8 @@
+// Used once, on 2026-12-11, to research what makes a single web page funny and shareable.
+// Ten research angles run in parallel (Haiku, medium). A second Haiku (extra high) then tries to refute each angle's claims
+// against their sources, a completeness critic names what is missing, and the gaps are researched.
+// Output: docs/research/sweep-general.json. The workflow runner provides agent, pipeline, parallel, phase and log.
+
 export const meta = {
   name: 'funny-page-research',
   description: 'Research what makes a single web page funny and shareable for a general audience',
