@@ -10,17 +10,17 @@ describe('STEPS', () => {
         expect(new Set(STEPS.map((s) => s.command)).size).toBe(STEPS.length);
     });
 
-    it('runs cheap checks before builds, and the browser tests last', () => {
+    it('runs cheap checks before builds, and the browser steps last', () => {
         const names = STEPS.map((s) => s.name);
 
         expect(names.indexOf('Rust format')).toBeLessThan(names.indexOf('Build assets'));
         expect(names.indexOf('Build assets')).toBeLessThan(names.indexOf('Budget'));
         expect(names.indexOf('Release build')).toBeLessThan(names.indexOf('Browser tests'));
-        expect(names.at(-1)).toBe('Browser tests');
+        expect(names.slice(-2)).toEqual(['Browser tests', 'Lighthouse']);
     });
 
-    it('marks the browser tests as the only step that needs the release binary and an environment file', () => {
-        expect(STEPS.filter((s) => s.browser).map((s) => s.name)).toEqual(['Browser tests']);
+    it('marks the browser tests and Lighthouse as the only steps that need the release binary and an environment file', () => {
+        expect(STEPS.filter((s) => s.browser).map((s) => s.name)).toEqual(['Browser tests', 'Lighthouse']);
     });
 });
 

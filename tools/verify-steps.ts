@@ -4,7 +4,7 @@
 export interface Step {
     name: string;
     command: string;
-    /** Needs the release binary and a .env file, which provides APP_KEY: left out by `--skip-e2e`. */
+    /** Needs the release binary, Playwright's Chromium and a .env file, which provides APP_KEY: left out by `--skip-e2e`. */
     browser?: boolean;
 }
 
@@ -33,6 +33,7 @@ export const STEPS: readonly Step[] = [
     { name: 'Budget', command: 'npm run budget' },
     { name: 'Release build', command: 'cargo build --release' },
     { name: 'Browser tests', command: 'npm run e2e', browser: true },
+    { name: 'Lighthouse', command: 'npm run lighthouse', browser: true },
 ];
 
 export function selectSteps(steps: readonly Step[], options: { skipE2e: boolean }): Step[] {

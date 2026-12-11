@@ -11,6 +11,7 @@
         "check:fix": "vp check --fix",
         "test": "vp test run",
         "e2e": "playwright test",
+        "lighthouse": "node tools/lighthouse.mjs",
         "budget": "node tools/check-budget.mjs",
         "golden": "node tools/golden.mjs",
         "loadtest": "node tools/loadtest/run.mjs",
@@ -39,6 +40,7 @@
         "@types/node": "^22.13.5",
         "concurrently": "^10.0.6",
         "laravel-vite-plugin": "^3.2.0",
+        "lighthouse": "^13.8.0",
         "nodemon": "3.1.11",
         "vite-plus": "1.8.0"
     },
