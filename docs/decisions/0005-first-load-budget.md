@@ -1,0 +1,24 @@
+# 0005. The 150 KB first-load budget
+
+Status: accepted and built. `tools/check-budget.mjs` runs in `npm run verify` and in CI.
+Not built yet: the Lighthouse score check (Task 13 in `docs/plan.md`).
+
+## Context
+
+Visitors open the page on a phone, on mobile data, inside an in-app browser, and the joke has to land within 5 seconds.
+Every feature that is not needed to reach the flag picker competes with that.
+
+## Decision
+
+- First load is everything needed to reach the flag picker: at most 150 KB of gzipped JavaScript and CSS.
+- The budget script reads the build manifest, follows static imports from the entry pages, gzips each file, and fails the
+  build above the limit. Dynamic imports are not counted, which is the point of them.
+- Everything after the picker is split into chunks and may be prefetched after first paint: the fight, the chaos layers,
+  the live client and the debug panel. The test hooks and `#debug` never enter the first load.
+
+## Consequences
+
+- A new dependency has to earn its bytes. Heavy client code is loaded lazily or not at all.
+- The budget counts gzip, because that is what a server can promise without knowing the visitor's browser.
+- The size of the first load is a number the `/slop` page can quote, because the script measures it.
+- A budget failure blocks a merge like a failing test, so there is no quiet drift.
