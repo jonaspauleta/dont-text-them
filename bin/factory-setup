@@ -1,0 +1,30 @@
+#!/usr/bin/env bash
+# Usage: ./bin/factory-setup
+# Prepares a clean checkout for offline FunnySoft Factory checks and builds.
+set -euo pipefail
+
+if [ ! -f .env ]; then
+    cp .env.example .env
+fi
+
+if [ ! -d node_modules ]; then
+    cache_src="${FACTORY_NPM_CACHE:-/usr/local/lib/funnysoft-factory/tools/npm-cache}"
+    if [ -d "$cache_src" ]; then
+        tmp_base="${TMPDIR:-/tmp}"
+        npm_cache="$tmp_base/npm-cache-$$"
+        npm_logs="$tmp_base/npm-logs-$$"
+        trap 'rm -rf "$npm_cache" "$npm_logs"' EXIT
+        mkdir -p "$npm_cache" "$npm_logs"
+        cp -R "$cache_src/." "$npm_cache/"
+        chmod -R u+w "$npm_cache"
+        npm ci --offline --ignore-scripts --prefer-offline --cache "$npm_cache" --logs-dir "$npm_logs"
+    else
+        npm ci --ignore-scripts
+    fi
+fi
+
+if [ -d "${FACTORY_CARGO_VENDOR:-/usr/local/lib/funnysoft-factory/tools/cargo-vendor}" ]; then
+    cargo fetch --locked --offline
+else
+    cargo fetch --locked
+fi

@@ -1,0 +1,39 @@
+{
+    "schemaVersion": 1,
+    "stacks": ["rust", "frontend"],
+    "scripts": {
+        "setup": "bin/factory-setup",
+        "check": "bin/factory-check"
+    },
+    "gates": {
+        "formatter": "cargo fmt --check && npm run check",
+        "staticAnalysis": {
+            "tool": "clippy+tsc+vp",
+            "level": "strict",
+            "baseline": false
+        },
+        "tests": {
+            "runner": "cargo-test+vitest",
+            "coverageFloor": 85,
+            "typeCoverageFloor": 100,
+            "architectureTests": true,
+            "browserTestsInCi": true
+        },
+        "contracts": "npm run budget",
+        "securityAuditInCi": "npm run verify"
+    },
+    "sandboxExclusions": [
+        {
+            "target": "tests/uup_broadcasts.rs::a_send_that_never_comes_back_does_not_block_the_next_one",
+            "reason": "Binds a real 127.0.0.1 TCP listener blocked by the offline command sandbox; runs in GitHub Actions CI."
+        },
+        {
+            "target": "e2e/",
+            "reason": "Playwright Chromium browser suite launches a release HTTP server; runs in GitHub Actions CI."
+        },
+        {
+            "target": "tools/lighthouse.mjs",
+            "reason": "Lighthouse mobile audit runs headless Chromium against a release HTTP server; runs in GitHub Actions CI."
+        }
+    ]
+}
